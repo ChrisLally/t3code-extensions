@@ -1,0 +1,9 @@
+{
+  "plugins": [
+    {
+      "name": "interface-extras",
+      "description": "Keep search visible while scrolling the Settings sidebar.",
+      "source": "./extensions/interface-extras"
+    }
+  ]
+}
