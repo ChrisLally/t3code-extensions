@@ -1,8 +1,6 @@
 import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import { draftOf, saveServerDraft } from "@t3tools/client-runtime/mcp-server-form";
-import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { expect, it } from "vite-plus/test";
-import { addProjectServerPatch, projectMcpShortcuts } from "./projectMcpShortcuts";
+import { projectMcpShortcuts } from "./projectMcpShortcuts";
 
 const local = EnvironmentId.make("local");
 const remote = EnvironmentId.make("remote");
@@ -40,37 +38,6 @@ it("hides shortcuts without project servers in the current environment", () => {
   ).toEqual([]);
 });
 
-it("adds only to the chosen checkout and retains its other overrides", async () => {
-  const id = ProjectId.make("a");
-  const previous = {
-    disabledSkills: { one: true },
-    mcpServers: { inherited: { enabled: false }, other: server },
-  };
-  const settings = {
-    projectSettingsOverrides: {
-      [id]: previous,
-      [ProjectId.make("b")]: { mcpServers: { other: server } },
-    },
-  };
-  const saved: unknown[] = [];
-  await saveServerDraft({ kind: "add" }, draftOf("new", server.transport), {
-    signOut: async () => AsyncResult.success(undefined),
-    save: async (patch) => {
-      saved.push(addProjectServerPatch(settings, id, patch));
-      return AsyncResult.success(undefined);
-    },
-    hasServer: () => false,
-    canSetStartup: false,
-  });
-  expect(saved).toEqual([
-    {
-      projectSettingsOverrides: {
-        [id]: { ...previous, mcpServers: { ...previous.mcpServers, new: server } },
-      },
-    },
-  ]);
-});
-
 it("excludes assignments already shown under workspace servers from project counts", () => {
   const settings = {
     projectSettingsOverrides: {
@@ -83,12 +50,4 @@ it("excludes assignments already shown under workspace servers from project coun
   expect(projectMcpShortcuts([shared], local, settings, new Set(["assigned", "local"]))).toEqual(
     [],
   );
-});
-
-it("never applies an unexpected project add to the environment", () => {
-  const settings = { projectSettingsOverrides: {} };
-  const id = ProjectId.make("a");
-  for (const patch of [{}, { mcpServers: { a: null } }, { mcpServers: { a: server, b: server } }]) {
-    expect(() => addProjectServerPatch(settings, id, patch)).toThrow("single MCP server");
-  }
 });

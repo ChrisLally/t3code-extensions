@@ -4,8 +4,6 @@
   "type": "module",
   "scripts": { "build": "vp build" },
   "dependencies": {
-    "@clerk/shared": "4.53.3",
-    "@clerk/ui": "1.47.5",
     "@noble/hashes": "1.8.0",
     "better-auth": "1.7.32",
     "convex": "1.52.0",

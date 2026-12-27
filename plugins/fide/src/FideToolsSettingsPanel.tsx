@@ -66,7 +66,6 @@ import {
   AgentIcons,
   AgentOption,
 } from "~/components/settings/ToolsSettingsPanel";
-import { addProjectServerPatch } from "./projectMcpShortcuts";
 import { SettingsRow, SettingsSection } from "~/components/settings/settingsLayout";
 import { useSettingsScope } from "~/components/settings/SettingsScopeContext";
 import {
@@ -179,7 +178,7 @@ function ToolsSections({
   // A server just added at an address signs in as soon as its row shows it offers one.
   const [signInNext, setSignInNext] = useState<string | null>(null);
   const servers = useMcpServerDialog({
-    environmentLabel,
+    scopeLabel: environmentLabel,
     environmentId,
     onAdded: (name, config) => {
       if (config.transport.type === "http") setSignInNext(name);
@@ -299,7 +298,7 @@ function ToolsSections({
           <McpServerRows
             key={project.id}
             environmentId={environmentId}
-            project={{ id: project.id, workspaceRoot: project.workspaceRoot, settings }}
+            project={project}
             environmentLabel={environmentLabel}
             managedNames={managedNames}
             configs={projectMcpServerConfigs(settings, project.id)}
@@ -451,14 +450,14 @@ function McpServerRows({
   environmentLabel: string;
   addLockedReason?: string | undefined;
   /** Set for one project's own servers; the environment's otherwise. */
-  readonly project?: { id: ProjectId; workspaceRoot: string; settings: ServerSettings };
+  readonly project?: { id: ProjectId; workspaceRoot: string };
   readonly configs: Readonly<Record<string, McpServerConfig>>;
   readonly canManage: boolean;
   readonly canEdit: boolean;
   readonly editDisabledReason: string | undefined;
   /** Why an administrator's policy keeps this server as it is, if it does. */
   readonly lockedReason: (name: string) => string | undefined;
-  /** Absent where servers can't be edited, as for a project's own. */
+  /** Absent when the environment cannot save a single server. */
   readonly onEdit?: (name: string, config: McpServerConfig) => void;
   readonly signInNext?: string | null;
   readonly onSignInNextHandled?: () => void;
@@ -469,18 +468,12 @@ function McpServerRows({
 }) {
   const m = useMessages();
   const [added, setAdded] = useState<string | null>(null);
+  const addDisabledReason =
+    editDisabledReason ?? (onEdit ? undefined : "Update this environment to add project MCP servers.");
   const projectDialog = useMcpServerDialog({
     environmentId,
-    ...(project && {
-      addToProject: {
-        workspaceRoot: project.workspaceRoot,
-        reservedNames: Object.keys(
-          project.settings.projectSettingsOverrides[project.id]?.mcpServers ?? {},
-        ),
-        scopePatch: (patch) => addProjectServerPatch(project.settings, project.id, patch),
-      },
-    }),
-    environmentLabel,
+    ...(project && { addToProject: { id: project.id } }),
+    scopeLabel: project ? `${project.workspaceRoot} · ${environmentLabel}` : environmentLabel,
     onAdded: setAdded,
   });
   const projectId = project?.id;
@@ -502,11 +495,11 @@ function McpServerRows({
       description={description}
       headerAction={
         project && canManage ? (
-          <EditControl disabledReason={editDisabledReason} lockedReason={addLockedReason}>
+          <EditControl disabledReason={addDisabledReason} lockedReason={addLockedReason}>
             <Button
               size="sm"
               variant="outline"
-              disabled={!canEdit || !!addLockedReason}
+              disabled={!canEdit || !!addDisabledReason || !!addLockedReason}
               onClick={projectDialog.add}
             >
               <PlusIcon aria-hidden />

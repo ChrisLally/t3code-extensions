@@ -8,7 +8,7 @@ import {
 } from "~/components/clerk/T3ConnectAccountPages";
 import { useT3ConnectAuthPrompt } from "~/components/clerk/useT3ConnectAuthPrompt";
 import { useClerkLoadFailed } from "~/components/clerk/clerkLoadFailure";
-import { ClerkProfile } from "./managementComponents";
+import ClerkProfile from "./ClerkProfile";
 
 export type T3Page = "t3-profile" | "t3-security" | T3ConnectAccountPageUrl;
 

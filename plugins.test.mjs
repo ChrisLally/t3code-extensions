@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { createRequire } from "node:module";
 import test from "node:test";
 
 async function json(url) {
@@ -43,12 +42,19 @@ test("Fide's packaged utilities stay below the host's responsive sidebar rules",
   assert.doesNotMatch(bundle, /@layer utilities\s*\{/);
 });
 
-test("Fide bundles its profile panels and shares only the host's Clerk hooks", async () => {
-  const plugin = createRequire(new URL("./plugins/fide/package.json", import.meta.url));
-  const panels = createRequire(plugin.resolve("@clerk/ui/experimental"));
-  assert.equal(panels.resolve("@clerk/shared/react"), plugin.resolve("@clerk/shared/react"));
-
+test("Fide mounts the host's Clerk UI instead of bundling its own", async () => {
   const bundle = await readFile(new URL("./plugins/fide/index.js", import.meta.url), "utf8");
+  // Dependency notices name every bundled package.
+  assert.doesNotMatch(bundle, /@clerk\/(?:ui|shared|localizations)/);
   const imports = [...bundle.matchAll(/__t3PluginHost\[["'`](@clerk\/[^"'`]+)["'`]\]/g)];
   assert.deepEqual([...new Set(imports.map((match) => match[1]))], ["@clerk/react"]);
+});
+
+test("Fide uses the host Effect runtime for schemas, atoms and MCP", async () => {
+  const bundle = await readFile(new URL("./plugins/fide/index.js", import.meta.url), "utf8");
+  const modules = new Set(Array.from(bundle.matchAll(/__t3PluginHost\[["'`]([^"'`]+)["'`]\]/g), (match) => match[1]));
+  for (const name of ["effect/Effect", "effect/Schema", "effect/reactivity/Atom", "effect/ai/McpClient"]) {
+    assert.ok(modules.has(name), name);
+  }
+  assert.doesNotMatch(bundle, /^## effect - /m);
 });

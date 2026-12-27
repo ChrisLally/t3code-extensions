@@ -1,6 +1,5 @@
 import { expect, it, vi } from "vite-plus/test";
 import { approvalUrl, confirmationCode } from "./approval";
-import { desktopClerkNavigation } from "~/lib/clerkNavigation";
 import { createDesktopAuth, scheduleSessionCheck } from "./desktopAuth";
 
 const origin = "https://fide.example";
@@ -62,17 +61,6 @@ it("uses HttpOnly cookies with the desktop header and never writes localStorage"
   } finally {
     vi.unstubAllGlobals();
   }
-});
-
-it("keeps T3 sign-out in the renderer while forwarding other Clerk navigations", () => {
-  const windowNavigate = vi.fn();
-  const { routerPush, routerReplace, afterSignOutUrl, afterMultiSessionSingleSignOutUrl } =
-    desktopClerkNavigation;
-  routerPush(afterSignOutUrl, { windowNavigate });
-  routerReplace(afterMultiSessionSingleSignOutUrl, { windowNavigate });
-  expect(windowNavigate).not.toHaveBeenCalled();
-  routerPush("/approve-agent", { windowNavigate });
-  expect(windowNavigate).toHaveBeenCalledExactlyOnceWith("/approve-agent");
 });
 
 it("rechecks a long session at its renewed expiry and cancels on sign-out", () => {

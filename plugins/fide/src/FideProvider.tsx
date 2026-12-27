@@ -4,7 +4,7 @@ import { Suspense, type ReactNode, useEffect, useState } from "react";
 
 import { RenderErrorBoundary } from "~/components/RenderErrorBoundary";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
-import { ClerkProfile, T3Account, T3AccountMenu, WorkspaceTools } from "./managementComponents";
+import { T3Account, T3AccountMenu, WorkspaceTools } from "./managementComponents";
 import { FideWorkspaceProjectsProvider } from "./FideWorkspaceProjectsProvider";
 import { GatewayTools } from "./gateway/lazyGatewayTools";
 import { useStableCallback } from "~/hooks/useStableCallback";
@@ -149,7 +149,6 @@ function FideWorkspaceBridgeInner({
     void T3AccountMenu.preload?.();
     const idle = window.requestIdleCallback(() => {
       void T3Account.preload?.();
-      void ClerkProfile.preload?.();
     });
     return () => window.cancelIdleCallback(idle);
   }, []);
