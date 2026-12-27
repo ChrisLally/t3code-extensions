@@ -80,6 +80,8 @@
 }
 
 @source "./";
-@layer utilities {
+/* The host’s direct utilities must beat these defaults, even when Fide loads last.
+   Otherwise .hidden overrides the sidebar’s md:block and md:flex on desktop. */
+@layer utilities.fide {
   @tailwind utilities source(none);
 }

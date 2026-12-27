@@ -34,3 +34,10 @@ test("Interface Extras contributes the sticky settings search option", async () 
   assert.equal(toggle.layout, "settingsSidebar.fixedSearch");
   assert.ok(toggle.searchTerms.includes("sticky"));
 });
+
+test("Fide's packaged utilities stay below the host's responsive sidebar rules", async () => {
+  const bundle = await readFile(new URL("./plugins/fide/index.js", import.meta.url), "utf8");
+  // A second direct utilities layer can hide the desktop sidebar with .hidden after md:flex.
+  assert.match(bundle, /@layer utilities\.fide\s*\{/);
+  assert.doesNotMatch(bundle, /@layer utilities\s*\{/);
+});
