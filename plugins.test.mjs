@@ -33,6 +33,8 @@ test("Interface Extras contributes the sticky settings search option", async () 
   );
   assert.equal(toggle.layout, "settingsSidebar.fixedSearch");
   assert.ok(toggle.searchTerms.includes("sticky"));
+  assert.match(toggle.css, /\[data-slot="settings-sidebar-search"\]\s*\{\s*position: sticky/);
+  assert.match(toggle.css, /scroll-padding-top:/);
 });
 
 test("Fide's packaged utilities stay below the host's responsive sidebar rules", async () => {

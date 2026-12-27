@@ -8,7 +8,7 @@ If you don’t see **Settings → Plugins**, follow the [frontend setup guide](h
 
 [Interface Extras](plugins/interface-extras/) keeps the search field visible while you scroll the Settings sidebar. After installing, search Settings for “sticky” and turn on **Keep settings search visible**. It’s off by default.
 
-You can also change this option in **Settings → Plugins → Interface Extras**.
+You can also change this option in **Settings → Plugins → Interface Extras**. Version 1.1 supplies its own sticky search styles. Update earlier installs to keep using the switch with the current frontend.
 
 ## Fide
 
