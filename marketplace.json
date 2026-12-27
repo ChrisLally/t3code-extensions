@@ -4,6 +4,11 @@
       "name": "interface-extras",
       "description": "Keep search visible while scrolling the Settings sidebar.",
       "source": "./plugins/interface-extras"
+    },
+    {
+      "name": "fide",
+      "description": "Bring shared workspaces to T3 Code.",
+      "source": "./plugins/fide"
     }
   ]
 }

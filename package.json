@@ -1,0 +1,9 @@
+{
+  "name": "t3code-plugin-catalog",
+  "private": true,
+  "packageManager": "pnpm@12.26.0",
+  "scripts": {
+    "build": "pnpm --dir plugins/fide run build",
+    "test": "node --test plugins.test.mjs"
+  }
+}

@@ -2,7 +2,7 @@
 
 My personal collection of plugins for [fide/t3code-plugins](https://github.com/fide/t3code-plugins), a custom frontend for T3 Code Desktop.
 
-If you don’t see **Settings → Plugins**, follow the [frontend setup guide](https://github.com/fide/t3code-plugins#try-the-github-checkout) first. You can leave the Fide workspace plugin off.
+If you don’t see **Settings → Plugins**, follow the [frontend setup guide](https://github.com/fide/t3code-plugins#try-the-github-checkout) first. Each plugin is optional.
 
 ## Interface Extras
 
@@ -10,21 +10,44 @@ If you don’t see **Settings → Plugins**, follow the [frontend setup guide](h
 
 You can also change this option in **Settings → Plugins → Interface Extras**.
 
+## Fide
+
+[Fide](plugins/fide/) adds shared workspaces, members, apps, accounts and connections. Sign in to Fide from the sidebar after installation. If you already installed Fide through Browse, you can keep that copy.
+
 ## Install from GitHub
 
 1. Open **Settings → Plugins → Install plugin → GitHub**.
 2. Paste `https://github.com/ChrisLally/t3code-plugin-catalog` and select **Inspect source**.
-3. Choose **Interface Extras** and review its files and revision. JavaScript plugins can read conversations and run commands in connected environments. Choose **Install plugin** only if you trust the code.
+3. Choose **Interface Extras** or **Fide** and review its files and revision. JavaScript plugins can read conversations and run commands in connected environments. Choose **Install plugin** only if you trust the code.
 4. Choose **Reload frontend** if prompted.
 
-To update, open **Settings → Plugins → Interface Extras → Settings** and choose **Check for updates**. Review the changes before choosing **Apply update**.
+To update, select the installed plugin in **Settings → Plugins**, open **Settings** and choose **Check for updates**. Review the changes before choosing **Apply update**.
 
 ## Development
 
-To try local edits, choose **Local folder** in the installer and select `plugins/interface-extras/`. Reinstall from that folder after each edit.
+To try local edits to Interface Extras, choose **Local folder** in the installer and select `plugins/interface-extras/`. Reinstall from that folder after each edit.
 
-Each plugin lives in its own directory under `plugins/`. Register its relative path in [marketplace.json](marketplace.json). Run `node --test` to check the catalog and plugin behavior. No build or package installation is required.
+The catalog includes the [Fide source](plugins/fide/src/) and the installable `plugins/fide/index.js`. To rebuild Fide from this repository, use Node 26 and pnpm from the catalog root.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build
+pnpm test
+```
+
+The build targets the public Fide service and leaves Interface Extras unchanged. Include the rebuilt entry with source changes so GitHub installs receive the reviewed code. You can also select the catalog root under **Local folder**. No frontend checkout is needed to build or install the package. Running it requires a compatible plugin host.
+
+For hot reload, start the frontend with `T3_PLUGIN_DIR` set to the absolute path of this repository’s `plugins/` directory. Supply `VITE_HOSTED_APP_URL` and `VITE_CONVEX_URL` for the matching development services. Use **Browse** to install the development entry. GitHub and folder installs run the reviewed build.
+
+The Fide integration tests use the frontend’s actual modules. With the frontend and catalog installed, run these from the frontend’s `apps/web` directory, replacing the example path.
+
+```sh
+export T3_PLUGIN_DIR=/absolute/path/to/t3code-plugin-catalog/plugins
+pnpm exec vp test run --project unit "$T3_PLUGIN_DIR/fide/src/"
+```
+
+Each plugin lives in its own directory under `plugins/`. Register its relative path in [marketplace.json](marketplace.json). Run `node --test plugins.test.mjs` to check the catalog and plugin behavior. The tests require no build or dependency installation.
 
 ## License
 
-[MIT](LICENSE) © Christopher Lally
+[MIT](LICENSE) © Christopher Lally. The Fide plugin includes code from T3 Tools Inc. and Fide Holdings, Inc. under [their MIT license](LICENSE-fide).

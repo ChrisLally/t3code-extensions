@@ -17,8 +17,11 @@ test("catalog entries point to matching plugin manifests", async () => {
     const manifest = await json(new URL(source + "/plugin.json", import.meta.url));
     assert.equal(manifest.id, name);
     assert.equal(manifest.apiVersion, 1);
+    const entry = await readFile(new URL(source + "/index.js", import.meta.url));
+    assert.ok(entry.length > 0 && entry.length <= 2 * 1024 * 1024, name);
   }
   assert.ok(names.has("interface-extras"));
+  assert.ok(names.has("fide"));
 });
 
 test("Interface Extras contributes the sticky settings search option", async () => {
