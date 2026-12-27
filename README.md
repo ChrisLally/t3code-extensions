@@ -13,7 +13,7 @@ You can also change this option in **Settings → Plugins → Interface Extras**
 ## Install from GitHub
 
 1. Open **Settings → Plugins → Install plugin → GitHub**.
-2. Paste `https://github.com/ChrisLally/t3code-plugins` and select **Inspect source**.
+2. Paste `https://github.com/ChrisLally/t3code-plugins-catalog` and select **Inspect source**.
 3. Choose **Interface Extras** and review its files and revision. JavaScript plugins can read conversations and run commands in connected environments. Choose **Install plugin** only if you trust the code.
 4. Choose **Reload frontend** if prompted.
 
