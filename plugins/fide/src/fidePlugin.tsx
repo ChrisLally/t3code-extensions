@@ -1,5 +1,5 @@
 import styles from "./utilities.css?inline";
-import { lazy, useEffect, useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import type {
   AccountDialogReplacementProps,
   FrontendPlugin,
@@ -26,10 +26,6 @@ import {
   buildWorkspaceProjectContextMenuItem,
   parseWorkspaceProjectContextMenuAction,
 } from "./workspaceProjects";
-
-const LazyFideApproval = lazy(() =>
-  import("./FideApproval").then((module) => ({ default: module.FideApproval })),
-);
 
 function FideProjectMenuContributor({
   onRegister,
@@ -135,6 +131,5 @@ export const fidePlugin: FrontendPlugin = {
       matchesHash: (hash) => connectionDetail(hash) !== null,
       Eligibility: FideToolsEligibility,
     },
-    deviceApprovalPage: LazyFideApproval,
   },
 };
