@@ -1,8 +1,8 @@
 # Christopher Lally’s T3 Code plugins
 
-My personal collection of plugins for [fide/t3code-plugins](https://github.com/fide/t3code-plugins), a custom frontend for T3 Code Desktop.
+My personal collection of plugins for [ChrisLally/t3code-plugins](https://github.com/ChrisLally/t3code-plugins), a custom frontend for T3 Code Desktop.
 
-If you don’t see **Settings → Plugins**, follow the [frontend setup guide](https://github.com/fide/t3code-plugins#try-the-github-checkout) first. Each plugin is optional.
+If you don’t see **Settings → Plugins**, follow the [frontend setup guide](https://github.com/ChrisLally/t3code-plugins#try-the-github-checkout) first. Each plugin is optional.
 
 ## Interface Extras
 
@@ -14,11 +14,17 @@ You can also change this option in **Settings → Plugins → Interface Extras**
 
 [Fide](plugins/fide/) adds shared workspaces, members, apps, accounts and connections. Sign in to Fide from the sidebar after installation. If you already installed Fide through Browse, you can keep that copy.
 
+## Sample plugins
+
+- [Counter](plugins/counter/) demonstrates a local HTML surface, theme changes and frame checks.
+- [GitHub Dashboard](plugins/github-dashboard/) shows open T3 Code pull requests in a thread’s right panel.
+- [Project Notes](plugins/project-notes/) adds a temporary JavaScript Notes tab to Settings → Tools.
+
 ## Install from GitHub
 
 1. Open **Settings → Plugins → Install plugin → GitHub**.
 2. Paste `https://github.com/ChrisLally/t3code-plugin-catalog` and select **Inspect source**.
-3. Choose **Interface Extras** or **Fide** and review its files and revision. JavaScript plugins can read conversations and run commands in connected environments. Choose **Install plugin** only if you trust the code.
+3. Choose a plugin and review its files and revision. JavaScript plugins can read conversations and run commands in connected environments. Choose **Install plugin** only if you trust the code.
 4. Choose **Reload frontend** if prompted.
 
 To update, select the installed plugin in **Settings → Plugins**, open **Settings** and choose **Check for updates**. Review the changes before choosing **Apply update**.

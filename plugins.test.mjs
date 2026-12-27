@@ -17,11 +17,21 @@ test("catalog entries point to matching plugin manifests", async () => {
     const manifest = await json(new URL(source + "/plugin.json", import.meta.url));
     assert.equal(manifest.id, name);
     assert.equal(manifest.apiVersion, 1);
-    const entry = await readFile(new URL(source + "/index.js", import.meta.url));
-    assert.ok(entry.length > 0 && entry.length <= 2 * 1024 * 1024, name);
+    const html = manifest.format === "html";
+    const entry = await readFile(new URL(source + (html ? "/index.html" : "/index.js"), import.meta.url));
+    assert.ok(entry.length > 0 && entry.length <= (html ? 1 : 2) * 1024 * 1024, name);
+    for (const image of [manifest.icon, ...(manifest.screenshots ?? [])]) {
+      for (const path of [image?.mask, image?.src, image?.light, image?.dark].filter(Boolean)) {
+        const bytes = await readFile(new URL(source + "/" + path, import.meta.url));
+        assert.ok(bytes.length > 0 && bytes.length <= 2 * 1024 * 1024, path);
+      }
+    }
   }
   assert.ok(names.has("interface-extras"));
   assert.ok(names.has("fide"));
+  assert.ok(names.has("counter"));
+  assert.ok(names.has("github-dashboard"));
+  assert.ok(names.has("project-notes"));
 });
 
 test("Interface Extras contributes the sticky settings search option", async () => {
