@@ -32,29 +32,28 @@ import {
 import { useMessages } from "gt-react";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { useAtomCommand } from "~/state/use-atom-command";
-import { useEffect, lazy, Suspense, useState, type ReactNode } from "react";
+import { useEffect, Suspense, useState, type ReactNode } from "react";
 import { useProviderWorkspaceSnapshotRefresh } from "~/components/chat/useProviderWorkspaceSnapshotRefresh";
 import { Button } from "~/components/ui/button";
 import { useOpenInPreferredEditor } from "~/editorPreferences";
 import {
   changeFileSaveSession,
+  dropFileDraft,
+  saveOverChangedFile,
+  useFileSaveSession,
+  type FileSaveTarget,
   type FilePendingListener,
 } from "~/components/files/fileSaveSessions";
 import { useEnvironmentScope } from "~/state/session";
-import { useProjectFileQuery, optimisticFileAtom } from "~/components/files/projectFilesQueryState";
+import { optimisticFileAtom, useProjectFileQuery } from "~/components/files/projectFilesQueryState";
 import { cn } from "~/lib/utils";
 import { useTheme } from "~/hooks/useTheme";
 import { useClientSettings } from "~/hooks/useSettings";
-import { DiffWorkerPoolProvider } from "~/components/DiffWorkerPoolProvider";
+import { SourceCodeFile } from "~/plugins/SourceFileBrowser";
 import { formatEnvironmentQueryError } from "~/state/query";
+import { editSkillSource } from "./skillSource";
 import { serverEnvironment } from "~/state/server";
 
-const EditableFileSurface = lazy(() =>
-  import("~/components/files/FilePreviewPanel").then((module) => ({
-    default: module.EditableFileSurface,
-  })),
-);
-const noop = () => {};
 export function SkillDialog({
   choices,
   name,
@@ -399,7 +398,7 @@ function SkillFile({
             ? "The environment marked this file as read-only."
             : null;
   const editable = !reason && !file.error;
-  const { resolvedTheme } = useTheme();
+  const target = { environmentId, cwd, relativePath };
   const wordWrap = useClientSettings((settings) => settings.wordWrap);
   const open = useOpenInPreferredEditor(environmentId, editors);
   const [error, setError] = useState<string | null>(null);
@@ -429,6 +428,12 @@ function SkillFile({
             <span role="status" className="text-xs text-muted-foreground">
               {!editable ? (
                 "Read-only"
+              ) : file.changedOnDisk ? (
+                file.isOverwriting ? (
+                  "Saving…"
+                ) : (
+                  "Unsaved changes"
+                )
               ) : draft?.saved === false ? (
                 failed ? (
                   <span className="flex items-center gap-2 text-destructive">
@@ -436,12 +441,7 @@ function SkillFile({
                     <Button
                       size="xs"
                       variant="outline"
-                      onClick={() =>
-                        changeFileSaveSession(
-                          { environmentId, cwd, relativePath },
-                          draft.data.contents,
-                        )
-                      }
+                      onClick={() => changeFileSaveSession(target, draft.data.contents)}
                     >
                       Retry save
                     </Button>
@@ -497,6 +497,34 @@ function SkillFile({
           )}
         </div>
       </div>
+      {raw && editable && file.changedOnDisk && (
+        <div
+          role="status"
+          className="flex shrink-0 flex-wrap items-center gap-2 border-b px-5 py-2 text-xs"
+        >
+          <span className="flex-1">This file changed on disk while you were editing.</span>
+          <Button
+            size="xs"
+            variant="outline"
+            disabled={file.isOverwriting}
+            onClick={() => saveOverChangedFile(target, onPendingChange)}
+          >
+            Overwrite file
+          </Button>
+          <Button
+            size="xs"
+            variant="outline"
+            disabled={file.isOverwriting}
+            onClick={() => {
+              dropFileDraft(target);
+              setFailed(false);
+              file.refresh();
+            }}
+          >
+            Discard my edits and reload
+          </Button>
+        </div>
+      )}
       {raw && reason && file.data && (
         <p className="shrink-0 border-b px-5 py-2 text-xs text-muted-foreground">{reason}</p>
       )}
@@ -525,32 +553,56 @@ function SkillFile({
             {renderAppMarkdown(maskMarkdownFrontmatter(file.data.contents))}
           </article>
         </SkillPage>
-      ) : editable && projectPath ? (
+      ) : (
         <Suspense fallback={<ToolsLoading label="Opening editor" />}>
-          <div className="flex min-h-0 flex-1 overflow-hidden">
-            <DiffWorkerPoolProvider>
-              <EditableFileSurface
-                key={resolvedTheme}
-                environmentId={environmentId}
-                cwd={cwd}
-                relativePath={projectPath}
-                composerDraftTarget={null}
+          <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+            {editable && projectPath ? (
+              <SkillSource
+                target={target}
                 contents={file.data.contents}
-                resolvedTheme={resolvedTheme}
                 wordWrap={wordWrap}
-                revealRequestId={0}
-                onPostRender={noop}
                 onPendingChange={onPendingChange}
-                onEditorChange={noop}
               />
-            </DiffWorkerPoolProvider>
+            ) : (
+              <SourceCodeFile
+                path={relativePath}
+                contents={file.data.contents}
+                wordWrap={wordWrap}
+              />
+            )}
           </div>
         </Suspense>
-      ) : (
-        <pre className="min-h-0 flex-1 overflow-auto overscroll-contain px-5 py-4 text-xs leading-5 whitespace-pre-wrap wrap-anywhere">
-          {file.data.contents}
-        </pre>
       )}
     </>
+  );
+}
+
+function SkillSource({
+  target,
+  contents,
+  wordWrap,
+  onPendingChange,
+}: {
+  target: FileSaveTarget;
+  contents: string;
+  wordWrap: boolean;
+  onPendingChange: FilePendingListener;
+}) {
+  useFileSaveSession(target, onPendingChange);
+  const { resolvedTheme } = useTheme();
+  // Keep undo history for our own edits. A reload or an edit in Files starts a new buffer.
+  const [buffer, setBuffer] = useState({ contents, revision: 0 });
+  if (contents !== buffer.contents) setBuffer({ contents, revision: buffer.revision + 1 });
+  return (
+    <SourceCodeFile
+      key={resolvedTheme + buffer.revision}
+      path={target.relativePath}
+      contents={contents}
+      wordWrap={wordWrap}
+      onChange={(next) => {
+        editSkillSource(target, contents, next);
+        setBuffer({ contents: next, revision: buffer.revision });
+      }}
+    />
   );
 }
