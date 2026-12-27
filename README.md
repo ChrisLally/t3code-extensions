@@ -12,12 +12,12 @@ You can also change this option in **Settings → Plugins → Interface Extras**
 
 ## Install from GitHub
 
-1. Open **Settings → Plugins → Install plugin**.
-2. Paste `https://github.com/ChrisLally/t3code-extensions` and select **Next**.
-3. Choose **Interface Extras** and review its files and revision. JavaScript plugins can read conversations and run commands in connected environments. Choose **Install and enable** only if you trust the code.
+1. Open **Settings → Plugins → Install plugin → GitHub**.
+2. Paste `https://github.com/ChrisLally/t3code-extensions` and select **Inspect source**.
+3. Choose **Interface Extras** and review its files and revision. JavaScript plugins can read conversations and run commands in connected environments. Choose **Install plugin** only if you trust the code.
 4. Choose **Reload frontend** if prompted.
 
-To update, repeat the steps with the same URL and choose **Replace and enable** after reviewing the changes. Installed copies stay on the revision you approved until you replace them.
+To update, open **Settings → Plugins → Interface Extras → Settings** and choose **Check for updates**. Review the changes before choosing **Apply update**.
 
 ## Development
 
