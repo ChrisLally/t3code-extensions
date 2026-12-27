@@ -1,4 +1,5 @@
-import { type ComponentType, lazy, type ReactNode, Suspense } from "react";
+import type { ReactNode } from "react";
+import { ProjectIconGlyph } from "~/components/ProjectFavicon";
 
 export type WorkspaceIconColor =
   | "gray"
@@ -49,29 +50,6 @@ const COLOR_CLASS: Record<WorkspaceIconColor, string> = {
 
 const TINT = { backgroundColor: "color-mix(in srgb, currentColor 14%, transparent)" };
 
-function toPascalName(name: string): string {
-  return name
-    .split("-")
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join("");
-}
-
-const LucideIcon = lazy(() =>
-  import("lucide-react").then((lucide) => {
-    const icons = new Set<unknown>(Object.values(lucide.icons));
-    const exports: Record<string, unknown> = lucide;
-    return {
-      default: function LucideIcon({ name }: { readonly name: string }) {
-        const icon = exports[toPascalName(name)];
-        const Icon = (icons.has(icon) ? icon : lucide.Building2) as ComponentType<{
-          className?: string;
-        }>;
-        return <Icon className="size-[60%]" />;
-      },
-    };
-  }),
-);
-
 function stringToHue(text: string): number {
   let hash = 0;
   for (const char of text) hash = char.charCodeAt(0) + ((hash << 5) - hash);
@@ -95,9 +73,7 @@ export function WorkspaceAvatar({
   if (icon?.kind === "lucide") {
     return (
       <span aria-hidden className={`${shape} ${COLOR_CLASS[icon.color]}`} style={TINT}>
-        <Suspense fallback={null}>
-          <LucideIcon name={icon.name} />
-        </Suspense>
+        <ProjectIconGlyph icon={icon} className="size-[60%]" />
       </span>
     );
   }

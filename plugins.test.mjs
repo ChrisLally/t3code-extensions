@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import test from "node:test";
 
 async function json(url) {
@@ -40,4 +41,14 @@ test("Fide's packaged utilities stay below the host's responsive sidebar rules",
   // A second direct utilities layer can hide the desktop sidebar with .hidden after md:flex.
   assert.match(bundle, /@layer utilities\.fide\s*\{/);
   assert.doesNotMatch(bundle, /@layer utilities\s*\{/);
+});
+
+test("Fide bundles its profile panels and shares only the host's Clerk hooks", async () => {
+  const plugin = createRequire(new URL("./plugins/fide/package.json", import.meta.url));
+  const panels = createRequire(plugin.resolve("@clerk/ui/experimental"));
+  assert.equal(panels.resolve("@clerk/shared/react"), plugin.resolve("@clerk/shared/react"));
+
+  const bundle = await readFile(new URL("./plugins/fide/index.js", import.meta.url), "utf8");
+  const imports = [...bundle.matchAll(/__t3PluginHost\[["'`](@clerk\/[^"'`]+)["'`]\]/g)];
+  assert.deepEqual([...new Set(imports.map((match) => match[1]))], ["@clerk/react"]);
 });
