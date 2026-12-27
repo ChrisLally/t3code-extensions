@@ -488,7 +488,7 @@ function SkillList({
                         : "@min-[32rem]/skills:grid @min-[32rem]/skills:grid-cols-[25%_minmax(0,1fr)_fit-content(32%)_auto]"
                     }
                   >
-                    <div className="hidden col-span-full grid-cols-subgrid gap-3 px-4 py-2 text-xs text-muted-foreground/75 @min-[32rem]/skills:grid">
+                    <div className="@max-[32rem]/skills:hidden col-span-full grid-cols-subgrid gap-3 px-4 py-2 text-xs text-muted-foreground/75 @min-[32rem]/skills:grid">
                       <span>Skill</span>
                       <span>Description</span>
                       {!single && <span>Providers</span>}
@@ -501,7 +501,7 @@ function SkillList({
                       return (
                         <div
                           key={skill.name}
-                          className="relative flex min-h-11 items-center gap-3 px-3 py-2 hover:bg-accent/50 sm:px-4 @min-[32rem]/skills:grid @min-[32rem]/skills:col-span-full @min-[32rem]/skills:grid-cols-subgrid"
+                          className="relative @max-[32rem]/skills:flex min-h-11 items-center gap-3 px-3 py-2 hover:bg-accent/50 sm:px-4 @min-[32rem]/skills:grid @min-[32rem]/skills:col-span-full @min-[32rem]/skills:grid-cols-subgrid"
                         >
                           <button
                             type="button"

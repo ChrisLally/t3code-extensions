@@ -34,7 +34,7 @@ export function GatewayTable({
       <div className={cn("divide-y divide-border/50 @min-[42rem]/gateway:grid", columns[kind])}>
         <div
           aria-hidden
-          className="hidden grid-cols-subgrid items-center gap-x-4 px-4 py-2 text-xs font-normal text-muted-foreground/75 @min-[42rem]/gateway:col-span-full @min-[42rem]/gateway:grid"
+          className="@max-[42rem]/gateway:hidden grid-cols-subgrid items-center gap-x-4 px-4 py-2 text-xs font-normal text-muted-foreground/75 @min-[42rem]/gateway:col-span-full @min-[42rem]/gateway:grid"
         >
           {names.map((label) => (
             <span key={label} className="truncate">
@@ -49,7 +49,7 @@ export function GatewayTable({
 }
 
 export const gatewayRow =
-  "grid min-h-11 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-3 py-2.5 sm:px-4 @min-[42rem]/gateway:col-span-full @min-[42rem]/gateway:grid-cols-subgrid";
+  "grid min-h-11 @max-[42rem]/gateway:grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-3 py-2.5 sm:px-4 @min-[42rem]/gateway:col-span-full @min-[42rem]/gateway:grid-cols-subgrid";
 
 export function GatewayInfoRow({
   title,

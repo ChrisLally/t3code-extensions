@@ -216,8 +216,8 @@ function AppToolPermissions({
   const toggle = () => (open ? setOpen(false) : expand());
   return (
     <section className="@container/tool-app rounded-lg border">
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 px-3 pb-3 @min-[24rem]/tool-app:grid-cols-[minmax(0,1fr)_10rem_auto] @min-[24rem]/tool-app:pb-0">
-        <div className="col-span-full flex min-w-0 items-center gap-2.5 @min-[24rem]/tool-app:col-span-1">
+      <div className="grid @max-[24rem]/tool-app:grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 px-3 @max-[24rem]/tool-app:pb-3 @min-[24rem]/tool-app:grid-cols-[minmax(0,1fr)_10rem_auto] @min-[24rem]/tool-app:pb-0">
+        <div className="@max-[24rem]/tool-app:col-span-full flex min-w-0 items-center gap-2.5">
           {checkbox}
           <button
             type="button"
@@ -736,7 +736,7 @@ function ConnectionEditor({
           <RadioGroup
             aria-labelledby="gateway-connection-tool-mode"
             aria-describedby="gateway-discovery-help"
-            className="grid grid-cols-1 @min-[32rem]:grid-cols-2"
+            className="grid @min-[32rem]:grid-cols-2"
             disabled={busy}
             value={draft.toolMode}
             onValueChange={(value) => {

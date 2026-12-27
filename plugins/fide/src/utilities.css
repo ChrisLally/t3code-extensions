@@ -81,7 +81,9 @@
 
 @source "./";
 /* The host’s direct utilities must beat these defaults, even when Fide loads last.
-   Otherwise .hidden overrides the sidebar’s md:block and md:flex on desktop. */
+   Otherwise .hidden overrides the sidebar’s md:block and md:flex on desktop.
+   Pair @max and @min for plugin layouts so host defaults like .hidden and
+   .flex cannot override the wide layout. */
 @layer utilities.fide {
   @tailwind utilities source(none);
 }
