@@ -1,8 +1,8 @@
 # Christopher Lally’s T3 Code plugins
 
-My personal collection of plugins for [fide/t3code-extensions](https://github.com/fide/t3code-extensions), a custom frontend for T3 Code Desktop.
+My personal collection of plugins for [fide/t3code-plugins](https://github.com/fide/t3code-plugins), a custom frontend for T3 Code Desktop.
 
-If you don’t see **Settings → Plugins**, follow the [frontend setup guide](https://github.com/fide/t3code-extensions#try-the-github-checkout) first. You can leave the Fide workspace plugin off.
+If you don’t see **Settings → Plugins**, follow the [frontend setup guide](https://github.com/fide/t3code-plugins#try-the-github-checkout) first. You can leave the Fide workspace plugin off.
 
 ## Interface Extras
 
