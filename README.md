@@ -2,7 +2,7 @@
 
 My personal collection of plugins for [ChrisLally/t3code-plugins](https://github.com/ChrisLally/t3code-plugins), a custom frontend for T3 Code Desktop.
 
-If you don’t see **Settings → Plugins**, follow the [frontend setup guide](https://github.com/ChrisLally/t3code-plugins#try-the-github-checkout) first. Each plugin is optional.
+If you don’t see **Settings → Plugins**, follow the [prebuilt frontend setup guide](https://github.com/ChrisLally/t3code-plugins/blob/main/docs/user/plugins.md#install-the-frontend) first. Each plugin is optional.
 
 ## Interface Extras
 
