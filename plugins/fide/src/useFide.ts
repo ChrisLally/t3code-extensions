@@ -1,4 +1,5 @@
 import { createContext, use } from "react";
+import { runtimeState } from "./runtimeState";
 import type { DesktopAuthClient } from "./fideClients";
 import type { FideWorkspace } from "./workspaceApi";
 
@@ -57,8 +58,11 @@ const DEFAULT_CONTEXT: FideContextValue = {
   signOut: async () => ({}),
 };
 
-export const FideContext = createContext<FideContextValue>(DEFAULT_CONTEXT);
+export const FideContext = createContext<FideContextValue | null>(null);
+const state = runtimeState(DEFAULT_CONTEXT);
+export const usePublishFide = state.usePublish;
 
 export function useFide(): FideContextValue {
-  return use(FideContext);
+  const snapshot = state.useValue();
+  return use(FideContext) ?? snapshot;
 }

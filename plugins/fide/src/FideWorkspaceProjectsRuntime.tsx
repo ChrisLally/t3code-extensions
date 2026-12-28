@@ -1,9 +1,10 @@
 import { useMutation, useQuery } from "convex/react";
-import { createContext, type ReactNode, use, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { RenderErrorBoundary } from "~/components/RenderErrorBoundary";
 import { stackedThreadToast, toastManager } from "~/components/ui/toast";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { useProjects } from "~/state/entities";
+import { runtimeState } from "./runtimeState";
 import { useFide } from "./useFide";
 import {
   fideApi,
@@ -41,12 +42,8 @@ const DEFAULT_CONTEXT: FideWorkspaceProjectsContextValue = {
   toggleGroupWorkspace: async () => {},
 };
 
-const FideWorkspaceProjectsContext =
-  createContext<FideWorkspaceProjectsContextValue>(DEFAULT_CONTEXT);
-
-export function useFideWorkspaceProjects(): FideWorkspaceProjectsContextValue {
-  return use(FideWorkspaceProjectsContext);
-}
+const projectsState = runtimeState(DEFAULT_CONTEXT);
+export const useFideWorkspaceProjects = projectsState.useValue;
 
 function FideWorkspaceProjectsInner({
   status,
@@ -55,7 +52,6 @@ function FideWorkspaceProjectsInner({
   addMutation,
   removeMutation,
   rekeyMutation,
-  children,
 }: {
   readonly status: WorkspaceProjectsStatus;
   readonly rows: readonly FideWorkspaceProject[];
@@ -79,7 +75,6 @@ function FideWorkspaceProjectsInner({
         label?: string;
       }) => Promise<{ moved: number; merged: number }>)
     | null;
-  readonly children: ReactNode;
 }) {
   const { isAuthenticated } = useFide();
   const projects = useProjects();
@@ -188,15 +183,14 @@ function FideWorkspaceProjectsInner({
     toggleGroupWorkspace,
   };
 
-  return <FideWorkspaceProjectsContext value={value}>{children}</FideWorkspaceProjectsContext>;
+  projectsState.usePublish(value);
+  return null;
 }
 
 function FideWorkspaceProjectsQueryBridge({
   retryLoad,
-  children,
 }: {
   readonly retryLoad: () => void;
-  readonly children: ReactNode;
 }) {
   const { isAuthenticated } = useFide();
   const queriedRows = useQuery(
@@ -221,13 +215,11 @@ function FideWorkspaceProjectsQueryBridge({
       addMutation={addMutation}
       removeMutation={removeMutation}
       rekeyMutation={rekeyMutation}
-    >
-      {children}
-    </FideWorkspaceProjectsInner>
+    />
   );
 }
 
-export function FideWorkspaceProjectsProvider({ children }: { readonly children: ReactNode }) {
+export function FideWorkspaceProjectsRuntime() {
   const { convexConfigured, isAuthenticated, session } = useFide();
   const [retryKey, setRetryKey] = useState(0);
   const retryLoad = useStableCallback(() => {
@@ -243,9 +235,7 @@ export function FideWorkspaceProjectsProvider({ children }: { readonly children:
         addMutation={null}
         removeMutation={null}
         rekeyMutation={null}
-      >
-        {children}
-      </FideWorkspaceProjectsInner>
+      />
     );
   }
 
@@ -260,14 +250,10 @@ export function FideWorkspaceProjectsProvider({ children }: { readonly children:
           addMutation={null}
           removeMutation={null}
           rekeyMutation={null}
-        >
-          {children}
-        </FideWorkspaceProjectsInner>
+        />
       }
     >
-      <FideWorkspaceProjectsQueryBridge retryLoad={retryLoad}>
-        {children}
-      </FideWorkspaceProjectsQueryBridge>
+      <FideWorkspaceProjectsQueryBridge retryLoad={retryLoad} />
     </RenderErrorBoundary>
   );
 }

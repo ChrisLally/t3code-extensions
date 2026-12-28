@@ -38,6 +38,11 @@ export function getFideConvexClient(): ConvexReactClient | null {
   return cachedConvex;
 }
 
+export function requireFideConvexClient(): ConvexReactClient {
+  if (!cachedConvex) throw new Error("Fide runtime has not initialized Convex.");
+  return cachedConvex;
+}
+
 /** Stable hook wrapper over the lazily initialized Better Auth client. */
 export function useFideDesktopSession(): ReturnType<DesktopAuthClient["useSession"]> {
   const client = getFideAuthClient();
@@ -51,8 +56,22 @@ export function hasInitializedFideClients(): boolean {
   return cachedAuth !== undefined || cachedConvex !== undefined;
 }
 
-/** Test-only reset so initialization tests can exercise fresh client creation. */
-export function resetFideClientsForTest(): void {
-  cachedAuth = undefined;
-  cachedConvex = undefined;
+let active = 0;
+
+export function retainFideClients() {
+  active++;
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    active--;
+    // Strict Mode can immediately replay effects with the same client.
+    queueMicrotask(() => {
+      if (active) return;
+      const client = cachedConvex;
+      cachedConvex = undefined;
+      cachedAuth = undefined;
+      void client?.close().catch((error) => reportClientError("react.error_boundary", error));
+    });
+  };
 }

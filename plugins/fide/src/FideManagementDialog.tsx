@@ -11,7 +11,8 @@ import {
   UsersIcon,
   WrenchIcon,
 } from "lucide-react";
-import { useQuery } from "convex/react";
+import { ConvexProvider, useQuery } from "convex/react";
+import { requireFideConvexClient } from "./fideClients";
 import { AppleIcon, GitHubIcon, GoogleIcon } from "~/components/Icons";
 import { RedactedSensitiveText } from "~/components/settings/RedactedSensitiveText";
 import { Button } from "~/components/ui/button";
@@ -160,15 +161,24 @@ export function AddWorkspaceMenu({
   );
 }
 
-export function FideManagementDialog({
-  initialPage = "account",
-  open,
-  onClose,
-}: {
+export function FideManagementDialog(props: ManagementDialogProps) {
+  const { convexConfigured } = useFide();
+  const client = convexConfigured ? requireFideConvexClient() : null;
+  const dialog = <ManagementDialog {...props} />;
+  return client ? <ConvexProvider client={client}>{dialog}</ConvexProvider> : dialog;
+}
+
+interface ManagementDialogProps {
   readonly initialPage?: ManagementEntry;
   readonly open: boolean;
   readonly onClose: () => void;
-}) {
+}
+
+function ManagementDialog({
+  initialPage = "account",
+  open,
+  onClose,
+}: ManagementDialogProps) {
   const [busy, setBusy] = useState(false);
   const renderAccount = (t3?: T3AccountState) => (
     <FideManagement

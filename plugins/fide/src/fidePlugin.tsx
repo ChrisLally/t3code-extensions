@@ -7,7 +7,7 @@ import type {
 } from "~/plugins/types";
 import { FidePluginSettings, FideSidebarFooterWorkspaceSelector } from "./FidePluginSettings";
 import { FideManagementDialog } from "./FideManagementDialog";
-import { FideProvider } from "./FideProvider";
+import { FideRuntime } from "./FideRuntime";
 import {
   FideAccountsTab,
   FideAppsTab,
@@ -18,7 +18,7 @@ import {
   FideWorkspaceScopeHeader,
 } from "./FideTools";
 import { FideWorkspaceProjectRow } from "./FideWorkspaceProjectRow";
-import { useFideWorkspaceProjects } from "./FideWorkspaceProjectsProvider";
+import { useFideWorkspaceProjects } from "./FideWorkspaceProjectsRuntime";
 import { SettingsAccountControls } from "./SettingsAccountControls";
 import { connectionDetail, gatewayTabHash, skillDetail } from "./gateway/gatewayTabs";
 import { useFide } from "./useFide";
@@ -81,10 +81,10 @@ function FideAccountDialog({
 export const fidePlugin: FrontendPlugin = {
   id: "fide",
   SettingsPanel: FidePluginSettings,
-  Provider: ({ children }) => (
+  Runtime: () => (
     <>
       <style>{styles}</style>
-      <FideProvider>{children}</FideProvider>
+      <FideRuntime />
     </>
   ),
   contribute: {

@@ -4,7 +4,7 @@ import { SettingsRow } from "~/components/settings/settingsLayout";
 import { Checkbox } from "~/components/ui/checkbox";
 import { stackedThreadToast, toastManager } from "~/components/ui/toast";
 import { useFide } from "./useFide";
-import { useFideWorkspaceProjects } from "./FideWorkspaceProjectsProvider";
+import { useFideWorkspaceProjects } from "./FideWorkspaceProjectsRuntime";
 import { WorkspaceAvatar } from "./WorkspaceAvatar";
 import { fideErrorMessage } from "./workspaceApi";
 import {

@@ -1,11 +1,11 @@
 import { ConvexProviderWithAuth, useConvexAuth, useMutation, useQuery } from "convex/react";
 
-import { Suspense, type ReactNode, useEffect, useState } from "react";
+import { Suspense, useEffect, useLayoutEffect, useState } from "react";
 
 import { RenderErrorBoundary } from "~/components/RenderErrorBoundary";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
 import { T3Account, T3AccountMenu, WorkspaceTools } from "./managementComponents";
-import { FideWorkspaceProjectsProvider } from "./FideWorkspaceProjectsProvider";
+import { FideWorkspaceProjectsRuntime } from "./FideWorkspaceProjectsRuntime";
 import { GatewayTools } from "./gateway/lazyGatewayTools";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { scheduleSessionCheck } from "./desktopAuth";
@@ -13,10 +13,11 @@ import {
   getFideAuthClient,
   getFideConvexClient,
   useFideDesktopSession,
+  retainFideClients,
   type DesktopAuthClient,
 } from "./fideClients";
 import { fideOrigin } from "./fideConfig";
-import { FideContext, type FideContextValue, type FideSessionState } from "./useFide";
+import { usePublishFide, FideContext, type FideContextValue, type FideSessionState } from "./useFide";
 import { fideApi, type FideWorkspace } from "./workspaceApi";
 import { readLastWorkspaceId, resolveActiveWorkspace, writeLastWorkspaceId } from "./workspaceUrl";
 
@@ -70,7 +71,6 @@ function FideWorkspaceBridgeInner({
   convexIsLoading,
   queriedWorkspaces,
   createWorkspaceMutation,
-  children,
 }: {
   readonly origin: string;
   readonly auth: DesktopAuthClient;
@@ -82,7 +82,6 @@ function FideWorkspaceBridgeInner({
   readonly createWorkspaceMutation:
     | ((args: { readonly name: string }) => Promise<{ publicId: string; slug: string }>)
     | null;
-  readonly children: ReactNode;
 }) {
   const isSignedIn = Boolean(rawSession.data?.user);
   const queryActive = isSignedIn && convexIsAuthenticated;
@@ -174,9 +173,10 @@ function FideWorkspaceBridgeInner({
     signOut,
   };
 
+  usePublishFide(value);
   return (
     <FideContext value={value}>
-      <FideWorkspaceProjectsProvider>{children}</FideWorkspaceProjectsProvider>
+      <FideWorkspaceProjectsRuntime />
       {queryActive && session.id ? (
         <RenderErrorBoundary
           resetKeys={[session.id, workspace?.publicId, workspace?.role]}
@@ -210,11 +210,9 @@ function FideManagementPrefetch({ workspace }: { readonly workspace: FideWorkspa
 function FideConvexWorkspaceBridge({
   origin,
   auth,
-  children,
 }: {
   readonly origin: string;
   readonly auth: DesktopAuthClient;
-  readonly children: ReactNode;
 }) {
   const rawSession = useFideDesktopSession();
   const convexAuth = useConvexAuth();
@@ -232,20 +230,16 @@ function FideConvexWorkspaceBridge({
       convexIsLoading={convexAuth.isLoading}
       queriedWorkspaces={queriedWorkspaces}
       createWorkspaceMutation={createWorkspaceMutation}
-    >
-      {children}
-    </FideWorkspaceBridgeInner>
+    />
   );
 }
 
 function FideAuthOnlyBridge({
   origin,
   auth,
-  children,
 }: {
   readonly origin: string;
   readonly auth: DesktopAuthClient;
-  readonly children: ReactNode;
 }) {
   const rawSession = useFideDesktopSession();
   return (
@@ -258,9 +252,7 @@ function FideAuthOnlyBridge({
       convexIsLoading={false}
       queriedWorkspaces={undefined}
       createWorkspaceMutation={null}
-    >
-      {children}
-    </FideWorkspaceBridgeInner>
+    />
   );
 }
 
@@ -268,27 +260,16 @@ function FideAuthOnlyBridge({
 const convexAuth = { useAuth: useFideBetterAuthForConvex };
 
 /** Provides Fide authentication and workspace memberships independently of T3 Connect. */
-export function FideProvider({ children }: { readonly children: ReactNode }) {
-  if (!isFideDesktopRuntime() || !fideOrigin) {
-    return children;
-  }
+export function FideRuntime() {
+  useLayoutEffect(retainFideClients, []);
+  if (!isFideDesktopRuntime() || !fideOrigin) return null;
   const auth = getFideAuthClient();
-  if (!auth) {
-    return children;
-  }
+  if (!auth) return null;
   const convex = getFideConvexClient();
-  if (!convex) {
-    return (
-      <FideAuthOnlyBridge origin={fideOrigin} auth={auth}>
-        {children}
-      </FideAuthOnlyBridge>
-    );
-  }
+  if (!convex) return <FideAuthOnlyBridge origin={fideOrigin} auth={auth} />;
   return (
     <ConvexProviderWithAuth client={convex} {...convexAuth}>
-      <FideConvexWorkspaceBridge origin={fideOrigin} auth={auth}>
-        {children}
-      </FideConvexWorkspaceBridge>
+      <FideConvexWorkspaceBridge origin={fideOrigin} auth={auth} />
     </ConvexProviderWithAuth>
   );
 }
