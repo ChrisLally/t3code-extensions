@@ -49,13 +49,13 @@ pnpm test
 
 The build targets the public Fide service and leaves Interface Extras unchanged. Include the rebuilt entry with source changes so GitHub installs receive the reviewed code. You can also select the catalog root under **Local folder**. No frontend checkout is needed to build or install the package. Running it requires a compatible plugin host.
 
-For hot reload, start the frontend with `T3_PLUGIN_DIR` set to the absolute path of this repository’s `plugins/` directory. Supply `VITE_HOSTED_APP_URL` and `VITE_CONVEX_URL` for the matching development services. Use **Browse** to install the development entry. GitHub and folder installs run the reviewed build.
+To test local changes, rebuild the plugin and select its folder in **Install plugin → Environment** or **Local folder**. The development frontend runs the reviewed package. The Fide build uses the public service even when installed in the development frontend.
 
 The Fide integration tests use the frontend’s actual modules. With the frontend and catalog installed, run these from the frontend’s `apps/web` directory, replacing the example path.
 
 ```sh
-export T3_PLUGIN_DIR=/absolute/path/to/t3code-plugin-catalog/plugins
-pnpm exec vp test run --project unit "$T3_PLUGIN_DIR/fide/src/"
+export T3_PLUGIN_TEST_DIR=/absolute/path/to/t3code-plugin-catalog/plugins
+pnpm exec vp test run --project unit "$T3_PLUGIN_TEST_DIR/fide/src/"
 ```
 
 Each plugin lives in its own directory under `plugins/`. Register its relative path in [marketplace.json](marketplace.json). Run `node --test plugins.test.mjs` to check the catalog and plugin behavior. The tests require no build or dependency installation.
