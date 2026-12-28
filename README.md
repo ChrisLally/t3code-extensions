@@ -29,7 +29,7 @@ Use a frontend that supports the [Agent Plugins 1.1.0 manifest with the T3 UI ex
 3. Choose a plugin and review its files and revision. JavaScript plugins can read conversations and run commands in connected environments. Choose **Install plugin** only if you trust the code.
 4. Choose **Reload frontend** if prompted.
 
-To update, select the installed plugin in **Settings → Plugins**, open **Settings** and choose **Check for updates**. Review the changes before choosing **Apply update**.
+In **Settings → Plugins**, choose **Check for updates** beside the plugin’s switch or in its detail header. On older releases, open the plugin’s **Settings** to find this action. Review the changes before choosing **Apply update**.
 
 ## Versioning
 
@@ -49,7 +49,7 @@ pnpm test
 
 The build targets the public Fide service and leaves Interface Extras unchanged. Include the rebuilt entry with source changes so GitHub installs receive the reviewed code. You can also select the catalog root under **Local folder**. No frontend checkout is needed to build or install the package. Running it requires a compatible plugin host.
 
-To test local changes, rebuild the plugin and select its folder in **Install plugin → Environment** or **Local folder**. The development frontend runs the reviewed package. The Fide build uses the public service even when installed in the development frontend.
+For the first install, build the plugin and select its folder in **Install plugin → Environment** or **Local folder**. After editing, rebuild and [review the update](https://github.com/ChrisLally/t3code-plugins/blob/main/docs/user/plugins-install.md#update-or-remove). Environment installs remember the folder on the connected machine and support optional [development mode](https://github.com/ChrisLally/t3code-plugins/blob/main/docs/user/plugins-development.md#development-mode). For **Update from folder…**, select the local folder again. The development frontend runs the reviewed package. The Fide build uses the public service even when installed in the development frontend.
 
 The Fide integration tests use the frontend’s actual modules. With the frontend and catalog installed, run these from the frontend’s `apps/web` directory, replacing the example path.
 
