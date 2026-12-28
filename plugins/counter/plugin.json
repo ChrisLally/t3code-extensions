@@ -1,17 +1,23 @@
 {
-  "id": "counter",
-  "apiVersion": 1,
-  "format": "html",
-  "title": "Counter",
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "counter",
+  "displayName": "Counter",
   "description": "A self-contained counter for testing HTML plugin isolation.",
-  "screenshots": [
-    {
-      "light": "screenshots/counter-light.png",
-      "dark": "screenshots/counter-dark.png",
-      "alt": "Counter thread surface with Frame checks expanded"
+  "extensions": {
+    "com.christopherlally.t3code-plugins": {
+      "apiVersion": 1,
+      "format": "html",
+      "screenshots": [
+        {
+          "light": "com.christopherlally.t3code-plugins/screenshots/counter-light.png",
+          "dark": "com.christopherlally.t3code-plugins/screenshots/counter-dark.png",
+          "alt": "Counter thread surface with Frame checks expanded"
+        }
+      ],
+      "icon": {
+        "mask": "com.christopherlally.t3code-plugins/mark.png"
+      }
     }
-  ],
-  "icon": {
-    "mask": "mark.png"
-  }
+  },
+  "version": "0.0.0-20261228.1"
 }

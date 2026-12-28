@@ -15,12 +15,15 @@ test("catalog entries point to matching plugin manifests", async () => {
     names.add(name);
     assert.equal(source, "./plugins/" + name);
     const manifest = await json(new URL(source + "/plugin.json", import.meta.url));
-    assert.equal(manifest.id, name);
-    assert.equal(manifest.apiVersion, 1);
-    const html = manifest.format === "html";
-    const entry = await readFile(new URL(source + (html ? "/index.html" : "/index.js"), import.meta.url));
+    assert.equal(manifest.name, name);
+    assert.match(manifest.version, /^0\.0\.0-\d{8}\.[1-9]\d*$/);
+    assert.equal(manifest.$schema, "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json");
+    const ui = manifest.extensions["com.christopherlally.t3code-plugins"];
+    assert.equal(ui.apiVersion, 1);
+    const html = ui.format === "html";
+    const entry = await readFile(new URL(source + "/com.christopherlally.t3code-plugins" + (html ? "/index.html" : "/index.js"), import.meta.url));
     assert.ok(entry.length > 0 && entry.length <= (html ? 1 : 2) * 1024 * 1024, name);
-    for (const image of [manifest.icon, ...(manifest.screenshots ?? [])]) {
+    for (const image of [ui.icon, ...(ui.screenshots ?? [])]) {
       for (const path of [image?.mask, image?.src, image?.light, image?.dark].filter(Boolean)) {
         const bytes = await readFile(new URL(source + "/" + path, import.meta.url));
         assert.ok(bytes.length > 0 && bytes.length <= 2 * 1024 * 1024, path);
@@ -35,7 +38,7 @@ test("catalog entries point to matching plugin manifests", async () => {
 });
 
 test("Interface Extras contributes the sticky settings search option", async () => {
-  const { default: activate } = await import("./plugins/interface-extras/index.js");
+  const { default: activate } = await import("./plugins/interface-extras/com.christopherlally.t3code-plugins/index.js");
   const plugin = activate();
   assert.equal(plugin.id, "interface-extras");
   const toggle = plugin.contribute.appearanceToggles.find(
@@ -48,14 +51,14 @@ test("Interface Extras contributes the sticky settings search option", async () 
 });
 
 test("Fide's packaged utilities stay below the host's responsive sidebar rules", async () => {
-  const bundle = await readFile(new URL("./plugins/fide/index.js", import.meta.url), "utf8");
+  const bundle = await readFile(new URL("./plugins/fide/com.christopherlally.t3code-plugins/index.js", import.meta.url), "utf8");
   // A second direct utilities layer can hide the desktop sidebar with .hidden after md:flex.
   assert.match(bundle, /@layer utilities\.fide\s*\{/);
   assert.doesNotMatch(bundle, /@layer utilities\s*\{/);
 });
 
 test("Fide mounts the host's Clerk UI instead of bundling its own", async () => {
-  const bundle = await readFile(new URL("./plugins/fide/index.js", import.meta.url), "utf8");
+  const bundle = await readFile(new URL("./plugins/fide/com.christopherlally.t3code-plugins/index.js", import.meta.url), "utf8");
   // Dependency notices name every bundled package.
   assert.doesNotMatch(bundle, /@clerk\/(?:ui|shared|localizations)/);
   const imports = [...bundle.matchAll(/__t3PluginHost\[["'`](@clerk\/[^"'`]+)["'`]\]/g)];
@@ -63,7 +66,7 @@ test("Fide mounts the host's Clerk UI instead of bundling its own", async () => 
 });
 
 test("Fide uses the host Effect runtime for schemas, atoms and MCP", async () => {
-  const bundle = await readFile(new URL("./plugins/fide/index.js", import.meta.url), "utf8");
+  const bundle = await readFile(new URL("./plugins/fide/com.christopherlally.t3code-plugins/index.js", import.meta.url), "utf8");
   const modules = new Set(Array.from(bundle.matchAll(/__t3PluginHost\[["'`]([^"'`]+)["'`]\]/g), (match) => match[1]));
   for (const name of ["effect/Effect", "effect/Schema", "effect/reactivity/Atom", "effect/ai/McpClient"]) {
     assert.ok(modules.has(name), name);

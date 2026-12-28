@@ -1,7 +1,13 @@
 {
-  "id": "project-notes",
-  "apiVersion": 1,
-  "icon": {
-    "mask": "mark.png"
-  }
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "project-notes",
+  "extensions": {
+    "com.christopherlally.t3code-plugins": {
+      "apiVersion": 1,
+      "icon": {
+        "mask": "com.christopherlally.t3code-plugins/mark.png"
+      }
+    }
+  },
+  "version": "0.0.0-20261228.1"
 }

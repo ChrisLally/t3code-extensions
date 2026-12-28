@@ -8,11 +8,11 @@ If you don’t see **Settings → Plugins**, follow the [frontend setup guide](h
 
 [Interface Extras](plugins/interface-extras/) keeps the search field visible while you scroll the Settings sidebar. After installing, search Settings for “sticky” and turn on **Keep settings search visible**. It’s off by default.
 
-You can also change this option in **Settings → Plugins → Interface Extras**. Version 1.1 supplies its own sticky search styles. Update earlier installs to keep using the switch with the current frontend.
+You can also change this option in **Settings → Plugins → Interface Extras**.
 
 ## Fide
 
-[Fide](plugins/fide/) adds shared workspaces, members, apps, accounts and connections. Sign in to Fide from the sidebar after installation. If you already installed Fide through Browse, you can keep that copy.
+[Fide](plugins/fide/) adds shared workspaces, members, apps, accounts and connections. Sign in to Fide from the sidebar after installation.
 
 ## Sample plugins
 
@@ -22,6 +22,8 @@ You can also change this option in **Settings → Plugins → Interface Extras**
 
 ## Install from GitHub
 
+Use a frontend that supports the [Agent Plugins 1.1.0 manifest with the T3 UI extension](https://github.com/ChrisLally/t3code-plugins/blob/main/docs/user/plugins-api.md). Save any client-only changes before upgrading. Reinstall plugins that used the earlier package format.
+
 1. Open **Settings → Plugins → Install plugin → GitHub**.
 2. Paste `https://github.com/ChrisLally/t3code-plugin-catalog` and select **Inspect source**.
 3. Choose a plugin and review its files and revision. JavaScript plugins can read conversations and run commands in connected environments. Choose **Install plugin** only if you trust the code.
@@ -29,11 +31,15 @@ You can also change this option in **Settings → Plugins → Interface Extras**
 
 To update, select the installed plugin in **Settings → Plugins**, open **Settings** and choose **Check for updates**. Review the changes before choosing **Apply update**.
 
+## Versioning
+
+Before publishing, run `pnpm run bump fide` for Fide or pass several changed names, such as `pnpm run bump counter project-notes`. Each plugin uses `0.0.0-YYYYMMDD.N` with the UTC date and its own increasing release number. The counter starts at 1 and continues across dates. Include the updated manifests in the same commit as the changed files. T3 Code checks package contents for updates even if the version stays the same.
+
 ## Development
 
 To try local edits to Interface Extras, choose **Local folder** in the installer and select `plugins/interface-extras/`. Reinstall from that folder after each edit.
 
-The catalog includes the [Fide source](plugins/fide/src/) and the installable `plugins/fide/index.js`. To rebuild Fide from this repository, use Node 26 and pnpm from the catalog root.
+The catalog includes the [Fide source](plugins/fide/src/) and the installable `plugins/fide/com.christopherlally.t3code-plugins/index.js`. To rebuild Fide from this repository, use Node 26 and pnpm from the catalog root.
 
 ```sh
 pnpm install --frozen-lockfile

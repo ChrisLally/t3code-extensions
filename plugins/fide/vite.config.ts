@@ -43,7 +43,7 @@ export default defineConfig({
           entry.code += "\nexport default function activate(context) { return pluginFactory(context); }\n";
           entry.code += "/*!\n" + text + "\n*/\n";
           if (Buffer.byteLength(entry.code) > 2 * 1024 * 1024) throw Error("Plugin exceeds the 2 MiB install limit");
-          writeFileSync(new URL("./index.js", import.meta.url), entry.code);
+          writeFileSync(new URL("./com.christopherlally.t3code-plugins/index.js", import.meta.url), entry.code);
         },
       },
     },

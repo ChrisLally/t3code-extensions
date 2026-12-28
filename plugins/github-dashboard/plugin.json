@@ -1,17 +1,25 @@
 {
-  "id": "github-dashboard",
-  "apiVersion": 1,
-  "format": "html",
-  "title": "GitHub",
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "github-dashboard",
+  "displayName": "GitHub",
   "description": "Recent public pull requests for T3 Code.",
-  "connect": ["https://api.github.com"],
-  "screenshots": [
-    {
-      "dark": "screenshots/pull-requests.png",
-      "alt": "Open pull requests for pingdotgg/t3code in the right panel"
+  "extensions": {
+    "com.christopherlally.t3code-plugins": {
+      "apiVersion": 1,
+      "format": "html",
+      "connect": [
+        "https://api.github.com"
+      ],
+      "screenshots": [
+        {
+          "dark": "com.christopherlally.t3code-plugins/screenshots/pull-requests.png",
+          "alt": "Open pull requests for pingdotgg/t3code in the right panel"
+        }
+      ],
+      "icon": {
+        "mask": "com.christopherlally.t3code-plugins/mark.png"
+      }
     }
-  ],
-  "icon": {
-    "mask": "mark.png"
-  }
+  },
+  "version": "0.0.0-20261228.1"
 }
