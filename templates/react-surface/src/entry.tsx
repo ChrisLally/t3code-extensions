@@ -1,13 +1,25 @@
 import { useState } from "react";
 import type { FrontendPlugin, PluginSurfaceProps } from "t3code-plugins-sdk/types";
-import { Button } from "~/components/ui/button";
 
 function Surface({ projectName }: PluginSurfaceProps) {
   const [count, setCount] = useState(0);
   return (
     <section style={{ padding: 16, background: "var(--card)", color: "var(--foreground)" }}>
       <p>{projectName ?? "This thread"}</p>
-      <Button onClick={() => setCount((value) => value + 1)}>Clicks: {count}</Button>
+      <button
+        type="button"
+        onClick={() => setCount((value) => value + 1)}
+        style={{
+          padding: "6px 12px",
+          border: "1px solid var(--border)",
+          borderRadius: "var(--radius)",
+          background: "var(--primary)",
+          color: "var(--primary-foreground)",
+          font: "inherit",
+        }}
+      >
+        Clicks: {count}
+      </button>
     </section>
   );
 }

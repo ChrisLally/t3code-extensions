@@ -37,7 +37,7 @@ Before publishing, run `pnpm run bump fide` for Fide or pass several changed nam
 
 ## Development
 
-Start a compiled plugin with the [React surface template](templates/react-surface/). It includes TypeScript checks, a host Button and a Vite build.
+Start a compiled plugin with the [React surface template](templates/react-surface/). It includes a browser preview, TypeScript checks and a Vite build.
 
 To try local edits to Interface Extras, choose **Local folder** in the installer and select `plugins/interface-extras/`. Reinstall from that folder after each edit.
 

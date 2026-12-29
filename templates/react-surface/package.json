@@ -2,10 +2,14 @@
   "name": "react-surface",
   "private": true,
   "type": "module",
-  "scripts": { "build": "tsc --noEmit && vp build" },
+  "scripts": {
+    "dev": "vp dev",
+    "build": "tsc --noEmit && vp build"
+  },
   "devDependencies": {
     "@types/react": "19.3.0",
     "react": "19.3.0",
+    "react-dom": "19.3.0",
     "t3code-plugins-sdk": "0.0.0-20261229.1",
     "typescript": "6.0.3",
     "vite-plus": "1.9.0"

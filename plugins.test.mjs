@@ -73,3 +73,17 @@ test("Fide uses the host Effect runtime for schemas, atoms and MCP", async () =>
   }
   assert.doesNotMatch(bundle, /^## effect - /m);
 });
+
+test("the React surface template ships an installable build", async () => {
+  const template = new URL("./templates/react-surface/", import.meta.url);
+  const manifest = await json(new URL("plugin.json", template));
+  globalThis.__t3PluginHost = { react: {}, "react/jsx-runtime": {} };
+  try {
+    const { default: activate } = await import(new URL("com.christopherlally.t3code-plugins/index.js", template));
+    const plugin = activate();
+    assert.equal(plugin.id, manifest.name);
+    assert.equal(typeof plugin.contribute.surface.Component, "function");
+  } finally {
+    delete globalThis.__t3PluginHost;
+  }
+});

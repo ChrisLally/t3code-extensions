@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "react-surface",
   "displayName": "React surface",
-  "description": "A small thread tab built with the host's React and Button.",
+  "description": "A small thread tab built with the host's React and theme.",
   "extensions": {
     "com.christopherlally.t3code-plugins": {
       "apiVersion": 1,
