@@ -37,6 +37,8 @@ Before publishing, run `pnpm run bump fide` for Fide or pass several changed nam
 
 ## Development
 
+Start a compiled plugin with the [React surface template](templates/react-surface/). It includes TypeScript checks, a host Button and a Vite build.
+
 To try local edits to Interface Extras, choose **Local folder** in the installer and select `plugins/interface-extras/`. Reinstall from that folder after each edit.
 
 The catalog includes the [Fide source](plugins/fide/src/) and the installable `plugins/fide/com.christopherlally.t3code-plugins/index.js`. To rebuild Fide from this repository, use Node 26 and pnpm from the catalog root.
