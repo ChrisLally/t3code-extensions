@@ -318,7 +318,7 @@ function K({ children: e }) {
 						overflowWrap: "anywhere",
 						color: r === l ? "var(--foreground)" : "var(--muted-foreground)",
 						border: 0,
-						backgroundColor: r === l ? "var(--accent)" : void 0
+						backgroundColor: r === l ? "var(--sidebar-row-active, var(--accent-surface, var(--accent)))" : "transparent"
 					},
 					onClick: () => {
 						let n = t.current;

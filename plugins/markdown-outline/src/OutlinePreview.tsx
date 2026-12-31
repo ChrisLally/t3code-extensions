@@ -170,7 +170,10 @@ export function OutlinePreview({ children }: { children: ReactNode }) {
                       overflowWrap: "anywhere",
                       color: index === active ? "var(--foreground)" : "var(--muted-foreground)",
                       border: 0,
-                      backgroundColor: index === active ? "var(--accent)" : undefined,
+                      backgroundColor:
+                        index === active
+                          ? "var(--sidebar-row-active, var(--accent-surface, var(--accent)))"
+                          : "transparent",
                     }}
                     onClick={() => {
                       const reader = article.current!;

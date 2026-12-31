@@ -11,10 +11,17 @@
     "com.christopherlally.t3code-plugins": {
       "apiVersion": 1,
       "hostModules": true,
+      "screenshots": [
+        {
+          "light": "com.christopherlally.t3code-plugins/screenshots/outline-light.png",
+          "dark": "com.christopherlally.t3code-plugins/screenshots/outline-dark.png",
+          "alt": "Markdown Outline showing the collapsible On this page sidebar beside a rendered README"
+        }
+      ],
       "icon": {
         "mask": "com.christopherlally.t3code-plugins/mark.png"
       }
     }
   },
-  "version": "0.0.0-20261231.1"
+  "version": "0.0.0-20261231.2"
 }
