@@ -4,7 +4,7 @@
   "packageManager": "pnpm@12.26.0",
   "scripts": {
     "bump": "node bump.mjs",
-    "build": "pnpm --dir plugins/fide run build",
+    "build": "pnpm -r run build",
     "test": "node --test plugins.test.mjs"
   }
 }

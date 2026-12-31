@@ -41,7 +41,7 @@ Start a compiled plugin with the [React surface template](templates/react-surfac
 
 To try local edits to Interface Extras, choose **Local folder** in the installer and select `plugins/interface-extras/`. Reinstall from that folder after each edit.
 
-The catalog includes the [Fide source](plugins/fide/src/) and the installable `plugins/fide/com.christopherlally.t3code-plugins/index.js`. To rebuild Fide from this repository, use Node 26 and pnpm from the catalog root.
+Use Node 26 and pnpm from the catalog root to build Fide, Markdown Outline and the React surface template.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -49,7 +49,7 @@ pnpm build
 pnpm test
 ```
 
-The build targets the public Fide service and leaves Interface Extras unchanged. Include the rebuilt entry with source changes so GitHub installs receive the reviewed code. You can also select the catalog root under **Local folder**. No frontend checkout is needed to build or install the package. Running it requires a compatible plugin host.
+To build only Fide, run `pnpm --dir plugins/fide run build`. It targets the public Fide service. Commit each rebuilt entry with its source changes so GitHub installs receive the reviewed code. You can also select the catalog root under **Local folder**. No frontend checkout is needed to build or install the package. Running it requires a compatible plugin host.
 
 For the first install, build the plugin and select its folder in **Install plugin → Environment** or **Local folder**. After editing, rebuild and [review the update](https://github.com/ChrisLally/t3code-plugins/blob/main/docs/user/plugins-install.md#update-or-remove). Environment installs remember the folder on the connected machine and support optional [development mode](https://github.com/ChrisLally/t3code-plugins/blob/main/docs/user/plugins-development.md#development-mode). For **Update from folder…**, select the local folder again. The development frontend runs the reviewed package. The Fide build uses the public service even when installed in the development frontend.
 
