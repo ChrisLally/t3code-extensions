@@ -3,6 +3,10 @@
   "name": "github-dashboard",
   "displayName": "GitHub",
   "description": "Recent public pull requests for T3 Code.",
+  "author": {
+    "name": "Christopher Lally"
+  },
+  "license": "MIT",
   "extensions": {
     "com.christopherlally.t3code-plugins": {
       "apiVersion": 1,
@@ -21,5 +25,5 @@
       }
     }
   },
-  "version": "0.0.0-20261228.1"
+  "version": "0.0.0-20261231.2"
 }

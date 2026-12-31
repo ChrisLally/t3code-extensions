@@ -12,3 +12,7 @@ Open the account menu in the sidebar and sign in to Fide. Choose an existing wor
 ## Customize the sidebar
 
 Open this plugin’s **Settings** to choose where the workspace selector appears.
+
+## License
+
+[MIT](https://github.com/ChrisLally/t3code-plugin-catalog/blob/main/LICENSE-fide) © T3 Tools Inc. and Fide Holdings, Inc.

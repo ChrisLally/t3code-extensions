@@ -1,6 +1,10 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "project-notes",
+  "author": {
+    "name": "Christopher Lally"
+  },
+  "license": "MIT",
   "extensions": {
     "com.christopherlally.t3code-plugins": {
       "apiVersion": 1,
@@ -9,5 +13,5 @@
       }
     }
   },
-  "version": "0.0.0-20261228.1"
+  "version": "0.0.0-20261231.2"
 }

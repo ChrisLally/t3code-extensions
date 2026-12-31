@@ -8,4 +8,10 @@ If another editor changes the file, review the conflict before overwriting or di
 
 This trusted JavaScript plugin uses T3’s internal file and editor modules. The standalone Vite preview demonstrates the sidebar and file selection with sample content. Test rendering and editing in Desktop.
 
+## Acknowledgements
+
 The heading sidebar was inspired by [maddada’s Docs extension](https://github.com/maddada/t3code-extensions/tree/main/extensions/docs).
+
+## License
+
+[MIT](https://github.com/ChrisLally/t3code-plugin-catalog/blob/main/LICENSE) © Christopher Lally

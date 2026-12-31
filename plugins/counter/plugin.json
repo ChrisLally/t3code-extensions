@@ -3,6 +3,10 @@
   "name": "counter",
   "displayName": "Counter",
   "description": "A self-contained counter for testing HTML plugin isolation.",
+  "author": {
+    "name": "Christopher Lally"
+  },
+  "license": "MIT",
   "extensions": {
     "com.christopherlally.t3code-plugins": {
       "apiVersion": 1,
@@ -19,5 +23,5 @@
       }
     }
   },
-  "version": "0.0.0-20261228.1"
+  "version": "0.0.0-20261231.2"
 }

@@ -7,3 +7,7 @@ A self-contained HTML surface for testing right-panel tabs, theme synchronizatio
 - Opens as a **Counter** tab in any thread’s right panel.
 - Keeps the current count while switching light and dark themes.
 - Includes a **Frame checks** panel showing blocked host DOM, storage, and fetch access.
+
+## License
+
+[MIT](https://github.com/ChrisLally/t3code-plugin-catalog/blob/main/LICENSE) © Christopher Lally

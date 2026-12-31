@@ -3,6 +3,10 @@
   "name": "markdown-outline",
   "displayName": "Markdown Outline",
   "description": "Preview Markdown, jump to headings and edit source with T3 autosave.",
+  "author": {
+    "name": "Christopher Lally"
+  },
+  "license": "MIT",
   "extensions": {
     "com.christopherlally.t3code-plugins": {
       "apiVersion": 1,

@@ -6,6 +6,7 @@
   "author": {
     "name": "Fide"
   },
+  "license": "MIT",
   "extensions": {
     "com.christopherlally.t3code-plugins": {
       "icon": {
@@ -15,5 +16,5 @@
       "hostModules": true
     }
   },
-  "version": "0.0.0-20261231.3"
+  "version": "0.0.0-20261231.4"
 }
