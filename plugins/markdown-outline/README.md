@@ -1,6 +1,6 @@
 # Markdown Outline
 
-Open **Outline** from a thread’s right panel. It starts with `README.md` and checks `docs/README.md` if T3 cannot resolve the root file. Click the filename to choose a recent file or enter a workspace-relative `.md` or `.markdown` path. On frontends that expose T3’s file picker query, the dropdown also searches the current checkout. Recent paths stay in memory while the thread panel is mounted.
+Open **Outline** from a thread’s right panel. It starts with `README.md` and checks `docs/README.md` if T3 cannot resolve the root file. Click the filename to choose a recent file or enter a workspace-relative `.md` or `.markdown` path. The dropdown searches the current checkout. This build requires a frontend that exposes `useProjectFilePickerQuery` from `~/components/files/projectFilesQueryState`. Recent paths stay in memory while the thread panel is mounted.
 
 **Preview** renders Markdown with a heading picker. Links are inert and remote images stay unloaded. **Source** edits the original file in the thread’s checkout. Changes autosave through T3’s shared file sessions. Switching back to Preview does not undo edits.
 

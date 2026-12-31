@@ -14,6 +14,10 @@ You can also change this option in **Settings → Plugins → Interface Extras**
 
 [Fide](plugins/fide/) adds shared workspaces, members, apps, accounts and connections. Sign in to Fide from the sidebar after installation.
 
+## Markdown Outline
+
+[Markdown Outline](plugins/markdown-outline/) previews and edits Markdown in a thread’s right panel. It is available by [direct GitHub folder URL](https://github.com/ChrisLally/t3code-plugin-catalog/tree/main/plugins/markdown-outline) and is absent from **Browse**. Paste the folder URL in **Install plugin → GitHub**.
+
 ## Sample plugins
 
 - [Counter](plugins/counter/) demonstrates a local HTML surface, theme changes and frame checks.
@@ -37,9 +41,11 @@ Before publishing, run `pnpm run bump fide` for Fide or pass several changed nam
 
 ## Development
 
-Start a compiled plugin with the [React surface template](templates/react-surface/). It includes a browser preview, TypeScript checks and a Vite build.
+Start a compiled plugin with the [React surface template](templates/react-surface/). It includes a browser preview, TypeScript checks and a Vite build. The template, Fide and Markdown Outline use [t3code-plugins-sdk](https://plugins.christopherlally.com/plugins-sdk). Before sharing a build, [check its host imports](https://plugins.christopherlally.com/plugins-sdk#check-frontend-compatibility) and test it in Desktop.
 
-To try local edits to Interface Extras, choose **Local folder** in the installer and select `plugins/interface-extras/`. Reinstall from that folder after each edit.
+Each frontend release checks the committed bundles on this catalog’s `main` branch, including unlisted plugins and the React starter. A missing static import or missing SDK import metadata in a plugin that requests host modules blocks publication. See [how to run the check locally](https://github.com/ChrisLally/t3code-plugins/blob/main/AGENTS.md#publishing-the-frontend).
+
+To try local edits to Interface Extras, choose **Local folder** in the installer and select `plugins/interface-extras/`. Choose **Update from folder…** after each edit.
 
 Use Node 26 and pnpm from the catalog root to build Fide, Markdown Outline and the React surface template.
 

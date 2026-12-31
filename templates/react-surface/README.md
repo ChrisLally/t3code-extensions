@@ -25,6 +25,8 @@ Change both `name` in [plugin.json](plugin.json) and `id` in the entry to the sa
 
 ## Use T3 components
 
+The template already enables `hostModules` in `plugin.json` and loads the SDK’s UI declarations in `tsconfig.json`. The SDK forwards top-level `~/components/ui/*` imports automatically. [Check frontend compatibility](https://plugins.christopherlally.com/plugins-sdk#check-frontend-compatibility) before using experimental exports.
+
 T3 supplies components such as Button only when the plugin is installed, so the preview cannot import them. Keep your view in a file that takes the component as a prop, and give each entry its own version.
 
 ```tsx
