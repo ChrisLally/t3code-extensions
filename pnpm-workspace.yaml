@@ -6,4 +6,4 @@ overrides:
 allowBuilds:
   esbuild: false
 minimumReleaseAgeExclude:
-  - t3code-plugins-sdk@0.0.0-20261231.2
+  - t3code-plugins-sdk@0.0.0-20261231.4

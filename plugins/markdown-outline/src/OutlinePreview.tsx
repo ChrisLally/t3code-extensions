@@ -83,7 +83,6 @@ export function OutlinePreview({ children }: { children: ReactNode }) {
         display: "flex",
         flex: 1,
         minHeight: 0,
-        borderTop: "1px solid var(--border)",
       }}
       onKeyDown={(event) => {
         if (event.key === "Escape" && overlay) {

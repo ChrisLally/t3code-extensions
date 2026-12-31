@@ -16,7 +16,7 @@ You can also change this option in **Settings → Plugins → Interface Extras**
 
 ## Markdown Outline
 
-[Markdown Outline](plugins/markdown-outline/) previews and edits Markdown in a thread’s right panel. It is available by [direct GitHub folder URL](https://github.com/ChrisLally/t3code-plugin-catalog/tree/main/plugins/markdown-outline) and is absent from **Browse**. Paste the folder URL in **Install plugin → GitHub**.
+[Markdown Outline](plugins/markdown-outline/) previews Markdown with a collapsible heading sidebar, searches workspace Markdown files and edits source with T3 autosave in a thread’s right panel.
 
 ## Sample plugins
 

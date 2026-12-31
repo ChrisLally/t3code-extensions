@@ -9,6 +9,7 @@ import {
   ComboboxList,
   ComboboxItem,
 } from "~/components/ui/combobox";
+import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { SelectButton } from "~/components/ui/select";
 import { Toggle, ToggleGroup } from "~/components/ui/toggle-group";
 import type { HeaderProps } from "./Reader";
@@ -141,19 +142,7 @@ export function Header({
         title="Refresh file"
         onClick={() => refresh()}
       >
-        <svg
-          width="15"
-          height="15"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M3 11a9 9 0 0 1 15.4-5.4L21 8m0-5v5h-5M21 13a9 9 0 0 1-15.4 5.4L3 16m0 5v-5h5" />
-        </svg>
+        <RefreshIcon refreshing={pending} size="sm" />
       </Button>
       <ToggleGroup
         aria-label="Markdown view"

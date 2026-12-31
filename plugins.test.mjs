@@ -32,6 +32,7 @@ test("catalog entries point to matching plugin manifests", async () => {
   }
   assert.ok(names.has("interface-extras"));
   assert.ok(names.has("fide"));
+  assert.ok(names.has("markdown-outline"));
   assert.ok(names.has("counter"));
   assert.ok(names.has("github-dashboard"));
   assert.ok(names.has("project-notes"));

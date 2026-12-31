@@ -102,21 +102,31 @@ export function MarkdownDocument({ target, file, source }: DocumentProps) {
         : null;
   const dirty = draft?.saved === false;
   const conflict = file.changedOnDisk && !file.isOverwriting;
+  const bannerStyle = {
+    display: "flex",
+    alignItems: "center",
+    flexShrink: 0,
+    flexWrap: "wrap" as const,
+    gap: 8,
+    padding: "6px 12px",
+    borderBottom: "1px solid var(--border)",
+    fontSize: 12,
+    color: "var(--muted-foreground)",
+  };
   return (
     <>
-      {(source || dirty || reason) && (
-        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-          <small role="status">
+      {(dirty || reason) && (
+        <div style={bannerStyle}>
+          <span role="status">
             {dirty
               ? failed || reason || conflict
                 ? "Unsaved changes"
                 : "Saving…"
               : reason
-                ? "Read-only"
-                : source
-                  ? "Autosave on"
-                  : ""}
-          </small>
+                ? `Read-only — ${reason}`
+                : ""}
+          </span>
+          {dirty && reason && <span>{reason}</span>}
           {dirty && failed && !reason && !conflict && (
             <Button
               size="xs"
@@ -128,9 +138,8 @@ export function MarkdownDocument({ target, file, source }: DocumentProps) {
           )}
         </div>
       )}
-      {reason && <small>{reason}</small>}
       {file.changedOnDisk && (
-        <div role="alert" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+        <div role="alert" style={bannerStyle}>
           <span>This file changed on disk while you were editing.</span>
           {!reason && (
             <Button
@@ -157,7 +166,7 @@ export function MarkdownDocument({ target, file, source }: DocumentProps) {
         </div>
       )}
       {source ? (
-        <Suspense fallback={<p>Opening editor…</p>}>
+        <Suspense fallback={<p style={{ padding: 12 }}>Opening editor…</p>}>
           <Source
             target={target}
             contents={data.contents}

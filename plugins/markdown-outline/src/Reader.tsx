@@ -33,7 +33,12 @@ export function createOutline(
     const path = selection ?? rootReadme;
     const file = useFile(environmentId, workspaceRoot ?? "", path, active && !!workspaceRoot);
     if (!active) return null;
-    if (!workspaceRoot) return <p role="status">This thread has no workspace folder.</p>;
+    if (!workspaceRoot)
+      return (
+        <p role="status" style={{ padding: 12 }}>
+          This thread has no workspace folder.
+        </p>
+      );
     if (!selection && !file.isPending && (file.data || file.readError)) {
       setSelection(file.readError?.operation === "realpath-target" ? docsReadme : rootReadme);
     }
@@ -53,26 +58,36 @@ export function createOutline(
           flex: 1,
           minHeight: 0,
           minWidth: 0,
-          padding: 12,
-          gap: 8,
           color: "var(--foreground)",
         }}
       >
-        <Header
-          environmentId={environmentId}
-          cwd={workspaceRoot}
-          path={path}
-          recent={recent}
-          open={open}
-          refresh={file.refresh}
-          pending={file.isPending}
-          source={source}
-          setSource={setSource}
-        />
+        <div
+          style={{
+            flexShrink: 0,
+            padding: "8px 12px",
+            borderBottom: "1px solid var(--border)",
+          }}
+        >
+          <Header
+            environmentId={environmentId}
+            cwd={workspaceRoot}
+            path={path}
+            recent={recent}
+            open={open}
+            refresh={file.refresh}
+            pending={file.isPending}
+            source={source}
+            setSource={setSource}
+          />
+        </div>
         {file.error ? (
-          <p role="alert">{file.error}</p>
+          <p role="alert" style={{ padding: 12 }}>
+            {file.error}
+          </p>
         ) : !file.data ? (
-          <p role="status">{file.isPending ? "Reading…" : "File unavailable in this checkout."}</p>
+          <p role="status" style={{ padding: 12 }}>
+            {file.isPending ? "Reading…" : "File unavailable in this checkout."}
+          </p>
         ) : (
           <Document
             key={path}

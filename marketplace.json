@@ -11,6 +11,11 @@
       "source": "./plugins/fide"
     },
     {
+      "name": "markdown-outline",
+      "description": "Preview Markdown, jump to headings and edit source with T3 autosave.",
+      "source": "./plugins/markdown-outline"
+    },
+    {
       "name": "counter",
       "source": "./plugins/counter",
       "description": "Count clicks in a sandboxed HTML surface."
