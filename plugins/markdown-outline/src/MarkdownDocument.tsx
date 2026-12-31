@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useMemo, useRef, useState, useLayoutEffect } from "react";
+import { Suspense, useCallback, useMemo, useState } from "react";
 import { useAtomValue } from "@effect/atom-react";
 import { AuthFilesystemWriteScope } from "@t3tools/contracts/auth";
 import { maskMarkdownFrontmatter } from "@t3tools/shared/markdownFrontmatter";
@@ -20,6 +20,7 @@ import { useClientSettings } from "~/hooks/useSettings";
 import { useTheme } from "~/hooks/useTheme";
 import { SourceCodeFile } from "~/plugins/SourceFileBrowser";
 import { useEnvironmentScope } from "~/state/session";
+import { OutlinePreview } from "./OutlinePreview";
 import type { DocumentProps } from "./Reader";
 
 const markdown = createMarkdownRenderer({
@@ -38,52 +39,11 @@ const markdown = createMarkdownRenderer({
 });
 
 function Preview({ contents }: { contents: string }) {
-  const article = useRef<HTMLElement>(null);
-  const [headings, setHeadings] = useState<HTMLElement[]>([]);
   const rendered = useMemo(
     () => markdown.element(markdown.parse(maskMarkdownFrontmatter(contents))),
     [contents],
   );
-  useLayoutEffect(() => {
-    setHeadings(Array.from(article.current!.querySelectorAll<HTMLElement>("h1,h2,h3,h4,h5,h6")));
-  }, [rendered]);
-  return (
-    <>
-      {headings.length > 0 && (
-        <select
-          aria-label="Jump to heading"
-          value=""
-          style={{
-            maxWidth: "100%",
-            padding: 6,
-            background: "var(--card)",
-            border: "1px solid var(--border)",
-            borderRadius: 6,
-          }}
-          onChange={(event) =>
-            headings[Number(event.target.value)]?.scrollIntoView({ block: "start" })
-          }
-        >
-          <option value="" disabled>
-            Jump to heading…
-          </option>
-          {headings.map((el, index) => (
-            <option key={index} value={index}>
-              {"  ".repeat(Number(el.tagName[1]) - 1)}
-              {el.textContent}
-            </option>
-          ))}
-        </select>
-      )}
-      <article
-        ref={article}
-        className="chat-markdown text-sm leading-relaxed wrap-anywhere"
-        style={{ overflow: "auto", minHeight: 0 }}
-      >
-        {contents ? rendered : "This file is empty."}
-      </article>
-    </>
-  );
+  return <OutlinePreview>{contents ? rendered : "This file is empty."}</OutlinePreview>;
 }
 
 function Source({

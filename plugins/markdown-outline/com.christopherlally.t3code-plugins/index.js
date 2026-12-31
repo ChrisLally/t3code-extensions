@@ -174,8 +174,184 @@ function H({ environmentId: e, cwd: t, path: n, recent: r, open: i, refresh: o, 
 		]
 	});
 }
+// src/outline.ts
+function U(e) {
+	let t = [];
+	return e.map((e) => {
+		for (; t.length && t.at(-1) >= e;) t.pop();
+		return t.push(e), t.length - 1;
+	});
+}
+function W(e, t, n) {
+	let r = 0, i = e;
+	for (; r < i;) {
+		let e = r + i >>> 1;
+		t(e) <= n ? r = e + 1 : i = e;
+	}
+	return Math.max(0, r - 1);
+}
+// src/OutlinePreview.tsx
+function G({ children: e }) {
+	let t = i(null), r = i(null), o = i(null), [s, c] = a([]), [l, u] = a(0), [d, f] = a(!1), [p, m] = a(!1), [h, g] = a(!1), _ = d ? h : !p;
+	n(() => {
+		let e = Array.from(t.current.querySelectorAll("h1,h2,h3,h4,h5,h6")), n = U(e.map((e) => Number(e.tagName[1])));
+		c(e.map((e, t) => ({
+			element: e,
+			depth: n[t]
+		})));
+	}, [e]), n(() => {
+		let e = t.current.parentElement, n = new ResizeObserver(() => {
+			let t = e.clientWidth < 540;
+			f(t), t || g(!1);
+		});
+		return n.observe(e), () => n.disconnect();
+	}, []), n(() => {
+		if (!s.length) return;
+		let e = t.current, n = () => {
+			let t = e.getBoundingClientRect().top + 20;
+			u(W(s.length, (e) => s[e].element.getBoundingClientRect().top, t));
+		};
+		n();
+		let r = e.firstElementChild, i = new ResizeObserver(() => {
+			let t = s[s.length - 1].element, i = r.getBoundingClientRect().bottom - t.getBoundingClientRect().top;
+			r.style.marginBottom = Math.max(0, e.clientHeight - i - 12) + "px", n();
+		});
+		return i.observe(e), i.observe(r), e.addEventListener("scroll", n), () => {
+			r.style.marginBottom = "", e.removeEventListener("scroll", n), i.disconnect();
+		};
+	}, [s]), n(() => {
+		let e = r.current, t = e?.querySelector("[aria-current=\"location\"]");
+		if (!e || !t) return;
+		let n = t.offsetTop, i = n + t.offsetHeight;
+		n < e.scrollTop ? e.scrollTop = n : i > e.scrollTop + e.clientHeight && (e.scrollTop = i - e.clientHeight);
+	}, [
+		l,
+		_,
+		s
+	]);
+	function v() {
+		g(!1), o.current?.focus();
+	}
+	return /* @__PURE__ */ C("div", {
+		style: {
+			position: "relative",
+			display: "flex",
+			flex: 1,
+			minHeight: 0,
+			borderTop: "1px solid var(--border)"
+		},
+		onKeyDown: (e) => {
+			e.key === "Escape" && h && (e.stopPropagation(), v());
+		},
+		children: [s.length > 0 && /* @__PURE__ */ C(x, { children: [h && /* @__PURE__ */ S("div", {
+			"aria-hidden": "true",
+			onClick: v,
+			style: {
+				position: "absolute",
+				inset: 0,
+				background: "rgb(0 0 0 / 25%)",
+				zIndex: 1
+			}
+		}), /* @__PURE__ */ C("aside", {
+			style: {
+				display: "flex",
+				flexDirection: "column",
+				flexShrink: 0,
+				width: _ ? d ? "min(250px, 85%)" : "clamp(160px, 29%, 240px)" : 34,
+				...h ? {
+					position: "absolute",
+					inset: "0 auto 0 0",
+					zIndex: 2
+				} : {},
+				background: _ ? "var(--sidebar, var(--background))" : void 0,
+				borderRight: "1px solid var(--border)"
+			},
+			children: [/* @__PURE__ */ C("button", {
+				type: "button",
+				ref: o,
+				"aria-expanded": _,
+				"aria-label": _ ? "Hide outline" : "Show outline",
+				title: _ ? "Hide outline" : "Show outline",
+				onClick: () => d ? g(!h) : m(!p),
+				style: {
+					display: "flex",
+					alignItems: "center",
+					justifyContent: _ ? "space-between" : "center",
+					border: 0,
+					background: "transparent",
+					color: "inherit",
+					padding: _ ? "12px 12px 10px" : "12px 0",
+					fontSize: 13,
+					fontWeight: 600,
+					cursor: "pointer"
+				},
+				children: [_ && "On this page", /* @__PURE__ */ C("svg", {
+					"aria-hidden": "true",
+					width: "16",
+					height: "16",
+					viewBox: "0 0 24 24",
+					fill: "none",
+					stroke: "currentColor",
+					strokeWidth: "1.7",
+					children: [/* @__PURE__ */ S("rect", {
+						x: "3",
+						y: "4",
+						width: "18",
+						height: "16",
+						rx: "3"
+					}), /* @__PURE__ */ S("path", { d: "M10 4v16" })]
+				})]
+			}), _ && /* @__PURE__ */ S("nav", {
+				ref: r,
+				"aria-label": "On this page",
+				style: {
+					position: "relative",
+					overflow: "auto",
+					padding: "0 5px 8px"
+				},
+				children: s.map(({ element: e, depth: n }, r) => /* @__PURE__ */ S("button", {
+					type: "button",
+					"aria-current": r === l ? "location" : void 0,
+					className: "hover:bg-accent",
+					style: {
+						display: "block",
+						width: "100%",
+						textAlign: "left",
+						fontSize: 13,
+						lineHeight: 1.4,
+						padding: "6px 7px",
+						paddingLeft: 7 + n * 12,
+						borderRadius: 6,
+						cursor: "pointer",
+						overflowWrap: "anywhere",
+						color: r === l ? "var(--foreground)" : "var(--muted-foreground)",
+						border: 0,
+						backgroundColor: r === l ? "var(--accent)" : void 0
+					},
+					onClick: () => {
+						let n = t.current;
+						n.scrollTop += e.getBoundingClientRect().top - n.getBoundingClientRect().top - 12, h && v();
+					},
+					children: e.textContent?.trim() || "Untitled section"
+				}, r))
+			})]
+		})] }), /* @__PURE__ */ S("article", {
+			ref: t,
+			style: {
+				flex: 1,
+				minWidth: 0,
+				overflow: "auto"
+			},
+			children: /* @__PURE__ */ S("div", {
+				className: "chat-markdown text-sm leading-relaxed wrap-anywhere",
+				style: { padding: "12px 12px 16px 16px" },
+				children: e
+			})
+		})]
+	});
+}
 // src/MarkdownDocument.tsx
-var U = D({
+var K = D({
 	markdown: {
 		math: !1,
 		breaks: !1,
@@ -189,40 +365,11 @@ var U = D({
 	},
 	urlTransform: () => ""
 });
-function W({ contents: e }) {
-	let t = i(null), [o, s] = a([]), c = r(() => U.element(U.parse(E(e))), [e]);
-	return n(() => {
-		s(Array.from(t.current.querySelectorAll("h1,h2,h3,h4,h5,h6")));
-	}, [c]), /* @__PURE__ */ C(x, { children: [o.length > 0 && /* @__PURE__ */ C("select", {
-		"aria-label": "Jump to heading",
-		value: "",
-		style: {
-			maxWidth: "100%",
-			padding: 6,
-			background: "var(--card)",
-			border: "1px solid var(--border)",
-			borderRadius: 6
-		},
-		onChange: (e) => o[Number(e.target.value)]?.scrollIntoView({ block: "start" }),
-		children: [/* @__PURE__ */ S("option", {
-			value: "",
-			disabled: !0,
-			children: "Jump to heading…"
-		}), o.map((e, t) => /* @__PURE__ */ C("option", {
-			value: t,
-			children: ["\xA0\xA0".repeat(Number(e.tagName[1]) - 1), e.textContent]
-		}, t))]
-	}), /* @__PURE__ */ S("article", {
-		ref: t,
-		className: "chat-markdown text-sm leading-relaxed wrap-anywhere",
-		style: {
-			overflow: "auto",
-			minHeight: 0
-		},
-		children: e ? c : "This file is empty."
-	})] });
+function q({ contents: e }) {
+	let t = r(() => K.element(K.parse(E(e))), [e]);
+	return /* @__PURE__ */ S(G, { children: e ? t : "This file is empty." });
 }
-function G({ target: e, contents: t, editable: n }) {
+function J({ target: e, contents: t, editable: n }) {
 	let { environmentId: r, cwd: i, relativePath: s } = e, l = M((e) => e.wordWrap), { resolvedTheme: u } = N(), [d, f] = a({
 		contents: t,
 		revision: 0
@@ -242,7 +389,7 @@ function G({ target: e, contents: t, editable: n }) {
 		} : void 0
 	}, u + d.revision);
 }
-function K({ target: n, file: r, source: i }) {
+function Y({ target: n, file: r, source: i }) {
 	let { environmentId: o, cwd: c, relativePath: l } = n, [u, f] = a(!1), p = t((e, t, n) => f(!!n), []);
 	j(n, p);
 	let m = w(s(o, c, l)), h = F(o, T), g = r.data, _ = g.truncated ? "Only part of the file was loaded." : g.readOnly ? "This file is read-only." : h ? null : "This connection cannot write files.", v = m?.saved === !1, y = r.changedOnDisk && !r.isOverwriting;
@@ -294,16 +441,16 @@ function K({ target: n, file: r, source: i }) {
 		}),
 		i ? /* @__PURE__ */ S(e, {
 			fallback: /* @__PURE__ */ S("p", { children: "Opening editor…" }),
-			children: /* @__PURE__ */ S(G, {
+			children: /* @__PURE__ */ S(J, {
 				target: n,
 				contents: g.contents,
 				editable: !_ && !r.isOverwriting
 			})
-		}) : /* @__PURE__ */ S(W, { contents: g.contents })
+		}) : /* @__PURE__ */ S(q, { contents: g.contents })
 	] });
 }
 // src/Reader.tsx
-function q(e, t, n) {
+function X(e, t, n) {
 	function r({ environmentId: r, workspaceRoot: i, active: o }) {
 		let [s, c] = a([]), [l, u] = a(!1), [d, f] = a(null), p = d ?? "README.md", m = e(r, i ?? "", p, o && !!i);
 		if (!o) return null;
@@ -362,11 +509,11 @@ function q(e, t, n) {
 	};
 }
 // src/entry.tsx
-function J() {
-	return q(u, K, H);
+function Z() {
+	return X(u, Y, H);
 }
 
 
-return J;
+return Z;
 })(__host("react"),__host("~/components/files/projectFilesQueryState"),__host("~/components/ui/button"),__host("~/components/ui/combobox"),__host("~/components/ui/select"),__host("~/components/ui/toggle-group"),__host("react/jsx-runtime"),__host("@effect/atom-react"),__host("@t3tools/contracts/auth"),__host("@t3tools/shared/markdownFrontmatter"),__host("~/components/chat/markdownRenderer"),__host("~/components/files/fileSaveSessions"),__host("~/hooks/useSettings"),__host("~/hooks/useTheme"),__host("~/plugins/SourceFileBrowser"),__host("~/state/session"));
 export default function activate(context) { return __t3PluginFactory(context); }

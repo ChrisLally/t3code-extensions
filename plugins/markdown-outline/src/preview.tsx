@@ -1,16 +1,38 @@
+import { OutlinePreview } from "./OutlinePreview";
 import { createOutline } from "./Reader";
 import { rootReadme, docsReadme } from "./path";
 
-const files: Record<string, string> = {
-  [rootReadme]: "# Preview project\n\n## Setup\n\nRun pnpm install.",
-  [docsReadme]: "# Documentation\n\n## Guides\n\nTry opening docs/setup.md.",
-  "docs/setup.md": "# Setup guide",
+const files: Record<string, React.ReactElement> = {
+  [rootReadme]: (
+    <>
+      <h1>Preview project</h1>
+      <p>A sample workspace for exploring the outline.</p>
+      <h2>Installation</h2>
+      <pre>pnpm install</pre>
+      <h2>Configuration</h2>
+      <p>Copy the example settings into your project root.</p>
+      <h3>Environment</h3>
+      <pre>PORT=3000</pre>
+      <h3>Logging</h3>
+      <p>Choose a log level for local development.</p>
+      <h2>Troubleshooting</h2>
+      <p>Check the port and restart the development server.</p>
+    </>
+  ),
+  [docsReadme]: (
+    <>
+      <h1>Documentation</h1>
+      <h2>Guides</h2>
+      <p>Try opening docs/setup.md.</p>
+    </>
+  ),
+  "docs/setup.md": <p>This sample has no headings.</p>,
 };
 
 export default function activate() {
   return createOutline(
     (_env, _root, path) => ({
-      data: files[path] ? { contents: files[path], truncated: false } : null,
+      data: files[path] ? { contents: path, truncated: false } : null,
       error: files[path] ? null : "No preview file at this path.",
       readError: null,
       isPending: false,
@@ -18,7 +40,7 @@ export default function activate() {
       isOverwriting: false,
       refresh: () => {},
     }),
-    ({ file }) => <pre>{file.data?.contents}</pre>,
+    ({ target }) => <OutlinePreview>{files[target.relativePath]}</OutlinePreview>,
     ({ path, open }) => (
       <select
         aria-label="Markdown file"
