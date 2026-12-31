@@ -1,2 +1,372 @@
-var __t3PluginFactory=(function(){var e=(e,t)=>()=>(t||(e((t={exports:{}}).exports,t,t.exports),e=null),t.exports),t=globalThis.__t3PluginHost.react;t.Activity,t.Children,t.Component,t.Fragment,t.Profiler,t.PureComponent,t.StrictMode;var n=t.Suspense;t.act,t.cache,t.cacheSignal,t.captureOwnerStack,t.cloneElement,t.createContext,t.createElement,t.createRef,t.forwardRef,t.isValidElement,t.lazy,t.memo,t.startTransition,t.use,t.useActionState;var r=t.useCallback;t.useContext,t.useDebugValue,t.useDeferredValue,t.useEffect,t.useEffectEvent,t.useId,t.useImperativeHandle,t.useInsertionEffect;var i=t.useLayoutEffect,a=t.useMemo;t.useOptimistic,t.useReducer;var o=t.useRef,s=t.useState;t.useSyncExternalStore,t.useTransition,t.version;var c=e(((e,t)=>{t.exports=globalThis.__t3PluginHost[`~/components/files/projectFilesQueryState`]}))(),l=globalThis.__t3PluginHost[`~/components/ui/button`],u=l.Button;l.InlineButton;var d=globalThis.__t3PluginHost[`~/components/ui/combobox`],f=d.Combobox;d.ComboboxEmpty;var p=d.ComboboxItem,m=d.ComboboxList,h=d.ComboboxPopup,g=d.ComboboxSearchInput,_=d.ComboboxTrigger,v=globalThis.__t3PluginHost[`~/components/ui/select`];v.Select;var y=v.SelectButton;v.SelectContent,v.SelectItem,v.SelectPopup,v.SelectTrigger,v.SelectValue;var b=globalThis.__t3PluginHost[`~/components/ui/toggle-group`],x=b.Toggle,S=b.ToggleGroup;b.ToggleGroupItem;var C=`README.md`,w=`docs/README.md`;function T(e){let t=e.trim().replaceAll(`\\`,`/`).replace(/^\.\//,``);return/[:\x00-\x1f]/.test(t)||t.split(`/`).some(e=>!e||e===`.`||e===`..`)||!/\.(md|markdown)$/i.test(t)?null:t}function E(e,t,n){let r=e.trim().toLowerCase(),i=T(e),a=new Set;i&&a.add(i);for(let e of[...t,C,w])e.toLowerCase().includes(r)&&a.add(e);for(let e of n){let t=T(e.path);t&&t===e.path&&a.add(t)}return[...a]}var D=globalThis.__t3PluginHost[`react/jsx-runtime`],O=D.Fragment,k=D.jsx,A=D.jsxs;function j(e){let t=e.query.trim(),n=(0,c.useProjectFilePickerQuery)(e.environmentId,e.cwd,t,200),r=n.isPending||!n.error&&n.matchedQuery!==t;return k(M,{...e,pending:r,error:n.error,entries:r||n.error?[]:n.entries})}function M({recent:e,query:t,entries:n,pending:r,error:i}){let a=E(t,e,n);return A(O,{children:[k(m,{scrollAreaClassName:`max-h-64`,children:a.map(r=>A(p,{value:r,children:[k(`span`,{style:{overflowWrap:`anywhere`},children:r}),k(`small`,{style:{marginInlineStart:`auto`,opacity:.65},children:e.includes(r)?`Recent`:n.some(e=>e.path===r)?``:T(t)===r?`Open path`:`Suggested`})]},r))}),(i||r||!a.length)&&k(`small`,{role:`status`,style:{display:`block`,padding:`6px 12px`},children:i||(r?`Searching…`:`No matches. Enter a relative .md or .markdown path.`)})]})}function N({environmentId:e,cwd:t,path:n,recent:r,open:i,refresh:a,pending:o,source:l,setSource:d}){let[p,m]=s(!1),[v,b]=s(``),C={environmentId:e,cwd:t,query:v,recent:r};return A(`header`,{style:{display:`flex`,alignItems:`center`,gap:6,flexWrap:`wrap`},children:[A(f,{filter:null,autoHighlight:!0,open:p,onOpenChange:e=>{m(e),e||b(``)},inputValue:v,onInputValueChange:b,value:null,onValueChange:e=>{e&&(i(e),m(!1),b(``))},children:[k(_,{"aria-label":`Choose Markdown file, `+n,title:n,render:k(y,{size:`sm`,style:{flex:`1 1 100px`,minWidth:0}}),children:k(`span`,{style:{overflow:`hidden`,textOverflow:`ellipsis`,whiteSpace:`nowrap`},children:n})}),A(h,{align:`start`,style:{width:`min(26rem, var(--available-width))`},children:[k(g,{"aria-label":`Find Markdown file`,placeholder:`Search or enter a relative Markdown path…`,maxLength:256}),p&&(typeof c.useProjectFilePickerQuery==`function`?k(j,{...C}):k(M,{...C,entries:[],error:`Update the frontend for workspace search. You can open a relative path now.`}))]})]}),k(u,{size:`sm`,variant:`ghost`,disabled:o,"aria-label":`Refresh file`,title:`Refresh file`,onClick:()=>a(),children:k(`svg`,{width:`15`,height:`15`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.8`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:k(`path`,{d:`M3 11a9 9 0 0 1 15.4-5.4L21 8m0-5v5h-5M21 13a9 9 0 0 1-15.4 5.4L3 16m0 5v-5h5`})})}),A(S,{"aria-label":`Markdown view`,value:[l?`source`:`preview`],onValueChange:([e])=>{e&&d(e===`source`)},children:[k(x,{value:`preview`,children:`Preview`}),k(x,{value:`source`,children:`Source`})]})]})}var P=e(((e,t)=>{t.exports=globalThis.__t3PluginHost[`@effect/atom-react`]})),F=e(((e,t)=>{t.exports=globalThis.__t3PluginHost[`@t3tools/contracts/auth`]})),I=e(((e,t)=>{t.exports=globalThis.__t3PluginHost[`@t3tools/shared/markdownFrontmatter`]})),L=e(((e,t)=>{t.exports=globalThis.__t3PluginHost[`~/components/chat/markdownRenderer`]})),R=e(((e,t)=>{t.exports=globalThis.__t3PluginHost[`~/components/files/fileSaveSessions`]})),z=e(((e,t)=>{t.exports=globalThis.__t3PluginHost[`~/hooks/useSettings`]})),B=e(((e,t)=>{t.exports=globalThis.__t3PluginHost[`~/hooks/useTheme`]})),V=e(((e,t)=>{t.exports=globalThis.__t3PluginHost[`~/plugins/SourceFileBrowser`]})),H=e(((e,t)=>{t.exports=globalThis.__t3PluginHost[`~/state/session`]})),U=P(),W=F(),G=I(),K=L(),q=R(),J=z(),Y=B(),X=V(),Z=H(),Q=(0,K.createMarkdownRenderer)({markdown:{math:!1,breaks:!1,escapeHtml:!0,insights:!1,extensions:{inert:!0}},components:{img:({alt:e})=>k(`span`,{children:e||`[image]`}),a:({children:e})=>k(`span`,{children:e})},urlTransform:()=>``});function $({contents:e}){let t=o(null),[n,r]=s([]),c=a(()=>Q.element(Q.parse((0,G.maskMarkdownFrontmatter)(e))),[e]);return i(()=>{r(Array.from(t.current.querySelectorAll(`h1,h2,h3,h4,h5,h6`)))},[c]),A(O,{children:[n.length>0&&A(`select`,{"aria-label":`Jump to heading`,value:``,style:{maxWidth:`100%`,padding:6,background:`var(--card)`,border:`1px solid var(--border)`,borderRadius:6},onChange:e=>n[Number(e.target.value)]?.scrollIntoView({block:`start`}),children:[k(`option`,{value:``,disabled:!0,children:`Jump to heading…`}),n.map((e,t)=>A(`option`,{value:t,children:[`\xA0\xA0`.repeat(Number(e.tagName[1])-1),e.textContent]},t))]}),k(`article`,{ref:t,className:`chat-markdown text-sm leading-relaxed wrap-anywhere`,style:{overflow:`auto`,minHeight:0},children:e?c:`This file is empty.`})]})}function ee({target:e,contents:t,editable:n}){let{environmentId:r,cwd:i,relativePath:a}=e,o=(0,J.useClientSettings)(e=>e.wordWrap),{resolvedTheme:l}=(0,Y.useTheme)(),[u,d]=s({contents:t,revision:0});return t!==u.contents&&d({contents:t,revision:u.revision+1}),k(X.SourceCodeFile,{path:a,contents:t,wordWrap:o,onChange:n?n=>{n!==(0,c.getProjectFileContents)(r,i,a)&&((0,c.setProjectFileQueryData)(r,i,a,n,t),(0,q.changeFileSaveSession)(e,n),d({contents:n,revision:u.revision}))}:void 0},l+u.revision)}function te({target:e,file:t,source:i}){let{environmentId:a,cwd:o,relativePath:l}=e,[d,f]=s(!1),p=r((e,t,n)=>f(!!n),[]);(0,q.useFileSaveSession)(e,p);let m=(0,U.useAtomValue)((0,c.optimisticFileAtom)(a,o,l)),h=(0,Z.useEnvironmentScope)(a,W.AuthFilesystemWriteScope),g=t.data,_=g.truncated?`Only part of the file was loaded.`:g.readOnly?`This file is read-only.`:h?null:`This connection cannot write files.`,v=m?.saved===!1,y=t.changedOnDisk&&!t.isOverwriting;return A(O,{children:[(i||v||_)&&A(`div`,{style:{display:`flex`,alignItems:`center`,gap:8,flexWrap:`wrap`},children:[k(`small`,{role:`status`,children:v?d||_||y?`Unsaved changes`:`Saving…`:_?`Read-only`:i?`Autosave on`:``}),v&&d&&!_&&!y&&k(u,{size:`xs`,variant:`outline`,onClick:()=>(0,q.changeFileSaveSession)(e,m.data.contents),children:`Retry save`})]}),_&&k(`small`,{children:_}),t.changedOnDisk&&A(`div`,{role:`alert`,style:{display:`flex`,flexWrap:`wrap`,gap:8},children:[k(`span`,{children:`This file changed on disk while you were editing.`}),!_&&k(u,{size:`xs`,variant:`outline`,disabled:t.isOverwriting,onClick:()=>(0,q.saveOverChangedFile)(e,p),children:`Overwrite file`}),k(u,{size:`xs`,variant:`outline`,disabled:t.isOverwriting,onClick:()=>{(0,q.dropFileDraft)(e),f(!1),t.refresh()},children:`Discard my edits and reload`})]}),i?k(n,{fallback:k(`p`,{children:`Opening editor…`}),children:k(ee,{target:e,contents:g.contents,editable:!_&&!t.isOverwriting})}):k($,{contents:g.contents})]})}function ne(e,t,n){function r({environmentId:r,workspaceRoot:i,active:a}){let[o,c]=s([]),[l,u]=s(!1),[d,f]=s(null),p=d??`README.md`,m=e(r,i??``,p,a&&!!i);if(!a)return null;if(!i)return k(`p`,{role:`status`,children:`This thread has no workspace folder.`});!d&&!m.isPending&&(m.data||m.readError)&&f(m.readError?.operation===`realpath-target`?w:C),m.data&&!m.error&&!m.isPending&&o[0]!==p&&c([p,...o.filter(e=>e!==p)].slice(0,8));function h(e){e===p?m.refresh():u(!1),f(e)}return A(`section`,{style:{display:`flex`,flexDirection:`column`,flex:1,minHeight:0,minWidth:0,padding:12,gap:8,color:`var(--foreground)`},children:[k(n,{environmentId:r,cwd:i,path:p,recent:o,open:h,refresh:m.refresh,pending:m.isPending,source:l,setSource:u}),m.error?k(`p`,{role:`alert`,children:m.error}):m.data?k(t,{source:l,target:{environmentId:r,cwd:i,relativePath:p},file:m},p):k(`p`,{role:`status`,children:m.isPending?`Reading…`:`File unavailable in this checkout.`})]})}return{id:`markdown-outline`,contribute:{surface:{title:`Outline`,Component:r}}}}function re(){return ne(c.useProjectFileQuery,te,N)}return re})();
-export default function activate(context) { const fn = typeof __t3PluginFactory === "function" ? __t3PluginFactory : __t3PluginFactory?.default; if (typeof fn !== "function") throw new Error("Plugin entry must export a default activate function"); return fn(context); }
+// @t3-plugin-imports {"@effect/atom-react":["useAtomValue"],"@t3tools/contracts/auth":["AuthFilesystemWriteScope"],"@t3tools/shared/markdownFrontmatter":["maskMarkdownFrontmatter"],"react":["Suspense","useCallback","useLayoutEffect","useMemo","useRef","useState"],"react/jsx-runtime":["Fragment","jsx","jsxs"],"~/components/chat/markdownRenderer":["createMarkdownRenderer"],"~/components/files/fileSaveSessions":["changeFileSaveSession","dropFileDraft","saveOverChangedFile","useFileSaveSession"],"~/components/files/projectFilesQueryState":["getProjectFileContents","optimisticFileAtom","setProjectFileQueryData","useProjectFilePickerQuery","useProjectFileQuery"],"~/components/ui/button":["Button"],"~/components/ui/combobox":["Combobox","ComboboxItem","ComboboxList","ComboboxPopup","ComboboxSearchInput","ComboboxTrigger"],"~/components/ui/select":["SelectButton"],"~/components/ui/toggle-group":["Toggle","ToggleGroup"],"~/hooks/useSettings":["useClientSettings"],"~/hooks/useTheme":["useTheme"],"~/plugins/SourceFileBrowser":["SourceCodeFile"],"~/state/session":["useEnvironmentScope"]}
+function __host(id) {
+  const mod = globalThis.__t3PluginHost?.[id];
+  if (!mod || typeof mod !== "object") throw Error("Missing host module " + id + ". Check hostModules and update the frontend.");
+  return mod;
+}
+const __t3PluginFactory = (({"Suspense":e,"useCallback":t,"useLayoutEffect":n,"useMemo":r,"useRef":i,"useState":a},{"getProjectFileContents":o,"optimisticFileAtom":s,"setProjectFileQueryData":c,"useProjectFilePickerQuery":l,"useProjectFileQuery":u},{"Button":d},{"Combobox":f,"ComboboxItem":p,"ComboboxList":m,"ComboboxPopup":h,"ComboboxSearchInput":g,"ComboboxTrigger":_},{"SelectButton":v},{"Toggle":y,"ToggleGroup":b},{"Fragment":x,"jsx":S,"jsxs":C},{"useAtomValue":w},{"AuthFilesystemWriteScope":T},{"maskMarkdownFrontmatter":E},{"createMarkdownRenderer":D},{"changeFileSaveSession":O,"dropFileDraft":k,"saveOverChangedFile":A,"useFileSaveSession":j},{"useClientSettings":M},{"useTheme":N},{"SourceCodeFile":P},{"useEnvironmentScope":F}) => {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// src/path.ts
+var I = "README.md", L = "docs/README.md";
+function R(e) {
+	let t = e.trim().replaceAll("\\", "/").replace(/^\.\//, "");
+	return /[:\x00-\x1f]/.test(t) || t.split("/").some((e) => !e || e === "." || e === "..") || !/\.(md|markdown)$/i.test(t) ? null : t;
+}
+function z(e, t, n) {
+	let r = e.trim().toLowerCase(), i = R(e), a = /* @__PURE__ */ new Set();
+	i && a.add(i);
+	for (let e of [
+		...t,
+		I,
+		L
+	]) e.toLowerCase().includes(r) && a.add(e);
+	for (let e of n) {
+		let t = R(e.path);
+		t && t === e.path && a.add(t);
+	}
+	return [...a];
+}
+// src/Header.tsx
+function B(e) {
+	let t = e.query.trim(), n = l(e.environmentId, e.cwd, t, 200), r = n.isPending || !n.error && n.matchedQuery !== t;
+	return /* @__PURE__ */ S(V, {
+		...e,
+		pending: r,
+		error: n.error,
+		entries: r || n.error ? [] : n.entries
+	});
+}
+function V({ recent: e, query: t, entries: n, pending: r, error: i }) {
+	let a = z(t, e, n);
+	return /* @__PURE__ */ C(x, { children: [/* @__PURE__ */ S(m, {
+		scrollAreaClassName: "max-h-64",
+		children: a.map((r) => /* @__PURE__ */ C(p, {
+			value: r,
+			children: [/* @__PURE__ */ S("span", {
+				style: { overflowWrap: "anywhere" },
+				children: r
+			}), /* @__PURE__ */ S("small", {
+				style: {
+					marginInlineStart: "auto",
+					opacity: .65
+				},
+				children: e.includes(r) ? "Recent" : n.some((e) => e.path === r) ? "" : R(t) === r ? "Open path" : "Suggested"
+			})]
+		}, r))
+	}), (i || r || !a.length) && /* @__PURE__ */ S("small", {
+		role: "status",
+		style: {
+			display: "block",
+			padding: "6px 12px"
+		},
+		children: i || (r ? "Searching…" : "No matches. Enter a relative .md or .markdown path.")
+	})] });
+}
+function H({ environmentId: e, cwd: t, path: n, recent: r, open: i, refresh: o, pending: s, source: c, setSource: u }) {
+	let [p, m] = a(!1), [x, w] = a(""), T = {
+		environmentId: e,
+		cwd: t,
+		query: x,
+		recent: r
+	};
+	return /* @__PURE__ */ C("header", {
+		style: {
+			display: "flex",
+			alignItems: "center",
+			gap: 6,
+			flexWrap: "wrap"
+		},
+		children: [
+			/* @__PURE__ */ C(f, {
+				filter: null,
+				autoHighlight: !0,
+				open: p,
+				onOpenChange: (e) => {
+					m(e), e || w("");
+				},
+				inputValue: x,
+				onInputValueChange: w,
+				value: null,
+				onValueChange: (e) => {
+					e && (i(e), m(!1), w(""));
+				},
+				children: [/* @__PURE__ */ S(_, {
+					"aria-label": "Choose Markdown file, " + n,
+					title: n,
+					render: /* @__PURE__ */ S(v, {
+						size: "sm",
+						style: {
+							flex: "1 1 100px",
+							minWidth: 0
+						}
+					}),
+					children: /* @__PURE__ */ S("span", {
+						style: {
+							overflow: "hidden",
+							textOverflow: "ellipsis",
+							whiteSpace: "nowrap"
+						},
+						children: n
+					})
+				}), /* @__PURE__ */ C(h, {
+					align: "start",
+					style: { width: "min(26rem, var(--available-width))" },
+					children: [/* @__PURE__ */ S(g, {
+						"aria-label": "Find Markdown file",
+						placeholder: "Search or enter a relative Markdown path…",
+						maxLength: 256
+					}), p && (typeof l == "function" ? /* @__PURE__ */ S(B, { ...T }) : /* @__PURE__ */ S(V, {
+						...T,
+						entries: [],
+						error: "Update the frontend for workspace search. You can open a relative path now."
+					}))]
+				})]
+			}),
+			/* @__PURE__ */ S(d, {
+				size: "sm",
+				variant: "ghost",
+				disabled: s,
+				"aria-label": "Refresh file",
+				title: "Refresh file",
+				onClick: () => o(),
+				children: /* @__PURE__ */ S("svg", {
+					width: "15",
+					height: "15",
+					viewBox: "0 0 24 24",
+					fill: "none",
+					stroke: "currentColor",
+					strokeWidth: "1.8",
+					strokeLinecap: "round",
+					strokeLinejoin: "round",
+					"aria-hidden": "true",
+					children: /* @__PURE__ */ S("path", { d: "M3 11a9 9 0 0 1 15.4-5.4L21 8m0-5v5h-5M21 13a9 9 0 0 1-15.4 5.4L3 16m0 5v-5h5" })
+				})
+			}),
+			/* @__PURE__ */ C(b, {
+				"aria-label": "Markdown view",
+				value: [c ? "source" : "preview"],
+				onValueChange: ([e]) => {
+					e && u(e === "source");
+				},
+				children: [/* @__PURE__ */ S(y, {
+					value: "preview",
+					children: "Preview"
+				}), /* @__PURE__ */ S(y, {
+					value: "source",
+					children: "Source"
+				})]
+			})
+		]
+	});
+}
+// src/MarkdownDocument.tsx
+var U = D({
+	markdown: {
+		math: !1,
+		breaks: !1,
+		escapeHtml: !0,
+		insights: !1,
+		extensions: { inert: !0 }
+	},
+	components: {
+		img: ({ alt: e }) => /* @__PURE__ */ S("span", { children: e || "[image]" }),
+		a: ({ children: e }) => /* @__PURE__ */ S("span", { children: e })
+	},
+	urlTransform: () => ""
+});
+function W({ contents: e }) {
+	let t = i(null), [o, s] = a([]), c = r(() => U.element(U.parse(E(e))), [e]);
+	return n(() => {
+		s(Array.from(t.current.querySelectorAll("h1,h2,h3,h4,h5,h6")));
+	}, [c]), /* @__PURE__ */ C(x, { children: [o.length > 0 && /* @__PURE__ */ C("select", {
+		"aria-label": "Jump to heading",
+		value: "",
+		style: {
+			maxWidth: "100%",
+			padding: 6,
+			background: "var(--card)",
+			border: "1px solid var(--border)",
+			borderRadius: 6
+		},
+		onChange: (e) => o[Number(e.target.value)]?.scrollIntoView({ block: "start" }),
+		children: [/* @__PURE__ */ S("option", {
+			value: "",
+			disabled: !0,
+			children: "Jump to heading…"
+		}), o.map((e, t) => /* @__PURE__ */ C("option", {
+			value: t,
+			children: ["\xA0\xA0".repeat(Number(e.tagName[1]) - 1), e.textContent]
+		}, t))]
+	}), /* @__PURE__ */ S("article", {
+		ref: t,
+		className: "chat-markdown text-sm leading-relaxed wrap-anywhere",
+		style: {
+			overflow: "auto",
+			minHeight: 0
+		},
+		children: e ? c : "This file is empty."
+	})] });
+}
+function G({ target: e, contents: t, editable: n }) {
+	let { environmentId: r, cwd: i, relativePath: s } = e, l = M((e) => e.wordWrap), { resolvedTheme: u } = N(), [d, f] = a({
+		contents: t,
+		revision: 0
+	});
+	return t !== d.contents && f({
+		contents: t,
+		revision: d.revision + 1
+	}), /* @__PURE__ */ S(P, {
+		path: s,
+		contents: t,
+		wordWrap: l,
+		onChange: n ? (n) => {
+			n !== o(r, i, s) && (c(r, i, s, n, t), O(e, n), f({
+				contents: n,
+				revision: d.revision
+			}));
+		} : void 0
+	}, u + d.revision);
+}
+function K({ target: n, file: r, source: i }) {
+	let { environmentId: o, cwd: c, relativePath: l } = n, [u, f] = a(!1), p = t((e, t, n) => f(!!n), []);
+	j(n, p);
+	let m = w(s(o, c, l)), h = F(o, T), g = r.data, _ = g.truncated ? "Only part of the file was loaded." : g.readOnly ? "This file is read-only." : h ? null : "This connection cannot write files.", v = m?.saved === !1, y = r.changedOnDisk && !r.isOverwriting;
+	return /* @__PURE__ */ C(x, { children: [
+		(i || v || _) && /* @__PURE__ */ C("div", {
+			style: {
+				display: "flex",
+				alignItems: "center",
+				gap: 8,
+				flexWrap: "wrap"
+			},
+			children: [/* @__PURE__ */ S("small", {
+				role: "status",
+				children: v ? u || _ || y ? "Unsaved changes" : "Saving…" : _ ? "Read-only" : i ? "Autosave on" : ""
+			}), v && u && !_ && !y && /* @__PURE__ */ S(d, {
+				size: "xs",
+				variant: "outline",
+				onClick: () => O(n, m.data.contents),
+				children: "Retry save"
+			})]
+		}),
+		_ && /* @__PURE__ */ S("small", { children: _ }),
+		r.changedOnDisk && /* @__PURE__ */ C("div", {
+			role: "alert",
+			style: {
+				display: "flex",
+				flexWrap: "wrap",
+				gap: 8
+			},
+			children: [
+				/* @__PURE__ */ S("span", { children: "This file changed on disk while you were editing." }),
+				!_ && /* @__PURE__ */ S(d, {
+					size: "xs",
+					variant: "outline",
+					disabled: r.isOverwriting,
+					onClick: () => A(n, p),
+					children: "Overwrite file"
+				}),
+				/* @__PURE__ */ S(d, {
+					size: "xs",
+					variant: "outline",
+					disabled: r.isOverwriting,
+					onClick: () => {
+						k(n), f(!1), r.refresh();
+					},
+					children: "Discard my edits and reload"
+				})
+			]
+		}),
+		i ? /* @__PURE__ */ S(e, {
+			fallback: /* @__PURE__ */ S("p", { children: "Opening editor…" }),
+			children: /* @__PURE__ */ S(G, {
+				target: n,
+				contents: g.contents,
+				editable: !_ && !r.isOverwriting
+			})
+		}) : /* @__PURE__ */ S(W, { contents: g.contents })
+	] });
+}
+// src/Reader.tsx
+function q(e, t, n) {
+	function r({ environmentId: r, workspaceRoot: i, active: o }) {
+		let [s, c] = a([]), [l, u] = a(!1), [d, f] = a(null), p = d ?? "README.md", m = e(r, i ?? "", p, o && !!i);
+		if (!o) return null;
+		if (!i) return /* @__PURE__ */ S("p", {
+			role: "status",
+			children: "This thread has no workspace folder."
+		});
+		!d && !m.isPending && (m.data || m.readError) && f(m.readError?.operation === "realpath-target" ? L : I), m.data && !m.error && !m.isPending && s[0] !== p && c([p, ...s.filter((e) => e !== p)].slice(0, 8));
+		function h(e) {
+			e === p ? m.refresh() : u(!1), f(e);
+		}
+		return /* @__PURE__ */ C("section", {
+			style: {
+				display: "flex",
+				flexDirection: "column",
+				flex: 1,
+				minHeight: 0,
+				minWidth: 0,
+				padding: 12,
+				gap: 8,
+				color: "var(--foreground)"
+			},
+			children: [/* @__PURE__ */ S(n, {
+				environmentId: r,
+				cwd: i,
+				path: p,
+				recent: s,
+				open: h,
+				refresh: m.refresh,
+				pending: m.isPending,
+				source: l,
+				setSource: u
+			}), m.error ? /* @__PURE__ */ S("p", {
+				role: "alert",
+				children: m.error
+			}) : m.data ? /* @__PURE__ */ S(t, {
+				source: l,
+				target: {
+					environmentId: r,
+					cwd: i,
+					relativePath: p
+				},
+				file: m
+			}, p) : /* @__PURE__ */ S("p", {
+				role: "status",
+				children: m.isPending ? "Reading…" : "File unavailable in this checkout."
+			})]
+		});
+	}
+	return {
+		id: "markdown-outline",
+		contribute: { surface: {
+			title: "Outline",
+			Component: r
+		} }
+	};
+}
+// src/entry.tsx
+function J() {
+	return q(u, K, H);
+}
+
+
+return J;
+})(__host("react"),__host("~/components/files/projectFilesQueryState"),__host("~/components/ui/button"),__host("~/components/ui/combobox"),__host("~/components/ui/select"),__host("~/components/ui/toggle-group"),__host("react/jsx-runtime"),__host("@effect/atom-react"),__host("@t3tools/contracts/auth"),__host("@t3tools/shared/markdownFrontmatter"),__host("~/components/chat/markdownRenderer"),__host("~/components/files/fileSaveSessions"),__host("~/hooks/useSettings"),__host("~/hooks/useTheme"),__host("~/plugins/SourceFileBrowser"),__host("~/state/session"));
+export default function activate(context) { return __t3PluginFactory(context); }

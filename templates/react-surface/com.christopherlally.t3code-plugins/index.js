@@ -1,2 +1,47 @@
-var __t3PluginFactory=(function(){var e=globalThis.__t3PluginHost.react;e.Activity,e.Children,e.Component,e.Fragment,e.Profiler,e.PureComponent,e.StrictMode,e.Suspense,e.act,e.cache,e.cacheSignal,e.captureOwnerStack,e.cloneElement,e.createContext,e.createElement,e.createRef,e.forwardRef,e.isValidElement,e.lazy,e.memo,e.startTransition,e.use,e.useActionState,e.useCallback,e.useContext,e.useDebugValue,e.useDeferredValue,e.useEffect,e.useEffectEvent,e.useId,e.useImperativeHandle,e.useInsertionEffect,e.useLayoutEffect,e.useMemo,e.useOptimistic,e.useReducer,e.useRef;var t=e.useState;e.useSyncExternalStore,e.useTransition,e.version;var n=globalThis.__t3PluginHost[`react/jsx-runtime`];n.Fragment;var r=n.jsx,i=n.jsxs;function a({projectName:e}){let[n,a]=t(0);return i(`section`,{style:{padding:16,background:`var(--card)`,color:`var(--foreground)`},children:[r(`p`,{children:e??`This thread`}),i(`button`,{type:`button`,onClick:()=>a(e=>e+1),style:{padding:`6px 12px`,border:`1px solid var(--border)`,borderRadius:`var(--radius)`,background:`var(--primary)`,color:`var(--primary-foreground)`,font:`inherit`},children:[`Clicks: `,n]})]})}function o(){return{id:`react-surface`,contribute:{surface:{title:`React surface`,Component:a}}}}return o})();
-export default function activate(context) { const fn = typeof __t3PluginFactory === "function" ? __t3PluginFactory : __t3PluginFactory?.default; if (typeof fn !== "function") throw new Error("Plugin entry must export a default activate function"); return fn(context); }
+// @t3-plugin-imports {"react":["useState"],"react/jsx-runtime":["jsx","jsxs"]}
+function __host(id) {
+  const mod = globalThis.__t3PluginHost?.[id];
+  if (!mod || typeof mod !== "object") throw Error("Missing host module " + id + ". Check hostModules and update the frontend.");
+  return mod;
+}
+const __t3PluginFactory = (({"useState":e},{"jsx":t,"jsxs":n}) => {
+
+
+// src/entry.tsx
+function r({ projectName: r }) {
+	let [i, a] = e(0);
+	return /* @__PURE__ */ n("section", {
+		style: {
+			padding: 16,
+			background: "var(--card)",
+			color: "var(--foreground)"
+		},
+		children: [/* @__PURE__ */ t("p", { children: r ?? "This thread" }), /* @__PURE__ */ n("button", {
+			type: "button",
+			onClick: () => a((e) => e + 1),
+			style: {
+				padding: "6px 12px",
+				border: "1px solid var(--border)",
+				borderRadius: "var(--radius)",
+				background: "var(--primary)",
+				color: "var(--primary-foreground)",
+				font: "inherit"
+			},
+			children: ["Clicks: ", i]
+		})]
+	});
+}
+function i() {
+	return {
+		id: "react-surface",
+		contribute: { surface: {
+			title: "React surface",
+			Component: r
+		} }
+	};
+}
+
+
+return i;
+})(__host("react"),__host("react/jsx-runtime"));
+export default function activate(context) { return __t3PluginFactory(context); }

@@ -57,17 +57,22 @@ test("Fide's packaged utilities stay below the host's responsive sidebar rules",
   assert.doesNotMatch(bundle, /@layer utilities\s*\{/);
 });
 
+function hostModules(bundle) {
+  const header = /^\/\/ @t3-plugin-imports (.+)/.exec(bundle);
+  assert.ok(header, "Expected SDK host import metadata");
+  return Object.keys(JSON.parse(header[1]));
+}
+
 test("Fide mounts the host's Clerk UI instead of bundling its own", async () => {
   const bundle = await readFile(new URL("./plugins/fide/com.christopherlally.t3code-plugins/index.js", import.meta.url), "utf8");
   // Dependency notices name every bundled package.
   assert.doesNotMatch(bundle, /@clerk\/(?:ui|shared|localizations)/);
-  const imports = [...bundle.matchAll(/__t3PluginHost\[["'`](@clerk\/[^"'`]+)["'`]\]/g)];
-  assert.deepEqual([...new Set(imports.map((match) => match[1]))], ["@clerk/react"]);
+  assert.deepEqual(hostModules(bundle).filter((id) => id.startsWith("@clerk/")), ["@clerk/react"]);
 });
 
 test("Fide uses the host Effect runtime for schemas, atoms and MCP", async () => {
   const bundle = await readFile(new URL("./plugins/fide/com.christopherlally.t3code-plugins/index.js", import.meta.url), "utf8");
-  const modules = new Set(Array.from(bundle.matchAll(/__t3PluginHost\[["'`]([^"'`]+)["'`]\]/g), (match) => match[1]));
+  const modules = new Set(hostModules(bundle));
   for (const name of ["effect/Effect", "effect/Schema", "effect/reactivity/Atom", "effect/ai/McpClient"]) {
     assert.ok(modules.has(name), name);
   }
