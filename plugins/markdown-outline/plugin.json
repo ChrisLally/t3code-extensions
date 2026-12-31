@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "markdown-outline",
+  "displayName": "Markdown Outline",
+  "description": "Preview Markdown, jump to headings and edit source with T3 autosave.",
+  "extensions": {
+    "com.christopherlally.t3code-plugins": {
+      "apiVersion": 1,
+      "hostModules": true
+    }
+  }
+}
