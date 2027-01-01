@@ -7,8 +7,26 @@ import {
   useThreadStatus,
 } from "~/state/entities";
 import { activity } from "./activity";
+import { RecentFiles } from "./RecentFiles";
 import { Panel } from "./Panel";
 
+function ThreadDetails({
+  environmentId,
+  threadId,
+  workspaceRoot,
+}: Pick<PluginChat, "environmentId" | "threadId" | "workspaceRoot">) {
+  const ref = { environmentId, threadId };
+  const rows = useQuietThreadVisibleTurnItems(ref);
+  const error = useThreadError(ref);
+  const status = useThreadStatus(ref);
+  const { files } = useMemo(
+    () => activity(rows, threadId, workspaceRoot),
+    [rows, threadId, workspaceRoot],
+  );
+  if (error) return <p>Thread unavailable.</p>;
+  if (status !== "live") return <p>Waiting for live thread data…</p>;
+  return <RecentFiles files={files} />;
+}
 function Connected({ environmentId, threadId, workspaceRoot, openWorkspaceFile }: PluginChat) {
   const ref = { environmentId, threadId };
   const rows = useQuietThreadVisibleTurnItems(ref);
@@ -54,6 +72,7 @@ export default function activate() {
           needsChat: true,
           title: "Live Activity",
           Component: Surface,
+          ThreadDetails,
         },
       ],
     },

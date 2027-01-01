@@ -1,3 +1,4 @@
+import { RecentFiles } from "./RecentFiles";
 import { Panel } from "./Panel";
 import { activity, type Row } from "./activity";
 
@@ -33,6 +34,7 @@ export default function activate() {
           needsChat: true,
           title: "Live Activity",
           Component: Preview,
+          ThreadDetails: () => <RecentFiles files={result.files} />,
         },
       ],
     },

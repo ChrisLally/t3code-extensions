@@ -89,13 +89,43 @@ function g(e) {
 	}
 	return t;
 }
+// src/RecentFiles.tsx
+function _({ files: e }) {
+	return e.length ? /* @__PURE__ */ l("ul", {
+		style: {
+			margin: 0,
+			padding: 0,
+			listStyle: "none"
+		},
+		children: e.slice(0, 3).map(({ path: e, kind: t, state: n }) => /* @__PURE__ */ u("li", {
+			title: e,
+			style: {
+				display: "flex",
+				gap: 8,
+				lineHeight: "1.75"
+			},
+			children: [/* @__PURE__ */ u("span", {
+				style: { flexShrink: 0 },
+				children: [t, n === "done" ? "" : " · " + n]
+			}), /* @__PURE__ */ l("span", {
+				dir: "auto",
+				style: {
+					overflow: "hidden",
+					whiteSpace: "nowrap",
+					textOverflow: "ellipsis"
+				},
+				children: e.split("/").at(-1) || e
+			})]
+		}, e))
+	}) : /* @__PURE__ */ l("p", { children: "No file activity in loaded messages." });
+}
 // src/Panel.tsx
-var _ = e(void 0), v = "\n.la-panel{container-type:inline-size;font:inherit;font-size:13px;line-height:1.45;padding:10px;overflow-wrap:anywhere}\n.la-panel header,.la-panel .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}\n.la-panel header{margin-bottom:12px;flex-wrap:wrap}\n.la-panel button,.la-panel summary{cursor:pointer;color:inherit;border:none;background:none;text-align:left;font:inherit;border-radius:6px;padding:5px 8px}\n.la-panel button:hover,.la-panel summary:hover,.la-panel button[aria-pressed=true]{background:var(--muted)}\n.la-panel button[aria-pressed=true]{font-weight:600;background:var(--accent-surface)}\n.la-panel small,.la-panel time,.la-panel p{font-size:12px;color:var(--muted-foreground)}\n.la-panel .row{width:100%;padding:6px;box-sizing:border-box}\n.la-panel .path{flex:1;min-width:min(80px,100%)}\n.la-panel small{display:block}\n.la-panel details>div{border-inline-start:1px solid var(--border);padding-inline-start:6px;margin-inline-start:9px}\n.la-panel summary{font-weight:500}\n.la-panel .label{font-size:11px;border:1px solid var(--border);border-radius:5px;padding:1px 5px;flex-shrink:0}\n.la-panel [data-state=failed]{color:var(--destructive)}\n.la-panel [data-state=active]{font-weight:600}\n.la-panel [data-state=active]::before{content:\"\";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;background:var(--primary);vertical-align:middle}\n@container (max-width:320px){.la-panel .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px}.la-panel .row time{grid-column:2;justify-self:end}.la-panel .path{grid-row:span 2;min-width:0}}\n.la-panel p{margin:8px 6px}\n", y = new Intl.DateTimeFormat(void 0, {
+var v = e(void 0), y = "\n.la-panel{container-type:inline-size;font:inherit;font-size:13px;line-height:1.45;padding:10px;overflow-wrap:anywhere}\n.la-panel header,.la-panel .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}\n.la-panel header{margin-bottom:12px;flex-wrap:wrap}\n.la-panel button,.la-panel summary{cursor:pointer;color:inherit;border:none;background:none;text-align:left;font:inherit;border-radius:6px;padding:5px 8px}\n.la-panel button:hover,.la-panel summary:hover,.la-panel button[aria-pressed=true]{background:var(--muted)}\n.la-panel button[aria-pressed=true]{font-weight:600;background:var(--accent-surface)}\n.la-panel small,.la-panel time,.la-panel p{font-size:12px;color:var(--muted-foreground)}\n.la-panel .row{width:100%;padding:6px;box-sizing:border-box}\n.la-panel .path{flex:1;min-width:min(80px,100%)}\n.la-panel small{display:block}\n.la-panel details>div{border-inline-start:1px solid var(--border);padding-inline-start:6px;margin-inline-start:9px}\n.la-panel summary{font-weight:500}\n.la-panel .label{font-size:11px;border:1px solid var(--border);border-radius:5px;padding:1px 5px;flex-shrink:0}\n.la-panel [data-state=failed]{color:var(--destructive)}\n.la-panel [data-state=active]{font-weight:600}\n.la-panel [data-state=active]::before{content:\"\";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;background:var(--primary);vertical-align:middle}\n@container (max-width:320px){.la-panel .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px}.la-panel .row time{grid-column:2;justify-self:end}.la-panel .path{grid-row:span 2;min-width:0}}\n.la-panel p{margin:8px 6px}\n", b = new Intl.DateTimeFormat(void 0, {
 	hour: "2-digit",
 	minute: "2-digit"
 });
-function b({ file: e, nested: n }) {
-	let { kind: r, state: i, path: a, verified: o, at: s } = e, d = t(_), f = o && i === "done" && r !== "Delete" && d, p = o ? a.split("/").at(-1) : a, m = o && !n ? a.slice(0, -p.length) : "", h = i === "done" ? r : r + " · " + i, g = /* @__PURE__ */ u(c, { children: [
+function x({ file: e, nested: n }) {
+	let { kind: r, state: i, path: a, verified: o, at: s } = e, d = t(v), f = o && i === "done" && r !== "Delete" && d, p = o ? a.split("/").at(-1) : a, m = o && !n ? a.slice(0, -p.length) : "", h = i === "done" ? r : r + " · " + i, g = /* @__PURE__ */ u(c, { children: [
 		/* @__PURE__ */ u("span", {
 			className: "path",
 			children: [
@@ -112,7 +142,7 @@ function b({ file: e, nested: n }) {
 		}),
 		!n && /* @__PURE__ */ l("time", {
 			dateTime: new Date(s).toISOString(),
-			children: y.format(s)
+			children: b.format(s)
 		})
 	] });
 	return f ? /* @__PURE__ */ l("button", {
@@ -128,24 +158,24 @@ function b({ file: e, nested: n }) {
 		children: g
 	});
 }
-function x({ folder: e }) {
+function S({ folder: e }) {
 	return /* @__PURE__ */ u(c, { children: [[...e.children].map(([e, t]) => /* @__PURE__ */ u("details", {
 		open: !0,
-		children: [/* @__PURE__ */ l("summary", { children: e }), /* @__PURE__ */ l("div", { children: /* @__PURE__ */ l(x, { folder: t }) })]
-	}, e)), e.files.map((e) => /* @__PURE__ */ l(b, {
+		children: [/* @__PURE__ */ l("summary", { children: e }), /* @__PURE__ */ l("div", { children: /* @__PURE__ */ l(S, { folder: t }) })]
+	}, e)), e.files.map((e) => /* @__PURE__ */ l(x, {
 		file: e,
 		nested: !0
 	}, JSON.stringify([e.kind, e.path])))] });
 }
-function S({ files: e, partial: t, status: i, open: a }) {
+function C({ files: e, partial: t, status: i, open: a }) {
 	let [o, s] = r(!1), [c, d] = r(80), f = n(() => e.slice(0, c), [e, c]);
-	return /* @__PURE__ */ l(_.Provider, {
+	return /* @__PURE__ */ l(v.Provider, {
 		value: a,
 		children: /* @__PURE__ */ u("section", {
 			className: "la-panel",
 			"aria-label": "Live Activity",
 			children: [
-				/* @__PURE__ */ l("style", { children: v }),
+				/* @__PURE__ */ l("style", { children: y }),
 				/* @__PURE__ */ u("header", { children: [
 					/* @__PURE__ */ l("button", {
 						"aria-pressed": !o,
@@ -169,7 +199,7 @@ function S({ files: e, partial: t, status: i, open: a }) {
 				}),
 				t && /* @__PURE__ */ l("p", { children: "Some history is folded or unavailable. Only loaded activity appears." }),
 				!e.length && !i && /* @__PURE__ */ l("p", { children: "No file activity found in the loaded part of this thread." }),
-				o ? /* @__PURE__ */ l(x, { folder: g(f) }) : f.map((e) => /* @__PURE__ */ l(b, {
+				o ? /* @__PURE__ */ l(S, { folder: g(f) }) : f.map((e) => /* @__PURE__ */ l(x, {
 					file: e,
 					nested: !1
 				}, JSON.stringify([e.kind, e.path]))),
@@ -182,7 +212,18 @@ function S({ files: e, partial: t, status: i, open: a }) {
 	});
 }
 // src/entry.tsx
-function C({ environmentId: e, threadId: t, workspaceRoot: r, openWorkspaceFile: c }) {
+function w({ environmentId: e, threadId: t, workspaceRoot: r }) {
+	let o = {
+		environmentId: e,
+		threadId: t
+	}, c = i(o), u = a(o), d = s(o), { files: f } = n(() => h(c, t, r), [
+		c,
+		t,
+		r
+	]);
+	return u ? /* @__PURE__ */ l("p", { children: "Thread unavailable." }) : d === "live" ? /* @__PURE__ */ l(_, { files: f }) : /* @__PURE__ */ l("p", { children: "Waiting for live thread data…" });
+}
+function T({ environmentId: e, threadId: t, workspaceRoot: r, openWorkspaceFile: c }) {
 	let u = {
 		environmentId: e,
 		threadId: t
@@ -191,17 +232,17 @@ function C({ environmentId: e, threadId: t, workspaceRoot: r, openWorkspaceFile:
 		t,
 		r
 	]);
-	return /* @__PURE__ */ l(S, {
+	return /* @__PURE__ */ l(C, {
 		open: c,
 		files: g.files,
 		partial: !!(g.partial || f.error || f.gaps?.length || f.hasMoreHistory),
 		status: p ? "Thread unavailable. Activity may be stale." : m === "live" ? r ? c ? "" : "Update the plugins frontend to open files here." : "No workspace available. Paths cannot be verified." : "Waiting for live thread data…"
 	});
 }
-function w({ active: e, chat: t }) {
-	return e && t ? /* @__PURE__ */ l(C, { ...t }) : null;
+function E({ active: e, chat: t }) {
+	return e && t ? /* @__PURE__ */ l(T, { ...t }) : null;
 }
-function T() {
+function D() {
 	return {
 		id: "live-file-activity",
 		contribute: { views: [{
@@ -209,12 +250,13 @@ function T() {
 			places: ["panel"],
 			needsChat: !0,
 			title: "Live Activity",
-			Component: w
+			Component: E,
+			ThreadDetails: w
 		}] }
 	};
 }
 
 
-return T;
+return D;
 })(__host("react"),__host("~/state/entities"),__host("react/jsx-runtime"));
 export default function activate(context) { return __t3PluginFactory(context); }

@@ -2,6 +2,8 @@
 
 Open **Live Activity** from the right panel’s add menu in a chat. **Recent** shows the latest observed action for each path. **Folders** groups workspace files by directory. Select a completed read or edit to open it in Files on a frontend with workspace file opening. T3 handles missing files and access errors.
 
+To see the three most recent paths on the thread card, turn on **Thread details** in **Settings → Plugins → Live Activity → Settings → Views**. You can also right-click the card to toggle Live Activity and drag it to move it.
+
 The first 80 paths appear initially. Choose **Show more paths** to reveal another 80 from loaded activity. The count is for paths, so repeated edits to a single file can appear in one row.
 
 ## Why a file might be missing or unavailable
