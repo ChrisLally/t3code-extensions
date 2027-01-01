@@ -1,27 +1,15 @@
 import {
   type CatalogTransfer,
   acceptTransfer,
-  samePluginOrigin,
   defaultCatalog,
   loadLibrary,
   libraryId,
 } from "~/plugins/savedSources";
 import { EnvironmentFolder } from "./EnvironmentFolder";
-import {
-  discoverEnvironmentPlugins,
-  environmentSource,
-  pluginHome,
-} from "~/plugins/environmentSource";
+import { environmentSource, pluginHome } from "~/plugins/environmentSource";
 import { ToolDetailPopup } from "~/plugins/ToolDetailDialog";
 import { DialogNavItem, DialogSidebar } from "~/plugins/DialogSidebar";
-import {
-  ServerIcon,
-  FolderOpenIcon,
-  GitBranchIcon,
-  BlocksIcon,
-  SearchIcon,
-  StoreIcon,
-} from "lucide-react";
+import { ServerIcon, FolderOpenIcon, GitBranchIcon, BlocksIcon, StoreIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AppRouteModalClose } from "~/components/AppRouteModal";
 import {
@@ -30,10 +18,8 @@ import {
   WorkspaceBreadcrumbSeparator,
   WorkspaceBreadcrumbText,
 } from "~/components/WorkspaceBreadcrumb";
-import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
-import { ApproveInstall } from "~/plugins/managerHost";
-import { PluginSources, libraryList, CatalogSelect } from "../settings/PluginSources";
+import { PluginSources, libraryList } from "../settings/PluginSources";
 
 import {
   Dialog,
@@ -44,26 +30,22 @@ import {
   DialogPanel,
 } from "~/components/ui/dialog";
 import { Input } from "~/components/ui/input";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "~/components/ui/input-group";
-import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
 import { Spinner } from "~/components/ui/spinner";
 import { toastManager } from "~/components/ui/toast";
-import { PluginLogo } from "../shared/PluginLogo";
-import { PluginUses } from "../shared/PluginUses";
-import { PluginPackagePreview, PluginReviewLayout, PluginSourceText } from "../shared/PluginPackagePreview";
-import { catalogSearchText, pluginDisplayName } from "~/plugins/catalog";
-import { preparedToPackage } from "~/plugins/inspectablePackage";
+import { pluginDisplayName } from "~/plugins/catalog";
 import {
-  readCatalogLogo,
-  type CatalogLogo,
   folderSource,
   githubSource,
   type Choice,
-  type EnvironmentOrigin,
   type Prepared,
   type Source,
 } from "~/plugins/installSource";
-import { pluginCompatibilityError, pluginManagement, usePluginState } from "~/plugins/managerHost";
+import { pluginManagement, usePluginState } from "~/plugins/managerHost";
+
+import { CatalogCardGrid } from "./CatalogCardGrid";
+import { CatalogSelect } from "../settings/CatalogSelect";
+import { EnvironmentPlugins } from "./EnvironmentPlugins";
+import { InstallReview } from "./InstallReview";
 
 type SourceTab = "Browse" | "GitHub" | "Local folder" | "Environment";
 
@@ -93,207 +75,6 @@ const sourceTabs: Record<
       "Inspect and install a plugin or catalog directory from this device. Original files stay where they are.",
   },
 };
-
-function entryLabel(entry: Choice) {
-  return pluginDisplayName({ id: entry.name });
-}
-
-function PluginCardIcon({ source }: { source: Source }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [loaded, setLoaded] = useState<{ source: Source; logo?: CatalogLogo; error?: string }>();
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- observe the mounted card so large catalogs only fetch visible logos
-  useEffect(() => {
-    if (!ref.current || loaded?.source === source) return;
-    let active = true;
-    const observer = new IntersectionObserver(([card]) => {
-      if (!card?.isIntersecting) return;
-      observer.disconnect();
-      void readCatalogLogo(source)
-        .then((logo) => {
-          if (active && logo) setLoaded({ source, logo });
-        })
-        .catch((cause) => {
-          if (active)
-            setLoaded({
-              source,
-              error: cause instanceof Error ? cause.message : "Could not load plugin logo.",
-            });
-        });
-    });
-    observer.observe(ref.current);
-    return () => {
-      active = false;
-      observer.disconnect();
-    };
-  }, [source, loaded]);
-  const logo = loaded?.source === source ? loaded.logo : undefined;
-  const artwork = (
-    <span
-      ref={ref}
-      className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-muted/40"
-    >
-      <PluginLogo card={logo} />
-    </span>
-  );
-  return loaded?.source === source && loaded.error ? (
-    <SharedTooltipTrigger render={artwork} label={loaded.error} />
-  ) : (
-    artwork
-  );
-}
-
-function CatalogCardGrid({
-  entries,
-  filter,
-  onFilterChange,
-  installedIds,
-  disabled,
-  empty,
-  onSelect,
-}: {
-  readonly entries: readonly (Choice & { library?: string })[];
-  readonly filter: string;
-  readonly onFilterChange: (value: string) => void;
-  readonly installedIds: ReadonlyMap<string, { origin: Source["origin"]; enabled: boolean }>;
-  readonly disabled: boolean;
-  readonly empty: string;
-  readonly onSelect: (entry: Choice) => void;
-}) {
-  const needle = filter.trim().toLowerCase();
-  function status(entry: Choice) {
-    const installed = installedIds.get(entry.name);
-    if (!installed) return null;
-    if (!samePluginOrigin(installed.origin, entry.source.origin)) return "ID in use";
-    return installed.enabled ? "Installed" : "Disabled";
-  }
-  const matches = entries.filter((entry) =>
-    catalogSearchText(entry.name, entryLabel(entry), entry.description, entry.keywords).includes(
-      needle,
-    ),
-  );
-
-  return (
-    <div className="space-y-4">
-      {(entries.length > 3 || entries.some((entry) => entry.keywords?.length) || !!filter) && (
-        <InputGroup>
-          <InputGroupAddon>
-            <SearchIcon aria-hidden />
-          </InputGroupAddon>
-          <InputGroupInput
-            type="search"
-            aria-label="Filter plugins"
-            placeholder="Filter plugins…"
-            value={filter}
-            onChange={(event) => onFilterChange(event.target.value)}
-          />
-        </InputGroup>
-      )}
-      {matches.length === 0 ? (
-        <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
-          {needle ? `No plugins match “${filter.trim()}”.` : empty}
-        </p>
-      ) : (
-        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 xl:grid-cols-3">
-          {matches.map((entry) => {
-            const installed = status(entry);
-            return (
-              <button
-                type="button"
-                key={JSON.stringify([entry.library, entry.source.label, entry.name])}
-                disabled={disabled}
-                className="flex min-w-0 cursor-pointer items-start gap-3 rounded-lg border p-4 text-start outline-none transition-colors hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60"
-                onClick={() => onSelect(entry)}
-              >
-                <PluginCardIcon source={entry.source} />
-                <span className="min-w-0 flex-1">
-                  <span className="flex items-center gap-2">
-                    <span className="truncate font-medium">{entryLabel(entry)}</span>
-                    {installed && (
-                      <Badge size="sm" variant="secondary">
-                        {installed}
-                      </Badge>
-                    )}
-                  </span>
-                  <span className="block truncate text-xs text-muted-foreground">
-                    {entry.library ?? entry.source.label}
-                  </span>
-                  {entry.description && (
-                    <span className="mt-1.5 line-clamp-2 text-xs text-muted-foreground wrap-anywhere">
-                      {entry.description}
-                    </span>
-                  )}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      )}
-    </div>
-  );
-}
-
-function EnvironmentPlugins({
-  environmentId,
-  label,
-  onRefresh,
-  installedIds,
-  disabled,
-  onSelect,
-}: { onRefresh: () => void } & Pick<EnvironmentOrigin, "environmentId" | "label"> &
-  Pick<Parameters<typeof CatalogCardGrid>[0], "installedIds" | "disabled" | "onSelect">) {
-  const [result, setResult] = useState<Awaited<ReturnType<typeof discoverEnvironmentPlugins>>>();
-  const [filter, setFilter] = useState("");
-
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- release remote reads when the user leaves this environment
-  useEffect(() => {
-    const request = new AbortController();
-    void discoverEnvironmentPlugins({ environmentId, label }, request.signal).then(
-      (value) => {
-        if (!request.signal.aborted) setResult(value);
-      },
-      (cause: unknown) => {
-        if (!request.signal.aborted) setResult({ entries: [], errors: [String(cause)] });
-      },
-    );
-    return () => request.abort();
-  }, [environmentId, label]);
-  return (
-    <section className="space-y-3 border-t pt-4">
-      <div className="flex items-center justify-between gap-2">
-        <h3 className="font-medium">{pluginHome}</h3>
-        <Button size="sm" variant="outline" disabled={disabled || !result} onClick={onRefresh}>
-          Refresh
-        </Button>
-      </div>
-      <p className="text-xs text-muted-foreground">
-        Add a plugin folder here, or save other locations in Browse → Manage → Add catalog.
-      </p>
-      {!result && <p role="status">Looking for plugins…</p>}
-      {result?.errors.map((message) => (
-        <p key={message} role="alert" className="text-destructive wrap-anywhere">
-          {message}
-        </p>
-      ))}
-      {result && (result.entries.length > 0 || !result.errors.length) && (
-        <CatalogCardGrid
-          entries={result.entries.map((entry) => ({
-            ...entry,
-            library:
-              entry.source.origin?.kind === "environment"
-                ? entry.source.origin.path
-                : entry.source.label,
-          }))}
-          filter={filter}
-          onFilterChange={setFilter}
-          installedIds={installedIds}
-          disabled={disabled}
-          empty="No plugins found here. Add a folder containing plugin.json, then refresh."
-          onSelect={onSelect}
-        />
-      )}
-    </section>
-  );
-}
 
 export function InstallPluginDialog({ onClose }: { readonly onClose: () => void }) {
   const { catalog, rows, busy } = usePluginState();
@@ -427,10 +208,6 @@ export function InstallPluginDialog({ onClose }: { readonly onClose: () => void 
   }
 
   const item = review?.item;
-  const incompatible = item && pluginCompatibilityError(item);
-  const existing = item ? rows.find((row) => row.id === item.id) : undefined;
-  const reserved = !!item && existing && !existing.clientInstalled;
-
   const reviewName = item ? pluginDisplayName(item) : undefined;
 
   return (
@@ -547,125 +324,17 @@ export function InstallPluginDialog({ onClose }: { readonly onClose: () => void 
                 </Button>
               </div>
             ) : review && item ? (
-              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 md:px-8 md:pb-8">
-                <PluginReviewLayout
-                  preview={
-                    <PluginPackagePreview
-                      key={item.id + ":" + item.revision}
-                      item={item}
-                      pkg={preparedToPackage(review)}
-                      origin={review.snapshot.origin}
-                    />
-                  }
-                >
-                  <div className="space-y-4">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-medium">Review installation</h3>
-                      <Badge size="sm" variant="outline">
-                        {item.format === "html" ? "HTML view" : "JavaScript"}
-                      </Badge>
-                      {existing && !reserved && (
-                        <Badge size="sm" variant="secondary">
-                          Replacing installed copy
-                        </Badge>
-                      )}
-                    </div>
-                    <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 rounded-lg border bg-muted/20 p-3 text-xs [&_dt]:text-muted-foreground">
-                      <dt>ID</dt>
-                      <dd className="break-all font-mono">{item.id}</dd>
-                      {item.author && (
-                        <>
-                          <dt>Author</dt>
-                          <dd className="break-all">{item.author}</dd>
-                        </>
-                      )}
-                      <dt>Source</dt>
-                      <dd className="break-all">
-                        {item.source ? <PluginSourceText source={item.source} /> : null}
-                      </dd>
-                      {item.repository && item.repository !== item.source && (
-                        <>
-                          <dt>Repository</dt>
-                          <dd className="break-all">
-                            <PluginSourceText source={item.repository} />
-                          </dd>
-                        </>
-                      )}
-                      {item.format === "html" && (
-                        <>
-                          <dt>API origins</dt>
-                          <dd className="break-all">
-                            {item.connect?.join(", ") || "None (offline)"}
-                          </dd>
-                        </>
-                      )}
-                      <dt>Revision</dt>
-                      <dd className="break-all font-mono">{item.revision.slice(0, 12)}</dd>
-                    </dl>
-
-                    {reserved ? (
-                      <p
-                        role="alert"
-                        className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-xs text-destructive"
-                      >
-                        This plugin ID belongs to the frontend checkout. Manage it from Settings →
-                        Plugins.
-                      </p>
-                    ) : (
-                      <>
-                        {existing && (
-                          <p className="text-xs text-muted-foreground wrap-anywhere">
-                            Replaces the stored copy from {existing.source} on this device.
-                          </p>
-                        )}
-                        <PluginUses item={item} />
-                        {incompatible && (
-                          <p role="alert" className="text-sm text-destructive">
-                            {incompatible}
-                          </p>
-                        )}
-                        <p className="rounded-lg border bg-muted/20 p-3 text-xs leading-relaxed text-muted-foreground">
-                          {item.format === "html"
-                            ? "Scripts run inside a nested sandboxed frame. WebRTC may allow network connections beyond the listed API origins. Only install from an author you trust."
-                            : "JavaScript plugins run with full frontend privileges and can read conversations, access connected environments, and run commands."}
-                        </p>
-                        {error && (
-                          <p role="alert" className="text-xs text-destructive wrap-anywhere">
-                            {error}
-                          </p>
-                        )}
-                        <div className="flex flex-wrap items-center gap-2">
-                          <ApproveInstall
-                            prepared={review}
-                            current={existing}
-                            disabled={disabled || !!incompatible}
-                            run={install}
-                            label={
-                              installing
-                                ? "Installing…"
-                                : existing
-                                  ? "Replace plugin"
-                                  : "Install plugin"
-                            }
-                          />
-
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            disabled={installing}
-                            onClick={() => {
-                              setReview(undefined);
-                              setError("");
-                            }}
-                          >
-                            Back
-                          </Button>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </PluginReviewLayout>
-              </div>
+              <InstallReview
+                review={review}
+                disabled={disabled}
+                installing={installing}
+                error={error}
+                install={install}
+                onBack={() => {
+                  setReview(undefined);
+                  setError("");
+                }}
+              />
             ) : choices ? (
               <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 md:px-8 md:pb-8">
                 {error && (

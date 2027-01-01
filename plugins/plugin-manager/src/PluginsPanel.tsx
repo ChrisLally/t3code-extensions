@@ -59,7 +59,7 @@ import { Tooltip, TooltipTrigger, TooltipPopup } from "~/components/ui/tooltip";
 import { DialogSidebar, DialogNavItem } from "~/plugins/DialogSidebar";
 import { ToolDetailPopup } from "~/plugins/ToolDetailDialog";
 import { checkoutProject } from "~/plugins/checkout";
-import { ManagerSettings } from "./settings/PluginSources";
+import { ManagerSettings } from "./settings/ManagerSettings";
 import { InstalledList, status } from "./installed/InstalledList";
 import { PluginAppearanceRows } from "./shared/PluginAppearanceRows";
 import { pluginViews } from "~/plugins/views";

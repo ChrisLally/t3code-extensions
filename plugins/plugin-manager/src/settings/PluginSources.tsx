@@ -17,8 +17,6 @@ import { useEnvironmentConnected } from "~/state/environments";
 import { EnvironmentFolder } from "../install/EnvironmentFolder";
 import {
   readLibraries,
-  setDefaultCatalog,
-  defaultCatalog,
   address,
   changeLibraries,
   libraryId,
@@ -29,119 +27,12 @@ import {
   type LibraryAction,
 } from "~/plugins/savedSources";
 
-import {
-  Select,
-  SelectItem,
-  SelectPopup,
-  SelectTrigger,
-  SelectValue,
-} from "~/components/ui/select";
-import { useAutomaticChecks, usePluginUpdatesOff } from "~/plugins/automaticUpdates";
-
 export function libraryList(installation?: string) {
   try {
     return { items: installation ? readLibraries(installation) : [], error: "" };
   } catch (error) {
     return { items: [], error: String(error) };
   }
-}
-
-export function CatalogSelect({
-  label,
-  libraries,
-  value,
-  onChange,
-}: {
-  label: string;
-  libraries: Library[];
-  value: string;
-  onChange: (value: string) => void;
-}) {
-  const options = [
-    { value: "", label: "All catalogs" },
-    ...libraries
-      .filter((item) => !item.hidden)
-      .map((item) => ({ value: libraryId(item), label: item.name })),
-  ];
-  return (
-    <Select items={options} value={value} onValueChange={(next) => onChange(next ?? "")}>
-      <SelectTrigger aria-label={label} className="min-w-0 flex-1">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectPopup>
-        {options.map(({ value, label }) => (
-          <SelectItem key={value} value={value}>
-            {label}
-          </SelectItem>
-        ))}
-      </SelectPopup>
-    </Select>
-  );
-}
-
-export function ManagerSettings({ installation }: { installation: string }) {
-  const [libraries, setLibraries] = useState(() => libraryList(installation));
-  const off = usePluginUpdatesOff();
-  const [automatic, setAutomatic] = useAutomaticChecks(installation);
-  const [error, setError] = useState("");
-  return (
-    <>
-      <SettingsSection title="Preferences">
-        <SettingsRow
-          title="Check for plugin updates automatically"
-          description={
-            off
-              ? "Updates are disabled by your organization."
-              : "Check Plugin Manager, GitHub plugins and connected environments hourly. Use the sidebar update button to review available updates."
-          }
-          control={
-            <Switch
-              aria-label="Check for plugin updates automatically"
-              checked={!off && automatic}
-              disabled={off}
-              onCheckedChange={setAutomatic}
-            />
-          }
-        />
-        {!libraries.error && (
-          <SettingsRow
-            title="Default catalog"
-            description="Choose what Browse shows when you open Install plugin."
-            control={
-              <CatalogSelect
-                label="Default catalog"
-                libraries={libraries.items}
-                value={defaultCatalog(installation, libraries.items)}
-                onChange={(id) => {
-                  try {
-                    setDefaultCatalog(installation, id);
-                    setLibraries(libraryList(installation));
-                    setError("");
-                  } catch (cause) {
-                    setError(String(cause));
-                  }
-                }}
-              />
-            }
-          />
-        )}
-        {error && (
-          <p className="px-4 py-2 text-destructive" role="alert">
-            {error}
-          </p>
-        )}
-      </SettingsSection>
-      <PluginSources
-        installation={installation}
-        libraries={libraries.items}
-        readError={libraries.error}
-        onChange={(items) => {
-          setLibraries({ items, error: "" });
-          setError("");
-        }}
-      />
-    </>
-  );
 }
 
 function SourceRow({
