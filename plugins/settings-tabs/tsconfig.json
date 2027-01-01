@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "Preserve",
+    "jsx": "react-jsx",
+    "strict": true,
+    "types": ["t3code-plugins-sdk/host"]
+  },
+  "include": ["src"]
+}

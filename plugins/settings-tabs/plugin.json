@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "settings-tabs",
+  "displayName": "Settings Tabs",
+  "description": "Open the Settings pages you choose as tabs beside your chat.",
+  "author": {
+    "name": "Christopher Lally"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.christopherlally.t3code-plugins": {
+      "apiVersion": 1,
+      "hostModules": true,
+      "icon": {
+        "mask": "com.christopherlally.t3code-plugins/mark.png"
+      }
+    }
+  },
+  "version": "0.0.0-20261231.1"
+}

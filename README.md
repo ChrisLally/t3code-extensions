@@ -34,6 +34,10 @@ You can also change this option in **Settings → Plugins → Interface Extras**
 
 [Edit Warnings](plugins/same-file-edit-warning/) warns when two agents edit the same file in the same checkout within five minutes. Check coverage in Settings → Plugins → Edit Warnings.
 
+## Settings Tabs
+
+[Settings Tabs](plugins/settings-tabs/) opens the Settings pages you choose, such as Plugins or Archived threads, as tabs beside your chat.
+
 ## Sample plugins
 
 - [Counter](plugins/counter/) demonstrates a local HTML surface, theme changes and frame checks.

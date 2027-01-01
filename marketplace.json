@@ -11,6 +11,11 @@
       "source": "./plugins/cache-clock"
     },
     {
+      "name": "settings-tabs",
+      "description": "Open the Settings pages you choose as tabs beside your chat.",
+      "source": "./plugins/settings-tabs"
+    },
+    {
       "name": "live-file-activity",
       "description": "Follow file reads, edits and observed commands in the current thread.",
       "source": "./plugins/live-file-activity"
