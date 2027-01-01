@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { contextReading, countdown, duration, expiryMs } from "./src/clock.ts";
+import { cacheHint, contextReading, countdown, duration, expiryMs } from "./src/clock.ts";
 
 test("unknown, zero and partially reported context stay distinct", () => {
   assert.equal(contextReading(null, 1000), null);
@@ -83,4 +83,12 @@ test("ticks at the deadline boundary, pauses while hidden, renews and cleans up"
   visible(true);
   assert.equal(reads, after);
   done();
+});
+
+test("distinguishes unavailable estimates from elapsed windows and mixed cache durations", () => {
+  const deadline = "2026-12-31T11:00:00Z";
+  assert.match(cacheHint(0, null), /Claude/);
+  assert.equal(cacheHint(0, "invalid"), cacheHint(0, null));
+  assert.match(cacheHint(0, deadline), /ended/);
+  assert.match(cacheHint(3600, deadline), /1:00:00.*sooner/);
 });

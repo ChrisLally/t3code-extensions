@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "cache-clock",
   "displayName": "Cache Clock",
-  "description": "See context usage and estimated prompt cache time remaining in the chat header.",
+  "description": "See context usage in the chat header and a countdown when Claude reports a prompt cache lifetime.",
   "author": {
     "name": "Christopher Lally"
   },
@@ -23,5 +23,5 @@
       ]
     }
   },
-  "version": "0.0.0-20261231.1"
+  "version": "0.0.0-20270101.2"
 }

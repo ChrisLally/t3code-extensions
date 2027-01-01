@@ -15,7 +15,7 @@
     },
     {
       "name": "cache-clock",
-      "description": "See context usage and estimated prompt cache time remaining in the chat header.",
+      "description": "See context usage in the chat header and a countdown when Claude reports a prompt cache lifetime.",
       "source": "./plugins/cache-clock"
     },
     {

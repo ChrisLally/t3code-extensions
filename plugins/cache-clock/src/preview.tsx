@@ -1,7 +1,10 @@
 import { chipStyle, reading } from "./Reading";
 
 function Sample() {
-  const sample = reading({ contextTokens: 68400, contextLimit: 200000 }, 252)!;
+  const sample = reading(
+    { contextTokens: 68400, contextLimit: 200000, promptCacheExpiresAt: null },
+    252,
+  )!;
   return (
     <>
       <div

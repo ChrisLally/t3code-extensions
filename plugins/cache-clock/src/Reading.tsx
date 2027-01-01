@@ -1,17 +1,14 @@
-import { contextReading, duration } from "./clock";
+import { cacheHint, contextReading, duration } from "./clock";
 import type { HeaderProps } from "./clock";
 
 export function reading(
-  props: Pick<HeaderProps, "contextTokens" | "contextLimit">,
+  props: Pick<HeaderProps, "contextTokens" | "contextLimit" | "promptCacheExpiresAt">,
   seconds: number,
 ) {
   const context = contextReading(props.contextTokens, props.contextLimit);
   if (!context && !seconds) return null;
   const time = seconds > 0 ? duration(seconds) : null;
-  const detail = [
-    context?.detail,
-    time && "Prompt cache may expire in " + time + ". This estimate doesn’t guarantee reuse.",
-  ]
+  const detail = [context?.detail, cacheHint(seconds, props.promptCacheExpiresAt)]
     .filter(Boolean)
     .join(". ");
   return {

@@ -39,6 +39,9 @@ function u(e) {
 	return (n >= 60 ? Math.floor(n / 60) + ":" + t(n % 60) : n) + ":" + t(e % 60);
 }
 function d(e, t) {
+	return e > 0 ? "Prompt cache may expire in " + u(e) + ". Some content may expire sooner." : l(t) === null ? "No cache expiry estimate for this turn. Only Claude currently reports cache lifetimes to T3." : "The estimated cache window has ended.";
+}
+function f(e, t) {
 	let n = e === null ? 0 : Math.max(0, Math.ceil((e - t()) / 1e3));
 	return {
 		snapshot: () => n,
@@ -57,12 +60,12 @@ function d(e, t) {
 	};
 }
 // src/Reading.tsx
-function f(e, t) {
+function p(e, t) {
 	let n = c(e.contextTokens, e.contextLimit);
 	if (!n && !t) return null;
 	let r = t > 0 ? u(t) : null;
 	return {
-		detail: [n?.detail, r && "Prompt cache may expire in " + r + ". This estimate doesn’t guarantee reuse."].filter(Boolean).join(". "),
+		detail: [n?.detail, d(t, e.promptCacheExpiresAt)].filter(Boolean).join(". "),
 		content: /* @__PURE__ */ o(i, { children: [n && /* @__PURE__ */ o("span", { children: ["Ctx ", n.label] }), r && /* @__PURE__ */ o("span", {
 			style: {
 				display: "inline-flex",
@@ -88,7 +91,7 @@ function f(e, t) {
 		})] })
 	};
 }
-var p = {
+var m = {
 	display: "inline-flex",
 	alignItems: "center",
 	gap: 9,
@@ -103,8 +106,8 @@ var p = {
 	outlineOffset: -2
 };
 // src/entry.tsx
-function m(i) {
-	let { environmentId: o, promptCacheExpiresAt: s } = i, c = e(() => d(l(s), () => r(o, Date.now())), [o, s]), u = f(i, t(c.subscribe, c.snapshot, c.snapshot));
+function h(i) {
+	let { environmentId: o, promptCacheExpiresAt: s } = i, c = e(() => f(l(s), () => r(o, Date.now())), [o, s]), u = p(i, t(c.subscribe, c.snapshot, c.snapshot));
 	return u ? /* @__PURE__ */ a(n, {
 		side: "bottom",
 		align: "end",
@@ -112,23 +115,23 @@ function m(i) {
 			role: "group",
 			tabIndex: 0,
 			"aria-label": u.detail,
-			style: p
+			style: m
 		}),
 		label: u.detail,
 		children: u.content
 	}) : null;
 }
-function h() {
+function g() {
 	return {
 		id: "cache-clock",
 		contribute: { chatHeader: [{
 			id: "usage",
-			value: m
+			value: h
 		}] }
 	};
 }
 
 
-return h;
+return g;
 })(__host("react"),__host("~/components/ui/shared-tooltip"),__host("@t3tools/client-runtime/clock"),__host("react/jsx-runtime"));
 export default function activate(context) { return __t3PluginFactory(context); }

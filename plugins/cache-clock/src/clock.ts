@@ -42,6 +42,14 @@ export function duration(seconds: number) {
   );
 }
 
+export function cacheHint(seconds: number, deadline: string | null) {
+  if (seconds > 0) {
+    return "Prompt cache may expire in " + duration(seconds) + ". Some content may expire sooner.";
+  }
+  if (expiryMs(deadline) !== null) return "The estimated cache window has ended.";
+  return "No cache expiry estimate for this turn. Only Claude currently reports cache lifetimes to T3.";
+}
+
 // React subscribes once per deadline. Recalculate from the absolute time after
 // a sleeping device resumes instead of counting timer callbacks.
 export function countdown(expires: number | null, now: () => number) {

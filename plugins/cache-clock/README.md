@@ -1,11 +1,19 @@
 # Cache Clock
 
-Cache Clock adds a small reading beside the title of a server chat. Install it from **Settings → Plugins** on a plugins frontend with chat header support. Hover over the reading or focus it with Tab for token counts and an explanation.
+Open a chat after enabling Cache Clock in **Settings → Plugins**. Hover over **Ctx** beside the chat title or focus it with Tab for the token count and cache estimate.
 
-- **Ctx** shows the share of the active provider’s context in use. When the provider supplies no limit, it shows a token count. A missing reading means the data is unavailable.
-- The clock counts down to the provider’s estimated prompt cache expiry. It appears only with a valid future estimate for the current conversation. A follow-up can still miss the cache. The estimate disappears at expiry, during a provider handoff or when T3 can no longer match it to the current turn.
-- The reading uses T3’s existing usage data and environment clock. It sends no messages, renews no cache and stores no history. Hidden windows pause the timer. A server without a clock sample can display an inaccurate countdown.
+## What does Ctx mean?
 
-Disable or remove Cache Clock in **Settings → Plugins** to remove the reading.
+**Ctx 64%** means the conversation uses about 64% of the provider’s context window. If T3 knows the token count but not the window size, you’ll see a count instead. When neither usage nor a cache estimate is available, the header stays empty.
 
-Run `pnpm test` and `pnpm run build` in this directory. The SDK preview shows a sample header with a fixed reading and an example tooltip.
+## Why is there no countdown?
+
+T3 currently estimates expiry for Claude only. With Codex and other providers, seeing just **Ctx** is expected. Even with Claude, the timer needs a cache creation report and a request start time. A cache read alone gives no new deadline.
+
+The timer disappears when the estimate expires or T3 can no longer match it to the current turn, such as after a provider switch. A missing timer doesn’t tell you whether anything is still cached.
+
+## Why five minutes or one hour?
+
+Claude reports how many tokens it wrote to each cache duration. T3 adds that duration to the **start of the request**, so time spent waiting for the reply already counts. If Claude reports both durations, T3 shows the one-hour estimate. Some parts can expire sooner, and a follow-up may miss the cache.
+
+Cache Clock uses the environment’s clock. An unsynchronized remote clock can affect the estimate. The plugin sends no messages, renews no cache and saves no history. Disable it in **Settings → Plugins** to hide the reading.
