@@ -17,46 +17,46 @@ export default function activate({ modules }) {
 	const { PluginBoundary } = modules["~/plugins/PluginBoundary"];
 	const { pluginViews, surfacePluginId, useSidebarActions, useViewChoices, viewOptions } = modules["~/plugins/views"];
 	const { Dialog, DialogDescription, DialogHeader, DialogPanel, DialogPopup, DialogTitle, DialogTrigger } = modules["~/components/ui/dialog"];
-	const { clientEditSource, discoverCatalog, environmentDirectory, folderSource, githubSource, ownerChange, readCatalogLogo } = modules["~/plugins/installSource"];
 	const { AppRouteModalClose } = modules["~/components/AppRouteModal"];
-	const { SettingsGroup } = modules["~/components/settings/SettingsGroup"];
-	const { WorkspaceBreadcrumb, WorkspaceBreadcrumbItem, WorkspaceBreadcrumbSeparator, WorkspaceBreadcrumbText } = modules["~/components/WorkspaceBreadcrumb"];
 	const { SettingResetButton, SettingsRow, SettingsSection } = modules["~/components/settings/settingsLayout"];
 	const { AlertDialog, AlertDialogClose, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogPopup, AlertDialogTitle } = modules["~/components/ui/alert-dialog"];
 	const { Button, InlineButton } = modules["~/components/ui/button"];
-	const { checkInstalledUpdate, checkedUpdate, useAutomaticChecks, useAvailableUpdates, usePluginUpdatesOff } = modules["~/plugins/automaticUpdates"];
-	const { Collapsible, CollapsiblePanel, CollapsibleTrigger } = modules["~/components/ui/collapsible"];
-	const { Spinner } = modules["~/components/ui/spinner"];
 	const { Switch } = modules["~/components/ui/switch"];
 	const { toastManager } = modules["~/components/ui/toast"];
-	const { useNewThreadHandler } = modules["~/hooks/useHandleNewThread"];
-	const { useProjects } = modules["~/state/entities"];
-	const { useConnectedEnvironmentIds, useEnvironmentConnected, useEnvironmentConnectedWithConfig, useEnvironmentLabel } = modules["~/state/environments"];
 	const { Tooltip, TooltipPopup, TooltipTrigger } = modules["~/components/ui/tooltip"];
+	const { WorkspaceBreadcrumb, WorkspaceBreadcrumbItem, WorkspaceBreadcrumbSeparator, WorkspaceBreadcrumbText } = modules["~/components/WorkspaceBreadcrumb"];
+	const { checkInstalledUpdate, checkedUpdate, useAutomaticChecks, useAvailableUpdates, usePluginUpdatesOff } = modules["~/plugins/automaticUpdates"];
+	const { catalogSearchText, describeUses, formatSourceUrlLabel, listUses, pluginDisplayName, pluginSourceWebUrl } = modules["~/plugins/catalog"];
 	const { DialogNavItem, DialogSidebar } = modules["~/plugins/DialogSidebar"];
+	const { useDevelopmentReview, useDevelopmentStatus } = modules["~/plugins/PluginDevelopment"];
 	const { ToolDetailPopup } = modules["~/plugins/ToolDetailDialog"];
-	const { checkoutProject } = modules["~/plugins/checkout"];
-	const { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } = modules["~/components/ui/table"];
 	const { Input } = modules["~/components/ui/input"];
-	const { filesystemEnvironment, useFilesystemReadAccess } = modules["~/state/filesystem"];
-	const { useEnvironmentQuery } = modules["~/state/query"];
+	const { Spinner } = modules["~/components/ui/spinner"];
+	const { discoverEnvironmentPlugins, environmentSource, pluginHome } = modules["~/plugins/environmentSource"];
+	const { clientEditSource, discoverCatalog, environmentDirectory, folderSource, githubSource, ownerChange, readCatalogLogo } = modules["~/plugins/installSource"];
 	const { acceptTransfer, address, changeLibraries, defaultCatalog, defaultLibrary, libraryId, loadLibrary, readLibraries, resetLibraries, samePluginOrigin, setDefaultCatalog } = modules["~/plugins/savedSources"];
 	const { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } = modules["~/components/ui/select"];
-	const { catalogSearchText, describeUses, formatSourceUrlLabel, listUses, pluginDisplayName, pluginSourceWebUrl } = modules["~/plugins/catalog"];
-	const { appearanceToggles, useAppearancePreferences } = modules["~/plugins/appearance"];
-	const { setThreadDetail, useThreadDetailChoices } = modules["~/plugins/threadDetails"];
-	const { Checkbox } = modules["~/components/ui/checkbox"];
+	const { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } = modules["~/components/ui/table"];
+	const { useConnectedEnvironmentIds, useEnvironmentConnected, useEnvironmentConnectedWithConfig, useEnvironmentLabel } = modules["~/state/environments"];
+	const { filesystemEnvironment, useFilesystemReadAccess } = modules["~/state/filesystem"];
+	const { useEnvironmentQuery } = modules["~/state/query"];
+	const { InputGroup, InputGroupAddon, InputGroupInput } = modules["~/components/ui/input-group"];
+	const { SharedTooltipTrigger } = modules["~/components/ui/shared-tooltip"];
+	const { preparedToPackage } = modules["~/plugins/inspectablePackage"];
 	const { usePluginFolderLocation, usePluginSourceLocation } = modules["~/plugins/usePluginSourceLocation"];
 	const { SourceFileBrowser, SourceMarkdown, SourcePreview } = modules["~/plugins/SourceFileBrowser"];
 	const { SourceEditorPicker, useSourceEditorPickerConfig } = modules["~/plugins/SourceFileHeader"];
-	const { SharedTooltipTrigger } = modules["~/components/ui/shared-tooltip"];
-	const { preparedToPackage } = modules["~/plugins/inspectablePackage"];
-	const { useDevelopmentReview, useDevelopmentStatus } = modules["~/plugins/PluginDevelopment"];
-	const { discoverEnvironmentPlugins, environmentSource, pluginHome } = modules["~/plugins/environmentSource"];
-	const { InputGroup, InputGroupAddon, InputGroupInput } = modules["~/components/ui/input-group"];
+	const { useNewThreadHandler } = modules["~/hooks/useHandleNewThread"];
+	const { checkoutProject } = modules["~/plugins/checkout"];
+	const { useProjects } = modules["~/state/entities"];
+	const { SettingsGroup } = modules["~/components/settings/SettingsGroup"];
+	const { Collapsible, CollapsiblePanel, CollapsibleTrigger } = modules["~/components/ui/collapsible"];
+	const { appearanceToggles, useAppearancePreferences } = modules["~/plugins/appearance"];
+	const { setThreadDetail, useThreadDetailChoices } = modules["~/plugins/threadDetails"];
+	const { Checkbox } = modules["~/components/ui/checkbox"];
 	const { Menu, MenuCheckboxItem, MenuGroup, MenuGroupLabel, MenuItem, MenuPopup, MenuTrigger } = modules["~/components/ui/menu"];
 	const { SidebarMenuButton, SidebarMenuItem } = modules["~/components/ui/sidebar"];
-	// src/PluginDiffView.tsx
+	// src/updates/PluginDiffView.tsx
 	function PluginDiffView({ current, currentFormat, next }) {
 		const { resolvedTheme } = useTheme();
 		const theme = useDiffThemeName(resolvedTheme);
@@ -120,7 +120,7 @@ export default function activate({ modules }) {
 			})]
 		});
 	}
-	// src/PluginLogo.tsx
+	// src/shared/PluginLogo.tsx
 	function maskColor(background) {
 		if (!background) return "currentColor";
 		const linear = (offset) => {
@@ -158,8 +158,8 @@ export default function activate({ modules }) {
 			}) : /* @__PURE__ */ jsx(BlocksIcon, { className: cn("text-muted-foreground", large ? "size-6" : "row" in props && props.className ? "size-full" : "size-4") })
 		});
 	}
-	// src/PluginViewIcon.tsx
-	function PluginViewIcon({ id, className = "size-4" }) {
+	// src/views/ViewIcon.tsx
+	function ViewIcon({ id, className = "size-4" }) {
 		const pluginId = surfacePluginId(id);
 		const plugin = usePlugins().find((item) => item.id === pluginId);
 		const row = usePluginState().rows.find((item) => item.id === pluginId);
@@ -179,7 +179,7 @@ export default function activate({ modules }) {
 			})
 		}) : logo;
 	}
-	// src/ViewDialog.tsx
+	// src/views/ViewDialog.tsx
 	function ViewDialog({ title, html, close, children }) {
 		return /* @__PURE__ */ jsx(Dialog, {
 			open: true,
@@ -193,7 +193,30 @@ export default function activate({ modules }) {
 			})
 		});
 	}
-	// src/EnvironmentFolder.tsx
+	// src/settings/CatalogSelect.tsx
+	function CatalogSelect({ label, libraries, value, onChange }) {
+		const options = [{
+			value: "",
+			label: "All catalogs"
+		}, ...libraries.filter((item) => !item.hidden).map((item) => ({
+			value: libraryId(item),
+			label: item.name
+		}))];
+		return /* @__PURE__ */ jsxs(Select, {
+			items: options,
+			value,
+			onValueChange: (next) => onChange(next ?? ""),
+			children: [/* @__PURE__ */ jsx(SelectTrigger, {
+				"aria-label": label,
+				className: "min-w-0 flex-1",
+				children: /* @__PURE__ */ jsx(SelectValue, {})
+			}), /* @__PURE__ */ jsx(SelectPopup, { children: options.map(({ value, label }) => /* @__PURE__ */ jsx(SelectItem, {
+				value,
+				children: label
+			}, value)) })]
+		});
+	}
+	// src/install/EnvironmentFolder.tsx
 	function EnvironmentOption({ id }) {
 		return /* @__PURE__ */ jsx("option", {
 			value: id,
@@ -333,7 +356,7 @@ export default function activate({ modules }) {
 			]
 		});
 	}
-	// src/PluginSources.tsx
+	// src/settings/PluginSources.tsx
 	function libraryList(installation) {
 		try {
 			return {
@@ -346,83 +369,6 @@ export default function activate({ modules }) {
 				error: String(error)
 			};
 		}
-	}
-	function CatalogSelect({ label, libraries, value, onChange }) {
-		const options = [{
-			value: "",
-			label: "All catalogs"
-		}, ...libraries.filter((item) => !item.hidden).map((item) => ({
-			value: libraryId(item),
-			label: item.name
-		}))];
-		return /* @__PURE__ */ jsxs(Select, {
-			items: options,
-			value,
-			onValueChange: (next) => onChange(next ?? ""),
-			children: [/* @__PURE__ */ jsx(SelectTrigger, {
-				"aria-label": label,
-				className: "min-w-0 flex-1",
-				children: /* @__PURE__ */ jsx(SelectValue, {})
-			}), /* @__PURE__ */ jsx(SelectPopup, { children: options.map(({ value, label }) => /* @__PURE__ */ jsx(SelectItem, {
-				value,
-				children: label
-			}, value)) })]
-		});
-	}
-	function ManagerSettings({ installation }) {
-		const [libraries, setLibraries] = useState(() => libraryList(installation));
-		const off = usePluginUpdatesOff();
-		const [automatic, setAutomatic] = useAutomaticChecks(installation);
-		const [error, setError] = useState("");
-		return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsxs(SettingsSection, {
-			title: "Preferences",
-			children: [
-				/* @__PURE__ */ jsx(SettingsRow, {
-					title: "Check for plugin updates automatically",
-					description: off ? "Updates are disabled by your organization." : "Check Plugin Manager, GitHub plugins and connected environments hourly. Use the sidebar update button to review available updates.",
-					control: /* @__PURE__ */ jsx(Switch, {
-						"aria-label": "Check for plugin updates automatically",
-						checked: !off && automatic,
-						disabled: off,
-						onCheckedChange: setAutomatic
-					})
-				}),
-				!libraries.error && /* @__PURE__ */ jsx(SettingsRow, {
-					title: "Default catalog",
-					description: "Choose what Browse shows when you open Install plugin.",
-					control: /* @__PURE__ */ jsx(CatalogSelect, {
-						label: "Default catalog",
-						libraries: libraries.items,
-						value: defaultCatalog(installation, libraries.items),
-						onChange: (id) => {
-							try {
-								setDefaultCatalog(installation, id);
-								setLibraries(libraryList(installation));
-								setError("");
-							} catch (cause) {
-								setError(String(cause));
-							}
-						}
-					})
-				}),
-				error && /* @__PURE__ */ jsx("p", {
-					className: "px-4 py-2 text-destructive",
-					role: "alert",
-					children: error
-				})
-			]
-		}), /* @__PURE__ */ jsx(PluginSources, {
-			installation,
-			libraries: libraries.items,
-			readError: libraries.error,
-			onChange: (items) => {
-				setLibraries({
-					items,
-					error: ""
-				});
-				setError("");
-			}
-		})] });
 	}
 	function SourceRow({ library, change }) {
 		const [confirm, setConfirm] = useState(false);
@@ -665,223 +611,174 @@ export default function activate({ modules }) {
 			]
 		});
 	}
-	// src/InstalledList.tsx
-	function status(row) {
-		if (row.error) return "Needs attention";
-		if (row.pending) return "Reload required";
-		return row.running ? "Enabled" : "Disabled";
+	// src/install/CatalogCardGrid.tsx
+	function entryLabel(entry) {
+		return pluginDisplayName({ id: entry.name });
 	}
-	function InstalledRow({ name, version, description, badge, open, logo, actions, children }) {
+	function PluginCardIcon({ source }) {
+		const ref = useRef(null);
+		const [loaded, setLoaded] = useState();
+		useEffect(() => {
+			if (!ref.current || loaded?.source === source) return;
+			let active = true;
+			const observer = new IntersectionObserver(([card]) => {
+				if (!card?.isIntersecting) return;
+				observer.disconnect();
+				readCatalogLogo(source).then((logo) => {
+					if (active && logo) setLoaded({
+						source,
+						logo
+					});
+				}).catch((cause) => {
+					if (active) setLoaded({
+						source,
+						error: cause instanceof Error ? cause.message : "Could not load plugin logo."
+					});
+				});
+			});
+			observer.observe(ref.current);
+			return () => {
+				active = false;
+				observer.disconnect();
+			};
+		}, [source, loaded]);
+		const logo = loaded?.source === source ? loaded.logo : void 0;
+		const artwork = /* @__PURE__ */ jsx("span", {
+			ref,
+			className: "flex size-9 shrink-0 items-center justify-center rounded-lg border bg-muted/40",
+			children: /* @__PURE__ */ jsx(PluginLogo, { card: logo })
+		});
+		return loaded?.source === source && loaded.error ? /* @__PURE__ */ jsx(SharedTooltipTrigger, {
+			render: artwork,
+			label: loaded.error
+		}) : artwork;
+	}
+	function CatalogCardGrid({ entries, filter, onFilterChange, installedIds, disabled, empty, onSelect }) {
+		const needle = filter.trim().toLowerCase();
+		function status(entry) {
+			const installed = installedIds.get(entry.name);
+			if (!installed) return null;
+			if (!samePluginOrigin(installed.origin, entry.source.origin)) return "ID in use";
+			return installed.enabled ? "Installed" : "Disabled";
+		}
+		const matches = entries.filter((entry) => catalogSearchText(entry.name, entryLabel(entry), entry.description, entry.keywords).includes(needle));
 		return /* @__PURE__ */ jsxs("div", {
-			className: "relative flex items-center transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-muted/25",
-			children: [/* @__PURE__ */ jsxs("button", {
-				type: "button",
-				"aria-haspopup": "dialog",
-				className: "flex min-h-12 min-w-0 flex-1 cursor-pointer items-center gap-3 py-2.5 pl-4 pr-2 text-left focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-				onClick: open,
-				children: [
-					logo,
-					/* @__PURE__ */ jsxs("span", {
-						className: "min-w-0 flex-1",
-						children: [/* @__PURE__ */ jsxs("span", {
-							className: "flex items-center gap-2",
+			className: "space-y-4",
+			children: [(entries.length > 3 || entries.some((entry) => entry.keywords?.length) || !!filter) && /* @__PURE__ */ jsxs(InputGroup, { children: [/* @__PURE__ */ jsx(InputGroupAddon, { children: /* @__PURE__ */ jsx(SearchIcon, { "aria-hidden": true }) }), /* @__PURE__ */ jsx(InputGroupInput, {
+				type: "search",
+				"aria-label": "Filter plugins",
+				placeholder: "Filter plugins…",
+				value: filter,
+				onChange: (event) => onFilterChange(event.target.value)
+			})] }), matches.length === 0 ? /* @__PURE__ */ jsx("p", {
+				className: "rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground",
+				children: needle ? `No plugins match “${filter.trim()}”.` : empty
+			}) : /* @__PURE__ */ jsx("div", {
+				className: "grid grid-cols-1 gap-3 lg:grid-cols-2 xl:grid-cols-3",
+				children: matches.map((entry) => {
+					const installed = status(entry);
+					return /* @__PURE__ */ jsxs("button", {
+						type: "button",
+						disabled,
+						className: "flex min-w-0 cursor-pointer items-start gap-3 rounded-lg border p-4 text-start outline-none transition-colors hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60",
+						onClick: () => onSelect(entry),
+						children: [/* @__PURE__ */ jsx(PluginCardIcon, { source: entry.source }), /* @__PURE__ */ jsxs("span", {
+							className: "min-w-0 flex-1",
 							children: [
+								/* @__PURE__ */ jsxs("span", {
+									className: "flex items-center gap-2",
+									children: [/* @__PURE__ */ jsx("span", {
+										className: "truncate font-medium",
+										children: entryLabel(entry)
+									}), installed && /* @__PURE__ */ jsx(Badge, {
+										size: "sm",
+										variant: "secondary",
+										children: installed
+									})]
+								}),
 								/* @__PURE__ */ jsx("span", {
-									className: "truncate text-sm font-medium",
-									children: name
+									className: "block truncate text-xs text-muted-foreground",
+									children: entry.library ?? entry.source.label
 								}),
-								version && /* @__PURE__ */ jsx("span", {
-									className: "shrink-0 text-xs font-normal text-muted-foreground",
-									children: version
-								}),
-								badge && /* @__PURE__ */ jsx(Badge, {
-									size: "sm",
-									variant: "outline",
-									children: badge
+								entry.description && /* @__PURE__ */ jsx("span", {
+									className: "mt-1.5 line-clamp-2 text-xs text-muted-foreground wrap-anywhere",
+									children: entry.description
 								})
 							]
-						}), description && /* @__PURE__ */ jsx("span", {
-							className: "block truncate text-xs text-muted-foreground",
-							children: description
 						})]
-					}),
-					children,
-					/* @__PURE__ */ jsx(ChevronRightIcon, {
-						className: "absolute right-4 size-4 shrink-0 text-muted-foreground",
-						"aria-hidden": true
-					})
-				]
-			}), /* @__PURE__ */ jsx("div", {
-				className: "mr-11",
-				children: actions
+					}, JSON.stringify([
+						entry.library,
+						entry.source.label,
+						entry.name
+					]));
+				})
 			})]
 		});
 	}
-	function InstalledList({ updates = [], manager, rows, open, renderLogo, renderActions }) {
-		const updateLabel = (id) => {
-			const offer = updates.find((item) => item.id === id);
-			return offer && /* @__PURE__ */ jsx(Badge, {
-				size: "sm",
-				variant: "outline",
-				children: offer.included ? "Update available" : "Review update"
+	// src/install/EnvironmentPlugins.tsx
+	function EnvironmentPlugins({ environmentId, label, onRefresh, installedIds, disabled, onSelect }) {
+		const [result, setResult] = useState();
+		const [filter, setFilter] = useState("");
+		useEffect(() => {
+			const request = new AbortController();
+			discoverEnvironmentPlugins({
+				environmentId,
+				label
+			}, request.signal).then((value) => {
+				if (!request.signal.aborted) setResult(value);
+			}, (cause) => {
+				if (!request.signal.aborted) setResult({
+					entries: [],
+					errors: [String(cause)]
+				});
 			});
-		};
-		return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsxs(InstalledRow, {
-			name: "Plugin Manager",
-			version: manager.version,
-			description: manager.description,
-			badge: manager.builtIn ? "Built-in" : void 0,
-			open: manager.open,
-			logo: /* @__PURE__ */ jsx(SettingsIcon, {
-				"aria-hidden": true,
-				className: "size-5 shrink-0 text-muted-foreground"
-			}),
-			actions: manager.actions,
-			children: [!manager.staged && updateLabel("plugin-manager"), manager.staged && /* @__PURE__ */ jsx("span", {
-				className: "text-xs text-muted-foreground",
-				children: "Reload required"
-			})]
-		}), rows.map((row) => /* @__PURE__ */ jsxs(InstalledRow, {
-			name: pluginDisplayName(row),
-			version: row.version,
-			description: row.description,
-			badge: row.format === "html" ? "HTML" : void 0,
-			open: () => open(row.id),
-			logo: renderLogo(row),
-			actions: renderActions(row),
+			return () => request.abort();
+		}, [environmentId, label]);
+		return /* @__PURE__ */ jsxs("section", {
+			className: "space-y-3 border-t pt-4",
 			children: [
-				updateLabel(row.id),
-				row.failures && /* @__PURE__ */ jsx(TriangleAlertIcon, {
-					className: "size-4 shrink-0 text-warning",
-					role: "img",
-					"aria-label": "Plugin failed during this session"
-				}),
-				(row.error || row.pending) && /* @__PURE__ */ jsx("span", {
-					className: row.error ? "shrink-0 text-xs text-destructive" : "shrink-0 text-xs text-muted-foreground",
-					children: status(row)
-				})
-			]
-		}, row.id))] });
-	}
-	// src/PluginAppearanceRows.tsx
-	function PluginAppearanceRows({ plugin }) {
-		const plugins = usePlugins();
-		const toggles = appearanceToggles(plugin ? [plugin] : plugins);
-		const [values, setValues] = useAppearancePreferences();
-		return /* @__PURE__ */ jsx(Fragment, { children: toggles.map(({ id, title, description }) => {
-			const checked = values[id] === true;
-			const update = (enabled) => setValues((current) => ({
-				...current,
-				[id]: enabled
-			}));
-			const control = /* @__PURE__ */ jsx(Switch, {
-				"aria-label": title,
-				checked,
-				onCheckedChange: update
-			});
-			if (plugin) return /* @__PURE__ */ jsxs("div", {
-				className: "flex items-center justify-between gap-4 text-sm",
-				children: [/* @__PURE__ */ jsxs("div", {
-					className: "space-y-1",
-					children: [/* @__PURE__ */ jsx("p", {
+				/* @__PURE__ */ jsxs("div", {
+					className: "flex items-center justify-between gap-2",
+					children: [/* @__PURE__ */ jsx("h3", {
 						className: "font-medium",
-						children: title
-					}), /* @__PURE__ */ jsx("p", {
-						className: "text-xs text-muted-foreground",
-						children: description
+						children: pluginHome
+					}), /* @__PURE__ */ jsx(Button, {
+						size: "sm",
+						variant: "outline",
+						disabled: disabled || !result,
+						onClick: onRefresh,
+						children: "Refresh"
 					})]
-				}), control]
-			}, id);
-			return /* @__PURE__ */ jsx(SettingsRow, {
-				id,
-				title,
-				description,
-				devicePreference: true,
-				resetAction: checked ? /* @__PURE__ */ jsx(SettingResetButton, {
-					ariaLabel: `Reset ${title}`,
-					onClick: () => update(false)
-				}) : null,
-				control
-			}, id);
-		}) });
-	}
-	// src/ViewControls.tsx
-	function ViewControls({ view, panel, sidebar, sidebarOpens, threadDetails, update }) {
-		return /* @__PURE__ */ jsxs("fieldset", {
-			className: "flex flex-wrap items-center gap-4 text-sm",
-			children: [
-				/* @__PURE__ */ jsx("legend", {
-					className: "mb-2 font-medium",
-					children: view.title
 				}),
-				view.places.includes("panel") && /* @__PURE__ */ jsxs("label", {
-					className: "flex items-center gap-2",
-					children: [/* @__PURE__ */ jsx(Checkbox, {
-						checked: panel,
-						onCheckedChange: (checked) => update({ panel: checked })
-					}), "Right panel tab"]
+				/* @__PURE__ */ jsx("p", {
+					className: "text-xs text-muted-foreground",
+					children: "Add a plugin folder here, or save other locations in Browse → Manage → Add catalog."
 				}),
-				/* @__PURE__ */ jsxs("label", {
-					className: "flex items-center gap-2",
-					children: [/* @__PURE__ */ jsx(Checkbox, {
-						checked: sidebar,
-						onCheckedChange: (checked) => update({ sidebar: checked })
-					}), "Left sidebar shortcut"]
+				!result && /* @__PURE__ */ jsx("p", {
+					role: "status",
+					children: "Looking for plugins…"
 				}),
-				sidebar && view.places.length > 1 && /* @__PURE__ */ jsxs("label", { children: [
-					"Opens in",
-					" ",
-					/* @__PURE__ */ jsxs("select", {
-						className: "rounded border bg-background p-1",
-						value: sidebarOpens,
-						onChange: (e) => update({ sidebarOpens: e.target.value === "panel" ? "panel" : "dialog" }),
-						children: [/* @__PURE__ */ jsx("option", {
-							value: "panel",
-							children: "Right panel"
-						}), /* @__PURE__ */ jsx("option", {
-							value: "dialog",
-							children: "Dialog"
-						})]
-					})
-				] }),
-				threadDetails && /* @__PURE__ */ jsxs("label", {
-					className: "flex items-center gap-2",
-					children: [/* @__PURE__ */ jsx(Checkbox, {
-						checked: threadDetails.checked,
-						onCheckedChange: threadDetails.change
-					}), "Thread details"]
+				result?.errors.map((message) => /* @__PURE__ */ jsx("p", {
+					role: "alert",
+					className: "text-destructive wrap-anywhere",
+					children: message
+				}, message)),
+				result && (result.entries.length > 0 || !result.errors.length) && /* @__PURE__ */ jsx(CatalogCardGrid, {
+					entries: result.entries.map((entry) => ({
+						...entry,
+						library: entry.source.origin?.kind === "environment" ? entry.source.origin.path : entry.source.label
+					})),
+					filter,
+					onFilterChange: setFilter,
+					installedIds,
+					disabled,
+					empty: "No plugins found here. Add a folder containing plugin.json, then refresh.",
+					onSelect
 				})
 			]
 		});
 	}
-	// src/PluginSurfaceRows.tsx
-	function PluginSurfaceRows({ plugin }) {
-		const details = useThreadDetailChoices();
-		const [choices, set] = useViewChoices();
-		return viewOptions(plugin, choices).map(({ id, view, panel, sidebar, sidebarOpens }) => {
-			function update(patch) {
-				set((current) => ({
-					...current,
-					[id]: {
-						...current[id],
-						...patch
-					}
-				}));
-			}
-			return /* @__PURE__ */ jsx(ViewControls, {
-				view,
-				threadDetails: "ThreadDetails" in view && view.ThreadDetails ? {
-					checked: details[id] === true,
-					change: (checked) => setThreadDetail(id, checked)
-				} : void 0,
-				panel,
-				sidebar,
-				sidebarOpens,
-				update
-			}, id);
-		});
-	}
-	// src/PluginPackagePreview.tsx
+	// src/shared/PluginPackagePreview.tsx
 	function PluginReviewLayout({ preview, children }) {
 		return /* @__PURE__ */ jsxs("div", {
 			className: "flex min-h-full flex-col-reverse justify-end gap-6 lg:h-full lg:flex-row lg:justify-start",
@@ -1261,51 +1158,7 @@ export default function activate({ modules }) {
 			})]
 		});
 	}
-	// src/DevelopmentSetting.tsx
-	var labels = {
-		checking: "Checking…",
-		current: "Up to date",
-		available: "Update available"
-	};
-	function DevelopmentSetting({ row, origin, connected, disabled, run }) {
-		const status = useDevelopmentStatus(row.id);
-		const html = row.format === "html";
-		return /* @__PURE__ */ jsxs("section", {
-			className: "grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 rounded-lg border p-4 [&>p]:col-span-full",
-			children: [
-				/* @__PURE__ */ jsx("h3", {
-					className: "font-medium",
-					children: "Development mode"
-				}),
-				/* @__PURE__ */ jsx(DevelopmentApproval, {
-					row,
-					disabled,
-					run
-				}),
-				/* @__PURE__ */ jsxs("p", {
-					className: "text-xs text-muted-foreground",
-					children: [
-						"Check for changes after agent runs, on reconnect and when you return to this window.",
-						" ",
-						html ? "HTML updates apply automatically and reset the page. Changes to access or format require review." : "JavaScript updates wait for your approval before reloading."
-					]
-				}),
-				/* @__PURE__ */ jsxs("p", {
-					className: "break-all text-xs",
-					children: [
-						origin.label,
-						" · ",
-						environmentDirectory(origin)
-					]
-				}),
-				row.development && /* @__PURE__ */ jsx("p", {
-					className: "text-xs",
-					children: !row.enabled || row.error ? "Paused" : row.pending ? "Reload required" : !connected ? "Waiting for connection" : !status ? "Checks enabled" : typeof status === "string" ? labels[status] : status.error
-				})
-			]
-		});
-	}
-	// src/PluginUses.tsx
+	// src/shared/PluginUses.tsx
 	/** Lists what the author says the plugin touches. Pass `previous` to mark additions in an update. */
 	function PluginUses({ item, previous }) {
 		const before = previous && listUses(previous);
@@ -1334,7 +1187,126 @@ export default function activate({ modules }) {
 			]
 		});
 	}
-	// src/InstallPlugin.tsx
+	// src/install/InstallReview.tsx
+	function InstallReview({ review, disabled, installing, error, install, onBack }) {
+		const { rows } = usePluginState();
+		const { item } = review;
+		const incompatible = pluginCompatibilityError(item);
+		const existing = rows.find((row) => row.id === item.id);
+		const reserved = existing && !existing.clientInstalled;
+		return /* @__PURE__ */ jsx("div", {
+			className: "min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 md:px-8 md:pb-8",
+			children: /* @__PURE__ */ jsx(PluginReviewLayout, {
+				preview: /* @__PURE__ */ jsx(PluginPackagePreview, {
+					item,
+					pkg: preparedToPackage(review),
+					origin: review.snapshot.origin
+				}, item.id + ":" + item.revision),
+				children: /* @__PURE__ */ jsxs("div", {
+					className: "space-y-4",
+					children: [
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex flex-wrap items-center gap-2",
+							children: [
+								/* @__PURE__ */ jsx("h3", {
+									className: "font-medium",
+									children: "Review installation"
+								}),
+								/* @__PURE__ */ jsx(Badge, {
+									size: "sm",
+									variant: "outline",
+									children: item.format === "html" ? "HTML view" : "JavaScript"
+								}),
+								existing && !reserved && /* @__PURE__ */ jsx(Badge, {
+									size: "sm",
+									variant: "secondary",
+									children: "Replacing installed copy"
+								})
+							]
+						}),
+						/* @__PURE__ */ jsxs("dl", {
+							className: "grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 rounded-lg border bg-muted/20 p-3 text-xs [&_dt]:text-muted-foreground",
+							children: [
+								/* @__PURE__ */ jsx("dt", { children: "ID" }),
+								/* @__PURE__ */ jsx("dd", {
+									className: "break-all font-mono",
+									children: item.id
+								}),
+								item.author && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("dt", { children: "Author" }), /* @__PURE__ */ jsx("dd", {
+									className: "break-all",
+									children: item.author
+								})] }),
+								/* @__PURE__ */ jsx("dt", { children: "Source" }),
+								/* @__PURE__ */ jsx("dd", {
+									className: "break-all",
+									children: item.source ? /* @__PURE__ */ jsx(PluginSourceText, { source: item.source }) : null
+								}),
+								item.repository && item.repository !== item.source && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("dt", { children: "Repository" }), /* @__PURE__ */ jsx("dd", {
+									className: "break-all",
+									children: /* @__PURE__ */ jsx(PluginSourceText, { source: item.repository })
+								})] }),
+								item.format === "html" && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("dt", { children: "API origins" }), /* @__PURE__ */ jsx("dd", {
+									className: "break-all",
+									children: item.connect?.join(", ") || "None (offline)"
+								})] }),
+								/* @__PURE__ */ jsx("dt", { children: "Revision" }),
+								/* @__PURE__ */ jsx("dd", {
+									className: "break-all font-mono",
+									children: item.revision.slice(0, 12)
+								})
+							]
+						}),
+						reserved ? /* @__PURE__ */ jsx("p", {
+							role: "alert",
+							className: "rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-xs text-destructive",
+							children: "This plugin ID belongs to the frontend checkout. Manage it from Settings → Plugins."
+						}) : /* @__PURE__ */ jsxs(Fragment, { children: [
+							existing && /* @__PURE__ */ jsxs("p", {
+								className: "text-xs text-muted-foreground wrap-anywhere",
+								children: [
+									"Replaces the stored copy from ",
+									existing.source,
+									" on this device."
+								]
+							}),
+							/* @__PURE__ */ jsx(PluginUses, { item }),
+							incompatible && /* @__PURE__ */ jsx("p", {
+								role: "alert",
+								className: "text-sm text-destructive",
+								children: incompatible
+							}),
+							/* @__PURE__ */ jsx("p", {
+								className: "rounded-lg border bg-muted/20 p-3 text-xs leading-relaxed text-muted-foreground",
+								children: item.format === "html" ? "Scripts run inside a nested sandboxed frame. WebRTC may allow network connections beyond the listed API origins. Only install from an author you trust." : "JavaScript plugins run with full frontend privileges and can read conversations, access connected environments, and run commands."
+							}),
+							error && /* @__PURE__ */ jsx("p", {
+								role: "alert",
+								className: "text-xs text-destructive wrap-anywhere",
+								children: error
+							}),
+							/* @__PURE__ */ jsxs("div", {
+								className: "flex flex-wrap items-center gap-2",
+								children: [/* @__PURE__ */ jsx(ApproveInstall, {
+									prepared: review,
+									current: existing,
+									disabled: disabled || !!incompatible,
+									run: install,
+									label: installing ? "Installing…" : existing ? "Replace plugin" : "Install plugin"
+								}), /* @__PURE__ */ jsx(Button, {
+									size: "sm",
+									variant: "ghost",
+									disabled: installing,
+									onClick: onBack,
+									children: "Back"
+								})]
+							})
+						] })
+					]
+				})
+			})
+		});
+	}
+	// src/install/InstallPluginDialog.tsx
 	var sourceTabs = {
 		Browse: {
 			icon: StoreIcon,
@@ -1353,171 +1325,6 @@ export default function activate({ modules }) {
 			description: "Inspect and install a plugin or catalog directory from this device. Original files stay where they are."
 		}
 	};
-	function entryLabel(entry) {
-		return pluginDisplayName({ id: entry.name });
-	}
-	function PluginCardIcon({ source }) {
-		const ref = useRef(null);
-		const [loaded, setLoaded] = useState();
-		useEffect(() => {
-			if (!ref.current || loaded?.source === source) return;
-			let active = true;
-			const observer = new IntersectionObserver(([card]) => {
-				if (!card?.isIntersecting) return;
-				observer.disconnect();
-				readCatalogLogo(source).then((logo) => {
-					if (active && logo) setLoaded({
-						source,
-						logo
-					});
-				}).catch((cause) => {
-					if (active) setLoaded({
-						source,
-						error: cause instanceof Error ? cause.message : "Could not load plugin logo."
-					});
-				});
-			});
-			observer.observe(ref.current);
-			return () => {
-				active = false;
-				observer.disconnect();
-			};
-		}, [source, loaded]);
-		const logo = loaded?.source === source ? loaded.logo : void 0;
-		const artwork = /* @__PURE__ */ jsx("span", {
-			ref,
-			className: "flex size-9 shrink-0 items-center justify-center rounded-lg border bg-muted/40",
-			children: /* @__PURE__ */ jsx(PluginLogo, { card: logo })
-		});
-		return loaded?.source === source && loaded.error ? /* @__PURE__ */ jsx(SharedTooltipTrigger, {
-			render: artwork,
-			label: loaded.error
-		}) : artwork;
-	}
-	function CatalogCardGrid({ entries, filter, onFilterChange, installedIds, disabled, empty, onSelect }) {
-		const needle = filter.trim().toLowerCase();
-		function status(entry) {
-			const installed = installedIds.get(entry.name);
-			if (!installed) return null;
-			if (!samePluginOrigin(installed.origin, entry.source.origin)) return "ID in use";
-			return installed.enabled ? "Installed" : "Disabled";
-		}
-		const matches = entries.filter((entry) => catalogSearchText(entry.name, entryLabel(entry), entry.description, entry.keywords).includes(needle));
-		return /* @__PURE__ */ jsxs("div", {
-			className: "space-y-4",
-			children: [(entries.length > 3 || entries.some((entry) => entry.keywords?.length) || !!filter) && /* @__PURE__ */ jsxs(InputGroup, { children: [/* @__PURE__ */ jsx(InputGroupAddon, { children: /* @__PURE__ */ jsx(SearchIcon, { "aria-hidden": true }) }), /* @__PURE__ */ jsx(InputGroupInput, {
-				type: "search",
-				"aria-label": "Filter plugins",
-				placeholder: "Filter plugins…",
-				value: filter,
-				onChange: (event) => onFilterChange(event.target.value)
-			})] }), matches.length === 0 ? /* @__PURE__ */ jsx("p", {
-				className: "rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground",
-				children: needle ? `No plugins match “${filter.trim()}”.` : empty
-			}) : /* @__PURE__ */ jsx("div", {
-				className: "grid grid-cols-1 gap-3 lg:grid-cols-2 xl:grid-cols-3",
-				children: matches.map((entry) => {
-					const installed = status(entry);
-					return /* @__PURE__ */ jsxs("button", {
-						type: "button",
-						disabled,
-						className: "flex min-w-0 cursor-pointer items-start gap-3 rounded-lg border p-4 text-start outline-none transition-colors hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60",
-						onClick: () => onSelect(entry),
-						children: [/* @__PURE__ */ jsx(PluginCardIcon, { source: entry.source }), /* @__PURE__ */ jsxs("span", {
-							className: "min-w-0 flex-1",
-							children: [
-								/* @__PURE__ */ jsxs("span", {
-									className: "flex items-center gap-2",
-									children: [/* @__PURE__ */ jsx("span", {
-										className: "truncate font-medium",
-										children: entryLabel(entry)
-									}), installed && /* @__PURE__ */ jsx(Badge, {
-										size: "sm",
-										variant: "secondary",
-										children: installed
-									})]
-								}),
-								/* @__PURE__ */ jsx("span", {
-									className: "block truncate text-xs text-muted-foreground",
-									children: entry.library ?? entry.source.label
-								}),
-								entry.description && /* @__PURE__ */ jsx("span", {
-									className: "mt-1.5 line-clamp-2 text-xs text-muted-foreground wrap-anywhere",
-									children: entry.description
-								})
-							]
-						})]
-					}, JSON.stringify([
-						entry.library,
-						entry.source.label,
-						entry.name
-					]));
-				})
-			})]
-		});
-	}
-	function EnvironmentPlugins({ environmentId, label, onRefresh, installedIds, disabled, onSelect }) {
-		const [result, setResult] = useState();
-		const [filter, setFilter] = useState("");
-		useEffect(() => {
-			const request = new AbortController();
-			discoverEnvironmentPlugins({
-				environmentId,
-				label
-			}, request.signal).then((value) => {
-				if (!request.signal.aborted) setResult(value);
-			}, (cause) => {
-				if (!request.signal.aborted) setResult({
-					entries: [],
-					errors: [String(cause)]
-				});
-			});
-			return () => request.abort();
-		}, [environmentId, label]);
-		return /* @__PURE__ */ jsxs("section", {
-			className: "space-y-3 border-t pt-4",
-			children: [
-				/* @__PURE__ */ jsxs("div", {
-					className: "flex items-center justify-between gap-2",
-					children: [/* @__PURE__ */ jsx("h3", {
-						className: "font-medium",
-						children: pluginHome
-					}), /* @__PURE__ */ jsx(Button, {
-						size: "sm",
-						variant: "outline",
-						disabled: disabled || !result,
-						onClick: onRefresh,
-						children: "Refresh"
-					})]
-				}),
-				/* @__PURE__ */ jsx("p", {
-					className: "text-xs text-muted-foreground",
-					children: "Add a plugin folder here, or save other locations in Browse → Manage → Add catalog."
-				}),
-				!result && /* @__PURE__ */ jsx("p", {
-					role: "status",
-					children: "Looking for plugins…"
-				}),
-				result?.errors.map((message) => /* @__PURE__ */ jsx("p", {
-					role: "alert",
-					className: "text-destructive wrap-anywhere",
-					children: message
-				}, message)),
-				result && (result.entries.length > 0 || !result.errors.length) && /* @__PURE__ */ jsx(CatalogCardGrid, {
-					entries: result.entries.map((entry) => ({
-						...entry,
-						library: entry.source.origin?.kind === "environment" ? entry.source.origin.path : entry.source.label
-					})),
-					filter,
-					onFilterChange: setFilter,
-					installedIds,
-					disabled,
-					empty: "No plugins found here. Add a folder containing plugin.json, then refresh.",
-					onSelect
-				})
-			]
-		});
-	}
 	function InstallPluginDialog({ onClose }) {
 		const { catalog, rows, busy } = usePluginState();
 		const [scan, setScan] = useState(0);
@@ -1624,9 +1431,6 @@ export default function activate({ modules }) {
 			}
 		}
 		const item = review?.item;
-		const incompatible = item && pluginCompatibilityError(item);
-		const existing = item ? rows.find((row) => row.id === item.id) : void 0;
-		const reserved = !!item && existing && !existing.clientInstalled;
 		const reviewName = item ? pluginDisplayName(item) : void 0;
 		return /* @__PURE__ */ jsx(Dialog, {
 			open: true,
@@ -1725,119 +1529,16 @@ export default function activate({ modules }) {
 								children: "Cancel"
 							})
 						]
-					}) : review && item ? /* @__PURE__ */ jsx("div", {
-						className: "min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 md:px-8 md:pb-8",
-						children: /* @__PURE__ */ jsx(PluginReviewLayout, {
-							preview: /* @__PURE__ */ jsx(PluginPackagePreview, {
-								item,
-								pkg: preparedToPackage(review),
-								origin: review.snapshot.origin
-							}, item.id + ":" + item.revision),
-							children: /* @__PURE__ */ jsxs("div", {
-								className: "space-y-4",
-								children: [
-									/* @__PURE__ */ jsxs("div", {
-										className: "flex flex-wrap items-center gap-2",
-										children: [
-											/* @__PURE__ */ jsx("h3", {
-												className: "font-medium",
-												children: "Review installation"
-											}),
-											/* @__PURE__ */ jsx(Badge, {
-												size: "sm",
-												variant: "outline",
-												children: item.format === "html" ? "HTML view" : "JavaScript"
-											}),
-											existing && !reserved && /* @__PURE__ */ jsx(Badge, {
-												size: "sm",
-												variant: "secondary",
-												children: "Replacing installed copy"
-											})
-										]
-									}),
-									/* @__PURE__ */ jsxs("dl", {
-										className: "grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 rounded-lg border bg-muted/20 p-3 text-xs [&_dt]:text-muted-foreground",
-										children: [
-											/* @__PURE__ */ jsx("dt", { children: "ID" }),
-											/* @__PURE__ */ jsx("dd", {
-												className: "break-all font-mono",
-												children: item.id
-											}),
-											item.author && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("dt", { children: "Author" }), /* @__PURE__ */ jsx("dd", {
-												className: "break-all",
-												children: item.author
-											})] }),
-											/* @__PURE__ */ jsx("dt", { children: "Source" }),
-											/* @__PURE__ */ jsx("dd", {
-												className: "break-all",
-												children: item.source ? /* @__PURE__ */ jsx(PluginSourceText, { source: item.source }) : null
-											}),
-											item.repository && item.repository !== item.source && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("dt", { children: "Repository" }), /* @__PURE__ */ jsx("dd", {
-												className: "break-all",
-												children: /* @__PURE__ */ jsx(PluginSourceText, { source: item.repository })
-											})] }),
-											item.format === "html" && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("dt", { children: "API origins" }), /* @__PURE__ */ jsx("dd", {
-												className: "break-all",
-												children: item.connect?.join(", ") || "None (offline)"
-											})] }),
-											/* @__PURE__ */ jsx("dt", { children: "Revision" }),
-											/* @__PURE__ */ jsx("dd", {
-												className: "break-all font-mono",
-												children: item.revision.slice(0, 12)
-											})
-										]
-									}),
-									reserved ? /* @__PURE__ */ jsx("p", {
-										role: "alert",
-										className: "rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-xs text-destructive",
-										children: "This plugin ID belongs to the frontend checkout. Manage it from Settings → Plugins."
-									}) : /* @__PURE__ */ jsxs(Fragment, { children: [
-										existing && /* @__PURE__ */ jsxs("p", {
-											className: "text-xs text-muted-foreground wrap-anywhere",
-											children: [
-												"Replaces the stored copy from ",
-												existing.source,
-												" on this device."
-											]
-										}),
-										/* @__PURE__ */ jsx(PluginUses, { item }),
-										incompatible && /* @__PURE__ */ jsx("p", {
-											role: "alert",
-											className: "text-sm text-destructive",
-											children: incompatible
-										}),
-										/* @__PURE__ */ jsx("p", {
-											className: "rounded-lg border bg-muted/20 p-3 text-xs leading-relaxed text-muted-foreground",
-											children: item.format === "html" ? "Scripts run inside a nested sandboxed frame. WebRTC may allow network connections beyond the listed API origins. Only install from an author you trust." : "JavaScript plugins run with full frontend privileges and can read conversations, access connected environments, and run commands."
-										}),
-										error && /* @__PURE__ */ jsx("p", {
-											role: "alert",
-											className: "text-xs text-destructive wrap-anywhere",
-											children: error
-										}),
-										/* @__PURE__ */ jsxs("div", {
-											className: "flex flex-wrap items-center gap-2",
-											children: [/* @__PURE__ */ jsx(ApproveInstall, {
-												prepared: review,
-												current: existing,
-												disabled: disabled || !!incompatible,
-												run: install,
-												label: installing ? "Installing…" : existing ? "Replace plugin" : "Install plugin"
-											}), /* @__PURE__ */ jsx(Button, {
-												size: "sm",
-												variant: "ghost",
-												disabled: installing,
-												onClick: () => {
-													setReview(void 0);
-													setError("");
-												},
-												children: "Back"
-											})]
-										})
-									] })
-								]
-							})
-						})
+					}) : review && item ? /* @__PURE__ */ jsx(InstallReview, {
+						review,
+						disabled,
+						installing,
+						error,
+						install,
+						onBack: () => {
+							setReview(void 0);
+							setError("");
+						}
 					}) : choices ? /* @__PURE__ */ jsxs("div", {
 						className: "min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 md:px-8 md:pb-8",
 						children: [error && /* @__PURE__ */ jsx("p", {
@@ -2059,10 +1760,276 @@ export default function activate({ modules }) {
 			}) })
 		});
 	}
-	// src/PluginsPanel.tsx
-	function canToggle(row) {
-		return row.enabled || !pluginCompatibilityError(row);
+	// src/installed/usePluginProject.ts
+	function usePluginProject(clientSnapshot) {
+		const projects = useProjects();
+		const origin = clientSnapshot?.origin;
+		const remote = origin?.kind === "environment" ? origin : null;
+		return {
+			remote,
+			remoteConnected: useEnvironmentConnectedWithConfig(remote?.environmentId ?? null),
+			remoteProject: remote && projects.filter((p) => p.environmentId === remote.environmentId && workspaceRelativeFilePath(environmentDirectory(remote), p.workspaceRoot) !== null).sort((a, b) => b.workspaceRoot.length - a.workspaceRoot.length)[0],
+			projects
+		};
 	}
+	// src/installed/AgentTask.tsx
+	function AgentTask({ task, clientSnapshot, disabled, saving, run, onClose, onBack }) {
+		const { catalog } = usePluginState();
+		const { remote, remoteConnected, remoteProject, projects } = usePluginProject(clientSnapshot);
+		const local = useLocalEnvironmentId();
+		const connected = useEnvironmentConnectedWithConfig(local);
+		const registered = projects.some((p) => p.environmentId === local && p.workspaceRoot === catalog?.root);
+		const open = useNewThreadHandler();
+		return /* @__PURE__ */ jsxs("div", {
+			className: "mx-auto w-full max-w-2xl space-y-4",
+			children: [/* @__PURE__ */ jsx("p", {
+				className: "text-xs text-muted-foreground",
+				children: remote ? "Review the draft before sending. Check for updates after the agent finishes." : "Review the task before sending it. Refresh plugins after the agent finishes."
+			}), /* @__PURE__ */ jsxs("div", {
+				className: "space-y-3 rounded-xl border p-4",
+				children: [
+					/* @__PURE__ */ jsx("p", {
+						className: "wrap-anywhere",
+						children: task
+					}),
+					/* @__PURE__ */ jsx("p", {
+						className: "break-all text-xs text-muted-foreground",
+						children: remote ? remote.label + " · " + environmentDirectory(remote) : connected ? catalog?.root : "Local environment unavailable. Copy this task to the agent on the desktop."
+					}),
+					/* @__PURE__ */ jsxs("div", {
+						className: "flex flex-wrap gap-2",
+						children: [
+							/* @__PURE__ */ jsx(Button, {
+								size: "sm",
+								disabled: disabled || (remote ? !remoteConnected || !remoteProject : !catalog || !connected),
+								onClick: () => void run(async () => {
+									if (!catalog) return;
+									const project = remote ? remoteProject && {
+										environmentId: remote.environmentId,
+										projectId: remoteProject.id
+									} : await checkoutProject(catalog, !registered);
+									if (!project) throw Error("Open the source folder as a T3 project first.");
+									if (!await open(project, {
+										prompt: task,
+										envMode: "local",
+										branch: null,
+										worktreePath: null,
+										startFromOrigin: false
+									})) throw Error("Unable to open the project draft.");
+									onClose();
+								}),
+								children: remote || registered ? "Open agent draft" : "Add local project and open draft"
+							}),
+							/* @__PURE__ */ jsx(Button, {
+								size: "sm",
+								variant: "outline",
+								onClick: () => void run(() => navigator.clipboard.writeText(task)),
+								children: "Copy task"
+							}),
+							/* @__PURE__ */ jsx(Button, {
+								size: "sm",
+								variant: "ghost",
+								disabled: saving,
+								onClick: onBack,
+								children: "Back"
+							})
+						]
+					})
+				]
+			})]
+		});
+	}
+	// src/installed/EnableReview.tsx
+	function EnableReview({ selected, clientSnapshot, inspectable, disabled, saving, run, onClose }) {
+		const origin = clientSnapshot?.origin;
+		return /* @__PURE__ */ jsx(PluginReviewLayout, {
+			preview: inspectable.loading ? /* @__PURE__ */ jsxs("div", {
+				className: "flex flex-1 items-center justify-center gap-2 rounded-lg border text-muted-foreground",
+				children: [/* @__PURE__ */ jsx(Spinner, { className: "size-4" }), "Loading plugin files…"]
+			}) : inspectable.pkg ? /* @__PURE__ */ jsx(PluginPackagePreview, {
+				item: selected,
+				pkg: inspectable.pkg,
+				origin
+			}) : /* @__PURE__ */ jsx("p", {
+				className: "rounded-lg border border-dashed p-5 text-center text-sm text-muted-foreground",
+				children: inspectable.error ?? "Source preview unavailable for this revision."
+			}),
+			children: /* @__PURE__ */ jsxs("div", {
+				className: "space-y-4",
+				children: [
+					/* @__PURE__ */ jsxs("div", {
+						className: "space-y-1.5",
+						children: [/* @__PURE__ */ jsx("h3", {
+							className: "font-medium",
+							children: pluginDisplayName(selected)
+						}), /* @__PURE__ */ jsxs("div", {
+							className: "flex flex-wrap gap-1.5",
+							children: [selected.version && /* @__PURE__ */ jsxs(Badge, {
+								size: "sm",
+								variant: "outline",
+								children: ["v", selected.version]
+							}), /* @__PURE__ */ jsx(Badge, {
+								size: "sm",
+								variant: "outline",
+								children: selected.format === "html" ? "HTML view" : "JavaScript"
+							})]
+						})]
+					}),
+					/* @__PURE__ */ jsxs("dl", {
+						className: "grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 rounded-lg border bg-muted/20 p-3 text-xs [&_dt]:text-muted-foreground",
+						children: [
+							/* @__PURE__ */ jsx("dt", { children: "ID" }),
+							/* @__PURE__ */ jsx("dd", {
+								className: "break-all font-mono",
+								children: selected.id
+							}),
+							/* @__PURE__ */ jsx("dt", { children: "Source" }),
+							/* @__PURE__ */ jsx("dd", {
+								className: "break-all",
+								children: selected.source ? /* @__PURE__ */ jsx(PluginSourceText, { source: selected.source }) : "Local build"
+							}),
+							selected.repository && selected.repository !== selected.source && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("dt", { children: "Repository" }), /* @__PURE__ */ jsx("dd", {
+								className: "break-all",
+								children: /* @__PURE__ */ jsx(PluginSourceText, { source: selected.repository })
+							})] }),
+							selected.format === "html" && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("dt", { children: "API origins" }), /* @__PURE__ */ jsx("dd", {
+								className: "break-all",
+								children: selected.connect?.join(", ") || "None (offline)"
+							})] }),
+							/* @__PURE__ */ jsx("dt", { children: "Revision" }),
+							/* @__PURE__ */ jsx("dd", {
+								className: "break-all font-mono",
+								children: selected.revision.slice(0, 12)
+							})
+						]
+					}),
+					/* @__PURE__ */ jsx(PluginUses, { item: selected }),
+					/* @__PURE__ */ jsx("p", {
+						className: "rounded-lg border bg-muted/20 p-3 text-xs leading-relaxed text-muted-foreground",
+						children: selected.format === "html" ? "Only enable HTML from an author you trust. This view can run scripts in a sandbox. WebRTC may allow network connections beyond the listed APIs." : "Only enable code you trust. Plugins can read conversations, access environments and run commands."
+					}),
+					selected.error && /* @__PURE__ */ jsx("p", {
+						role: "alert",
+						className: "text-xs text-destructive",
+						children: selected.error
+					}),
+					/* @__PURE__ */ jsxs("div", {
+						className: "flex flex-wrap gap-2",
+						children: [/* @__PURE__ */ jsx(ApproveEnable, {
+							row: selected,
+							disabled,
+							run
+						}), /* @__PURE__ */ jsx(Button, {
+							size: "sm",
+							variant: "ghost",
+							disabled: saving,
+							onClick: () => onClose(),
+							children: "Cancel"
+						})]
+					})
+				]
+			})
+		});
+	}
+	// src/installed/InstalledList.tsx
+	function status(row) {
+		if (row.error) return "Needs attention";
+		if (row.pending) return "Reload required";
+		return row.running ? "Enabled" : "Disabled";
+	}
+	function InstalledRow({ name, version, description, badge, open, logo, actions, children }) {
+		return /* @__PURE__ */ jsxs("div", {
+			className: "relative flex items-center transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-muted/25",
+			children: [/* @__PURE__ */ jsxs("button", {
+				type: "button",
+				"aria-haspopup": "dialog",
+				className: "flex min-h-12 min-w-0 flex-1 cursor-pointer items-center gap-3 py-2.5 pl-4 pr-2 text-left focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+				onClick: open,
+				children: [
+					logo,
+					/* @__PURE__ */ jsxs("span", {
+						className: "min-w-0 flex-1",
+						children: [/* @__PURE__ */ jsxs("span", {
+							className: "flex items-center gap-2",
+							children: [
+								/* @__PURE__ */ jsx("span", {
+									className: "truncate text-sm font-medium",
+									children: name
+								}),
+								version && /* @__PURE__ */ jsx("span", {
+									className: "shrink-0 text-xs font-normal text-muted-foreground",
+									children: version
+								}),
+								badge && /* @__PURE__ */ jsx(Badge, {
+									size: "sm",
+									variant: "outline",
+									children: badge
+								})
+							]
+						}), description && /* @__PURE__ */ jsx("span", {
+							className: "block truncate text-xs text-muted-foreground",
+							children: description
+						})]
+					}),
+					children,
+					/* @__PURE__ */ jsx(ChevronRightIcon, {
+						className: "absolute right-4 size-4 shrink-0 text-muted-foreground",
+						"aria-hidden": true
+					})
+				]
+			}), /* @__PURE__ */ jsx("div", {
+				className: "mr-11",
+				children: actions
+			})]
+		});
+	}
+	function InstalledList({ updates = [], manager, rows, open, renderLogo, renderActions }) {
+		const updateLabel = (id) => {
+			const offer = updates.find((item) => item.id === id);
+			return offer && /* @__PURE__ */ jsx(Badge, {
+				size: "sm",
+				variant: "outline",
+				children: offer.included ? "Update available" : "Review update"
+			});
+		};
+		return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsxs(InstalledRow, {
+			name: "Plugin Manager",
+			version: manager.version,
+			description: manager.description,
+			badge: manager.builtIn ? "Built-in" : void 0,
+			open: manager.open,
+			logo: /* @__PURE__ */ jsx(SettingsIcon, {
+				"aria-hidden": true,
+				className: "size-5 shrink-0 text-muted-foreground"
+			}),
+			actions: manager.actions,
+			children: [!manager.staged && updateLabel("plugin-manager"), manager.staged && /* @__PURE__ */ jsx("span", {
+				className: "text-xs text-muted-foreground",
+				children: "Reload required"
+			})]
+		}), rows.map((row) => /* @__PURE__ */ jsxs(InstalledRow, {
+			name: pluginDisplayName(row),
+			version: row.version,
+			description: row.description,
+			badge: row.format === "html" ? "HTML" : void 0,
+			open: () => open(row.id),
+			logo: renderLogo(row),
+			actions: renderActions(row),
+			children: [
+				updateLabel(row.id),
+				row.failures && /* @__PURE__ */ jsx(TriangleAlertIcon, {
+					className: "size-4 shrink-0 text-warning",
+					role: "img",
+					"aria-label": "Plugin failed during this session"
+				}),
+				(row.error || row.pending) && /* @__PURE__ */ jsx("span", {
+					className: row.error ? "shrink-0 text-xs text-destructive" : "shrink-0 text-xs text-muted-foreground",
+					children: status(row)
+				})
+			]
+		}, row.id))] });
+	}
+	// src/installed/PluginDetails.tsx
 	function formatOrigin(snapshot) {
 		const origin = snapshot?.origin;
 		if (!origin) return null;
@@ -2070,6 +2037,415 @@ export default function activate({ modules }) {
 		if (origin.kind === "github") return "Original URL · " + origin.url + (origin.entry ? " (" + origin.entry + ")" : "");
 		return `Local folder · ${origin.name}`;
 	}
+	function PluginDetails({ selected, clientSnapshot, inspectable, disabled }) {
+		const origin = clientSnapshot?.origin;
+		return /* @__PURE__ */ jsxs("div", {
+			className: "mx-auto w-full max-w-3xl space-y-6",
+			children: [
+				/* @__PURE__ */ jsx(PluginOverview, {
+					item: selected,
+					pkg: inspectable.pkg,
+					origin,
+					children: /* @__PURE__ */ jsx(PluginUses, { item: selected })
+				}),
+				inspectable.loading && /* @__PURE__ */ jsx("p", {
+					role: "status",
+					className: "text-sm text-muted-foreground",
+					children: "Loading plugin details…"
+				}),
+				inspectable.error && /* @__PURE__ */ jsx("p", {
+					role: "alert",
+					className: "text-destructive",
+					children: inspectable.error
+				}),
+				selected.failures && /* @__PURE__ */ jsxs("div", {
+					className: "text-sm text-warning",
+					role: "status",
+					children: [/* @__PURE__ */ jsxs("p", { children: [
+						"Failed during this session: ",
+						selected.failures.join(", "),
+						"."
+					] }), /* @__PURE__ */ jsx("p", { children: "Reload the frontend to retry, or disable the plugin." })]
+				}),
+				selected.error && /* @__PURE__ */ jsx("p", {
+					role: "alert",
+					className: "rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-destructive",
+					children: selected.error
+				}),
+				selected.pending && /* @__PURE__ */ jsxs("div", {
+					className: "flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-muted/20 p-3",
+					children: [/* @__PURE__ */ jsx("p", {
+						className: "text-xs text-muted-foreground",
+						children: "Reload the frontend to apply this plugin change."
+					}), /* @__PURE__ */ jsx(Button, {
+						size: "sm",
+						disabled,
+						onClick: () => window.location.reload(),
+						children: "Reload frontend"
+					})]
+				}),
+				selected.format === "html" && /* @__PURE__ */ jsxs("div", {
+					className: "space-y-1.5 rounded-lg border bg-muted/20 p-4 text-sm",
+					children: [
+						/* @__PURE__ */ jsx("p", {
+							className: "font-medium",
+							children: "HTML view"
+						}),
+						/* @__PURE__ */ jsx("p", {
+							className: "text-xs text-muted-foreground",
+							children: "Open it from the right panel menu or add a sidebar shortcut in this plugin’s settings."
+						}),
+						/* @__PURE__ */ jsxs("p", {
+							className: "break-all text-xs text-muted-foreground",
+							children: ["Requested API origins: ", selected.connect?.join(", ") || "None (offline)"]
+						})
+					]
+				}),
+				/* @__PURE__ */ jsxs(Collapsible, {
+					defaultOpen: Boolean(selected.error || selected.pending),
+					render: /* @__PURE__ */ jsx(SettingsGroup, {
+						divided: false,
+						className: "overflow-hidden"
+					}),
+					children: [/* @__PURE__ */ jsxs(CollapsibleTrigger, {
+						className: "group/details flex min-h-11 w-full items-center gap-2 px-4 py-3 text-left text-sm font-medium outline-none transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none",
+						children: [/* @__PURE__ */ jsx(ChevronRightIcon, {
+							"aria-hidden": true,
+							className: "size-4 shrink-0 text-muted-foreground transition-transform duration-150 group-aria-expanded/details:rotate-90 motion-reduce:transition-none"
+						}), "Installation details"]
+					}), /* @__PURE__ */ jsx(CollapsiblePanel, { children: /* @__PURE__ */ jsxs("dl", {
+						className: "grid border-t border-border/50 p-4 grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2 text-sm [&_dt]:text-muted-foreground",
+						children: [
+							/* @__PURE__ */ jsx("dt", { children: "ID" }),
+							/* @__PURE__ */ jsx("dd", {
+								className: "break-all font-mono text-xs",
+								children: selected.id
+							}),
+							/* @__PURE__ */ jsx("dt", { children: "Status" }),
+							/* @__PURE__ */ jsx("dd", { children: status(selected) }),
+							selected.version && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("dt", { children: "Version" }), /* @__PURE__ */ jsx("dd", { children: selected.version })] }),
+							/* @__PURE__ */ jsx("dt", { children: "Minimum frontend" }),
+							/* @__PURE__ */ jsx("dd", { children: selected.minFrontendVersion }),
+							/* @__PURE__ */ jsx("dt", { children: "Format" }),
+							/* @__PURE__ */ jsx("dd", { children: selected.format === "html" ? "HTML view" : "JavaScript" }),
+							/* @__PURE__ */ jsx("dt", { children: "Source" }),
+							/* @__PURE__ */ jsx("dd", {
+								className: "break-all",
+								children: selected.source ? /* @__PURE__ */ jsx(PluginSourceText, { source: selected.source }) : "Local build"
+							}),
+							selected.repository && selected.repository !== selected.source && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("dt", { children: "Repository" }), /* @__PURE__ */ jsx("dd", {
+								className: "break-all",
+								children: /* @__PURE__ */ jsx(PluginSourceText, { source: selected.repository })
+							})] }),
+							formatOrigin(clientSnapshot) && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("dt", { children: "Update source" }), /* @__PURE__ */ jsx("dd", {
+								className: "break-all",
+								children: formatOrigin(clientSnapshot)
+							})] }),
+							/* @__PURE__ */ jsx("dt", { children: "Installed revision" }),
+							/* @__PURE__ */ jsx("dd", {
+								className: "break-all font-mono text-xs",
+								children: selected.revision
+							}),
+							selected.running && selected.running !== "source" && selected.running !== selected.revision && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("dt", { children: "Running" }), /* @__PURE__ */ jsx("dd", {
+								className: "break-all font-mono text-xs",
+								children: selected.running
+							})] })
+						]
+					}) })]
+				}, `details-${selected.id}-${Boolean(selected.error || selected.pending)}`)
+			]
+		});
+	}
+	// src/shared/PluginAppearanceRows.tsx
+	function PluginAppearanceRows({ plugin }) {
+		const plugins = usePlugins();
+		const toggles = appearanceToggles(plugin ? [plugin] : plugins);
+		const [values, setValues] = useAppearancePreferences();
+		return /* @__PURE__ */ jsx(Fragment, { children: toggles.map(({ id, title, description }) => {
+			const checked = values[id] === true;
+			const update = (enabled) => setValues((current) => ({
+				...current,
+				[id]: enabled
+			}));
+			const control = /* @__PURE__ */ jsx(Switch, {
+				"aria-label": title,
+				checked,
+				onCheckedChange: update
+			});
+			if (plugin) return /* @__PURE__ */ jsxs("div", {
+				className: "flex items-center justify-between gap-4 text-sm",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "space-y-1",
+					children: [/* @__PURE__ */ jsx("p", {
+						className: "font-medium",
+						children: title
+					}), /* @__PURE__ */ jsx("p", {
+						className: "text-xs text-muted-foreground",
+						children: description
+					})]
+				}), control]
+			}, id);
+			return /* @__PURE__ */ jsx(SettingsRow, {
+				id,
+				title,
+				description,
+				devicePreference: true,
+				resetAction: checked ? /* @__PURE__ */ jsx(SettingResetButton, {
+					ariaLabel: `Reset ${title}`,
+					onClick: () => update(false)
+				}) : null,
+				control
+			}, id);
+		}) });
+	}
+	// src/views/ViewControls.tsx
+	function ViewControls({ view, panel, sidebar, sidebarOpens, threadDetails, update }) {
+		return /* @__PURE__ */ jsxs("fieldset", {
+			className: "flex flex-wrap items-center gap-4 text-sm",
+			children: [
+				/* @__PURE__ */ jsx("legend", {
+					className: "mb-2 font-medium",
+					children: view.title
+				}),
+				view.places.includes("panel") && /* @__PURE__ */ jsxs("label", {
+					className: "flex items-center gap-2",
+					children: [/* @__PURE__ */ jsx(Checkbox, {
+						checked: panel,
+						onCheckedChange: (checked) => update({ panel: checked })
+					}), "Right panel tab"]
+				}),
+				/* @__PURE__ */ jsxs("label", {
+					className: "flex items-center gap-2",
+					children: [/* @__PURE__ */ jsx(Checkbox, {
+						checked: sidebar,
+						onCheckedChange: (checked) => update({ sidebar: checked })
+					}), "Left sidebar shortcut"]
+				}),
+				sidebar && view.places.length > 1 && /* @__PURE__ */ jsxs("label", { children: [
+					"Opens in",
+					" ",
+					/* @__PURE__ */ jsxs("select", {
+						className: "rounded border bg-background p-1",
+						value: sidebarOpens,
+						onChange: (e) => update({ sidebarOpens: e.target.value === "panel" ? "panel" : "dialog" }),
+						children: [/* @__PURE__ */ jsx("option", {
+							value: "panel",
+							children: "Right panel"
+						}), /* @__PURE__ */ jsx("option", {
+							value: "dialog",
+							children: "Dialog"
+						})]
+					})
+				] }),
+				threadDetails && /* @__PURE__ */ jsxs("label", {
+					className: "flex items-center gap-2",
+					children: [/* @__PURE__ */ jsx(Checkbox, {
+						checked: threadDetails.checked,
+						onCheckedChange: threadDetails.change
+					}), "Thread details"]
+				})
+			]
+		});
+	}
+	// src/views/ViewSettings.tsx
+	function ViewSettings({ plugin }) {
+		const details = useThreadDetailChoices();
+		const [choices, set] = useViewChoices();
+		return viewOptions(plugin, choices).map(({ id, view, panel, sidebar, sidebarOpens }) => {
+			function update(patch) {
+				set((current) => ({
+					...current,
+					[id]: {
+						...current[id],
+						...patch
+					}
+				}));
+			}
+			return /* @__PURE__ */ jsx(ViewControls, {
+				view,
+				threadDetails: "ThreadDetails" in view && view.ThreadDetails ? {
+					checked: details[id] === true,
+					change: (checked) => setThreadDetail(id, checked)
+				} : void 0,
+				panel,
+				sidebar,
+				sidebarOpens,
+				update
+			}, id);
+		});
+	}
+	// src/installed/DevelopmentSetting.tsx
+	var labels = {
+		checking: "Checking…",
+		current: "Up to date",
+		available: "Update available"
+	};
+	function DevelopmentSetting({ row, origin, connected, disabled, run }) {
+		const status = useDevelopmentStatus(row.id);
+		const html = row.format === "html";
+		return /* @__PURE__ */ jsxs("section", {
+			className: "grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 rounded-lg border p-4 [&>p]:col-span-full",
+			children: [
+				/* @__PURE__ */ jsx("h3", {
+					className: "font-medium",
+					children: "Development mode"
+				}),
+				/* @__PURE__ */ jsx(DevelopmentApproval, {
+					row,
+					disabled,
+					run
+				}),
+				/* @__PURE__ */ jsxs("p", {
+					className: "text-xs text-muted-foreground",
+					children: [
+						"Check for changes after agent runs, on reconnect and when you return to this window.",
+						" ",
+						html ? "HTML updates apply automatically and reset the page. Changes to access or format require review." : "JavaScript updates wait for your approval before reloading."
+					]
+				}),
+				/* @__PURE__ */ jsxs("p", {
+					className: "break-all text-xs",
+					children: [
+						origin.label,
+						" · ",
+						environmentDirectory(origin)
+					]
+				}),
+				row.development && /* @__PURE__ */ jsx("p", {
+					className: "text-xs",
+					children: !row.enabled || row.error ? "Paused" : row.pending ? "Reload required" : !connected ? "Waiting for connection" : !status ? "Checks enabled" : typeof status === "string" ? labels[status] : status.error
+				})
+			]
+		});
+	}
+	// src/installed/PluginSettings.tsx
+	function PluginSettings({ selected, clientSnapshot, disabled, run, requestRemoval, setTask }) {
+		const plugins = usePlugins();
+		const active = runningPlugin(selected, plugins);
+		const SettingsPanel = active?.SettingsPanel;
+		const prepare = (action) => setTask(`In this T3 frontend checkout, follow AGENTS.md for plugins. ${action} Inspect local changes first. Preserve edits, do not activate code, and report the resulting revision for review.`);
+		const origin = clientSnapshot?.origin;
+		const { remote, remoteConnected, remoteProject } = usePluginProject(clientSnapshot);
+		return /* @__PURE__ */ jsxs("div", {
+			className: "mx-auto w-full max-w-3xl space-y-4",
+			children: [
+				active && /* @__PURE__ */ jsx(PluginBoundary, {
+					pluginId: selected.id,
+					part: "Plugin settings",
+					fallback: /* @__PURE__ */ jsx("p", {
+						role: "alert",
+						children: "Could not load plugin settings."
+					}),
+					children: /* @__PURE__ */ jsxs(Suspense, {
+						fallback: /* @__PURE__ */ jsx("p", {
+							role: "status",
+							children: "Loading settings…"
+						}),
+						children: [
+							SettingsPanel && /* @__PURE__ */ jsxs("section", {
+								className: "space-y-3 rounded-lg border p-4",
+								children: [/* @__PURE__ */ jsx("h3", {
+									className: "text-sm font-medium",
+									children: "Preferences"
+								}), /* @__PURE__ */ jsx(SettingsPanel, {})]
+							}),
+							Boolean(pluginViews(active).length) && /* @__PURE__ */ jsxs("section", {
+								className: "space-y-3 rounded-lg border p-4",
+								children: [
+									/* @__PURE__ */ jsx("h3", {
+										className: "text-sm font-medium",
+										children: "Views"
+									}),
+									/* @__PURE__ */ jsx("p", {
+										className: "text-xs text-muted-foreground",
+										children: "Choose how to access each view."
+									}),
+									/* @__PURE__ */ jsx(ViewSettings, { plugin: active })
+								]
+							}),
+							Boolean(active.contribute?.appearanceToggles?.length) && /* @__PURE__ */ jsxs("section", {
+								className: "space-y-3 rounded-lg border p-4",
+								children: [/* @__PURE__ */ jsx("h3", {
+									className: "text-sm font-medium",
+									children: "Appearance"
+								}), /* @__PURE__ */ jsx(PluginAppearanceRows, { plugin: active })]
+							})
+						]
+					})
+				}, `settings-${active.id}`),
+				selected.clientInstalled && origin && origin.kind !== "folder" && !selected.development && clientSnapshot?.source !== clientEditSource && /* @__PURE__ */ jsx(IncludeInUpdates, {
+					row: selected,
+					disabled,
+					run
+				}),
+				remote && clientSnapshot?.source !== clientEditSource && /* @__PURE__ */ jsx(DevelopmentSetting, {
+					row: selected,
+					origin: remote,
+					connected: remoteConnected,
+					disabled,
+					run
+				}, selected.id),
+				selected.clientInstalled && clientSnapshot && /* @__PURE__ */ jsxs("div", {
+					className: "space-y-3 border-t border-border/50 pt-4",
+					children: [!origin && /* @__PURE__ */ jsx("p", {
+						className: "text-xs text-muted-foreground",
+						children: "Reinstall once from Install plugin to record its update source and enable update checks here."
+					}), /* @__PURE__ */ jsx(Button, {
+						size: "sm",
+						variant: "destructive-outline",
+						disabled,
+						onClick: () => requestRemoval(selected.id, pluginDisplayName(selected), listUses(selected)?.includes("saves-on-device")),
+						children: "Uninstall plugin"
+					})]
+				}),
+				remote && /* @__PURE__ */ jsxs("div", {
+					className: "space-y-2",
+					children: [/* @__PURE__ */ jsx(Button, {
+						variant: "outline",
+						size: "sm",
+						disabled,
+						onClick: () => setTask("Customize the " + selected.id + " plugin in " + JSON.stringify(environmentDirectory(remote)) + " on " + remote.label + ". Inspect the existing files and ask what changes I want. Preserve local edits, rebuild if needed and leave installation to me."),
+						children: "Customize with agent…"
+					}), !remoteConnected ? /* @__PURE__ */ jsx("p", { children: "Reconnect to the source environment to update or open a draft." }) : !remoteProject && /* @__PURE__ */ jsx("p", { children: "Open the source folder as a T3 project to start a draft, or copy the task." })]
+				}),
+				!selected.clientInstalled && /* @__PURE__ */ jsxs("div", {
+					className: "space-y-2 border-t border-border/50 pt-4",
+					children: [/* @__PURE__ */ jsx("h3", {
+						className: "font-medium",
+						children: "Manage with an agent"
+					}), /* @__PURE__ */ jsx("div", {
+						className: "flex flex-wrap gap-2",
+						children: [
+							"Customize",
+							"Update",
+							"Uninstall"
+						].map((action) => /* @__PURE__ */ jsxs(Button, {
+							variant: action === "Uninstall" ? "destructive-outline" : "outline",
+							size: "sm",
+							disabled,
+							onClick: () => prepare(action + " the " + selected.id + " plugin."),
+							children: [action, "…"]
+						}, action))
+					})]
+				})
+			]
+		});
+	}
+	// src/installed/PluginSource.tsx
+	function PluginSource({ selected, clientSnapshot, pkg, editingSource, setEditingSource, checkingUpdate, startUpdateReview }) {
+		return /* @__PURE__ */ jsx(PluginSourceFiles, {
+			item: selected,
+			snapshot: clientSnapshot,
+			root: selected.id,
+			files: pkg.files,
+			editing: editingSource,
+			onEditing: setEditingSource,
+			onReview: clientSnapshot && !selected.pending && !checkingUpdate ? async (path, text) => {
+				startUpdateReview(selected, await pluginManagement.proposeEdit(selected.id, selected.revision, path, text));
+			} : void 0
+		});
+	}
+	// src/installed/useInspectablePackage.ts
 	function useInspectablePackage(row) {
 		const [loaded, setLoaded] = useState();
 		const key = row ? `${row.id}:${row.revision}:${row.clientInstalled ? "client" : "checkout"}` : "";
@@ -2108,6 +2484,145 @@ export default function activate({ modules }) {
 			error: loaded.error
 		};
 	}
+	// src/settings/ManagerSettings.tsx
+	function ManagerSettings({ installation }) {
+		const [libraries, setLibraries] = useState(() => libraryList(installation));
+		const off = usePluginUpdatesOff();
+		const [automatic, setAutomatic] = useAutomaticChecks(installation);
+		const [error, setError] = useState("");
+		return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsxs(SettingsSection, {
+			title: "Preferences",
+			children: [
+				/* @__PURE__ */ jsx(SettingsRow, {
+					title: "Check for plugin updates automatically",
+					description: off ? "Updates are disabled by your organization." : "Check Plugin Manager, GitHub plugins and connected environments hourly. Use the sidebar update button to review available updates.",
+					control: /* @__PURE__ */ jsx(Switch, {
+						"aria-label": "Check for plugin updates automatically",
+						checked: !off && automatic,
+						disabled: off,
+						onCheckedChange: setAutomatic
+					})
+				}),
+				!libraries.error && /* @__PURE__ */ jsx(SettingsRow, {
+					title: "Default catalog",
+					description: "Choose what Browse shows when you open Install plugin.",
+					control: /* @__PURE__ */ jsx(CatalogSelect, {
+						label: "Default catalog",
+						libraries: libraries.items,
+						value: defaultCatalog(installation, libraries.items),
+						onChange: (id) => {
+							try {
+								setDefaultCatalog(installation, id);
+								setLibraries(libraryList(installation));
+								setError("");
+							} catch (cause) {
+								setError(String(cause));
+							}
+						}
+					})
+				}),
+				error && /* @__PURE__ */ jsx("p", {
+					className: "px-4 py-2 text-destructive",
+					role: "alert",
+					children: error
+				})
+			]
+		}), /* @__PURE__ */ jsx(PluginSources, {
+			installation,
+			libraries: libraries.items,
+			readError: libraries.error,
+			onChange: (items) => {
+				setLibraries({
+					items,
+					error: ""
+				});
+				setError("");
+			}
+		})] });
+	}
+	// src/settings/ManagerDialog.tsx
+	function ManagerDialog({ manager, updateButton, onClose }) {
+		const [detailTab, setDetailTab] = useState("Overview");
+		const { catalog } = usePluginState();
+		return /* @__PURE__ */ jsx(Dialog, {
+			open: true,
+			onOpenChange: (open) => {
+				if (!open && !manager.task) {
+					manager.dismiss();
+					onClose();
+				}
+			},
+			children: /* @__PURE__ */ jsxs(DialogPopup, {
+				className: manager.review ? "sm:max-w-5xl" : "sm:max-w-3xl",
+				children: [/* @__PURE__ */ jsxs(DialogHeader, { children: [/* @__PURE__ */ jsxs(DialogTitle, {
+					className: "flex items-center gap-2",
+					children: [
+						/* @__PURE__ */ jsx(SettingsIcon, {
+							"aria-hidden": true,
+							className: "size-5"
+						}),
+						"Plugin Manager",
+						manager.builtIn && /* @__PURE__ */ jsx(Badge, {
+							size: "sm",
+							variant: "outline",
+							children: "Built-in"
+						})
+					]
+				}), /* @__PURE__ */ jsxs(DialogDescription, { children: [manager.description, " Plugin Manager is required and always enabled."] })] }), /* @__PURE__ */ jsxs(DialogPanel, {
+					className: "space-y-4 text-sm",
+					children: [!manager.review && /* @__PURE__ */ jsxs(ToggleGroup, {
+						"aria-label": "Plugin Manager section",
+						value: [detailTab],
+						onValueChange: ([next]) => {
+							if (next === "Overview" || next === "Settings") setDetailTab(next);
+						},
+						children: [/* @__PURE__ */ jsx(ToggleGroupItem, {
+							value: "Overview",
+							children: "Overview"
+						}), /* @__PURE__ */ jsx(ToggleGroupItem, {
+							value: "Settings",
+							disabled: !!manager.task,
+							children: "Settings"
+						})]
+					}), detailTab === "Settings" && catalog && !manager.review ? /* @__PURE__ */ jsx(ManagerSettings, { installation: catalog.installation }) : /* @__PURE__ */ jsxs(Fragment, { children: [
+						/* @__PURE__ */ jsxs("dl", {
+							className: "grid grid-cols-[auto_1fr] gap-x-4 gap-y-2",
+							children: [
+								/* @__PURE__ */ jsx("dt", {
+									className: "text-muted-foreground",
+									children: "Version"
+								}),
+								/* @__PURE__ */ jsx("dd", { children: manager.version }),
+								/* @__PURE__ */ jsx("dt", {
+									className: "text-muted-foreground",
+									children: manager.builtIn ? "Update source" : "Source"
+								}),
+								/* @__PURE__ */ jsx("dd", {
+									className: "min-w-0",
+									children: /* @__PURE__ */ jsx(PluginSourceText, { source: manager.source })
+								})
+							]
+						}),
+						manager.error && /* @__PURE__ */ jsx("p", {
+							role: "alert",
+							className: "text-destructive",
+							children: manager.error
+						}),
+						manager.notice && /* @__PURE__ */ jsx("p", {
+							role: "status",
+							children: manager.notice
+						}),
+						manager.review,
+						!manager.review && /* @__PURE__ */ jsxs("div", {
+							className: "flex flex-wrap items-center gap-2",
+							children: [updateButton, manager.recovery]
+						})
+					] })]
+				})]
+			})
+		});
+	}
+	// src/updates/UpdateButton.tsx
 	function UpdateButton({ name, disabled, compact, checking, label, hint = label, Icon = RefreshCwIcon, onClick }) {
 		return /* @__PURE__ */ jsxs(Tooltip, { children: [/* @__PURE__ */ jsx(TooltipTrigger, {
 			render: /* @__PURE__ */ jsx("span", { className: "inline-flex" }),
@@ -2163,6 +2678,149 @@ export default function activate({ modules }) {
 			}
 		})] });
 	}
+	// src/updates/UpdateReview.tsx
+	function UpdateReview({ selected, pendingUpdate, clientSnapshot, disabled, saving, applyPendingUpdate, resetUpdateState }) {
+		const [updateTab, setUpdateTab] = useState("Changes");
+		const incompatibleUpdate = pluginCompatibilityError(pendingUpdate.item);
+		const transfer = ownerChange(clientSnapshot.origin, pendingUpdate.snapshot.origin);
+		const connectChanged = JSON.stringify(selected.connect ?? []) !== JSON.stringify(pendingUpdate.item.connect ?? []);
+		return /* @__PURE__ */ jsx(PluginReviewLayout, {
+			preview: /* @__PURE__ */ jsxs("section", {
+				"aria-label": "Plugin update review",
+				className: "flex min-h-0 flex-1 flex-col gap-3",
+				children: [/* @__PURE__ */ jsxs(ToggleGroup, {
+					"aria-label": "Update view",
+					className: "shrink-0",
+					value: [updateTab],
+					onValueChange: ([next]) => {
+						if (next === "Changes" || next === "Preview") setUpdateTab(next);
+					},
+					children: [/* @__PURE__ */ jsx(ToggleGroupItem, {
+						value: "Changes",
+						children: "Changes"
+					}), /* @__PURE__ */ jsx(ToggleGroupItem, {
+						value: "Preview",
+						children: "Preview"
+					})]
+				}), updateTab === "Changes" ? /* @__PURE__ */ jsx(Suspense, {
+					fallback: /* @__PURE__ */ jsxs("div", {
+						className: "flex flex-1 items-center justify-center gap-2 rounded-lg border text-muted-foreground",
+						children: [/* @__PURE__ */ jsx(Spinner, { className: "size-4" }), "Preparing diff…"]
+					}),
+					children: /* @__PURE__ */ jsx(PluginDiffView, {
+						current: clientSnapshot,
+						...selected.format ? { currentFormat: selected.format } : {},
+						next: pendingUpdate
+					})
+				}) : /* @__PURE__ */ jsx(PluginPackagePreview, {
+					item: pendingUpdate.item,
+					pkg: preparedToPackage(pendingUpdate),
+					origin: pendingUpdate.snapshot.origin
+				}, pendingUpdate.item.revision)]
+			}),
+			children: /* @__PURE__ */ jsxs("div", {
+				className: "space-y-4",
+				children: [
+					/* @__PURE__ */ jsxs("div", {
+						className: "space-y-1.5",
+						children: [/* @__PURE__ */ jsxs("h3", {
+							className: "font-medium",
+							children: ["Update ", pluginDisplayName(selected)]
+						}), /* @__PURE__ */ jsxs("div", {
+							className: "flex flex-wrap gap-1.5",
+							children: [(selected.version || pendingUpdate.item.version) && /* @__PURE__ */ jsx(Badge, {
+								size: "sm",
+								variant: "outline",
+								children: selected.version && pendingUpdate.item.version && selected.version !== pendingUpdate.item.version ? `v${selected.version} → v${pendingUpdate.item.version}` : `v${pendingUpdate.item.version ?? selected.version}`
+							}), /* @__PURE__ */ jsx(Badge, {
+								size: "sm",
+								variant: "outline",
+								children: pendingUpdate.item.format === "html" ? "HTML view" : "JavaScript"
+							})]
+						})]
+					}),
+					/* @__PURE__ */ jsxs("dl", {
+						className: "grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 rounded-lg border bg-muted/20 p-3 text-xs [&_dt]:text-muted-foreground",
+						children: [
+							/* @__PURE__ */ jsx("dt", { children: "Current" }),
+							/* @__PURE__ */ jsx("dd", {
+								className: "break-all font-mono",
+								children: selected.revision.slice(0, 12)
+							}),
+							/* @__PURE__ */ jsx("dt", { children: "Incoming" }),
+							/* @__PURE__ */ jsx("dd", {
+								className: "break-all font-mono",
+								children: pendingUpdate.item.revision.slice(0, 12)
+							}),
+							/* @__PURE__ */ jsx("dt", { children: "Source" }),
+							/* @__PURE__ */ jsx("dd", {
+								className: "break-all",
+								children: pendingUpdate.item.source ? /* @__PURE__ */ jsx(PluginSourceText, { source: pendingUpdate.item.source }) : null
+							}),
+							pendingUpdate.item.repository && pendingUpdate.item.repository !== pendingUpdate.item.source && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("dt", { children: "Repository" }), /* @__PURE__ */ jsx("dd", {
+								className: "break-all",
+								children: /* @__PURE__ */ jsx(PluginSourceText, { source: pendingUpdate.item.repository })
+							})] }),
+							pendingUpdate.item.format === "html" && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("dt", { children: "API origins" }), /* @__PURE__ */ jsx("dd", {
+								className: "break-all",
+								children: pendingUpdate.item.connect?.join(", ") || "None (offline)"
+							})] })
+						]
+					}),
+					transfer && /* @__PURE__ */ jsxs("p", {
+						role: "alert",
+						children: [transfer, " Review the new owner before trusting this update."]
+					}),
+					connectChanged && /* @__PURE__ */ jsxs("p", {
+						role: "alert",
+						className: "rounded-lg border border-warning/30 bg-warning/10 p-3 text-xs text-warning-foreground",
+						children: [
+							"Requested API origins changed from ",
+							selected.connect?.join(", ") || "None (offline)",
+							" to",
+							" ",
+							pendingUpdate.item.connect?.join(", ") || "None (offline)",
+							"."
+						]
+					}),
+					/* @__PURE__ */ jsx(PluginUses, {
+						item: pendingUpdate.item,
+						previous: selected
+					}),
+					incompatibleUpdate && /* @__PURE__ */ jsx("p", {
+						role: "alert",
+						className: "text-sm text-destructive",
+						children: incompatibleUpdate
+					}),
+					/* @__PURE__ */ jsx("p", {
+						className: "rounded-lg border bg-muted/20 p-3 text-xs leading-relaxed text-muted-foreground",
+						children: !selected.enabled ? "This plugin is off and stays off after the update. You can review it again when you turn it on." : pendingUpdate.item.format === "html" ? "HTML views reload immediately on update. Review the diff before applying." : "JavaScript updates run with full frontend privileges. Review every changed line before applying."
+					}),
+					/* @__PURE__ */ jsxs("div", {
+						className: "flex flex-wrap gap-2",
+						children: [/* @__PURE__ */ jsx(ApproveInstall, {
+							prepared: pendingUpdate,
+							current: selected,
+							baseRevision: pendingUpdate.baseRevision,
+							disabled: disabled || !!incompatibleUpdate,
+							run: applyPendingUpdate,
+							label: saving ? "Updating…" : "Apply update"
+						}), /* @__PURE__ */ jsx(Button, {
+							size: "sm",
+							variant: "ghost",
+							disabled: saving,
+							onClick: resetUpdateState,
+							children: "Cancel"
+						})]
+					})
+				]
+			})
+		});
+	}
+	// src/PluginsPanel.tsx
+	function canToggle(row) {
+		return row.enabled || !pluginCompatibilityError(row);
+	}
 	function PluginsPanel({ manager }) {
 		const { updates, failures, managerNotice } = useAvailableUpdates();
 		const updatesOff = usePluginUpdatesOff();
@@ -2170,22 +2828,16 @@ export default function activate({ modules }) {
 		const [removal, setRemoval] = useState(null);
 		const [panel, setPanel] = useState(null);
 		const selected = panel && typeof panel === "object" ? rows.find((row) => row.id === panel.id) : void 0;
-		const plugins = usePlugins();
-		const active = selected && runningPlugin(selected, plugins);
-		const SettingsPanel = active?.SettingsPanel;
 		const confirming = selected && !selected.enabled && typeof panel === "object" && panel?.confirmRevision === selected.revision;
 		const [editingSource, setEditingSource] = useState(false);
 		const [detailTab, setDetailTab] = useState("Overview");
 		const [pendingUpdate, setPendingUpdate] = useState(null);
-		const [updateTab, setUpdateTab] = useState("Changes");
-		const incompatibleUpdate = pendingUpdate && pluginCompatibilityError(pendingUpdate.item);
 		const [checkingUpdate, setCheckingUpdate] = useState(null);
 		const updateController = useRef(null);
 		const resetUpdateState = () => {
 			updateController.current?.abort();
 			setCheckingUpdate(null);
 			setPendingUpdate(null);
-			setUpdateTab("Changes");
 		};
 		const show = (next) => {
 			setFailure("");
@@ -2197,11 +2849,6 @@ export default function activate({ modules }) {
 		const [failure, setFailure] = useState("");
 		const [task, setTask] = useState("");
 		const [saving, setSaving] = useState(false);
-		const local = useLocalEnvironmentId();
-		const connected = useEnvironmentConnectedWithConfig(local);
-		const projects = useProjects();
-		const registered = projects.some((p) => p.environmentId === local && p.workspaceRoot === catalog?.root);
-		const open = useNewThreadHandler();
 		const inspectable = useInspectablePackage(selected);
 		const clientSnapshot = selected?.clientInstalled ? pluginManagement.installedCopy(selected.id) : void 0;
 		useEffect(() => () => updateController.current?.abort(), []);
@@ -2251,11 +2898,9 @@ export default function activate({ modules }) {
 			disabled: disabled || editingSource || !canToggle(row),
 			onCheckedChange: () => requestToggle(row)
 		});
-		const prepare = (action) => setTask(`In this T3 frontend checkout, follow AGENTS.md for plugins. ${action} Inspect local changes first. Preserve edits, do not activate code, and report the resulting revision for review.`);
 		const startUpdateReview = (row, prepared) => {
 			if (!panel) setPanel({ id: row.id });
 			setFailure("");
-			setUpdateTab("Changes");
 			setPendingUpdate({
 				...prepared,
 				baseRevision: row.revision
@@ -2326,12 +2971,6 @@ export default function activate({ modules }) {
 		const hasSourceFiles = Boolean(inspectable.pkg?.files.length);
 		const activeDetailTab = detailTab === "Source" && !hasSourceFiles ? "Overview" : detailTab;
 		const managing = selected && !confirming && !task && !pendingUpdate;
-		const origin = clientSnapshot?.origin;
-		const remote = origin?.kind === "environment" ? origin : null;
-		const remoteConnected = useEnvironmentConnectedWithConfig(remote?.environmentId ?? null);
-		const remoteProject = remote && projects.filter((p) => p.environmentId === remote.environmentId && workspaceRelativeFilePath(environmentDirectory(remote), p.workspaceRoot) !== null).sort((a, b) => b.workspaceRoot.length - a.workspaceRoot.length)[0];
-		const transfer = ownerChange(clientSnapshot?.origin, pendingUpdate?.snapshot.origin);
-		const connectChanged = pendingUpdate && selected ? JSON.stringify(selected.connect ?? []) !== JSON.stringify(pendingUpdate.item.connect ?? []) : false;
 		return /* @__PURE__ */ jsxs(Fragment, { children: [
 			/* @__PURE__ */ jsxs(SettingsSection, {
 				id: "frontend-plugins",
@@ -2420,82 +3059,10 @@ export default function activate({ modules }) {
 				onClick: () => window.location.reload(),
 				children: "Reload frontend"
 			}),
-			panel === "manager" && /* @__PURE__ */ jsx(Dialog, {
-				open: true,
-				onOpenChange: (open) => {
-					if (!open && !manager.task) {
-						manager.dismiss();
-						show(null);
-					}
-				},
-				children: /* @__PURE__ */ jsxs(DialogPopup, {
-					className: manager.review ? "sm:max-w-5xl" : "sm:max-w-3xl",
-					children: [/* @__PURE__ */ jsxs(DialogHeader, { children: [/* @__PURE__ */ jsxs(DialogTitle, {
-						className: "flex items-center gap-2",
-						children: [
-							/* @__PURE__ */ jsx(SettingsIcon, {
-								"aria-hidden": true,
-								className: "size-5"
-							}),
-							"Plugin Manager",
-							manager.builtIn && /* @__PURE__ */ jsx(Badge, {
-								size: "sm",
-								variant: "outline",
-								children: "Built-in"
-							})
-						]
-					}), /* @__PURE__ */ jsxs(DialogDescription, { children: [manager.description, " Plugin Manager is required and always enabled."] })] }), /* @__PURE__ */ jsxs(DialogPanel, {
-						className: "space-y-4 text-sm",
-						children: [!manager.review && /* @__PURE__ */ jsxs(ToggleGroup, {
-							"aria-label": "Plugin Manager section",
-							value: [detailTab],
-							onValueChange: ([next]) => {
-								if (next === "Overview" || next === "Settings") setDetailTab(next);
-							},
-							children: [/* @__PURE__ */ jsx(ToggleGroupItem, {
-								value: "Overview",
-								children: "Overview"
-							}), /* @__PURE__ */ jsx(ToggleGroupItem, {
-								value: "Settings",
-								disabled: !!manager.task,
-								children: "Settings"
-							})]
-						}), detailTab === "Settings" && catalog && !manager.review ? /* @__PURE__ */ jsx(ManagerSettings, { installation: catalog.installation }) : /* @__PURE__ */ jsxs(Fragment, { children: [
-							/* @__PURE__ */ jsxs("dl", {
-								className: "grid grid-cols-[auto_1fr] gap-x-4 gap-y-2",
-								children: [
-									/* @__PURE__ */ jsx("dt", {
-										className: "text-muted-foreground",
-										children: "Version"
-									}),
-									/* @__PURE__ */ jsx("dd", { children: manager.version }),
-									/* @__PURE__ */ jsx("dt", {
-										className: "text-muted-foreground",
-										children: manager.builtIn ? "Update source" : "Source"
-									}),
-									/* @__PURE__ */ jsx("dd", {
-										className: "min-w-0",
-										children: /* @__PURE__ */ jsx(PluginSourceText, { source: manager.source })
-									})
-								]
-							}),
-							manager.error && /* @__PURE__ */ jsx("p", {
-								role: "alert",
-								className: "text-destructive",
-								children: manager.error
-							}),
-							manager.notice && /* @__PURE__ */ jsx("p", {
-								role: "status",
-								children: manager.notice
-							}),
-							manager.review,
-							!manager.review && /* @__PURE__ */ jsxs("div", {
-								className: "flex flex-wrap items-center gap-2",
-								children: [managerUpdate(false), manager.recovery]
-							})
-						] })]
-					})]
-				})
+			panel === "manager" && /* @__PURE__ */ jsx(ManagerDialog, {
+				manager,
+				updateButton: managerUpdate(false),
+				onClose: () => show(null)
 			}),
 			panel === "install" && /* @__PURE__ */ jsx(InstallPluginDialog, { onClose: () => show(null) }),
 			/* @__PURE__ */ jsx(Dialog, {
@@ -2591,516 +3158,56 @@ export default function activate({ modules }) {
 								role: "alert",
 								className: "mb-4 text-destructive",
 								children: failure || error
-							}), task ? /* @__PURE__ */ jsxs("div", {
-								className: "mx-auto w-full max-w-2xl space-y-4",
-								children: [/* @__PURE__ */ jsx("p", {
-									className: "text-xs text-muted-foreground",
-									children: remote ? "Review the draft before sending. Check for updates after the agent finishes." : "Review the task before sending it. Refresh plugins after the agent finishes."
-								}), /* @__PURE__ */ jsxs("div", {
-									className: "space-y-3 rounded-xl border p-4",
-									children: [
-										/* @__PURE__ */ jsx("p", {
-											className: "wrap-anywhere",
-											children: task
-										}),
-										/* @__PURE__ */ jsx("p", {
-											className: "break-all text-xs text-muted-foreground",
-											children: remote ? remote.label + " · " + environmentDirectory(remote) : connected ? catalog?.root : "Local environment unavailable. Copy this task to the agent on the desktop."
-										}),
-										/* @__PURE__ */ jsxs("div", {
-											className: "flex flex-wrap gap-2",
-											children: [
-												/* @__PURE__ */ jsx(Button, {
-													size: "sm",
-													disabled: disabled || (remote ? !remoteConnected || !remoteProject : !catalog || !connected),
-													onClick: () => void run(async () => {
-														if (!catalog) return;
-														const project = remote ? remoteProject && {
-															environmentId: remote.environmentId,
-															projectId: remoteProject.id
-														} : await checkoutProject(catalog, !registered);
-														if (!project) throw Error("Open the source folder as a T3 project first.");
-														if (!await open(project, {
-															prompt: task,
-															envMode: "local",
-															branch: null,
-															worktreePath: null,
-															startFromOrigin: false
-														})) throw Error("Unable to open the project draft.");
-														show(null);
-													}),
-													children: remote || registered ? "Open agent draft" : "Add local project and open draft"
-												}),
-												/* @__PURE__ */ jsx(Button, {
-													size: "sm",
-													variant: "outline",
-													onClick: () => void run(() => navigator.clipboard.writeText(task)),
-													children: "Copy task"
-												}),
-												/* @__PURE__ */ jsx(Button, {
-													size: "sm",
-													variant: "ghost",
-													disabled: saving,
-													onClick: () => {
-														setTask("");
-														setFailure("");
-													},
-													children: "Back"
-												})
-											]
-										})
-									]
-								})]
+							}), task ? /* @__PURE__ */ jsx(AgentTask, {
+								task,
+								clientSnapshot,
+								disabled,
+								saving,
+								run,
+								onClose: () => show(null),
+								onBack: () => {
+									setTask("");
+									setFailure("");
+								}
 							}) : !selected ? /* @__PURE__ */ jsx("p", {
 								className: "text-muted-foreground",
 								children: "Refresh the list to check installed plugins."
-							}) : pendingUpdate && clientSnapshot ? /* @__PURE__ */ jsx(PluginReviewLayout, {
-								preview: /* @__PURE__ */ jsxs("section", {
-									"aria-label": "Plugin update review",
-									className: "flex min-h-0 flex-1 flex-col gap-3",
-									children: [/* @__PURE__ */ jsxs(ToggleGroup, {
-										"aria-label": "Update view",
-										className: "shrink-0",
-										value: [updateTab],
-										onValueChange: ([next]) => {
-											if (next === "Changes" || next === "Preview") setUpdateTab(next);
-										},
-										children: [/* @__PURE__ */ jsx(ToggleGroupItem, {
-											value: "Changes",
-											children: "Changes"
-										}), /* @__PURE__ */ jsx(ToggleGroupItem, {
-											value: "Preview",
-											children: "Preview"
-										})]
-									}), updateTab === "Changes" ? /* @__PURE__ */ jsx(Suspense, {
-										fallback: /* @__PURE__ */ jsxs("div", {
-											className: "flex flex-1 items-center justify-center gap-2 rounded-lg border text-muted-foreground",
-											children: [/* @__PURE__ */ jsx(Spinner, { className: "size-4" }), "Preparing diff…"]
-										}),
-										children: /* @__PURE__ */ jsx(PluginDiffView, {
-											current: clientSnapshot,
-											...selected.format ? { currentFormat: selected.format } : {},
-											next: pendingUpdate
-										})
-									}) : /* @__PURE__ */ jsx(PluginPackagePreview, {
-										item: pendingUpdate.item,
-										pkg: preparedToPackage(pendingUpdate),
-										origin: pendingUpdate.snapshot.origin
-									}, pendingUpdate.item.revision)]
-								}),
-								children: /* @__PURE__ */ jsxs("div", {
-									className: "space-y-4",
-									children: [
-										/* @__PURE__ */ jsxs("div", {
-											className: "space-y-1.5",
-											children: [/* @__PURE__ */ jsxs("h3", {
-												className: "font-medium",
-												children: ["Update ", pluginDisplayName(selected)]
-											}), /* @__PURE__ */ jsxs("div", {
-												className: "flex flex-wrap gap-1.5",
-												children: [(selected.version || pendingUpdate.item.version) && /* @__PURE__ */ jsx(Badge, {
-													size: "sm",
-													variant: "outline",
-													children: selected.version && pendingUpdate.item.version && selected.version !== pendingUpdate.item.version ? `v${selected.version} → v${pendingUpdate.item.version}` : `v${pendingUpdate.item.version ?? selected.version}`
-												}), /* @__PURE__ */ jsx(Badge, {
-													size: "sm",
-													variant: "outline",
-													children: pendingUpdate.item.format === "html" ? "HTML view" : "JavaScript"
-												})]
-											})]
-										}),
-										/* @__PURE__ */ jsxs("dl", {
-											className: "grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 rounded-lg border bg-muted/20 p-3 text-xs [&_dt]:text-muted-foreground",
-											children: [
-												/* @__PURE__ */ jsx("dt", { children: "Current" }),
-												/* @__PURE__ */ jsx("dd", {
-													className: "break-all font-mono",
-													children: selected.revision.slice(0, 12)
-												}),
-												/* @__PURE__ */ jsx("dt", { children: "Incoming" }),
-												/* @__PURE__ */ jsx("dd", {
-													className: "break-all font-mono",
-													children: pendingUpdate.item.revision.slice(0, 12)
-												}),
-												/* @__PURE__ */ jsx("dt", { children: "Source" }),
-												/* @__PURE__ */ jsx("dd", {
-													className: "break-all",
-													children: pendingUpdate.item.source ? /* @__PURE__ */ jsx(PluginSourceText, { source: pendingUpdate.item.source }) : null
-												}),
-												pendingUpdate.item.repository && pendingUpdate.item.repository !== pendingUpdate.item.source && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("dt", { children: "Repository" }), /* @__PURE__ */ jsx("dd", {
-													className: "break-all",
-													children: /* @__PURE__ */ jsx(PluginSourceText, { source: pendingUpdate.item.repository })
-												})] }),
-												pendingUpdate.item.format === "html" && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("dt", { children: "API origins" }), /* @__PURE__ */ jsx("dd", {
-													className: "break-all",
-													children: pendingUpdate.item.connect?.join(", ") || "None (offline)"
-												})] })
-											]
-										}),
-										transfer && /* @__PURE__ */ jsxs("p", {
-											role: "alert",
-											children: [transfer, " Review the new owner before trusting this update."]
-										}),
-										connectChanged && /* @__PURE__ */ jsxs("p", {
-											role: "alert",
-											className: "rounded-lg border border-warning/30 bg-warning/10 p-3 text-xs text-warning-foreground",
-											children: [
-												"Requested API origins changed from",
-												" ",
-												selected.connect?.join(", ") || "None (offline)",
-												" to",
-												" ",
-												pendingUpdate.item.connect?.join(", ") || "None (offline)",
-												"."
-											]
-										}),
-										/* @__PURE__ */ jsx(PluginUses, {
-											item: pendingUpdate.item,
-											previous: selected
-										}),
-										incompatibleUpdate && /* @__PURE__ */ jsx("p", {
-											role: "alert",
-											className: "text-sm text-destructive",
-											children: incompatibleUpdate
-										}),
-										/* @__PURE__ */ jsx("p", {
-											className: "rounded-lg border bg-muted/20 p-3 text-xs leading-relaxed text-muted-foreground",
-											children: !selected.enabled ? "This plugin is off and stays off after the update. You can review it again when you turn it on." : pendingUpdate.item.format === "html" ? "HTML views reload immediately on update. Review the diff before applying." : "JavaScript updates run with full frontend privileges. Review every changed line before applying."
-										}),
-										/* @__PURE__ */ jsxs("div", {
-											className: "flex flex-wrap gap-2",
-											children: [/* @__PURE__ */ jsx(ApproveInstall, {
-												prepared: pendingUpdate,
-												current: selected,
-												baseRevision: pendingUpdate.baseRevision,
-												disabled: disabled || updatesOff || !!incompatibleUpdate,
-												run: applyPendingUpdate,
-												label: saving ? "Updating…" : "Apply update"
-											}), /* @__PURE__ */ jsx(Button, {
-												size: "sm",
-												variant: "ghost",
-												disabled: saving,
-												onClick: resetUpdateState,
-												children: "Cancel"
-											})]
-										})
-									]
-								})
-							}) : confirming ? /* @__PURE__ */ jsx(PluginReviewLayout, {
-								preview: inspectable.loading ? /* @__PURE__ */ jsxs("div", {
-									className: "flex flex-1 items-center justify-center gap-2 rounded-lg border text-muted-foreground",
-									children: [/* @__PURE__ */ jsx(Spinner, { className: "size-4" }), "Loading plugin files…"]
-								}) : inspectable.pkg ? /* @__PURE__ */ jsx(PluginPackagePreview, {
-									item: selected,
-									pkg: inspectable.pkg,
-									origin
-								}) : /* @__PURE__ */ jsx("p", {
-									className: "rounded-lg border border-dashed p-5 text-center text-sm text-muted-foreground",
-									children: inspectable.error ?? "Source preview unavailable for this revision."
-								}),
-								children: /* @__PURE__ */ jsxs("div", {
-									className: "space-y-4",
-									children: [
-										/* @__PURE__ */ jsxs("div", {
-											className: "space-y-1.5",
-											children: [/* @__PURE__ */ jsx("h3", {
-												className: "font-medium",
-												children: pluginDisplayName(selected)
-											}), /* @__PURE__ */ jsxs("div", {
-												className: "flex flex-wrap gap-1.5",
-												children: [selected.version && /* @__PURE__ */ jsxs(Badge, {
-													size: "sm",
-													variant: "outline",
-													children: ["v", selected.version]
-												}), /* @__PURE__ */ jsx(Badge, {
-													size: "sm",
-													variant: "outline",
-													children: selected.format === "html" ? "HTML view" : "JavaScript"
-												})]
-											})]
-										}),
-										/* @__PURE__ */ jsxs("dl", {
-											className: "grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 rounded-lg border bg-muted/20 p-3 text-xs [&_dt]:text-muted-foreground",
-											children: [
-												/* @__PURE__ */ jsx("dt", { children: "ID" }),
-												/* @__PURE__ */ jsx("dd", {
-													className: "break-all font-mono",
-													children: selected.id
-												}),
-												/* @__PURE__ */ jsx("dt", { children: "Source" }),
-												/* @__PURE__ */ jsx("dd", {
-													className: "break-all",
-													children: selected.source ? /* @__PURE__ */ jsx(PluginSourceText, { source: selected.source }) : "Local build"
-												}),
-												selected.repository && selected.repository !== selected.source && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("dt", { children: "Repository" }), /* @__PURE__ */ jsx("dd", {
-													className: "break-all",
-													children: /* @__PURE__ */ jsx(PluginSourceText, { source: selected.repository })
-												})] }),
-												selected.format === "html" && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("dt", { children: "API origins" }), /* @__PURE__ */ jsx("dd", {
-													className: "break-all",
-													children: selected.connect?.join(", ") || "None (offline)"
-												})] }),
-												/* @__PURE__ */ jsx("dt", { children: "Revision" }),
-												/* @__PURE__ */ jsx("dd", {
-													className: "break-all font-mono",
-													children: selected.revision.slice(0, 12)
-												})
-											]
-										}),
-										/* @__PURE__ */ jsx(PluginUses, { item: selected }),
-										/* @__PURE__ */ jsx("p", {
-											className: "rounded-lg border bg-muted/20 p-3 text-xs leading-relaxed text-muted-foreground",
-											children: selected.format === "html" ? "Only enable HTML from an author you trust. This view can run scripts in a sandbox. WebRTC may allow network connections beyond the listed APIs." : "Only enable code you trust. Plugins can read conversations, access environments and run commands."
-										}),
-										selected.error && /* @__PURE__ */ jsx("p", {
-											role: "alert",
-											className: "text-xs text-destructive",
-											children: selected.error
-										}),
-										/* @__PURE__ */ jsxs("div", {
-											className: "flex flex-wrap gap-2",
-											children: [/* @__PURE__ */ jsx(ApproveEnable, {
-												row: selected,
-												disabled,
-												run
-											}), /* @__PURE__ */ jsx(Button, {
-												size: "sm",
-												variant: "ghost",
-												disabled: saving,
-												onClick: () => show(null),
-												children: "Cancel"
-											})]
-										})
-									]
-								})
-							}) : activeDetailTab === "Source" && inspectable.pkg ? /* @__PURE__ */ jsx(PluginSourceFiles, {
-								item: selected,
-								snapshot: clientSnapshot,
-								root: selected.id,
-								files: inspectable.pkg.files,
-								editing: editingSource,
-								onEditing: setEditingSource,
-								onReview: clientSnapshot && !selected.pending && !checkingUpdate ? async (path, text) => {
-									startUpdateReview(selected, await pluginManagement.proposeEdit(selected.id, selected.revision, path, text));
-								} : void 0
-							}) : activeDetailTab === "Overview" ? /* @__PURE__ */ jsxs("div", {
-								className: "mx-auto w-full max-w-3xl space-y-6",
-								children: [
-									/* @__PURE__ */ jsx(PluginOverview, {
-										item: selected,
-										pkg: inspectable.pkg,
-										origin,
-										children: /* @__PURE__ */ jsx(PluginUses, { item: selected })
-									}),
-									inspectable.loading && /* @__PURE__ */ jsx("p", {
-										role: "status",
-										className: "text-sm text-muted-foreground",
-										children: "Loading plugin details…"
-									}),
-									inspectable.error && /* @__PURE__ */ jsx("p", {
-										role: "alert",
-										className: "text-destructive",
-										children: inspectable.error
-									}),
-									selected.failures && /* @__PURE__ */ jsxs("div", {
-										className: "text-sm text-warning",
-										role: "status",
-										children: [/* @__PURE__ */ jsxs("p", { children: [
-											"Failed during this session: ",
-											selected.failures.join(", "),
-											"."
-										] }), /* @__PURE__ */ jsx("p", { children: "Reload the frontend to retry, or disable the plugin." })]
-									}),
-									selected.error && /* @__PURE__ */ jsx("p", {
-										role: "alert",
-										className: "rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-destructive",
-										children: selected.error
-									}),
-									selected.pending && /* @__PURE__ */ jsxs("div", {
-										className: "flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-muted/20 p-3",
-										children: [/* @__PURE__ */ jsx("p", {
-											className: "text-xs text-muted-foreground",
-											children: "Reload the frontend to apply this plugin change."
-										}), /* @__PURE__ */ jsx(Button, {
-											size: "sm",
-											disabled,
-											onClick: () => window.location.reload(),
-											children: "Reload frontend"
-										})]
-									}),
-									selected.format === "html" && /* @__PURE__ */ jsxs("div", {
-										className: "space-y-1.5 rounded-lg border bg-muted/20 p-4 text-sm",
-										children: [
-											/* @__PURE__ */ jsx("p", {
-												className: "font-medium",
-												children: "HTML view"
-											}),
-											/* @__PURE__ */ jsx("p", {
-												className: "text-xs text-muted-foreground",
-												children: "Open it from the right panel menu or add a sidebar shortcut in this plugin’s settings."
-											}),
-											/* @__PURE__ */ jsxs("p", {
-												className: "break-all text-xs text-muted-foreground",
-												children: ["Requested API origins: ", selected.connect?.join(", ") || "None (offline)"]
-											})
-										]
-									}),
-									/* @__PURE__ */ jsxs(Collapsible, {
-										defaultOpen: Boolean(selected.error || selected.pending),
-										render: /* @__PURE__ */ jsx(SettingsGroup, {
-											divided: false,
-											className: "overflow-hidden"
-										}),
-										children: [/* @__PURE__ */ jsxs(CollapsibleTrigger, {
-											className: "group/details flex min-h-11 w-full items-center gap-2 px-4 py-3 text-left text-sm font-medium outline-none transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none",
-											children: [/* @__PURE__ */ jsx(ChevronRightIcon, {
-												"aria-hidden": true,
-												className: "size-4 shrink-0 text-muted-foreground transition-transform duration-150 group-aria-expanded/details:rotate-90 motion-reduce:transition-none"
-											}), "Installation details"]
-										}), /* @__PURE__ */ jsx(CollapsiblePanel, { children: /* @__PURE__ */ jsxs("dl", {
-											className: "grid border-t border-border/50 p-4 grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2 text-sm [&_dt]:text-muted-foreground",
-											children: [
-												/* @__PURE__ */ jsx("dt", { children: "ID" }),
-												/* @__PURE__ */ jsx("dd", {
-													className: "break-all font-mono text-xs",
-													children: selected.id
-												}),
-												/* @__PURE__ */ jsx("dt", { children: "Status" }),
-												/* @__PURE__ */ jsx("dd", { children: status(selected) }),
-												selected.version && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("dt", { children: "Version" }), /* @__PURE__ */ jsx("dd", { children: selected.version })] }),
-												/* @__PURE__ */ jsx("dt", { children: "Minimum frontend" }),
-												/* @__PURE__ */ jsx("dd", { children: selected.minFrontendVersion }),
-												/* @__PURE__ */ jsx("dt", { children: "Format" }),
-												/* @__PURE__ */ jsx("dd", { children: selected.format === "html" ? "HTML view" : "JavaScript" }),
-												/* @__PURE__ */ jsx("dt", { children: "Source" }),
-												/* @__PURE__ */ jsx("dd", {
-													className: "break-all",
-													children: selected.source ? /* @__PURE__ */ jsx(PluginSourceText, { source: selected.source }) : "Local build"
-												}),
-												selected.repository && selected.repository !== selected.source && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("dt", { children: "Repository" }), /* @__PURE__ */ jsx("dd", {
-													className: "break-all",
-													children: /* @__PURE__ */ jsx(PluginSourceText, { source: selected.repository })
-												})] }),
-												formatOrigin(clientSnapshot) && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("dt", { children: "Update source" }), /* @__PURE__ */ jsx("dd", {
-													className: "break-all",
-													children: formatOrigin(clientSnapshot)
-												})] }),
-												/* @__PURE__ */ jsx("dt", { children: "Installed revision" }),
-												/* @__PURE__ */ jsx("dd", {
-													className: "break-all font-mono text-xs",
-													children: selected.revision
-												}),
-												selected.running && selected.running !== "source" && selected.running !== selected.revision && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("dt", { children: "Running" }), /* @__PURE__ */ jsx("dd", {
-													className: "break-all font-mono text-xs",
-													children: selected.running
-												})] })
-											]
-										}) })]
-									}, `details-${selected.id}-${Boolean(selected.error || selected.pending)}`)
-								]
-							}) : /* @__PURE__ */ jsxs("div", {
-								className: "mx-auto w-full max-w-3xl space-y-4",
-								children: [
-									active && /* @__PURE__ */ jsx(PluginBoundary, {
-										pluginId: selected.id,
-										part: "Plugin settings",
-										fallback: /* @__PURE__ */ jsx("p", {
-											role: "alert",
-											children: "Could not load plugin settings."
-										}),
-										children: /* @__PURE__ */ jsxs(Suspense, {
-											fallback: /* @__PURE__ */ jsx("p", {
-												role: "status",
-												children: "Loading settings…"
-											}),
-											children: [
-												SettingsPanel && /* @__PURE__ */ jsxs("section", {
-													className: "space-y-3 rounded-lg border p-4",
-													children: [/* @__PURE__ */ jsx("h3", {
-														className: "text-sm font-medium",
-														children: "Preferences"
-													}), /* @__PURE__ */ jsx(SettingsPanel, {})]
-												}),
-												Boolean(pluginViews(active).length) && /* @__PURE__ */ jsxs("section", {
-													className: "space-y-3 rounded-lg border p-4",
-													children: [
-														/* @__PURE__ */ jsx("h3", {
-															className: "text-sm font-medium",
-															children: "Views"
-														}),
-														/* @__PURE__ */ jsx("p", {
-															className: "text-xs text-muted-foreground",
-															children: "Choose how to access each view."
-														}),
-														/* @__PURE__ */ jsx(PluginSurfaceRows, { plugin: active })
-													]
-												}),
-												Boolean(active.contribute?.appearanceToggles?.length) && /* @__PURE__ */ jsxs("section", {
-													className: "space-y-3 rounded-lg border p-4",
-													children: [/* @__PURE__ */ jsx("h3", {
-														className: "text-sm font-medium",
-														children: "Appearance"
-													}), /* @__PURE__ */ jsx(PluginAppearanceRows, { plugin: active })]
-												})
-											]
-										})
-									}, `settings-${active.id}`),
-									selected.clientInstalled && origin && origin.kind !== "folder" && !selected.development && clientSnapshot?.source !== clientEditSource && /* @__PURE__ */ jsx(IncludeInUpdates, {
-										row: selected,
-										disabled,
-										run
-									}),
-									remote && clientSnapshot?.source !== clientEditSource && /* @__PURE__ */ jsx(DevelopmentSetting, {
-										row: selected,
-										origin: remote,
-										connected: remoteConnected,
-										disabled,
-										run
-									}, selected.id),
-									selected.clientInstalled && clientSnapshot && /* @__PURE__ */ jsxs("div", {
-										className: "space-y-3 border-t border-border/50 pt-4",
-										children: [!origin && /* @__PURE__ */ jsx("p", {
-											className: "text-xs text-muted-foreground",
-											children: "Reinstall once from Install plugin to record its update source and enable update checks here."
-										}), /* @__PURE__ */ jsx(Button, {
-											size: "sm",
-											variant: "destructive-outline",
-											disabled,
-											onClick: () => requestRemoval(selected.id, pluginDisplayName(selected), listUses(selected)?.includes("saves-on-device")),
-											children: "Uninstall plugin"
-										})]
-									}),
-									remote && /* @__PURE__ */ jsxs("div", {
-										className: "space-y-2",
-										children: [/* @__PURE__ */ jsx(Button, {
-											variant: "outline",
-											size: "sm",
-											disabled,
-											onClick: () => setTask("Customize the " + selected.id + " plugin in " + JSON.stringify(environmentDirectory(remote)) + " on " + remote.label + ". Inspect the existing files and ask what changes I want. Preserve local edits, rebuild if needed and leave installation to me."),
-											children: "Customize with agent…"
-										}), !remoteConnected ? /* @__PURE__ */ jsx("p", { children: "Reconnect to the source environment to update or open a draft." }) : !remoteProject && /* @__PURE__ */ jsx("p", { children: "Open the source folder as a T3 project to start a draft, or copy the task." })]
-									}),
-									!selected.clientInstalled && /* @__PURE__ */ jsxs("div", {
-										className: "space-y-2 border-t border-border/50 pt-4",
-										children: [/* @__PURE__ */ jsx("h3", {
-											className: "font-medium",
-											children: "Manage with an agent"
-										}), /* @__PURE__ */ jsx("div", {
-											className: "flex flex-wrap gap-2",
-											children: [
-												"Customize",
-												"Update",
-												"Uninstall"
-											].map((action) => /* @__PURE__ */ jsxs(Button, {
-												variant: action === "Uninstall" ? "destructive-outline" : "outline",
-												size: "sm",
-												disabled,
-												onClick: () => prepare(action + " the " + selected.id + " plugin."),
-												children: [action, "…"]
-											}, action))
-										})]
-									})
-								]
+							}) : pendingUpdate && clientSnapshot ? /* @__PURE__ */ jsx(UpdateReview, {
+								selected,
+								pendingUpdate,
+								clientSnapshot,
+								disabled: disabled || updatesOff,
+								saving,
+								applyPendingUpdate,
+								resetUpdateState
+							}, pendingUpdate.item.revision) : confirming ? /* @__PURE__ */ jsx(EnableReview, {
+								selected,
+								clientSnapshot,
+								inspectable,
+								disabled,
+								saving,
+								run,
+								onClose: () => show(null)
+							}) : activeDetailTab === "Source" && inspectable.pkg ? /* @__PURE__ */ jsx(PluginSource, {
+								selected,
+								clientSnapshot,
+								pkg: inspectable.pkg,
+								editingSource,
+								setEditingSource,
+								checkingUpdate,
+								startUpdateReview
+							}) : activeDetailTab === "Overview" ? /* @__PURE__ */ jsx(PluginDetails, {
+								selected,
+								clientSnapshot,
+								inspectable,
+								disabled
+							}) : /* @__PURE__ */ jsx(PluginSettings, {
+								selected,
+								clientSnapshot,
+								disabled,
+								run,
+								requestRemoval,
+								setTask
 							})]
 						}, activeDetailTab)]
 					})]
@@ -3146,7 +3253,7 @@ export default function activate({ modules }) {
 			})
 		] });
 	}
-	// src/SidebarItems.tsx
+	// src/views/SidebarItems.tsx
 	function SidebarItems({ manage }) {
 		const { actions, setVisible } = useSidebarActions();
 		return /* @__PURE__ */ jsxs(Fragment, { children: [actions.filter((item) => item.defaultSidebar || item.sidebarConfigured).map((item) => /* @__PURE__ */ jsx(MenuCheckboxItem, {
@@ -3155,7 +3262,7 @@ export default function activate({ modules }) {
 			onCheckedChange: (checked) => setVisible(item.id, checked),
 			children: /* @__PURE__ */ jsxs("span", {
 				className: "flex items-center gap-2 text-muted-foreground [&_svg]:size-3.5",
-				children: [/* @__PURE__ */ jsx(PluginViewIcon, { id: item.id }), /* @__PURE__ */ jsx("span", {
+				children: [/* @__PURE__ */ jsx(ViewIcon, { id: item.id }), /* @__PURE__ */ jsx("span", {
 					className: "text-foreground",
 					children: item.view.title
 				})]
@@ -3165,7 +3272,7 @@ export default function activate({ modules }) {
 			children: "Manage plugin views…"
 		})] });
 	}
-	// src/SidebarShortcuts.tsx
+	// src/views/SidebarShortcuts.tsx
 	function SidebarShortcuts({ items }) {
 		const labelOf = (item) => item.disabled ? `${item.title} (open a chat first)` : item.title;
 		const inlineLimit = 3;
@@ -3182,7 +3289,7 @@ export default function activate({ modules }) {
 					className: "aria-disabled:pointer-events-auto aria-disabled:cursor-default",
 					onClick: item.onClick,
 					size: "icon",
-					children: /* @__PURE__ */ jsx(PluginViewIcon, { id: item.id })
+					children: /* @__PURE__ */ jsx(ViewIcon, { id: item.id })
 				}),
 				label: labelOf(item)
 			})
@@ -3199,16 +3306,16 @@ export default function activate({ modules }) {
 				children: overflow.map((item) => /* @__PURE__ */ jsxs(MenuItem, {
 					disabled: item.disabled,
 					onClick: item.onClick,
-					children: [/* @__PURE__ */ jsx(PluginViewIcon, { id: item.id }), labelOf(item)]
+					children: [/* @__PURE__ */ jsx(ViewIcon, { id: item.id }), labelOf(item)]
 				}, item.id))
 			})] })
 		})] });
 	}
-	// src/PanelItems.tsx
+	// src/views/PanelItems.tsx
 	function PanelItems({ items, place }) {
 		const rows = items.map((item) => place === "menu" ? /* @__PURE__ */ jsxs(MenuItem, {
 			onClick: item.onClick,
-			children: [/* @__PURE__ */ jsx(PluginViewIcon, {
+			children: [/* @__PURE__ */ jsx(ViewIcon, {
 				id: item.id,
 				className: "size-3.5"
 			}), item.title]
@@ -3217,7 +3324,7 @@ export default function activate({ modules }) {
 			"data-surface-row": item.id,
 			onClick: item.onClick,
 			className: "flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-(--control-radius) px-2.5 text-left text-sm transition-colors hover:bg-accent/60 focus-visible:bg-accent/60",
-			children: [/* @__PURE__ */ jsx(PluginViewIcon, { id: item.id }), /* @__PURE__ */ jsx("span", {
+			children: [/* @__PURE__ */ jsx(ViewIcon, { id: item.id }), /* @__PURE__ */ jsx("span", {
 				className: "min-w-0 flex-1 truncate",
 				children: item.title
 			})]
@@ -3228,7 +3335,7 @@ export default function activate({ modules }) {
 			children: "Plugin views"
 		}), rows] });
 	}
-	// src/Notification.tsx
+	// src/shared/Notification.tsx
 	function Notification({ notice }) {
 		useEffect(() => {
 			const id = "error" in notice ? toastManager.add({
@@ -3263,7 +3370,7 @@ export default function activate({ modules }) {
 	return {
 		Panel: PluginsPanel,
 		DiffView: PluginDiffView,
-		ViewIcon: PluginViewIcon,
+		ViewIcon,
 		ViewDialog,
 		SidebarItems,
 		SidebarShortcuts,
