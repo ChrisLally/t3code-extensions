@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
+import { buildIndex, indexFile } from "./build-index.mjs";
 
 const names = new Set(process.argv.slice(2));
 if (!names.size) throw Error("Usage: pnpm run bump <plugin> [plugin ...]");
@@ -23,3 +24,4 @@ for (const { file, manifest } of changes) {
   writeFileSync(file, JSON.stringify(manifest, null, 2) + "\n");
   console.log(manifest.name, manifest.version);
 }
+writeFileSync(indexFile, buildIndex());

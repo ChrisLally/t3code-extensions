@@ -96,7 +96,9 @@ pnpm exec vp test run --project unit "$T3_PLUGIN_TEST_DIR/fide/src/"
 
 Each plugin lives in its own directory under `plugins/`. Write its `README.md` as the user guide shown in Desktop and on the catalog site. Explain where to start, what changes or persists, and what to check when a feature is unavailable. Keep build instructions here. Use the manifest description as the short summary and copy it into the catalog entry. Explain state-dependent behavior beside the control or in a tooltip available on hover and keyboard focus.
 
-Register its relative path in [marketplace.json](marketplace.json). Follow the [keyword guide](https://plugins.christopherlally.com/plugins-catalog#choose-search-keywords) and copy the same optional `keywords` list from the manifest into its catalog entry. Run `node --test plugins.test.mjs` to check the catalog and plugin behavior. The tests require no build or dependency installation.
+Register its relative path in [marketplace.json](marketplace.json). Follow the [keyword guide](https://plugins.christopherlally.com/plugins-catalog#choose-search-keywords) and copy the same optional `keywords` list from the manifest into its catalog entry. List examples last. The website shows plugins in this order.
+
+Run `pnpm run index` after changing `marketplace.json` or any `plugin.json`, then commit `index.json`. The website reads only this generated file, so an outdated copy hides your change. `pnpm run bump` updates it for you. Run `node --test plugins.test.mjs` to check the catalog and plugin behavior. The tests require no build or dependency installation.
 
 ## License
 

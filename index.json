@@ -1,0 +1,420 @@
+{
+  "packs": [
+    {
+      "id": "thread-essentials",
+      "title": "Thread Essentials",
+      "description": "Spot overlapping edits, follow file activity, check cache time and save project decisions.",
+      "plugins": [
+        "same-file-edit-warning",
+        "live-file-activity",
+        "cache-clock",
+        "project-decisions-log"
+      ]
+    }
+  ],
+  "plugins": [
+    {
+      "source": "./plugins/project-decisions-log",
+      "manifest": {
+        "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+        "name": "project-decisions-log",
+        "keywords": [
+          "bookmarks",
+          "questions",
+          "answers",
+          "notes",
+          "project"
+        ],
+        "displayName": "Decisions",
+        "description": "Save messages, selections and answers in a searchable project log on this device.",
+        "author": {
+          "name": "Christopher Lally"
+        },
+        "license": "MIT",
+        "extensions": {
+          "com.christopherlally.t3code-plugins": {
+            "apiVersion": 1,
+            "hostModules": true,
+            "icon": {
+              "mask": "com.christopherlally.t3code-plugins/mark.png"
+            },
+            "screenshots": [
+              {
+                "light": "com.christopherlally.t3code-plugins/screenshots/decisions-light.png",
+                "dark": "com.christopherlally.t3code-plugins/screenshots/decisions-dark.png",
+                "alt": "Sample project log with an open question, a saved decision and a question card answer."
+              }
+            ]
+          }
+        },
+        "version": "0.0.0-20270101.3"
+      }
+    },
+    {
+      "source": "./plugins/cache-clock",
+      "manifest": {
+        "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+        "name": "cache-clock",
+        "keywords": [
+          "tokens",
+          "context window",
+          "prompt caching",
+          "claude",
+          "expiry"
+        ],
+        "displayName": "Cache Clock",
+        "description": "See context usage in the chat header and a countdown when Claude reports a prompt cache lifetime.",
+        "author": {
+          "name": "Christopher Lally"
+        },
+        "license": "MIT",
+        "extensions": {
+          "com.christopherlally.t3code-plugins": {
+            "apiVersion": 1,
+            "hostModules": true,
+            "icon": {
+              "mask": "com.christopherlally.t3code-plugins/mark.png"
+            },
+            "screenshots": [
+              {
+                "light": "com.christopherlally.t3code-plugins/screenshots/clock-light.png",
+                "dark": "com.christopherlally.t3code-plugins/screenshots/clock-dark.png",
+                "alt": "Sample chat header showing 34% context used and an estimated 4 minutes 12 seconds of prompt cache time remaining"
+              }
+            ]
+          }
+        },
+        "version": "0.0.0-20270101.3"
+      }
+    },
+    {
+      "source": "./plugins/settings-surfaces",
+      "manifest": {
+        "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+        "name": "settings-surfaces",
+        "keywords": [
+          "settings",
+          "tabs",
+          "right panel",
+          "preferences",
+          "side by side"
+        ],
+        "displayName": "Settings Surfaces",
+        "description": "Open selected Settings pages beside your chat in the right panel.",
+        "author": {
+          "name": "Christopher Lally"
+        },
+        "license": "MIT",
+        "extensions": {
+          "com.christopherlally.t3code-plugins": {
+            "apiVersion": 1,
+            "hostModules": true,
+            "icon": {
+              "mask": "com.christopherlally.t3code-plugins/mark.png"
+            },
+            "screenshots": [
+              {
+                "light": "com.christopherlally.t3code-plugins/screenshots/appearance-light.png",
+                "dark": "com.christopherlally.t3code-plugins/screenshots/appearance-dark.png",
+                "alt": "Sample Appearance settings open in the right panel beside a thread"
+              }
+            ]
+          }
+        },
+        "version": "0.0.0-20270101.4"
+      }
+    },
+    {
+      "source": "./plugins/live-file-activity",
+      "manifest": {
+        "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+        "name": "live-file-activity",
+        "keywords": [
+          "agent",
+          "file history",
+          "commands",
+          "folder tree",
+          "workspace"
+        ],
+        "displayName": "Live Activity",
+        "description": "Follow file reads, edits and commands by path in the current chat’s right panel.",
+        "author": {
+          "name": "Christopher Lally"
+        },
+        "license": "MIT",
+        "extensions": {
+          "com.christopherlally.t3code-plugins": {
+            "apiVersion": 1,
+            "hostModules": true,
+            "icon": {
+              "mask": "com.christopherlally.t3code-plugins/mark.png"
+            },
+            "screenshots": [
+              {
+                "light": "com.christopherlally.t3code-plugins/screenshots/activity-light.png",
+                "dark": "com.christopherlally.t3code-plugins/screenshots/activity-dark.png",
+                "alt": "Recent file activity with an active read, two edits and an observed command in a sample thread"
+              }
+            ]
+          }
+        },
+        "version": "0.0.0-20270101.3"
+      }
+    },
+    {
+      "source": "./plugins/same-file-edit-warning",
+      "manifest": {
+        "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+        "name": "same-file-edit-warning",
+        "keywords": [
+          "conflicts",
+          "parallel agents",
+          "subagents",
+          "worktree",
+          "file changes"
+        ],
+        "displayName": "Edit Warnings",
+        "description": "Get a warning when two watched chats or agents edit the same file in one checkout within five minutes.",
+        "author": {
+          "name": "Christopher Lally"
+        },
+        "license": "MIT",
+        "extensions": {
+          "com.christopherlally.t3code-plugins": {
+            "apiVersion": 1,
+            "hostModules": true,
+            "icon": {
+              "mask": "com.christopherlally.t3code-plugins/mark.png"
+            },
+            "screenshots": [
+              {
+                "light": "com.christopherlally.t3code-plugins/screenshots/warning-light.png",
+                "dark": "com.christopherlally.t3code-plugins/screenshots/warning-dark.png",
+                "alt": "Sample warning that two agents edited the same file within five minutes"
+              }
+            ]
+          }
+        },
+        "version": "0.0.0-20270101.4"
+      }
+    },
+    {
+      "source": "./plugins/interface-extras",
+      "manifest": {
+        "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+        "name": "interface-extras",
+        "keywords": [
+          "sticky",
+          "pin",
+          "sidebar",
+          "settings",
+          "search"
+        ],
+        "description": "Keep the search field visible while scrolling the Settings sidebar.",
+        "author": {
+          "name": "Christopher Lally"
+        },
+        "license": "MIT",
+        "extensions": {
+          "com.christopherlally.t3code-plugins": {
+            "icon": {
+              "mask": "com.christopherlally.t3code-plugins/assets/mark.png"
+            },
+            "apiVersion": 1,
+            "screenshots": [
+              {
+                "light": "com.christopherlally.t3code-plugins/screenshots/settings-light.png",
+                "dark": "com.christopherlally.t3code-plugins/screenshots/settings-dark.png",
+                "alt": "Sample Settings sidebar scrolled down with its search field still visible at the top"
+              }
+            ]
+          }
+        },
+        "version": "0.0.0-20270101.5"
+      }
+    },
+    {
+      "source": "./plugins/fide",
+      "manifest": {
+        "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+        "name": "fide",
+        "keywords": [
+          "team",
+          "collaboration",
+          "workspace",
+          "integrations",
+          "accounts"
+        ],
+        "displayName": "Fide",
+        "description": "Switch Fide workspaces, invite teammates and manage shared apps and connections.",
+        "author": {
+          "name": "Fide"
+        },
+        "license": "MIT",
+        "extensions": {
+          "com.christopherlally.t3code-plugins": {
+            "icon": {
+              "mask": "com.christopherlally.t3code-plugins/assets/mark.png"
+            },
+            "apiVersion": 1,
+            "hostModules": true,
+            "screenshots": [
+              {
+                "light": "com.christopherlally.t3code-plugins/screenshots/members-light.png",
+                "dark": "com.christopherlally.t3code-plugins/screenshots/members-dark.png",
+                "alt": "Sample Fide workspace with three members and a pending invitation"
+              }
+            ]
+          }
+        },
+        "version": "0.0.0-20270101.7"
+      }
+    },
+    {
+      "source": "./plugins/markdown-outline",
+      "manifest": {
+        "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+        "name": "markdown-outline",
+        "keywords": [
+          "markdown",
+          "table of contents",
+          "headings",
+          "editor",
+          "docs"
+        ],
+        "displayName": "Markdown Outline",
+        "description": "Navigate Markdown by heading and edit workspace files with T3 autosave.",
+        "author": {
+          "name": "Christopher Lally"
+        },
+        "license": "MIT",
+        "extensions": {
+          "com.christopherlally.t3code-plugins": {
+            "apiVersion": 1,
+            "hostModules": true,
+            "screenshots": [
+              {
+                "light": "com.christopherlally.t3code-plugins/screenshots/outline-light.png",
+                "dark": "com.christopherlally.t3code-plugins/screenshots/outline-dark.png",
+                "alt": "Markdown Outline showing the collapsible On this page sidebar beside a rendered README"
+              }
+            ],
+            "icon": {
+              "mask": "com.christopherlally.t3code-plugins/mark.png"
+            }
+          }
+        },
+        "version": "0.0.0-20270101.4"
+      }
+    },
+    {
+      "source": "./plugins/github-dashboard",
+      "manifest": {
+        "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+        "name": "github-dashboard",
+        "keywords": [
+          "github",
+          "pull requests",
+          "pr",
+          "code review"
+        ],
+        "displayName": "GitHub",
+        "description": "See the ten newest open pull requests for pingdotgg/t3code in the right panel.",
+        "author": {
+          "name": "Christopher Lally"
+        },
+        "license": "MIT",
+        "extensions": {
+          "com.christopherlally.t3code-plugins": {
+            "apiVersion": 1,
+            "format": "html",
+            "connect": [
+              "https://api.github.com"
+            ],
+            "screenshots": [
+              {
+                "light": "com.christopherlally.t3code-plugins/screenshots/pull-requests-light.png",
+                "dark": "com.christopherlally.t3code-plugins/screenshots/pull-requests-dark.png",
+                "alt": "Sample pull requests in the right panel beside a thread"
+              }
+            ],
+            "icon": {
+              "mask": "com.christopherlally.t3code-plugins/mark.png"
+            }
+          }
+        },
+        "version": "0.0.0-20270101.5"
+      }
+    },
+    {
+      "source": "./plugins/counter",
+      "manifest": {
+        "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+        "name": "counter",
+        "keywords": [
+          "sandbox",
+          "html",
+          "theme",
+          "example"
+        ],
+        "displayName": "Counter",
+        "description": "Try a sandboxed counter and check how HTML plugins handle themes and storage.",
+        "author": {
+          "name": "Christopher Lally"
+        },
+        "license": "MIT",
+        "extensions": {
+          "com.christopherlally.t3code-plugins": {
+            "apiVersion": 1,
+            "format": "html",
+            "screenshots": [
+              {
+                "light": "com.christopherlally.t3code-plugins/screenshots/counter-light.png",
+                "dark": "com.christopherlally.t3code-plugins/screenshots/counter-dark.png",
+                "alt": "Counter thread surface with Frame checks expanded"
+              }
+            ],
+            "icon": {
+              "mask": "com.christopherlally.t3code-plugins/mark.png"
+            }
+          }
+        },
+        "version": "0.0.0-20270101.4"
+      }
+    },
+    {
+      "source": "./plugins/project-notes",
+      "manifest": {
+        "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+        "name": "project-notes",
+        "keywords": [
+          "scratchpad",
+          "notes",
+          "tools",
+          "example"
+        ],
+        "author": {
+          "name": "Christopher Lally"
+        },
+        "license": "MIT",
+        "extensions": {
+          "com.christopherlally.t3code-plugins": {
+            "apiVersion": 1,
+            "icon": {
+              "mask": "com.christopherlally.t3code-plugins/mark.png"
+            },
+            "screenshots": [
+              {
+                "light": "com.christopherlally.t3code-plugins/screenshots/notes-light.png",
+                "dark": "com.christopherlally.t3code-plugins/screenshots/notes-dark.png",
+                "alt": "Sample notes in the Notes tab under Settings, Tools"
+              }
+            ]
+          }
+        },
+        "version": "0.0.0-20270101.5",
+        "description": "Use a temporary scratchpad in Settings → Tools. Notes disappear when the tab unloads."
+      }
+    }
+  ]
+}

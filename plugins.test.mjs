@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { buildIndex, indexFile } from "./build-index.mjs";
 
 async function json(url) {
   return JSON.parse(await readFile(url, "utf8"));
@@ -53,6 +54,12 @@ test("catalog entries point to matching plugin manifests", async () => {
   assert.ok(names.has("counter"));
   assert.ok(names.has("github-dashboard"));
   assert.ok(names.has("project-notes"));
+});
+
+test("index.json matches the catalog and manifests", async () => {
+  const { plugins } = JSON.parse(await readFile(indexFile, "utf8"));
+  assert.ok(plugins.length);
+  assert.equal(await readFile(indexFile, "utf8"), buildIndex(), "Run pnpm run index and commit index.json.");
 });
 
 test("Interface Extras contributes the sticky settings search option", async () => {
