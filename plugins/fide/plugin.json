@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "fide",
   "displayName": "Fide",
-  "description": "Bring shared workspaces to T3 Code.",
+  "description": "Switch Fide workspaces, invite teammates and manage shared apps and connections.",
   "author": {
     "name": "Fide"
   },
@@ -16,5 +16,5 @@
       "hostModules": true
     }
   },
-  "version": "0.0.0-20261231.4"
+  "version": "0.0.0-20270101.5"
 }

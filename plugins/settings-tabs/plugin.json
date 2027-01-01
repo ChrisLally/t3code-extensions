@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "settings-tabs",
   "displayName": "Settings Tabs",
-  "description": "Open the Settings pages you choose as tabs beside your chat.",
+  "description": "Open selected Settings pages beside your chat in the right panel.",
   "author": {
     "name": "Christopher Lally"
   },
@@ -16,5 +16,5 @@
       }
     }
   },
-  "version": "0.0.0-20261231.1"
+  "version": "0.0.0-20270101.2"
 }

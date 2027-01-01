@@ -1,3 +1,5 @@
+# Fide
+
 ## Getting started
 
 Open the account menu in the sidebar and sign in to Fide. Choose an existing workspace or create one. You can keep using T3 Code with your own environments and T3 Connect account.
@@ -11,7 +13,9 @@ Open the account menu in the sidebar and sign in to Fide. Choose an existing wor
 
 ## Customize the sidebar
 
-Open this plugin’s **Settings** to choose where the workspace selector appears.
+Open **Settings → Plugins → Fide → Settings**. The main sidebar switch puts the workspace selector at the bottom. The Settings sidebar switch replaces T3’s account controls there with the workspace selector.
+
+Both switches start on. If you hide both selectors, return here and enable either one to sign in or switch workspaces again. Hiding a selector leaves your workspace and membership unchanged.
 
 ## License
 

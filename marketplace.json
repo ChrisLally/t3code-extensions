@@ -20,7 +20,7 @@
     },
     {
       "name": "settings-tabs",
-      "description": "Open the Settings pages you choose as tabs beside your chat.",
+      "description": "Open selected Settings pages beside your chat in the right panel.",
       "source": "./plugins/settings-tabs"
     },
     {
@@ -35,12 +35,12 @@
     },
     {
       "name": "interface-extras",
-      "description": "Keep search visible while scrolling the Settings sidebar.",
+      "description": "Keep the search field visible while scrolling the Settings sidebar.",
       "source": "./plugins/interface-extras"
     },
     {
       "name": "fide",
-      "description": "Bring shared workspaces to T3 Code.",
+      "description": "Switch Fide workspaces, invite teammates and manage shared apps and connections.",
       "source": "./plugins/fide"
     },
     {

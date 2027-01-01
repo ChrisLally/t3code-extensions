@@ -16,7 +16,8 @@ export function FidePluginSettings() {
         <div className="space-y-0.5">
           <p className="font-medium">Show workspace selector in main sidebar</p>
           <p className="text-xs text-muted-foreground">
-            Display the Fide workspace selector at the bottom of the main sidebar.
+            Sign in or switch workspaces at the bottom of the main sidebar. Hiding the selector
+            keeps you signed in.
           </p>
         </div>
         <Switch

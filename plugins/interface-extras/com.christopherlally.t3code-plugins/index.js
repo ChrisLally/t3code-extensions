@@ -6,7 +6,7 @@ export default function activate() {
         {
           id: "sticky-settings-search",
           title: "Keep settings search visible",
-          description: "Keep the search field at the top while scrolling the settings sidebar.",
+          description: "Pin search to the top of the Settings sidebar. You’ll see the effect when the list is long enough to scroll.",
           searchTerms: ["sticky", "pin", "fixed", "sidebar"],
           layout: "settingsSidebar.fixedSearch",
           css: `

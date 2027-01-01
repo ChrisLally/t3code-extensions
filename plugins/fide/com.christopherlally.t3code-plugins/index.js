@@ -8457,7 +8457,7 @@ function M0() {
 						children: "Show workspace selector in main sidebar"
 					}), /* @__PURE__ */ L("p", {
 						className: "text-xs text-muted-foreground",
-						children: "Display the Fide workspace selector at the bottom of the main sidebar."
+						children: "Sign in or switch workspaces at the bottom of the main sidebar. Hiding the selector keeps you signed in."
 					})]
 				}), /* @__PURE__ */ L(y, {
 					"aria-label": "Show workspace selector in main sidebar",
