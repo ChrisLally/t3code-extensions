@@ -36,7 +36,7 @@ import {
   useAvailableUpdates,
   usePluginUpdatesOff,
   checkedUpdate,
-  clearPluginUpdate,
+  checkInstalledUpdate,
 } from "~/plugins/automaticUpdates";
 import { IncludeInUpdates, ApproveInstall, ApproveEnable } from "~/plugins/managerHost";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "~/components/ui/collapsible";
@@ -81,7 +81,6 @@ import { InstallPluginDialog } from "./InstallPlugin";
 import {
   clientEditSource,
   environmentDirectory,
-  checkPluginUpdate,
   type Prepared,
   type Snapshot,
 } from "~/plugins/installSource";
@@ -383,21 +382,19 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
   );
 
   const checkForUpdates = async (row: PluginRow, files?: File[]) => {
-    const snapshot = pluginManagement.installedCopy(row.id);
-    if (!snapshot || disabled || editingSource) return;
+    if (disabled || editingSource) return;
     updateController.current?.abort();
     const controller = new AbortController();
     updateController.current = controller;
     setCheckingUpdate(row.id);
     setFailure("");
     try {
-      const check = await checkPluginUpdate(row, snapshot, controller.signal, files);
+      const next = await checkInstalledUpdate(row.id, row.revision, controller.signal, files);
       if (controller.signal.aborted) return;
-      clearPluginUpdate(row.id);
-      if (check.status === "up-to-date") {
+      if (!next) {
         toastManager.add({ type: "success", title: `${displayName(row)} is up to date` });
       } else {
-        startUpdateReview(row, check.prepared);
+        startUpdateReview(row, next);
       }
     } catch (cause) {
       if (!controller.signal.aborted)
