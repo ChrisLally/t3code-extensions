@@ -20,8 +20,15 @@
         "mask": "com.christopherlally.t3code-plugins/assets/mark.png"
       },
       "apiVersion": 1,
-      "hostModules": true
+      "hostModules": true,
+      "screenshots": [
+        {
+          "light": "com.christopherlally.t3code-plugins/screenshots/members-light.png",
+          "dark": "com.christopherlally.t3code-plugins/screenshots/members-dark.png",
+          "alt": "Sample Fide workspace with three members and a pending invitation"
+        }
+      ]
     }
   },
-  "version": "0.0.0-20270101.6"
+  "version": "0.0.0-20270101.7"
 }

@@ -20,8 +20,15 @@
       "hostModules": true,
       "icon": {
         "mask": "com.christopherlally.t3code-plugins/mark.png"
-      }
+      },
+      "screenshots": [
+        {
+          "light": "com.christopherlally.t3code-plugins/screenshots/appearance-light.png",
+          "dark": "com.christopherlally.t3code-plugins/screenshots/appearance-dark.png",
+          "alt": "Sample Appearance settings open in the right panel beside a thread"
+        }
+      ]
     }
   },
-  "version": "0.0.0-20270101.3"
+  "version": "0.0.0-20270101.4"
 }

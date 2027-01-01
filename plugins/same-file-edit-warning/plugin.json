@@ -20,8 +20,15 @@
       "hostModules": true,
       "icon": {
         "mask": "com.christopherlally.t3code-plugins/mark.png"
-      }
+      },
+      "screenshots": [
+        {
+          "light": "com.christopherlally.t3code-plugins/screenshots/warning-light.png",
+          "dark": "com.christopherlally.t3code-plugins/screenshots/warning-dark.png",
+          "alt": "Sample warning that two agents edited the same file within five minutes"
+        }
+      ]
     }
   },
-  "version": "0.0.0-20270101.3"
+  "version": "0.0.0-20270101.4"
 }

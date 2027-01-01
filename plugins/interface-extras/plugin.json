@@ -18,8 +18,15 @@
       "icon": {
         "mask": "com.christopherlally.t3code-plugins/assets/mark.png"
       },
-      "apiVersion": 1
+      "apiVersion": 1,
+      "screenshots": [
+        {
+          "light": "com.christopherlally.t3code-plugins/screenshots/settings-light.png",
+          "dark": "com.christopherlally.t3code-plugins/screenshots/settings-dark.png",
+          "alt": "Sample Settings sidebar scrolled down with its search field still visible at the top"
+        }
+      ]
     }
   },
-  "version": "0.0.0-20270101.4"
+  "version": "0.0.0-20270101.5"
 }
