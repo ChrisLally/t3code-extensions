@@ -65,6 +65,12 @@ Start a compiled plugin with the [React surface template](templates/react-surfac
 
 Each frontend release checks the committed bundles on this catalog’s `main` branch, including unlisted plugins and the React starter. A missing static import or missing SDK import metadata in a plugin that requests host modules blocks publication. See [how to run the check locally](https://github.com/ChrisLally/t3code-plugins/blob/main/AGENTS.md#publishing-the-frontend).
 
+### Preview images
+
+Every listed plugin needs at least one screenshot with alt text and both themes. `pnpm test` checks this. Follow [Capture screenshots](https://github.com/ChrisLally/t3code-plugins/blob/main/docs/user/plugins-development.md#capture-screenshots) for panel plugins with their own `src/preview.tsx`.
+
+[previews/](previews/) holds sample scenes for plugins without a build and for UI outside a panel, such as toasts, Settings and dialogs. Run `pnpm --dir previews dev`, then open `/?plugin=same-file-edit-warning&theme=light` and `&theme=dark` at 960×600. Add `&frame=sidebar&width=560` for `github-dashboard` and `settings-surfaces`. Interface Extras, Project Notes and GitHub run their published code inside the scene. Edit Warnings, Settings Surfaces and Fide are redrawn, so update their scenes when that UI changes.
+
 To try local edits to Interface Extras, choose **Local folder** in the installer and select `plugins/interface-extras/`. Choose **Update from folder…** after each edit.
 
 Use Node 26 and pnpm from the catalog root to build Fide, Markdown Outline and the React surface template.

@@ -35,7 +35,12 @@ test("catalog entries point to matching plugin manifests", async () => {
     const html = ui.format === "html";
     const entry = await readFile(new URL(source + "/com.christopherlally.t3code-plugins" + (html ? "/index.html" : "/index.js"), import.meta.url));
     assert.ok(entry.length > 0 && entry.length <= (html ? 1 : 2) * 1024 * 1024, name);
-    for (const image of [ui.icon, ...(ui.screenshots ?? [])]) {
+    assert.ok(ui.screenshots?.length, name + " needs a screenshot. See Preview images in README.md.");
+    for (const { src, light, dark, alt } of ui.screenshots) {
+      assert.ok(src || (light && dark), name + " needs light and dark screenshots");
+      assert.ok(alt?.trim(), name + " needs screenshot alt text");
+    }
+    for (const image of [ui.icon, ...ui.screenshots]) {
       for (const path of [image?.mask, image?.src, image?.light, image?.dark].filter(Boolean)) {
         const bytes = await readFile(new URL(source + "/" + path, import.meta.url));
         assert.ok(bytes.length > 0 && bytes.length <= 2 * 1024 * 1024, path);
