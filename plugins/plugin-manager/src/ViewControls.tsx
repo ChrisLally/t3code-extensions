@@ -5,12 +5,14 @@ export function ViewControls({
   panel,
   sidebar,
   sidebarOpens,
+  threadDetails,
   update,
 }: {
   view: Pick<PluginView, "places" | "title">;
   panel: boolean;
   sidebar: boolean;
   sidebarOpens: ViewPlace;
+  threadDetails?: { checked: boolean; change: (checked: boolean) => void } | undefined;
   update: (patch: NonNullable<PluginView["defaults"]>) => void;
 }) {
   return (
@@ -39,6 +41,12 @@ export function ViewControls({
             <option value="panel">Right panel</option>
             <option value="dialog">Dialog</option>
           </select>
+        </label>
+      )}
+      {threadDetails && (
+        <label className="flex items-center gap-2">
+          <Checkbox checked={threadDetails.checked} onCheckedChange={threadDetails.change} />
+          Thread details
         </label>
       )}
     </fieldset>
