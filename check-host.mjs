@@ -18,6 +18,7 @@ try {
       include: [
         join(import.meta.dirname, "host-contracts.ts"),
         join(import.meta.dirname, "plugins/plugin-manager/src/**/*"),
+        join(import.meta.dirname, "plugins/themes/src/entry.tsx"),
         join(web, "src/vite-env.d.ts"),
         join(web, "src/plugins/runtime.d.ts"),
         join(web, "src/markdown/wordsWasm.d.ts"),
