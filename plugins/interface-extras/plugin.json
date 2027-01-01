@@ -3,12 +3,12 @@
   "name": "interface-extras",
   "keywords": [
     "sticky",
-    "pin",
+    "spacing",
     "sidebar",
     "settings",
     "search"
   ],
-  "description": "Keep the search field visible while scrolling the Settings sidebar.",
+  "description": "Optional tweaks: keep Settings search visible and add space between sidebar threads.",
   "author": {
     "name": "Christopher Lally"
   },
@@ -34,5 +34,5 @@
       "uses": []
     }
   },
-  "version": "0.0.0-20270101.7"
+  "version": "0.0.0-20270101.8"
 }

@@ -40,8 +40,8 @@
     },
     {
       "name": "interface-extras",
-      "keywords": ["sticky", "pin", "sidebar", "settings", "search"],
-      "description": "Keep the search field visible while scrolling the Settings sidebar.",
+      "keywords": ["sticky", "spacing", "sidebar", "settings", "search"],
+      "description": "Optional tweaks: keep Settings search visible and add space between sidebar threads.",
       "source": "./plugins/interface-extras"
     },
     {

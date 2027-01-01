@@ -31,6 +31,21 @@ export default function activate() {
             }
           `,
         },
+        {
+          id: "thread-spacing",
+          title: "Add space between sidebar threads",
+          description: "Separate the selected thread from the one you’re hovering over. Fewer threads fit on screen.",
+          searchTerms: ["spacing", "gap", "padding", "density", "rows"],
+          layout: "mainSidebar.threadSpacing",
+          // T3 leaves 1px between rows, so this makes 4px. Cards already have padding, and outline
+          // rows draw connector lines that a wider gap would break.
+          css: `
+            [data-thread-item]:has([data-testid="sidebar-row-slim"], [data-testid="sidebar-row-folder"])
+              + [data-thread-item]:has([data-testid="sidebar-row-slim"], [data-testid="sidebar-row-folder"]) {
+              margin-top: 3px;
+            }
+          `,
+        },
       ],
     },
   };

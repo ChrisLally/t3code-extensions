@@ -6,9 +6,7 @@ If you don’t see **Settings → Plugins**, follow the [prebuilt frontend setup
 
 ## Interface Extras
 
-[Interface Extras](plugins/interface-extras/) keeps the search field visible while you scroll the Settings sidebar. After installing, search Settings for “sticky” and turn on **Keep settings search visible**. It’s off by default.
-
-You can also change this option in **Settings → Plugins → Interface Extras**.
+[Interface Extras](plugins/interface-extras/) adds optional tweaks: keep the Settings search field visible while you scroll, and add space between sidebar threads. Turn on the ones you want in **Settings → Plugins → Interface Extras**. They’re off by default.
 
 ## Fide
 
