@@ -18,6 +18,10 @@ You can also change this option in **Settings → Plugins → Interface Extras**
 
 [Markdown Outline](plugins/markdown-outline/) previews Markdown with a collapsible heading sidebar, searches workspace Markdown files and edits source with T3 autosave in a thread’s right panel.
 
+## Edit Warnings
+
+[Edit Warnings](plugins/same-file-edit-warning/) warns when two agents edit the same file in the same checkout within five minutes. Check coverage in Settings → Plugins → Edit Warnings.
+
 ## Sample plugins
 
 - [Counter](plugins/counter/) demonstrates a local HTML surface, theme changes and frame checks.

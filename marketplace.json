@@ -1,6 +1,11 @@
 {
   "plugins": [
     {
+      "name": "same-file-edit-warning",
+      "description": "Get a warning when two agents edit the same file in the same checkout within five minutes.",
+      "source": "./plugins/same-file-edit-warning"
+    },
+    {
       "name": "interface-extras",
       "description": "Keep search visible while scrolling the Settings sidebar.",
       "source": "./plugins/interface-extras"
