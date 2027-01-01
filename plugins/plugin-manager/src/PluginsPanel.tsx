@@ -1,6 +1,4 @@
-import { PluginBoundary } from "~/plugins/PluginBoundary";
 import {
-  ChevronRightIcon,
   CodeIcon,
   LayoutGridIcon,
   SettingsIcon,
@@ -8,9 +6,8 @@ import {
   BlocksIcon,
   RefreshCwIcon,
 } from "lucide-react";
-import { Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AppRouteModalClose } from "~/components/AppRouteModal";
-import { SettingsGroup } from "~/components/settings/SettingsGroup";
 
 import {
   WorkspaceBreadcrumb,
@@ -28,7 +25,6 @@ import {
   AlertDialogPopup,
   AlertDialogTitle,
 } from "~/components/ui/alert-dialog";
-import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
 import {
   useAvailableUpdates,
@@ -36,109 +32,37 @@ import {
   checkedUpdate,
   checkInstalledUpdate,
 } from "~/plugins/automaticUpdates";
-import { IncludeInUpdates, ApproveEnable } from "~/plugins/managerHost";
-import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "~/components/ui/collapsible";
 import { Dialog, DialogDescription, DialogTitle } from "~/components/ui/dialog";
-import { Spinner } from "~/components/ui/spinner";
 import { Switch } from "~/components/ui/switch";
 import { toastManager } from "~/components/ui/toast";
-import { useNewThreadHandler } from "~/hooks/useHandleNewThread";
-import { useProjects } from "~/state/entities";
-import { useEnvironmentConnectedWithConfig } from "~/state/environments";
 import { Tooltip, TooltipTrigger, TooltipPopup } from "~/components/ui/tooltip";
 import { DialogSidebar, DialogNavItem } from "~/plugins/DialogSidebar";
 import { ToolDetailPopup } from "~/plugins/ToolDetailDialog";
-import { checkoutProject } from "~/plugins/checkout";
-import { InstalledList, status } from "./installed/InstalledList";
-import { PluginAppearanceRows } from "./shared/PluginAppearanceRows";
-import { pluginViews } from "~/plugins/views";
-import { ViewSettings } from "./views/ViewSettings";
-import {
-  PluginOverview,
-  PluginPackagePreview,
-  PluginReviewLayout,
-  PluginSourceFiles,
-  PluginSourceText,
-} from "./shared/PluginPackagePreview";
-import { listUses, pluginDisplayName as displayName } from "~/plugins/catalog";
-import { type InspectablePackage } from "~/plugins/inspectablePackage";
-import { DevelopmentSetting } from "./installed/DevelopmentSetting";
+import { InstalledList } from "./installed/InstalledList";
+import { pluginDisplayName as displayName } from "~/plugins/catalog";
 import { useDevelopmentReview } from "~/plugins/PluginDevelopment";
 import { PluginLogo } from "./shared/PluginLogo";
-import { PluginUses } from "./shared/PluginUses";
 import { InstallPluginDialog } from "./install/InstallPluginDialog";
-import {
-  clientEditSource,
-  environmentDirectory,
-  type Prepared,
-  type Snapshot,
-} from "~/plugins/installSource";
-import {
-  workspaceRelativeFilePath,
-  useLocalEnvironmentId,
-  pluginCompatibilityError,
-  pluginManagement,
-  runningPlugin,
-  usePlugins,
-  usePluginState,
-} from "~/plugins/managerHost";
+import { type Prepared } from "~/plugins/installSource";
+import { pluginCompatibilityError, pluginManagement, usePluginState } from "~/plugins/managerHost";
 
 import type { ManagerInfo } from "~/plugins/managerSession";
 import type { Row as PluginRow } from "~/plugins/registry";
 import { UpdateReview } from "./updates/UpdateReview";
 import { UpdateButton, PluginUpdateButton } from "./updates/UpdateButton";
 import { ManagerDialog } from "./settings/ManagerDialog";
+import { PluginDetails } from "./installed/PluginDetails";
+import { EnableReview } from "./installed/EnableReview";
+import { PluginSource } from "./installed/PluginSource";
+import { PluginSettings } from "./installed/PluginSettings";
+import { AgentTask } from "./installed/AgentTask";
+import { useInspectablePackage } from "./installed/useInspectablePackage";
 
 type Panel = "install" | "manager" | { id: string; confirmRevision?: string };
 type DetailTab = "Overview" | "Source" | "Settings";
 
 function canToggle(row: PluginRow) {
   return row.enabled || !pluginCompatibilityError(row);
-}
-
-function formatOrigin(snapshot: Snapshot | undefined) {
-  const origin = snapshot?.origin;
-  if (!origin) return null;
-  if (origin.kind === "environment") return origin.label + " · " + environmentDirectory(origin);
-  if (origin.kind === "github")
-    return "Original URL · " + origin.url + (origin.entry ? " (" + origin.entry + ")" : "");
-  return `Local folder · ${origin.name}`;
-}
-
-function useInspectablePackage(row: PluginRow | undefined) {
-  const [loaded, setLoaded] = useState<{
-    key: string;
-    pkg: InspectablePackage | null;
-    error?: string;
-  }>();
-  const key = row ? `${row.id}:${row.revision}:${row.clientInstalled ? "client" : "checkout"}` : "";
-
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- loads read-only plugin source files when a plugin dialog opens
-  useEffect(() => {
-    if (!row) return;
-    let active = true;
-    void pluginManagement
-      .read(row.id)
-      .then((pkg) => {
-        if (active) setLoaded({ key, pkg });
-      })
-      .catch((cause) => {
-        if (active) {
-          setLoaded({
-            key,
-            pkg: null,
-            error: cause instanceof Error ? cause.message : String(cause),
-          });
-        }
-      });
-    return () => {
-      active = false;
-    };
-  }, [key, row]);
-
-  if (!row) return { loading: false, pkg: null, error: undefined };
-  if (loaded?.key !== key) return { loading: true, pkg: null, error: undefined };
-  return { loading: false, pkg: loaded.pkg, error: loaded.error };
 }
 
 export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
@@ -154,9 +78,6 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
   const [panel, setPanel] = useState<Panel | null>(null);
   const selected =
     panel && typeof panel === "object" ? rows.find((row) => row.id === panel.id) : undefined;
-  const plugins = usePlugins();
-  const active = selected && runningPlugin(selected, plugins);
-  const SettingsPanel = active?.SettingsPanel;
   const confirming =
     selected &&
     !selected.enabled &&
@@ -186,13 +107,6 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
   const [failure, setFailure] = useState("");
   const [task, setTask] = useState("");
   const [saving, setSaving] = useState(false);
-  const local = useLocalEnvironmentId();
-  const connected = useEnvironmentConnectedWithConfig(local);
-  const projects = useProjects();
-  const registered = projects.some(
-    (p) => p.environmentId === local && p.workspaceRoot === catalog?.root,
-  );
-  const open = useNewThreadHandler();
   const inspectable = useInspectablePackage(selected);
   const clientSnapshot = selected?.clientInstalled
     ? pluginManagement.installedCopy(selected.id)
@@ -241,11 +155,6 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
       onCheckedChange={() => requestToggle(row)}
     />
   );
-  const prepare = (action: string) =>
-    setTask(
-      `In this T3 frontend checkout, follow AGENTS.md for plugins. ${action} Inspect local changes first. Preserve edits, do not activate code, and report the resulting revision for review.`,
-    );
-
   const startUpdateReview = (row: PluginRow, prepared: Prepared) => {
     if (!panel) setPanel({ id: row.id });
     setFailure("");
@@ -342,18 +251,6 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
   const activeDetailTab: DetailTab =
     detailTab === "Source" && !hasSourceFiles ? "Overview" : detailTab;
   const managing = selected && !confirming && !task && !pendingUpdate;
-  const origin = clientSnapshot?.origin;
-  const remote = origin?.kind === "environment" ? origin : null;
-  const remoteConnected = useEnvironmentConnectedWithConfig(remote?.environmentId ?? null);
-  const remoteProject =
-    remote &&
-    projects
-      .filter(
-        (p) =>
-          p.environmentId === remote.environmentId &&
-          workspaceRelativeFilePath(environmentDirectory(remote), p.workspaceRoot) !== null,
-      )
-      .sort((a, b) => b.workspaceRoot.length - a.workspaceRoot.length)[0];
 
   return (
     <>
@@ -587,78 +484,18 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
                 )}
 
                 {task ? (
-                  <div className="mx-auto w-full max-w-2xl space-y-4">
-                    <p className="text-xs text-muted-foreground">
-                      {remote
-                        ? "Review the draft before sending. Check for updates after the agent finishes."
-                        : "Review the task before sending it. Refresh plugins after the agent finishes."}
-                    </p>
-                    <div className="space-y-3 rounded-xl border p-4">
-                      <p className="wrap-anywhere">{task}</p>
-                      <p className="break-all text-xs text-muted-foreground">
-                        {remote
-                          ? remote.label + " · " + environmentDirectory(remote)
-                          : connected
-                            ? catalog?.root
-                            : "Local environment unavailable. Copy this task to the agent on the desktop."}
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        <Button
-                          size="sm"
-                          disabled={
-                            disabled ||
-                            (remote ? !remoteConnected || !remoteProject : !catalog || !connected)
-                          }
-                          onClick={() =>
-                            void run(async () => {
-                              if (!catalog) return;
-                              const project = remote
-                                ? remoteProject && {
-                                    environmentId: remote.environmentId,
-                                    projectId: remoteProject.id,
-                                  }
-                                : await checkoutProject(catalog, !registered);
-                              if (!project)
-                                throw Error("Open the source folder as a T3 project first.");
-                              if (
-                                !(await open(project, {
-                                  prompt: task,
-                                  envMode: "local",
-                                  branch: null,
-                                  worktreePath: null,
-                                  startFromOrigin: false,
-                                }))
-                              )
-                                throw Error("Unable to open the project draft.");
-                              show(null);
-                            })
-                          }
-                        >
-                          {remote || registered
-                            ? "Open agent draft"
-                            : "Add local project and open draft"}
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => void run(() => navigator.clipboard.writeText(task))}
-                        >
-                          Copy task
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          disabled={saving}
-                          onClick={() => {
-                            setTask("");
-                            setFailure("");
-                          }}
-                        >
-                          Back
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
+                  <AgentTask
+                    task={task}
+                    clientSnapshot={clientSnapshot}
+                    disabled={disabled}
+                    saving={saving}
+                    run={run}
+                    onClose={() => show(null)}
+                    onBack={() => {
+                      setTask("");
+                      setFailure("");
+                    }}
+                  />
                 ) : !selected ? (
                   <p className="text-muted-foreground">
                     Refresh the list to check installed plugins.
@@ -675,367 +512,41 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
                     resetUpdateState={resetUpdateState}
                   />
                 ) : confirming ? (
-                  <PluginReviewLayout
-                    preview={
-                      inspectable.loading ? (
-                        <div className="flex flex-1 items-center justify-center gap-2 rounded-lg border text-muted-foreground">
-                          <Spinner className="size-4" />
-                          Loading plugin files…
-                        </div>
-                      ) : inspectable.pkg ? (
-                        <PluginPackagePreview
-                          item={selected}
-                          pkg={inspectable.pkg}
-                          origin={origin}
-                        />
-                      ) : (
-                        <p className="rounded-lg border border-dashed p-5 text-center text-sm text-muted-foreground">
-                          {inspectable.error ?? "Source preview unavailable for this revision."}
-                        </p>
-                      )
-                    }
-                  >
-                    <div className="space-y-4">
-                      <div className="space-y-1.5">
-                        <h3 className="font-medium">{displayName(selected)}</h3>
-                        <div className="flex flex-wrap gap-1.5">
-                          {selected.version && (
-                            <Badge size="sm" variant="outline">
-                              v{selected.version}
-                            </Badge>
-                          )}
-                          <Badge size="sm" variant="outline">
-                            {selected.format === "html" ? "HTML view" : "JavaScript"}
-                          </Badge>
-                        </div>
-                      </div>
-                      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 rounded-lg border bg-muted/20 p-3 text-xs [&_dt]:text-muted-foreground">
-                        <dt>ID</dt>
-                        <dd className="break-all font-mono">{selected.id}</dd>
-                        <dt>Source</dt>
-                        <dd className="break-all">
-                          {selected.source ? (
-                            <PluginSourceText source={selected.source} />
-                          ) : (
-                            "Local build"
-                          )}
-                        </dd>
-                        {selected.repository && selected.repository !== selected.source && (
-                          <>
-                            <dt>Repository</dt>
-                            <dd className="break-all">
-                              <PluginSourceText source={selected.repository} />
-                            </dd>
-                          </>
-                        )}
-                        {selected.format === "html" && (
-                          <>
-                            <dt>API origins</dt>
-                            <dd className="break-all">
-                              {selected.connect?.join(", ") || "None (offline)"}
-                            </dd>
-                          </>
-                        )}
-                        <dt>Revision</dt>
-                        <dd className="break-all font-mono">{selected.revision.slice(0, 12)}</dd>
-                      </dl>
-                      <PluginUses item={selected} />
-                      <p className="rounded-lg border bg-muted/20 p-3 text-xs leading-relaxed text-muted-foreground">
-                        {selected.format === "html"
-                          ? "Only enable HTML from an author you trust. This view can run scripts in a sandbox. WebRTC may allow network connections beyond the listed APIs."
-                          : "Only enable code you trust. Plugins can read conversations, access environments and run commands."}
-                      </p>
-                      {selected.error && (
-                        <p role="alert" className="text-xs text-destructive">
-                          {selected.error}
-                        </p>
-                      )}
-                      <div className="flex flex-wrap gap-2">
-                        <ApproveEnable row={selected} disabled={disabled} run={run} />
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          disabled={saving}
-                          onClick={() => show(null)}
-                        >
-                          Cancel
-                        </Button>
-                      </div>
-                    </div>
-                  </PluginReviewLayout>
+                  <EnableReview
+                    selected={selected}
+                    clientSnapshot={clientSnapshot}
+                    inspectable={inspectable}
+                    disabled={disabled}
+                    saving={saving}
+                    run={run}
+                    onClose={() => show(null)}
+                  />
                 ) : activeDetailTab === "Source" && inspectable.pkg ? (
-                  <PluginSourceFiles
-                    item={selected}
-                    snapshot={clientSnapshot}
-                    root={selected.id}
-                    files={inspectable.pkg.files}
-                    editing={editingSource}
-                    onEditing={setEditingSource}
-                    onReview={
-                      clientSnapshot && !selected.pending && !checkingUpdate
-                        ? async (path, text) => {
-                            startUpdateReview(
-                              selected,
-                              await pluginManagement.proposeEdit(
-                                selected.id,
-                                selected.revision,
-                                path,
-                                text,
-                              ),
-                            );
-                          }
-                        : undefined
-                    }
+                  <PluginSource
+                    selected={selected}
+                    clientSnapshot={clientSnapshot}
+                    pkg={inspectable.pkg}
+                    editingSource={editingSource}
+                    setEditingSource={setEditingSource}
+                    checkingUpdate={checkingUpdate}
+                    startUpdateReview={startUpdateReview}
                   />
                 ) : activeDetailTab === "Overview" ? (
-                  <div className="mx-auto w-full max-w-3xl space-y-6">
-                    <PluginOverview item={selected} pkg={inspectable.pkg} origin={origin}>
-                      <PluginUses item={selected} />
-                    </PluginOverview>
-                    {inspectable.loading && (
-                      <p role="status" className="text-sm text-muted-foreground">
-                        Loading plugin details…
-                      </p>
-                    )}
-                    {inspectable.error && (
-                      <p role="alert" className="text-destructive">
-                        {inspectable.error}
-                      </p>
-                    )}
-                    {selected.failures && (
-                      <div className="text-sm text-warning" role="status">
-                        <p>Failed during this session: {selected.failures.join(", ")}.</p>
-                        <p>Reload the frontend to retry, or disable the plugin.</p>
-                      </div>
-                    )}
-                    {selected.error && (
-                      <p
-                        role="alert"
-                        className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-destructive"
-                      >
-                        {selected.error}
-                      </p>
-                    )}
-
-                    {selected.pending && (
-                      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-muted/20 p-3">
-                        <p className="text-xs text-muted-foreground">
-                          Reload the frontend to apply this plugin change.
-                        </p>
-                        <Button
-                          size="sm"
-                          disabled={disabled}
-                          onClick={() => window.location.reload()}
-                        >
-                          Reload frontend
-                        </Button>
-                      </div>
-                    )}
-
-                    {selected.format === "html" && (
-                      <div className="space-y-1.5 rounded-lg border bg-muted/20 p-4 text-sm">
-                        <p className="font-medium">HTML view</p>
-                        <p className="text-xs text-muted-foreground">
-                          Open it from the right panel menu or add a sidebar shortcut in this
-                          plugin’s settings.
-                        </p>
-                        <p className="break-all text-xs text-muted-foreground">
-                          Requested API origins: {selected.connect?.join(", ") || "None (offline)"}
-                        </p>
-                      </div>
-                    )}
-                    <Collapsible
-                      key={`details-${selected.id}-${Boolean(selected.error || selected.pending)}`}
-                      defaultOpen={Boolean(selected.error || selected.pending)}
-                      render={<SettingsGroup divided={false} className="overflow-hidden" />}
-                    >
-                      <CollapsibleTrigger className="group/details flex min-h-11 w-full items-center gap-2 px-4 py-3 text-left text-sm font-medium outline-none transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none">
-                        <ChevronRightIcon
-                          aria-hidden
-                          className="size-4 shrink-0 text-muted-foreground transition-transform duration-150 group-aria-expanded/details:rotate-90 motion-reduce:transition-none"
-                        />
-                        Installation details
-                      </CollapsibleTrigger>
-                      <CollapsiblePanel>
-                        <dl className="grid border-t border-border/50 p-4 grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2 text-sm [&_dt]:text-muted-foreground">
-                          <dt>ID</dt>
-                          <dd className="break-all font-mono text-xs">{selected.id}</dd>
-                          <dt>Status</dt>
-                          <dd>{status(selected)}</dd>
-                          {selected.version && (
-                            <>
-                              <dt>Version</dt>
-                              <dd>{selected.version}</dd>
-                            </>
-                          )}
-                          <dt>Minimum frontend</dt>
-                          <dd>{selected.minFrontendVersion}</dd>
-                          <dt>Format</dt>
-                          <dd>{selected.format === "html" ? "HTML view" : "JavaScript"}</dd>
-                          <dt>Source</dt>
-                          <dd className="break-all">
-                            {selected.source ? (
-                              <PluginSourceText source={selected.source} />
-                            ) : (
-                              "Local build"
-                            )}
-                          </dd>
-                          {selected.repository && selected.repository !== selected.source && (
-                            <>
-                              <dt>Repository</dt>
-                              <dd className="break-all">
-                                <PluginSourceText source={selected.repository} />
-                              </dd>
-                            </>
-                          )}
-                          {formatOrigin(clientSnapshot) && (
-                            <>
-                              <dt>Update source</dt>
-                              <dd className="break-all">{formatOrigin(clientSnapshot)}</dd>
-                            </>
-                          )}
-                          <dt>Installed revision</dt>
-                          <dd className="break-all font-mono text-xs">{selected.revision}</dd>
-                          {selected.running &&
-                            selected.running !== "source" &&
-                            selected.running !== selected.revision && (
-                              <>
-                                <dt>Running</dt>
-                                <dd className="break-all font-mono text-xs">{selected.running}</dd>
-                              </>
-                            )}
-                        </dl>
-                      </CollapsiblePanel>
-                    </Collapsible>
-                  </div>
+                  <PluginDetails
+                    selected={selected}
+                    clientSnapshot={clientSnapshot}
+                    inspectable={inspectable}
+                    disabled={disabled}
+                  />
                 ) : (
-                  <div className="mx-auto w-full max-w-3xl space-y-4">
-                    {active && (
-                      <PluginBoundary
-                        pluginId={selected.id}
-                        part="Plugin settings"
-                        key={`settings-${active.id}`}
-                        fallback={<p role="alert">Could not load plugin settings.</p>}
-                      >
-                        <Suspense fallback={<p role="status">Loading settings…</p>}>
-                          {SettingsPanel && (
-                            <section className="space-y-3 rounded-lg border p-4">
-                              <h3 className="text-sm font-medium">Preferences</h3>
-                              <SettingsPanel />
-                            </section>
-                          )}
-                          {Boolean(pluginViews(active).length) && (
-                            <section className="space-y-3 rounded-lg border p-4">
-                              <h3 className="text-sm font-medium">Views</h3>
-                              <p className="text-xs text-muted-foreground">
-                                Choose how to access each view.
-                              </p>
-                              <ViewSettings plugin={active} />
-                            </section>
-                          )}
-                          {Boolean(active.contribute?.appearanceToggles?.length) && (
-                            <section className="space-y-3 rounded-lg border p-4">
-                              <h3 className="text-sm font-medium">Appearance</h3>
-                              <PluginAppearanceRows plugin={active} />
-                            </section>
-                          )}
-                        </Suspense>
-                      </PluginBoundary>
-                    )}
-
-                    {selected.clientInstalled &&
-                      origin &&
-                      origin.kind !== "folder" &&
-                      !selected.development &&
-                      clientSnapshot?.source !== clientEditSource && (
-                        <IncludeInUpdates row={selected} disabled={disabled} run={run} />
-                      )}
-                    {remote && clientSnapshot?.source !== clientEditSource && (
-                      <DevelopmentSetting
-                        key={selected.id}
-                        row={selected}
-                        origin={remote}
-                        connected={remoteConnected}
-                        disabled={disabled}
-                        run={run}
-                      />
-                    )}
-                    {selected.clientInstalled && clientSnapshot && (
-                      <div className="space-y-3 border-t border-border/50 pt-4">
-                        {!origin && (
-                          <p className="text-xs text-muted-foreground">
-                            Reinstall once from Install plugin to record its update source and
-                            enable update checks here.
-                          </p>
-                        )}
-                        <Button
-                          size="sm"
-                          variant="destructive-outline"
-                          disabled={disabled}
-                          onClick={() =>
-                            requestRemoval(
-                              selected.id,
-                              displayName(selected),
-                              listUses(selected)?.includes("saves-on-device"),
-                            )
-                          }
-                        >
-                          Uninstall plugin
-                        </Button>
-                      </div>
-                    )}
-
-                    {remote && (
-                      <div className="space-y-2">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          disabled={disabled}
-                          onClick={() =>
-                            setTask(
-                              "Customize the " +
-                                selected.id +
-                                " plugin in " +
-                                JSON.stringify(environmentDirectory(remote)) +
-                                " on " +
-                                remote.label +
-                                ". Inspect the existing files and ask what changes I want. Preserve local edits, rebuild if needed and leave installation to me.",
-                            )
-                          }
-                        >
-                          Customize with agent…
-                        </Button>
-                        {!remoteConnected ? (
-                          <p>Reconnect to the source environment to update or open a draft.</p>
-                        ) : (
-                          !remoteProject && (
-                            <p>
-                              Open the source folder as a T3 project to start a draft, or copy the
-                              task.
-                            </p>
-                          )
-                        )}
-                      </div>
-                    )}
-                    {!selected.clientInstalled && (
-                      <div className="space-y-2 border-t border-border/50 pt-4">
-                        <h3 className="font-medium">Manage with an agent</h3>
-                        <div className="flex flex-wrap gap-2">
-                          {["Customize", "Update", "Uninstall"].map((action) => (
-                            <Button
-                              key={action}
-                              variant={action === "Uninstall" ? "destructive-outline" : "outline"}
-                              size="sm"
-                              disabled={disabled}
-                              onClick={() => prepare(action + " the " + selected.id + " plugin.")}
-                            >
-                              {action}…
-                            </Button>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
+                  <PluginSettings
+                    selected={selected}
+                    clientSnapshot={clientSnapshot}
+                    disabled={disabled}
+                    run={run}
+                    requestRemoval={requestRemoval}
+                    setTask={setTask}
+                  />
                 )}
               </div>
             </div>
