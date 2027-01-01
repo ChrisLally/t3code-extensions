@@ -51,10 +51,10 @@ var n = [
 }));
 function r() {
 	return {
-		id: "settings-tabs",
+		id: "settings-surfaces",
 		SettingsPanel: () => /* @__PURE__ */ t("p", {
 			className: "text-sm text-muted-foreground",
-			children: "Changes here also apply in Settings. Close Settings or Usage to see these tabs again. Unchecking a page closes it in every chat on this device."
+			children: "Changes here also apply in Settings. Close Settings or Usage to see these surfaces again. Unchecking a page closes it in every chat on this device."
 		}),
 		contribute: { surfaces: n }
 	};

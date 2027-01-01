@@ -8,7 +8,7 @@ import type { PluginChatHeaderProps } from "~/plugins/types";
 import type { HeaderProps } from "./plugins/cache-clock/src/clock";
 import type * as Host from "~/state/entities";
 import type * as Activity from "./plugins/live-file-activity/src/activity";
-import type * as SettingsTabs from "./plugins/settings-tabs/src/pages";
+import type * as SettingsSurfaces from "./plugins/settings-surfaces/src/pages";
 import type * as Warnings from "./plugins/same-file-edit-warning/src/detector";
 
 type Fits<Expected, Actual extends Expected> = Actual;
@@ -48,6 +48,6 @@ export type HostContracts = [
   Fits<readonly Warnings.Subagent[], Outline["subagents"]>,
   Fits<
     Parameters<typeof SettingsPages.SettingsPageSurface>[0],
-    { page: SettingsTabs.PageId; active: boolean }
+    { page: SettingsSurfaces.PageId; active: boolean }
   >,
 ];

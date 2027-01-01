@@ -19,9 +19,9 @@
       "source": "./plugins/cache-clock"
     },
     {
-      "name": "settings-tabs",
+      "name": "settings-surfaces",
       "description": "Open selected Settings pages beside your chat in the right panel.",
-      "source": "./plugins/settings-tabs"
+      "source": "./plugins/settings-surfaces"
     },
     {
       "name": "live-file-activity",

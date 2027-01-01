@@ -11,10 +11,10 @@ const surfaces = pages.map((page) => ({
 
 export default function activate() {
   return {
-    id: "settings-tabs",
+    id: "settings-surfaces",
     SettingsPanel: () => (
       <p className="text-sm text-muted-foreground">
-        Changes here also apply in Settings. Close Settings or Usage to see these tabs again.
+        Changes here also apply in Settings. Close Settings or Usage to see these surfaces again.
         Unchecking a page closes it in every chat on this device.
       </p>
     ),
