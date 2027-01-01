@@ -90,7 +90,7 @@ function y({ data: i, threadId: a, query: o, setQuery: s, update: c, go: l }) {
 			}), /* @__PURE__ */ n("button", {
 				type: "submit",
 				disabled: !p.trim(),
-				className: "rounded-md border px-2 py-1 text-xs hover:bg-muted disabled:opacity-50",
+				className: "rounded-md border px-2 py-1 text-xs hover:bg-muted disabled:opacity-60",
 				children: "Add"
 			})]
 		}),

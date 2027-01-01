@@ -23,9 +23,14 @@
       },
       "screenshots": [
         {
+          "light": "com.christopherlally.t3code-plugins/screenshots/add-light.png",
+          "dark": "com.christopherlally.t3code-plugins/screenshots/add-dark.png",
+          "alt": "Close-up of a sample project log with a box to add a decision, an open question and a typed decision"
+        },
+        {
           "light": "com.christopherlally.t3code-plugins/screenshots/decisions-light.png",
           "dark": "com.christopherlally.t3code-plugins/screenshots/decisions-dark.png",
-          "alt": "Sample project log with an open question, a saved decision and a question card answer."
+          "alt": "Sample project log with an open question, typed and saved decisions and a question card answer"
         }
       ],
       "uses": [
@@ -34,5 +39,5 @@
       ]
     }
   },
-  "version": "0.0.0-20270101.6"
+  "version": "0.0.0-20270101.7"
 }

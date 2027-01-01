@@ -52,7 +52,7 @@ export function Log({
         <button
           type="submit"
           disabled={!draft.trim()}
-          className="rounded-md border px-2 py-1 text-xs hover:bg-muted disabled:opacity-50"
+          className="rounded-md border px-2 py-1 text-xs hover:bg-muted disabled:opacity-60"
         >
           Add
         </button>

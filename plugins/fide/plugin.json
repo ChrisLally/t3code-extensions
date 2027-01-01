@@ -23,6 +23,11 @@
       "hostModules": true,
       "screenshots": [
         {
+          "light": "com.christopherlally.t3code-plugins/screenshots/members-list-light.png",
+          "dark": "com.christopherlally.t3code-plugins/screenshots/members-list-dark.png",
+          "alt": "Close-up of sample Fide workspace members and a pending invitation"
+        },
+        {
           "light": "com.christopherlally.t3code-plugins/screenshots/members-light.png",
           "dark": "com.christopherlally.t3code-plugins/screenshots/members-dark.png",
           "alt": "Sample Fide workspace with three members and a pending invitation"
@@ -36,5 +41,5 @@
       ]
     }
   },
-  "version": "0.0.0-20270101.8"
+  "version": "0.0.0-20270101.9"
 }

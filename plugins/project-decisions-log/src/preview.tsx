@@ -7,9 +7,14 @@ const sample: Decision = {
   messageId: "msg",
   text: "Use a single sign-in across the web and desktop apps.",
 };
+const typed: Decision = {
+  threadId: "b",
+  noteId: "note",
+  text: "Launch with the web app first.",
+};
 function Sample() {
   const [query, setQuery] = useState("");
-  const [saved, setSaved] = useState([sample]);
+  const [saved, setSaved] = useState([typed, sample]);
   const [source, setSource] = useState("");
   const titles = new Map([
     ["a", "Account setup"],
@@ -26,7 +31,12 @@ function Sample() {
         background: "var(--popover)",
       }}
     >
-      <strong>Project decisions</strong>
+      <div className="flex items-center justify-between">
+        <strong>Project decisions</strong>
+        <button type="button" className="ml-auto text-xs hover:underline">
+          Refresh
+        </button>
+      </div>
       <Log
         query={query}
         setQuery={setQuery}
