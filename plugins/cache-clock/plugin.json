@@ -1,6 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "cache-clock",
+  "keywords": [
+    "tokens",
+    "context window",
+    "prompt caching",
+    "claude",
+    "expiry"
+  ],
   "displayName": "Cache Clock",
   "description": "See context usage in the chat header and a countdown when Claude reports a prompt cache lifetime.",
   "author": {
@@ -23,5 +30,5 @@
       ]
     }
   },
-  "version": "0.0.0-20270101.2"
+  "version": "0.0.0-20270101.3"
 }

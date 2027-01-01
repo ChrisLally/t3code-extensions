@@ -1,6 +1,12 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "project-notes",
+  "keywords": [
+    "scratchpad",
+    "notes",
+    "tools",
+    "example"
+  ],
   "author": {
     "name": "Christopher Lally"
   },
@@ -13,6 +19,6 @@
       }
     }
   },
-  "version": "0.0.0-20270101.3",
+  "version": "0.0.0-20270101.4",
   "description": "Use a temporary scratchpad in Settings → Tools. Notes disappear when the tab unloads."
 }

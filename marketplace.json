@@ -10,56 +10,67 @@
   "plugins": [
     {
       "name": "project-decisions-log",
+      "keywords": ["bookmarks", "questions", "answers", "notes", "project"],
       "description": "Save messages, selections and answers in a searchable project log on this device.",
       "source": "./plugins/project-decisions-log"
     },
     {
       "name": "cache-clock",
+      "keywords": ["tokens", "context window", "prompt caching", "claude", "expiry"],
       "description": "See context usage in the chat header and a countdown when Claude reports a prompt cache lifetime.",
       "source": "./plugins/cache-clock"
     },
     {
       "name": "settings-surfaces",
+      "keywords": ["settings", "tabs", "right panel", "preferences", "side by side"],
       "description": "Open selected Settings pages beside your chat in the right panel.",
       "source": "./plugins/settings-surfaces"
     },
     {
       "name": "live-file-activity",
+      "keywords": ["agent", "file history", "commands", "folder tree", "workspace"],
       "description": "Follow file reads, edits and commands by path in the current chat’s right panel.",
       "source": "./plugins/live-file-activity"
     },
     {
       "name": "same-file-edit-warning",
+      "keywords": ["conflicts", "parallel agents", "subagents", "worktree", "file changes"],
       "description": "Get a warning when two watched chats or agents edit the same file in one checkout within five minutes.",
       "source": "./plugins/same-file-edit-warning"
     },
     {
       "name": "interface-extras",
+      "keywords": ["sticky", "pin", "sidebar", "settings", "search"],
       "description": "Keep the search field visible while scrolling the Settings sidebar.",
       "source": "./plugins/interface-extras"
     },
     {
       "name": "fide",
+      "keywords": ["team", "collaboration", "workspace", "integrations", "accounts"],
       "description": "Switch Fide workspaces, invite teammates and manage shared apps and connections.",
       "source": "./plugins/fide"
     },
     {
       "name": "markdown-outline",
+      "keywords": ["markdown", "table of contents", "headings", "editor", "docs"],
       "description": "Navigate Markdown by heading and edit workspace files with T3 autosave.",
       "source": "./plugins/markdown-outline"
     },
     {
       "name": "counter",
+      "keywords": ["sandbox", "html", "theme", "example"],
       "source": "./plugins/counter",
       "description": "Try a sandboxed counter and check how HTML plugins handle themes and storage."
     },
     {
       "name": "github-dashboard",
+      "keywords": ["github", "pull requests", "pr", "code review"],
       "source": "./plugins/github-dashboard",
       "description": "See the ten newest open pull requests for pingdotgg/t3code in the right panel."
     },
     {
       "name": "project-notes",
+      "keywords": ["scratchpad", "notes", "tools", "example"],
       "source": "./plugins/project-notes",
       "description": "Use a temporary scratchpad in Settings → Tools. Notes disappear when the tab unloads."
     }

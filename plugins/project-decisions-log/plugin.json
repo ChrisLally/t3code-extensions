@@ -1,6 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "project-decisions-log",
+  "keywords": [
+    "bookmarks",
+    "questions",
+    "answers",
+    "notes",
+    "project"
+  ],
   "displayName": "Decisions",
   "description": "Save messages, selections and answers in a searchable project log on this device.",
   "author": {
@@ -23,5 +30,5 @@
       ]
     }
   },
-  "version": "0.0.0-20270101.2"
+  "version": "0.0.0-20270101.3"
 }

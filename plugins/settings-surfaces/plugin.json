@@ -1,6 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "settings-surfaces",
+  "keywords": [
+    "settings",
+    "tabs",
+    "right panel",
+    "preferences",
+    "side by side"
+  ],
   "displayName": "Settings Surfaces",
   "description": "Open selected Settings pages beside your chat in the right panel.",
   "author": {
@@ -16,5 +23,5 @@
       }
     }
   },
-  "version": "0.0.0-20270101.2"
+  "version": "0.0.0-20270101.3"
 }

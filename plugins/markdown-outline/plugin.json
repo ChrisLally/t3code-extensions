@@ -1,6 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "markdown-outline",
+  "keywords": [
+    "markdown",
+    "table of contents",
+    "headings",
+    "editor",
+    "docs"
+  ],
   "displayName": "Markdown Outline",
   "description": "Navigate Markdown by heading and edit workspace files with T3 autosave.",
   "author": {
@@ -23,5 +30,5 @@
       }
     }
   },
-  "version": "0.0.0-20270101.3"
+  "version": "0.0.0-20270101.4"
 }

@@ -1,6 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "fide",
+  "keywords": [
+    "team",
+    "collaboration",
+    "workspace",
+    "integrations",
+    "accounts"
+  ],
   "displayName": "Fide",
   "description": "Switch Fide workspaces, invite teammates and manage shared apps and connections.",
   "author": {
@@ -16,5 +23,5 @@
       "hostModules": true
     }
   },
-  "version": "0.0.0-20270101.5"
+  "version": "0.0.0-20270101.6"
 }

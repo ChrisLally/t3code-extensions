@@ -1,6 +1,12 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "github-dashboard",
+  "keywords": [
+    "github",
+    "pull requests",
+    "pr",
+    "code review"
+  ],
   "displayName": "GitHub",
   "description": "See the ten newest open pull requests for pingdotgg/t3code in the right panel.",
   "author": {
@@ -25,5 +31,5 @@
       }
     }
   },
-  "version": "0.0.0-20270101.3"
+  "version": "0.0.0-20270101.4"
 }

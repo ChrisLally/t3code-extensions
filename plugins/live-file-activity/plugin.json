@@ -1,6 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "live-file-activity",
+  "keywords": [
+    "agent",
+    "file history",
+    "commands",
+    "folder tree",
+    "workspace"
+  ],
   "displayName": "Live Activity",
   "description": "Follow file reads, edits and commands by path in the current chat’s right panel.",
   "author": {
@@ -23,5 +30,5 @@
       ]
     }
   },
-  "version": "0.0.0-20270101.2"
+  "version": "0.0.0-20270101.3"
 }
