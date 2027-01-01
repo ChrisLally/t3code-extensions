@@ -1,11 +1,11 @@
 import { createElement } from "react";
 import { BlocksIcon } from "lucide-react";
-import { PluginLogo } from "./PluginLogo";
+import { PluginLogo } from "../shared/PluginLogo";
 import { PluginBoundary } from "~/plugins/PluginBoundary";
 import { usePlugins, usePluginState } from "~/plugins/managerHost";
 import { surfacePluginId, pluginViews, type PluginSurfaceId } from "~/plugins/views";
 
-export function PluginViewIcon({
+export function ViewIcon({
   id,
   className = "size-4",
 }: {

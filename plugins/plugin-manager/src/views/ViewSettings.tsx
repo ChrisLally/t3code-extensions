@@ -2,7 +2,7 @@ import { useThreadDetailChoices, setThreadDetail } from "~/plugins/threadDetails
 import { ViewControls } from "./ViewControls";
 import { viewOptions, useViewChoices } from "~/plugins/views";
 import type { FrontendPlugin, PluginView } from "~/plugins/types";
-export function PluginSurfaceRows({ plugin }: { plugin: FrontendPlugin }) {
+export function ViewSettings({ plugin }: { plugin: FrontendPlugin }) {
   const details = useThreadDetailChoices();
   const [choices, set] = useViewChoices();
   return viewOptions(plugin, choices).map(({ id, view, panel, sidebar, sidebarOpens }) => {

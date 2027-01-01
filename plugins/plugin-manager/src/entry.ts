@@ -1,12 +1,12 @@
-import DiffView from "./PluginDiffView";
-import { PluginViewIcon as ViewIcon } from "./PluginViewIcon";
-import { ViewDialog } from "./ViewDialog";
+import DiffView from "./updates/PluginDiffView";
+import { ViewIcon } from "./views/ViewIcon";
+import { ViewDialog } from "./views/ViewDialog";
 import Panel from "./PluginsPanel";
-import { SidebarItems } from "./SidebarItems";
-import { SidebarShortcuts } from "./SidebarShortcuts";
-import { PanelItems } from "./PanelItems";
-import { PluginAppearanceRows as Appearance } from "./PluginAppearanceRows";
-import { Notification } from "./Notification";
+import { SidebarItems } from "./views/SidebarItems";
+import { SidebarShortcuts } from "./views/SidebarShortcuts";
+import { PanelItems } from "./views/PanelItems";
+import { PluginAppearanceRows as Appearance } from "./shared/PluginAppearanceRows";
+import { Notification } from "./shared/Notification";
 import type { ManagerUI } from "~/plugins/managerSession";
 
 export default {

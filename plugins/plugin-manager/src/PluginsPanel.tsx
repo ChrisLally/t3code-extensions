@@ -59,25 +59,25 @@ import { Tooltip, TooltipTrigger, TooltipPopup } from "~/components/ui/tooltip";
 import { DialogSidebar, DialogNavItem } from "~/plugins/DialogSidebar";
 import { ToolDetailPopup } from "~/plugins/ToolDetailDialog";
 import { checkoutProject } from "~/plugins/checkout";
-import { ManagerSettings } from "./PluginSources";
-import { InstalledList, status } from "./InstalledList";
-import { PluginAppearanceRows } from "./PluginAppearanceRows";
+import { ManagerSettings } from "./settings/PluginSources";
+import { InstalledList, status } from "./installed/InstalledList";
+import { PluginAppearanceRows } from "./shared/PluginAppearanceRows";
 import { pluginViews } from "~/plugins/views";
-import { PluginSurfaceRows } from "./PluginSurfaceRows";
+import { ViewSettings } from "./views/ViewSettings";
 import {
   PluginOverview,
   PluginPackagePreview,
   PluginReviewLayout,
   PluginSourceFiles,
   PluginSourceText,
-} from "./PluginPackagePreview";
+} from "./shared/PluginPackagePreview";
 import { listUses, pluginDisplayName as displayName } from "~/plugins/catalog";
 import { preparedToPackage, type InspectablePackage } from "~/plugins/inspectablePackage";
-import { DevelopmentSetting } from "./DevelopmentSetting";
+import { DevelopmentSetting } from "./installed/DevelopmentSetting";
 import { useDevelopmentReview } from "~/plugins/PluginDevelopment";
-import { PluginLogo } from "./PluginLogo";
-import { PluginUses } from "./PluginUses";
-import { InstallPluginDialog } from "./InstallPlugin";
+import { PluginLogo } from "./shared/PluginLogo";
+import { PluginUses } from "./shared/PluginUses";
+import { InstallPluginDialog } from "./install/InstallPluginDialog";
 import {
   clientEditSource,
   environmentDirectory,
@@ -94,7 +94,7 @@ import {
   usePluginState,
 } from "~/plugins/managerHost";
 
-import PluginDiffView from "./PluginDiffView";
+import PluginDiffView from "./updates/PluginDiffView";
 
 import type { ManagerInfo } from "~/plugins/managerSession";
 
@@ -1242,7 +1242,7 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
                               <p className="text-xs text-muted-foreground">
                                 Choose how to access each view.
                               </p>
-                              <PluginSurfaceRows plugin={active} />
+                              <ViewSettings plugin={active} />
                             </section>
                           )}
                           {Boolean(active.contribute?.appearanceToggles?.length) && (

@@ -1,5 +1,5 @@
 import { MenuItem, MenuCheckboxItem } from "~/components/ui/menu";
-import { PluginViewIcon } from "./PluginViewIcon";
+import { ViewIcon } from "./ViewIcon";
 import { useSidebarActions } from "~/plugins/views";
 
 export function SidebarItems({ manage }: { manage: () => void }) {
@@ -16,7 +16,7 @@ export function SidebarItems({ manage }: { manage: () => void }) {
             onCheckedChange={(checked) => setVisible(item.id, checked)}
           >
             <span className="flex items-center gap-2 text-muted-foreground [&_svg]:size-3.5">
-              <PluginViewIcon id={item.id} />
+              <ViewIcon id={item.id} />
               <span className="text-foreground">{item.view.title}</span>
             </span>
           </MenuCheckboxItem>

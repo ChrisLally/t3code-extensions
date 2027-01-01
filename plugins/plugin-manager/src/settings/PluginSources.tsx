@@ -14,7 +14,7 @@ import { SettingsRow, SettingsSection } from "~/components/settings/settingsLayo
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { useEnvironmentConnected } from "~/state/environments";
-import { EnvironmentFolder } from "./EnvironmentFolder";
+import { EnvironmentFolder } from "../install/EnvironmentFolder";
 import {
   readLibraries,
   setDefaultCatalog,

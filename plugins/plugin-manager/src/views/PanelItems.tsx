@@ -1,5 +1,5 @@
 import { MenuItem, MenuGroup, MenuGroupLabel } from "~/components/ui/menu";
-import { PluginViewIcon } from "./PluginViewIcon";
+import { ViewIcon } from "./ViewIcon";
 import type { ViewAction } from "~/plugins/managerSession";
 
 export function PanelItems({
@@ -12,7 +12,7 @@ export function PanelItems({
   const rows = items.map((item) =>
     place === "menu" ? (
       <MenuItem key={item.id} onClick={item.onClick}>
-        <PluginViewIcon id={item.id} className="size-3.5" />
+        <ViewIcon id={item.id} className="size-3.5" />
         {item.title}
       </MenuItem>
     ) : (
@@ -23,7 +23,7 @@ export function PanelItems({
         onClick={item.onClick}
         className="flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-(--control-radius) px-2.5 text-left text-sm transition-colors hover:bg-accent/60 focus-visible:bg-accent/60"
       >
-        <PluginViewIcon id={item.id} />
+        <ViewIcon id={item.id} />
         <span className="min-w-0 flex-1 truncate">{item.title}</span>
       </button>
     ),

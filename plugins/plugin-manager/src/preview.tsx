@@ -3,8 +3,8 @@ import { BlocksIcon } from "lucide-react";
 import { Switch } from "~/components/ui/switch";
 import type { Row } from "~/plugins/registry";
 import manifest from "../plugin.json";
-import { InstalledList } from "./InstalledList";
-import { ViewControls } from "./ViewControls";
+import { InstalledList } from "./installed/InstalledList";
+import { ViewControls } from "./views/ViewControls";
 import "~/index.css";
 import type { ViewPlace } from "~/plugins/types";
 

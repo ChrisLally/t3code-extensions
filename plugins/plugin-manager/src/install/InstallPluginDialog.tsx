@@ -33,7 +33,7 @@ import {
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
 import { ApproveInstall } from "~/plugins/managerHost";
-import { PluginSources, libraryList, CatalogSelect } from "./PluginSources";
+import { PluginSources, libraryList, CatalogSelect } from "../settings/PluginSources";
 
 import {
   Dialog,
@@ -48,9 +48,9 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "~/components/ui/in
 import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
 import { Spinner } from "~/components/ui/spinner";
 import { toastManager } from "~/components/ui/toast";
-import { PluginLogo } from "./PluginLogo";
-import { PluginUses } from "./PluginUses";
-import { PluginPackagePreview, PluginReviewLayout, PluginSourceText } from "./PluginPackagePreview";
+import { PluginLogo } from "../shared/PluginLogo";
+import { PluginUses } from "../shared/PluginUses";
+import { PluginPackagePreview, PluginReviewLayout, PluginSourceText } from "../shared/PluginPackagePreview";
 import { catalogSearchText, pluginDisplayName } from "~/plugins/catalog";
 import { preparedToPackage } from "~/plugins/inspectablePackage";
 import {

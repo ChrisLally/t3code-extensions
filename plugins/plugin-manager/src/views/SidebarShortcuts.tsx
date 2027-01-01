@@ -2,7 +2,7 @@ import { EllipsisIcon } from "lucide-react";
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "~/components/ui/menu";
 import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
 import { SidebarMenuButton, SidebarMenuItem } from "~/components/ui/sidebar";
-import { PluginViewIcon } from "./PluginViewIcon";
+import { ViewIcon } from "./ViewIcon";
 import type { Shortcut } from "~/plugins/managerSession";
 export function SidebarShortcuts({ items }: { items: readonly Shortcut[] }) {
   const labelOf = (item: Shortcut) =>
@@ -29,7 +29,7 @@ export function SidebarShortcuts({ items }: { items: readonly Shortcut[] }) {
                 onClick={item.onClick}
                 size="icon"
               >
-                <PluginViewIcon id={item.id} />
+                <ViewIcon id={item.id} />
               </SidebarMenuButton>
             }
             label={labelOf(item)}
@@ -49,7 +49,7 @@ export function SidebarShortcuts({ items }: { items: readonly Shortcut[] }) {
             <MenuPopup align="start" side="top">
               {overflow.map((item) => (
                 <MenuItem key={item.id} disabled={item.disabled} onClick={item.onClick}>
-                  <PluginViewIcon id={item.id} />
+                  <ViewIcon id={item.id} />
                   {labelOf(item)}
                 </MenuItem>
               ))}
