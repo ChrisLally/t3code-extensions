@@ -200,8 +200,8 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
       t3code-plugins-sdk:
-        specifier: 0.0.0-20261231.4
-        version: 0.0.0-20261231.4
+        specifier: 0.0.0-20270101.8
+        version: 0.0.0-20270101.8
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -243,8 +243,8 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.0)
       t3code-plugins-sdk:
-        specifier: 0.0.0-20261231.4
-        version: 0.0.0-20261231.4
+        specifier: 0.0.0-20270101.8
+        version: 0.0.0-20270101.8
       tailwindcss:
         specifier: 4.3.3
         version: 4.3.3
@@ -264,8 +264,8 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
       t3code-plugins-sdk:
-        specifier: 0.0.0-20261231.4
-        version: 0.0.0-20261231.4
+        specifier: 0.0.0-20270101.8
+        version: 0.0.0-20270101.8
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -285,8 +285,8 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
       t3code-plugins-sdk:
-        specifier: 0.0.0-20261231.4
-        version: 0.0.0-20261231.4
+        specifier: 0.0.0-20270101.8
+        version: 0.0.0-20270101.8
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -306,8 +306,8 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
       t3code-plugins-sdk:
-        specifier: 0.0.0-20261231.4
-        version: 0.0.0-20261231.4
+        specifier: 0.0.0-20270101.8
+        version: 0.0.0-20270101.8
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -327,8 +327,8 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
       t3code-plugins-sdk:
-        specifier: 0.0.0-20261231.4
-        version: 0.0.0-20261231.4
+        specifier: 0.0.0-20270101.8
+        version: 0.0.0-20270101.8
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -348,8 +348,8 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
       t3code-plugins-sdk:
-        specifier: 0.0.0-20261231.4
-        version: 0.0.0-20261231.4
+        specifier: 0.0.0-20270101.8
+        version: 0.0.0-20270101.8
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -372,8 +372,8 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
       t3code-plugins-sdk:
-        specifier: 0.0.0-20270101.6
-        version: 0.0.0-20270101.6
+        specifier: 0.0.0-20270101.8
+        version: 0.0.0-20270101.8
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -393,8 +393,8 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
       t3code-plugins-sdk:
-        specifier: 0.0.0-20261231.4
-        version: 0.0.0-20261231.4
+        specifier: 0.0.0-20270101.8
+        version: 0.0.0-20270101.8
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -1766,12 +1766,8 @@ packages:
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
 
-  t3code-plugins-sdk@0.0.0-20261231.4:
-    resolution: {integrity: sha512-tzJK55o1kiU3LI7Be9I40cyxqruZNkypp+2QsO5NPdNZdq/NcVzdME4j1HCHGRbbW1Td/gpCiR5YEt2PoyGIGA==}
-    engines: {node: '>=22.14'}
-
-  t3code-plugins-sdk@0.0.0-20270101.6:
-    resolution: {integrity: sha512-GpEKw5tWXBqCQj5gBQOqdOFYsKj8jc9pkew+W4/S6AnKfryLs80iHtX7CPQCmIbhM2QptwRWkCiVpAeZTLdDBw==}
+  t3code-plugins-sdk@0.0.0-20270101.8:
+    resolution: {integrity: sha512-4qDyHje+/HgYzGmgv8whfdg3kkTjdiNSuKbuvpZOVmZsO8gLBbq/BYCVNQrz046xXM4aFw94bLUJ3bv5lMhoIg==}
     engines: {node: '>=22.14'}
 
   tailwindcss@4.3.3:
@@ -2828,9 +2824,7 @@ snapshots:
 
   std-env@4.3.0: {}
 
-  t3code-plugins-sdk@0.0.0-20261231.4: {}
-
-  t3code-plugins-sdk@0.0.0-20270101.6: {}
+  t3code-plugins-sdk@0.0.0-20270101.8: {}
 
   tailwindcss@4.3.3: {}
 

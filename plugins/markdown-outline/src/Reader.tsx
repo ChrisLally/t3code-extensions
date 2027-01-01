@@ -1,5 +1,5 @@
 import { useState, type ComponentType } from "react";
-import type { FrontendPlugin, PluginSurfaceProps } from "t3code-plugins-sdk/types";
+import type { FrontendPlugin, PluginViewProps } from "t3code-plugins-sdk/types";
 import type { useProjectFileQuery } from "~/components/files/projectFilesQueryState";
 import { rootReadme, docsReadme } from "./path";
 
@@ -26,7 +26,9 @@ export function createOutline(
   Header: ComponentType<HeaderProps>,
 ): FrontendPlugin {
   // T3 keys this surface by environment, thread and checkout.
-  function Outline({ environmentId, workspaceRoot, active }: PluginSurfaceProps) {
+  function Outline({ chat, active }: PluginViewProps) {
+    if (!chat) throw Error("Outline requires a chat.");
+    const { environmentId, workspaceRoot } = chat;
     const [recent, setRecent] = useState<string[]>([]);
     const [source, setSource] = useState(false);
     const [selection, setSelection] = useState<string | null>(null);
@@ -101,6 +103,10 @@ export function createOutline(
   }
   return {
     id: "markdown-outline",
-    contribute: { surface: { title: "Outline", Component: Outline } },
+    contribute: {
+      views: [
+        { id: "main", places: ["panel"], needsChat: true, title: "Outline", Component: Outline },
+      ],
+    },
   };
 }

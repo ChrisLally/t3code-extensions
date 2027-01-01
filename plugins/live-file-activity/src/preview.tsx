@@ -25,6 +25,16 @@ function Preview() {
 export default function activate() {
   return {
     id: "live-file-activity",
-    contribute: { surface: { title: "Live Activity", Component: Preview } },
+    contribute: {
+      views: [
+        {
+          id: "main",
+          places: ["panel"],
+          needsChat: true,
+          title: "Live Activity",
+          Component: Preview,
+        },
+      ],
+    },
   };
 }

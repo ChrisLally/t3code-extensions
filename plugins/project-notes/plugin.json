@@ -13,7 +13,7 @@
   "license": "MIT",
   "extensions": {
     "com.christopherlally.t3code-plugins": {
-      "apiVersion": 1,
+      "minFrontendVersion": "0.0.0-20270101.25",
       "icon": {
         "mask": "com.christopherlally.t3code-plugins/mark.png"
       },
@@ -32,6 +32,6 @@
       "uses": []
     }
   },
-  "version": "0.0.0-20270101.7",
+  "version": "0.0.0-20270101.8",
   "description": "Use a temporary scratchpad in Settings → Tools. Notes disappear when the tab unloads."
 }

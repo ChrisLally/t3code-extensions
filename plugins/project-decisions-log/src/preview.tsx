@@ -78,6 +78,10 @@ function Sample() {
 export default function activate() {
   return {
     id: "project-decisions-log",
-    contribute: { surface: { title: "Decisions", Component: Sample } },
+    contribute: {
+      views: [
+        { id: "main", places: ["panel"], needsChat: true, title: "Decisions", Component: Sample },
+      ],
+    },
   };
 }

@@ -60,6 +60,10 @@ function Sample() {
 export default function activate() {
   return {
     id: "cache-clock",
-    contribute: { surface: { title: "Cache Clock", Component: Sample } },
+    contribute: {
+      views: [
+        { id: "main", places: ["panel"], needsChat: true, title: "Cache Clock", Component: Sample },
+      ],
+    },
   };
 }

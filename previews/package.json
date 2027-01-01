@@ -11,7 +11,7 @@
     "lucide-react": "0.564.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "t3code-plugins-sdk": "0.0.0-20270101.6",
+    "t3code-plugins-sdk": "0.0.0-20270101.8",
     "typescript": "6.0.3",
     "vite-plus": "1.9.0"
   }

@@ -26,5 +26,8 @@ export default function activate() {
       <Scene />
     </>
   );
-  return { id: name, contribute: { surface: { title, Component } } };
+  return {
+    id: name,
+    contribute: { views: [{ id: "main", places: ["panel"], needsChat: true, title, Component }] },
+  };
 }

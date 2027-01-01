@@ -34,7 +34,8 @@ test("catalog entries point to matching plugin manifests", async () => {
     assert.match(manifest.version, /^0\.0\.0-\d{8}\.[1-9]\d*$/);
     assert.equal(manifest.$schema, "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json");
     const ui = manifest.extensions["com.christopherlally.t3code-plugins"];
-    assert.equal(ui.apiVersion, 1);
+    assert.match(ui.minFrontendVersion, /^0\.0\.0-\d{8}\.\d+$/);
+    assert.ok(!("apiVersion" in ui));
     const html = ui.format === "html";
     const entry = await readFile(new URL(source + "/com.christopherlally.t3code-plugins" + (html ? "/index.html" : "/index.js"), import.meta.url));
     assert.ok(entry.length > 0 && entry.length <= (html ? 1 : 2) * 1024 * 1024, name);

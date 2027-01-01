@@ -1,5 +1,6 @@
+import type { PluginViewProps } from "t3code-plugins-sdk/types";
 import { Log } from "./LogView";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Popover, PopoverTrigger, PopoverPopup, PopoverTitle } from "~/components/ui/popover";
 import { toastManager } from "~/components/ui/toast";
@@ -14,6 +15,7 @@ function failure(error: unknown) {
     description: error instanceof Error ? error.message : String(error),
   });
 }
+const changes = new EventTarget();
 function save({ environmentId, threadId, messageId, text, role }: Message) {
   try {
     const source = readThreadShell({ environmentId, threadId });
@@ -24,6 +26,7 @@ function save({ environmentId, threadId, messageId, text, role }: Message) {
       text,
       role,
     });
+    changes.dispatchEvent(new Event("saved"));
     toastManager.add({ type: "success", title: "Saved to Decisions on this device" });
   } catch (error) {
     failure(error);
@@ -63,9 +66,14 @@ function ProjectLog({
   threadId,
   title,
   close,
-}: Ref & { title?: ReactNode; close: () => void }) {
+}: Ref & { title?: ReactNode; close?: () => void }) {
   const navigate = useNavigate();
   const [{ data, error }, setState] = useState(() => load({ environmentId, threadId }));
+  useEffect(() => {
+    const refresh = () => setState(load({ environmentId, threadId }));
+    changes.addEventListener("saved", refresh);
+    return () => changes.removeEventListener("saved", refresh);
+  }, [environmentId, threadId]);
   const [query, setQuery] = useState("");
   return (
     <>
@@ -87,8 +95,8 @@ function ProjectLog({
           setQuery={setQuery}
           update={(row, remove) => {
             try {
-              const saved = change(localStorage, data.key, row, remove);
-              setState({ data: { ...data, saved }, error: null });
+              change(localStorage, data.key, row, remove);
+              changes.dispatchEvent(new Event("saved"));
               return true;
             } catch (error) {
               failure(error);
@@ -101,7 +109,7 @@ function ProjectLog({
               if (readThreadShell(params)?.projectId !== data.projectId)
                 throw Error("Source chat unavailable.");
               await navigate({ to: "/$environmentId/$threadId", params });
-              close();
+              close?.();
             } catch (error) {
               failure(error);
             }
@@ -135,14 +143,13 @@ function HeaderButton(ref: Ref) {
     </Popover>
   );
 }
-function SidebarDialog({ activeThread, close }: { activeThread: Ref | null; close: () => void }) {
-  if (!activeThread)
-    return <p className="text-sm">Open a chat to see the decisions saved for its project.</p>;
+function Decisions(props: PluginViewProps) {
+  if (!props.active || !props.chat) return null;
   return (
     <ProjectLog
-      environmentId={activeThread.environmentId}
-      threadId={activeThread.threadId}
-      close={close}
+      environmentId={props.chat.environmentId}
+      threadId={props.chat.threadId}
+      {...(props.place === "dialog" ? { close: props.close } : {})}
     />
   );
 }
@@ -168,8 +175,16 @@ export default function activate() {
     id: "project-decisions-log",
     contribute: {
       chatHeader: [{ id: "log", value: HeaderButton }],
-      sidebarActions: [
-        { id: "log", label: "Decisions", icon: BookmarkIcon, opens: { Dialog: SidebarDialog } },
+      views: [
+        {
+          id: "log",
+          title: "Decisions",
+          icon: BookmarkIcon,
+          Component: Decisions,
+          places: ["panel", "dialog"],
+          needsChat: true,
+          defaults: { panel: false, sidebar: true, sidebarOpens: "dialog" },
+        },
       ],
       messageActions: [action],
       selectionMenu: [action],

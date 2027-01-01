@@ -1,5 +1,5 @@
 export const pages = [
-  { id: "plugins", title: "Plugins", defaultOn: true },
+  { id: "plugins", title: "Plugins" },
   { id: "appearance", title: "Appearance" },
   { id: "keybindings", title: "Keybindings" },
   { id: "browser", title: "Browser settings" },

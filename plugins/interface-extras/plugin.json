@@ -18,7 +18,7 @@
       "icon": {
         "mask": "com.christopherlally.t3code-plugins/assets/mark.png"
       },
-      "apiVersion": 1,
+      "minFrontendVersion": "0.0.0-20270101.25",
       "screenshots": [
         {
           "light": "com.christopherlally.t3code-plugins/screenshots/search-light.png",
@@ -34,5 +34,5 @@
       "uses": []
     }
   },
-  "version": "0.0.0-20270101.8"
+  "version": "0.0.0-20270101.9"
 }

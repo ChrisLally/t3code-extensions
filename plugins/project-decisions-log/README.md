@@ -1,6 +1,6 @@
 # Decisions
 
-Open **Decisions** in a chat header, or its bookmark icon at the bottom of the sidebar, to search the project by text or chat title. The sidebar icon uses the chat you have open. Right-click it to hide it. Type in **Add a decision** to write your own. It is linked to the chat you have open. You can also choose **Save decision** under a message, on text selected in a reply or beside an answer. **Open chat** returns to the source conversation if available.
+Open **Decisions** in a chat header, or its bookmark icon at the bottom of the sidebar, to search the project by text or chat title. The sidebar icon uses the chat you have open. Right-click it to hide it. To keep Decisions beside your chat, enable **Right panel menu** under **Settings → Plugins → Decisions → Settings → Views**. Type in **Add a decision** to write your own. It is linked to the chat you have open. You can also choose **Save decision** under a message, on text selected in a reply or beside an answer. **Open chat** returns to the source conversation if available.
 
 The log covers the whole project. Choose **This chat** to see only items from the open chat.
 

@@ -11,8 +11,7 @@ const __t3PluginFactory = (({"SettingsPageSurface":e},{"jsx":t}) => {
 var n = [
 	{
 		id: "plugins",
-		title: "Plugins",
-		defaultOn: !0
+		title: "Plugins"
 	},
 	{
 		id: "appearance",
@@ -44,6 +43,9 @@ var n = [
 	}
 ].map((n) => ({
 	...n,
+	places: ["panel"],
+	needsChat: !1,
+	defaults: { panel: n.id === "plugins" },
 	Component: ({ active: r }) => /* @__PURE__ */ t(e, {
 		page: n.id,
 		active: r
@@ -54,9 +56,9 @@ function r() {
 		id: "settings-surfaces",
 		SettingsPanel: () => /* @__PURE__ */ t("p", {
 			className: "text-sm text-muted-foreground",
-			children: "Changes here also apply in Settings. Close Settings or Usage to see these surfaces again. Unchecking a page closes it in every chat on this device."
+			children: "Changes here also apply in Settings. Close Settings or Usage to see these surfaces again. Removing both shortcuts closes the page in every chat on this device."
 		}),
-		contribute: { surfaces: n }
+		contribute: { views: n }
 	};
 }
 

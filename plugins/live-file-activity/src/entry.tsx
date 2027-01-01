@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import type { PluginSurfaceProps } from "t3code-plugins-sdk/types";
+import type { PluginViewProps, PluginChat } from "t3code-plugins-sdk/types";
 import {
   useQuietThreadVisibleTurnItems,
   useThreadError,
@@ -9,8 +9,7 @@ import {
 import { activity } from "./activity";
 import { Panel } from "./Panel";
 
-type Props = PluginSurfaceProps & { openWorkspaceFile?: (path: string) => void };
-function Connected({ environmentId, threadId, workspaceRoot, openWorkspaceFile }: Props) {
+function Connected({ environmentId, threadId, workspaceRoot, openWorkspaceFile }: PluginChat) {
   const ref = { environmentId, threadId };
   const rows = useQuietThreadVisibleTurnItems(ref);
   const history = useThreadHistory(ref);
@@ -41,17 +40,22 @@ function Connected({ environmentId, threadId, workspaceRoot, openWorkspaceFile }
     />
   );
 }
-function Surface(props: Props) {
-  return props.active ? (
-    <Connected
-      {...props}
-      key={JSON.stringify([props.environmentId, props.threadId, props.workspaceRoot])}
-    />
-  ) : null;
+function Surface({ active, chat }: PluginViewProps) {
+  return active && chat ? <Connected {...chat} /> : null;
 }
 export default function activate() {
   return {
     id: "live-file-activity",
-    contribute: { surface: { title: "Live Activity", Component: Surface } },
+    contribute: {
+      views: [
+        {
+          id: "main",
+          places: ["panel"],
+          needsChat: true,
+          title: "Live Activity",
+          Component: Surface,
+        },
+      ],
+    },
   };
 }

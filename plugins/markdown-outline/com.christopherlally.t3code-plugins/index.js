@@ -452,17 +452,18 @@ function X({ target: n, file: r, source: i }) {
 }
 // src/Reader.tsx
 function Z(e, t, n) {
-	function r({ environmentId: r, workspaceRoot: i, active: o }) {
-		let [s, c] = a([]), [l, u] = a(!1), [d, f] = a(null), p = d ?? "README.md", m = e(r, i ?? "", p, o && !!i);
-		if (!o) return null;
-		if (!i) return /* @__PURE__ */ C("p", {
+	function r({ chat: r, active: i }) {
+		if (!r) throw Error("Outline requires a chat.");
+		let { environmentId: o, workspaceRoot: s } = r, [c, l] = a([]), [u, d] = a(!1), [f, p] = a(null), m = f ?? "README.md", h = e(o, s ?? "", m, i && !!s);
+		if (!i) return null;
+		if (!s) return /* @__PURE__ */ C("p", {
 			role: "status",
 			style: { padding: 12 },
 			children: "This thread has no workspace folder."
 		});
-		!d && !m.isPending && (m.data || m.readError) && f(m.readError?.operation === "realpath-target" ? R : L), m.data && !m.error && !m.isPending && s[0] !== p && c([p, ...s.filter((e) => e !== p)].slice(0, 8));
-		function h(e) {
-			e === p ? m.refresh() : u(!1), f(e);
+		!f && !h.isPending && (h.data || h.readError) && p(h.readError?.operation === "realpath-target" ? R : L), h.data && !h.error && !h.isPending && c[0] !== m && l([m, ...c.filter((e) => e !== m)].slice(0, 8));
+		function g(e) {
+			e === m ? h.refresh() : d(!1), p(e);
 		}
 		return /* @__PURE__ */ w("section", {
 			style: {
@@ -480,41 +481,44 @@ function Z(e, t, n) {
 					borderBottom: "1px solid var(--border)"
 				},
 				children: /* @__PURE__ */ C(n, {
-					environmentId: r,
-					cwd: i,
-					path: p,
-					recent: s,
-					open: h,
-					refresh: m.refresh,
-					pending: m.isPending,
-					source: l,
-					setSource: u
+					environmentId: o,
+					cwd: s,
+					path: m,
+					recent: c,
+					open: g,
+					refresh: h.refresh,
+					pending: h.isPending,
+					source: u,
+					setSource: d
 				})
-			}), m.error ? /* @__PURE__ */ C("p", {
+			}), h.error ? /* @__PURE__ */ C("p", {
 				role: "alert",
 				style: { padding: 12 },
-				children: m.error
-			}) : m.data ? /* @__PURE__ */ C(t, {
-				source: l,
+				children: h.error
+			}) : h.data ? /* @__PURE__ */ C(t, {
+				source: u,
 				target: {
-					environmentId: r,
-					cwd: i,
-					relativePath: p
+					environmentId: o,
+					cwd: s,
+					relativePath: m
 				},
-				file: m
-			}, p) : /* @__PURE__ */ C("p", {
+				file: h
+			}, m) : /* @__PURE__ */ C("p", {
 				role: "status",
 				style: { padding: 12 },
-				children: m.isPending ? "Reading…" : "File unavailable in this checkout."
+				children: h.isPending ? "Reading…" : "File unavailable in this checkout."
 			})]
 		});
 	}
 	return {
 		id: "markdown-outline",
-		contribute: { surface: {
+		contribute: { views: [{
+			id: "main",
+			places: ["panel"],
+			needsChat: !0,
 			title: "Outline",
 			Component: r
-		} }
+		}] }
 	};
 }
 // src/entry.tsx

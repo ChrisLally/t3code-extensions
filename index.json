@@ -33,7 +33,7 @@
         "license": "MIT",
         "extensions": {
           "com.christopherlally.t3code-plugins": {
-            "apiVersion": 1,
+            "minFrontendVersion": "0.0.0-20270101.25",
             "hostModules": true,
             "icon": {
               "mask": "com.christopherlally.t3code-plugins/mark.png"
@@ -56,7 +56,7 @@
             ]
           }
         },
-        "version": "0.0.0-20270101.7"
+        "version": "0.0.0-20270101.8"
       }
     },
     {
@@ -79,7 +79,7 @@
         "license": "MIT",
         "extensions": {
           "com.christopherlally.t3code-plugins": {
-            "apiVersion": 1,
+            "minFrontendVersion": "0.0.0-20270101.25",
             "hostModules": true,
             "icon": {
               "mask": "com.christopherlally.t3code-plugins/mark.png"
@@ -94,7 +94,7 @@
             "uses": []
           }
         },
-        "version": "0.0.0-20270101.4"
+        "version": "0.0.0-20270101.5"
       }
     },
     {
@@ -117,7 +117,7 @@
         "license": "MIT",
         "extensions": {
           "com.christopherlally.t3code-plugins": {
-            "apiVersion": 1,
+            "minFrontendVersion": "0.0.0-20270101.25",
             "hostModules": true,
             "icon": {
               "mask": "com.christopherlally.t3code-plugins/mark.png"
@@ -139,7 +139,7 @@
             ]
           }
         },
-        "version": "0.0.0-20270101.6"
+        "version": "0.0.0-20270101.7"
       }
     },
     {
@@ -162,7 +162,7 @@
         "license": "MIT",
         "extensions": {
           "com.christopherlally.t3code-plugins": {
-            "apiVersion": 1,
+            "minFrontendVersion": "0.0.0-20270101.25",
             "hostModules": true,
             "icon": {
               "mask": "com.christopherlally.t3code-plugins/mark.png"
@@ -179,7 +179,7 @@
             ]
           }
         },
-        "version": "0.0.0-20270101.4"
+        "version": "0.0.0-20270101.5"
       }
     },
     {
@@ -202,7 +202,7 @@
         "license": "MIT",
         "extensions": {
           "com.christopherlally.t3code-plugins": {
-            "apiVersion": 1,
+            "minFrontendVersion": "0.0.0-20270101.25",
             "hostModules": true,
             "icon": {
               "mask": "com.christopherlally.t3code-plugins/mark.png"
@@ -224,7 +224,7 @@
             ]
           }
         },
-        "version": "0.0.0-20270101.6"
+        "version": "0.0.0-20270101.7"
       }
     },
     {
@@ -249,7 +249,7 @@
             "icon": {
               "mask": "com.christopherlally.t3code-plugins/assets/mark.png"
             },
-            "apiVersion": 1,
+            "minFrontendVersion": "0.0.0-20270101.25",
             "screenshots": [
               {
                 "light": "com.christopherlally.t3code-plugins/screenshots/search-light.png",
@@ -265,7 +265,7 @@
             "uses": []
           }
         },
-        "version": "0.0.0-20270101.8"
+        "version": "0.0.0-20270101.9"
       }
     },
     {
@@ -291,7 +291,7 @@
             "icon": {
               "mask": "com.christopherlally.t3code-plugins/assets/mark.png"
             },
-            "apiVersion": 1,
+            "minFrontendVersion": "0.0.0-20270101.25",
             "hostModules": true,
             "screenshots": [
               {
@@ -313,7 +313,7 @@
             ]
           }
         },
-        "version": "0.0.0-20270101.9"
+        "version": "0.0.0-20270101.10"
       }
     },
     {
@@ -336,7 +336,7 @@
         "license": "MIT",
         "extensions": {
           "com.christopherlally.t3code-plugins": {
-            "apiVersion": 1,
+            "minFrontendVersion": "0.0.0-20270101.25",
             "hostModules": true,
             "screenshots": [
               {
@@ -358,7 +358,7 @@
             ]
           }
         },
-        "version": "0.0.0-20270101.6"
+        "version": "0.0.0-20270101.7"
       }
     },
     {
@@ -380,7 +380,7 @@
         "license": "MIT",
         "extensions": {
           "com.christopherlally.t3code-plugins": {
-            "apiVersion": 1,
+            "minFrontendVersion": "0.0.0-20270101.25",
             "format": "html",
             "connect": [
               "https://api.github.com"
@@ -402,7 +402,7 @@
             }
           }
         },
-        "version": "0.0.0-20270101.6"
+        "version": "0.0.0-20270101.7"
       }
     },
     {
@@ -424,7 +424,7 @@
         "license": "MIT",
         "extensions": {
           "com.christopherlally.t3code-plugins": {
-            "apiVersion": 1,
+            "minFrontendVersion": "0.0.0-20270101.25",
             "format": "html",
             "screenshots": [
               {
@@ -438,7 +438,7 @@
             }
           }
         },
-        "version": "0.0.0-20270101.4"
+        "version": "0.0.0-20270101.5"
       }
     },
     {
@@ -458,7 +458,7 @@
         "license": "MIT",
         "extensions": {
           "com.christopherlally.t3code-plugins": {
-            "apiVersion": 1,
+            "minFrontendVersion": "0.0.0-20270101.25",
             "icon": {
               "mask": "com.christopherlally.t3code-plugins/mark.png"
             },
@@ -477,7 +477,7 @@
             "uses": []
           }
         },
-        "version": "0.0.0-20270101.7",
+        "version": "0.0.0-20270101.8",
         "description": "Use a temporary scratchpad in Settings → Tools. Notes disappear when the tab unloads."
       }
     }

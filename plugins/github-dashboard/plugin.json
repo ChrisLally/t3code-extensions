@@ -15,7 +15,7 @@
   "license": "MIT",
   "extensions": {
     "com.christopherlally.t3code-plugins": {
-      "apiVersion": 1,
+      "minFrontendVersion": "0.0.0-20270101.25",
       "format": "html",
       "connect": [
         "https://api.github.com"
@@ -37,5 +37,5 @@
       }
     }
   },
-  "version": "0.0.0-20270101.6"
+  "version": "0.0.0-20270101.7"
 }
