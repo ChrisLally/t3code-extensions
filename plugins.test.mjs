@@ -122,7 +122,7 @@ test("the React surface template ships an installable build", async () => {
     const { default: activate } = await import(new URL("com.christopherlally.t3code-plugins/index.js", template));
     const plugin = activate();
     assert.equal(plugin.id, manifest.name);
-    assert.equal(typeof plugin.contribute.surface.Component, "function");
+    assert.equal(typeof plugin.contribute.views[0].Component, "function");
   } finally {
     delete globalThis.__t3PluginHost;
   }

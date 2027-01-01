@@ -1,11 +1,11 @@
 import { useState } from "react";
-import type { FrontendPlugin, PluginSurfaceProps } from "t3code-plugins-sdk/types";
+import type { FrontendPlugin, PluginViewProps } from "t3code-plugins-sdk/types";
 
-function Surface({ projectName }: PluginSurfaceProps) {
+function Surface({ chat }: PluginViewProps) {
   const [count, setCount] = useState(0);
   return (
     <section style={{ padding: 16, background: "var(--card)", color: "var(--foreground)" }}>
-      <p>{projectName ?? "This thread"}</p>
+      <p>{chat?.projectName ?? "This thread"}</p>
       <button
         type="button"
         onClick={() => setCount((value) => value + 1)}
@@ -27,6 +27,16 @@ function Surface({ projectName }: PluginSurfaceProps) {
 export default function activate(): FrontendPlugin {
   return {
     id: "react-surface",
-    contribute: { surface: { title: "React surface", Component: Surface } },
+    contribute: {
+      views: [
+        {
+          id: "main",
+          places: ["panel"],
+          needsChat: true,
+          title: "React surface",
+          Component: Surface,
+        },
+      ],
+    },
   };
 }

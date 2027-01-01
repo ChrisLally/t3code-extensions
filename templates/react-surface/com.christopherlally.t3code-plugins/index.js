@@ -8,7 +8,7 @@ const __t3PluginFactory = (({"useState":e},{"jsx":t,"jsxs":n}) => {
 
 
 // src/entry.tsx
-function r({ projectName: r }) {
+function r({ chat: r }) {
 	let [i, a] = e(0);
 	return /* @__PURE__ */ n("section", {
 		style: {
@@ -16,7 +16,7 @@ function r({ projectName: r }) {
 			background: "var(--card)",
 			color: "var(--foreground)"
 		},
-		children: [/* @__PURE__ */ t("p", { children: r ?? "This thread" }), /* @__PURE__ */ n("button", {
+		children: [/* @__PURE__ */ t("p", { children: r?.projectName ?? "This thread" }), /* @__PURE__ */ n("button", {
 			type: "button",
 			onClick: () => a((e) => e + 1),
 			style: {
@@ -34,10 +34,13 @@ function r({ projectName: r }) {
 function i() {
 	return {
 		id: "react-surface",
-		contribute: { surface: {
+		contribute: { views: [{
+			id: "main",
+			places: ["panel"],
+			needsChat: !0,
 			title: "React surface",
 			Component: r
-		} }
+		}] }
 	};
 }
 

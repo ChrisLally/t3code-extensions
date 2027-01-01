@@ -5,7 +5,7 @@
   "description": "A small thread tab built with the host's React and theme.",
   "extensions": {
     "com.christopherlally.t3code-plugins": {
-      "apiVersion": 1,
+      "minFrontendVersion": "0.0.0-20270101.25",
       "hostModules": true,
       "uses": []
     }
