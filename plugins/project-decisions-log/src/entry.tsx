@@ -1,5 +1,5 @@
 import { Log } from "./LogView";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Popover, PopoverTrigger, PopoverPopup, PopoverTitle } from "~/components/ui/popover";
 import { toastManager } from "~/components/ui/toast";
@@ -50,67 +50,113 @@ function snapshot(ref: Ref) {
     cards: questions(ref, shell.projectId, shells, readLoadedQuestions),
   };
 }
-function Decisions({ environmentId, threadId }: Ref) {
-  const navigate = useNavigate();
-  const [data, setData] = useState<ReturnType<typeof snapshot> | null>(null);
-  const [query, setQuery] = useState("");
-  function refresh() {
-    try {
-      setData(snapshot({ environmentId, threadId }));
-    } catch (error) {
-      setData(null);
-      failure(error);
-    }
+function load(ref: Ref) {
+  try {
+    return { data: snapshot(ref), error: null };
+  } catch (error) {
+    return { data: null, error: error instanceof Error ? error.message : String(error) };
   }
+}
+// Mounted only while open, so every opening reads the latest saved items and questions.
+function ProjectLog({
+  environmentId,
+  threadId,
+  title,
+  close,
+}: Ref & { title?: ReactNode; close: () => void }) {
+  const navigate = useNavigate();
+  const [{ data, error }, setState] = useState(() => load({ environmentId, threadId }));
+  const [query, setQuery] = useState("");
   return (
-    <Popover
-      open={!!data}
-      onOpenChange={(open) => {
-        if (open) refresh();
-        else {
-          setData(null);
-          setQuery("");
-        }
-      }}
-    >
+    <>
+      <div className="flex items-center justify-between">
+        {title}
+        <button
+          type="button"
+          className="ml-auto text-xs hover:underline"
+          onClick={() => setState(load({ environmentId, threadId }))}
+        >
+          Refresh
+        </button>
+      </div>
+      {data ? (
+        <Log
+          data={data}
+          query={query}
+          setQuery={setQuery}
+          update={(row, remove) => {
+            try {
+              const saved = change(localStorage, data.key, row, remove);
+              setState({ data: { ...data, saved }, error: null });
+            } catch (error) {
+              failure(error);
+            }
+          }}
+          go={async (id) => {
+            try {
+              const params = { environmentId, threadId: id };
+              if (readThreadShell(params)?.projectId !== data.projectId)
+                throw Error("Source chat unavailable.");
+              await navigate({ to: "/$environmentId/$threadId", params });
+              close();
+            } catch (error) {
+              failure(error);
+            }
+          }}
+        />
+      ) : (
+        <p role="alert" className="text-sm">
+          {error}
+        </p>
+      )}
+    </>
+  );
+}
+function HeaderButton(ref: Ref) {
+  const [open, setOpen] = useState(false);
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger className="rounded-md px-2 py-1 text-xs hover:bg-muted">
         Decisions
       </PopoverTrigger>
-      {data && (
+      {open && (
         <PopoverPopup align="end" width="lg" className="max-w-[calc(100vw-2rem)]">
-          <div className="flex items-center justify-between">
-            <PopoverTitle>Project decisions</PopoverTitle>
-            <button type="button" className="text-xs hover:underline" onClick={refresh}>
-              Refresh
-            </button>
-          </div>
-          <Log
-            data={data}
-            query={query}
-            setQuery={setQuery}
-            update={(row, remove) => {
-              try {
-                setData({ ...data, saved: change(localStorage, data.key, row, remove) });
-              } catch (error) {
-                failure(error);
-              }
-            }}
-            go={async (id) => {
-              try {
-                const params = { environmentId, threadId: id };
-                if (readThreadShell(params)?.projectId !== data.projectId)
-                  throw Error("Source chat unavailable.");
-                await navigate({ to: "/$environmentId/$threadId", params });
-                setData(null);
-                setQuery("");
-              } catch (error) {
-                failure(error);
-              }
-            }}
+          <ProjectLog
+            environmentId={ref.environmentId}
+            threadId={ref.threadId}
+            title={<PopoverTitle>Project decisions</PopoverTitle>}
+            close={() => setOpen(false)}
           />
         </PopoverPopup>
       )}
     </Popover>
+  );
+}
+function SidebarDialog({ activeThread, close }: { activeThread: Ref | null; close: () => void }) {
+  if (!activeThread)
+    return <p className="text-sm">Open a chat to see the decisions saved for its project.</p>;
+  return (
+    <ProjectLog
+      environmentId={activeThread.environmentId}
+      threadId={activeThread.threadId}
+      close={close}
+    />
+  );
+}
+function BookmarkIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+    </svg>
   );
 }
 const action = { id: "save", label: "Save decision", run: save };
@@ -118,7 +164,10 @@ export default function activate() {
   return {
     id: "project-decisions-log",
     contribute: {
-      chatHeader: [{ id: "log", value: Decisions }],
+      chatHeader: [{ id: "log", value: HeaderButton }],
+      sidebarActions: [
+        { id: "log", label: "Decisions", icon: BookmarkIcon, opens: { Dialog: SidebarDialog } },
+      ],
       messageActions: [action],
       selectionMenu: [action],
     },

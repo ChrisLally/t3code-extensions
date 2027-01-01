@@ -166,91 +166,144 @@ function x(e) {
 		cards: _(e, t.projectId, r, f)
 	};
 }
-function S({ environmentId: e, threadId: l }) {
-	let d = i(), [f, p] = r(null), [m, h] = r("");
-	function _() {
-		try {
-			p(x({
-				environmentId: e,
-				threadId: l
-			}));
-		} catch (e) {
-			p(null), y(e);
-		}
+function S(e) {
+	try {
+		return {
+			data: x(e),
+			error: null
+		};
+	} catch (e) {
+		return {
+			data: null,
+			error: e instanceof Error ? e.message : String(e)
+		};
 	}
-	return /* @__PURE__ */ n(a, {
-		open: !!f,
-		onOpenChange: (e) => {
-			e ? _() : (p(null), h(""));
+}
+function C({ environmentId: a, threadId: o, title: s, close: c }) {
+	let l = i(), [{ data: d, error: f }, p] = r(() => S({
+		environmentId: a,
+		threadId: o
+	})), [m, h] = r("");
+	return /* @__PURE__ */ n(e, { children: [/* @__PURE__ */ n("div", {
+		className: "flex items-center justify-between",
+		children: [s, /* @__PURE__ */ t("button", {
+			type: "button",
+			className: "ml-auto text-xs hover:underline",
+			onClick: () => p(S({
+				environmentId: a,
+				threadId: o
+			})),
+			children: "Refresh"
+		})]
+	}), d ? /* @__PURE__ */ t(v, {
+		data: d,
+		query: m,
+		setQuery: h,
+		update: (e, t) => {
+			try {
+				let n = g(localStorage, d.key, e, t);
+				p({
+					data: {
+						...d,
+						saved: n
+					},
+					error: null
+				});
+			} catch (e) {
+				y(e);
+			}
 		},
+		go: async (e) => {
+			try {
+				let t = {
+					environmentId: a,
+					threadId: e
+				};
+				if (u(t)?.projectId !== d.projectId) throw Error("Source chat unavailable.");
+				await l({
+					to: "/$environmentId/$threadId",
+					params: t
+				}), c();
+			} catch (e) {
+				y(e);
+			}
+		}
+	}) : /* @__PURE__ */ t("p", {
+		role: "alert",
+		className: "text-sm",
+		children: f
+	})] });
+}
+function w(e) {
+	let [i, l] = r(!1);
+	return /* @__PURE__ */ n(a, {
+		open: i,
+		onOpenChange: l,
 		children: [/* @__PURE__ */ t(c, {
 			className: "rounded-md px-2 py-1 text-xs hover:bg-muted",
 			children: "Decisions"
-		}), f && /* @__PURE__ */ n(o, {
+		}), i && /* @__PURE__ */ t(o, {
 			align: "end",
 			width: "lg",
 			className: "max-w-[calc(100vw-2rem)]",
-			children: [/* @__PURE__ */ n("div", {
-				className: "flex items-center justify-between",
-				children: [/* @__PURE__ */ t(s, { children: "Project decisions" }), /* @__PURE__ */ t("button", {
-					type: "button",
-					className: "text-xs hover:underline",
-					onClick: _,
-					children: "Refresh"
-				})]
-			}), /* @__PURE__ */ t(v, {
-				data: f,
-				query: m,
-				setQuery: h,
-				update: (e, t) => {
-					try {
-						p({
-							...f,
-							saved: g(localStorage, f.key, e, t)
-						});
-					} catch (e) {
-						y(e);
-					}
-				},
-				go: async (t) => {
-					try {
-						let n = {
-							environmentId: e,
-							threadId: t
-						};
-						if (u(n)?.projectId !== f.projectId) throw Error("Source chat unavailable.");
-						await d({
-							to: "/$environmentId/$threadId",
-							params: n
-						}), p(null), h("");
-					} catch (e) {
-						y(e);
-					}
-				}
-			})]
+			children: /* @__PURE__ */ t(C, {
+				environmentId: e.environmentId,
+				threadId: e.threadId,
+				title: /* @__PURE__ */ t(s, { children: "Project decisions" }),
+				close: () => l(!1)
+			})
 		})]
 	});
 }
-var C = {
+function T({ activeThread: e, close: n }) {
+	return e ? /* @__PURE__ */ t(C, {
+		environmentId: e.environmentId,
+		threadId: e.threadId,
+		close: n
+	}) : /* @__PURE__ */ t("p", {
+		className: "text-sm",
+		children: "Open a chat to see the decisions saved for its project."
+	});
+}
+function E({ className: e }) {
+	return /* @__PURE__ */ t("svg", {
+		"aria-hidden": !0,
+		className: e,
+		viewBox: "0 0 24 24",
+		fill: "none",
+		stroke: "currentColor",
+		strokeWidth: 2,
+		strokeLinecap: "round",
+		strokeLinejoin: "round",
+		children: /* @__PURE__ */ t("path", { d: "m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" })
+	});
+}
+var D = {
 	id: "save",
 	label: "Save decision",
 	run: b
 };
-function w() {
+function O() {
 	return {
 		id: "project-decisions-log",
 		contribute: {
 			chatHeader: [{
 				id: "log",
-				value: S
+				value: w
 			}],
-			messageActions: [C],
-			selectionMenu: [C]
+			sidebarActions: [{
+				id: "log",
+				label: "Decisions",
+				icon: E,
+				opens: { Dialog: T }
+			}],
+			messageActions: [D],
+			selectionMenu: [D]
 		}
 	};
 }
 
 
-return w;
+return O;
 })(__host("react/jsx-runtime"),__host("react"),__host("@tanstack/react-router"),__host("~/components/ui/popover"),__host("~/components/ui/toast"),__host("~/state/entities"),__host("~/plugins/loadedQuestions"));
 export default function activate(context) { return __t3PluginFactory(context); }
