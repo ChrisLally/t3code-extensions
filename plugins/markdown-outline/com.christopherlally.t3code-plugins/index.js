@@ -161,6 +161,8 @@ function U({ environmentId: e, cwd: t, path: n, recent: r, open: i, refresh: o, 
 					children: "Preview"
 				}), /* @__PURE__ */ C(b, {
 					value: "source",
+					title: "Changes to writable files autosave in this checkout",
+					"aria-description": "Changes to writable files autosave in this checkout",
 					children: "Source"
 				})]
 			})

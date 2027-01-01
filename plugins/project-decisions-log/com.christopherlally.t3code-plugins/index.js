@@ -68,9 +68,9 @@ function v({ data: r, query: i, setQuery: a, update: o, go: s }) {
 		/* @__PURE__ */ n("p", {
 			className: "my-2 text-xs text-muted-foreground",
 			children: [
-				"Only explicit saves stay on this device. Snapshot of up to ",
+				"Saved copies stay on this device, even if you delete the chat. This list includes the last 500 loaded items from up to ",
 				12,
-				" chats, last 500 loaded items each. Older or unopened history may be missing."
+				" chats. Older or unopened history may be missing."
 			]
 		}),
 		/* @__PURE__ */ t("input", {
@@ -102,6 +102,7 @@ function v({ data: r, query: i, setQuery: a, update: o, go: s }) {
 							}), !r && /* @__PURE__ */ t("button", {
 								type: "button",
 								className: "hover:underline",
+								title: i ? "Remove only this local copy. The answer may still appear in loaded history." : "Save a copy on this device",
 								onClick: () => o(e, i),
 								children: i ? "Remove saved copy" : "Save decision"
 							})]

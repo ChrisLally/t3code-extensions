@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "markdown-outline",
   "displayName": "Markdown Outline",
-  "description": "Preview Markdown, jump to headings and edit source with T3 autosave.",
+  "description": "Navigate Markdown by heading and edit workspace files with T3 autosave.",
   "author": {
     "name": "Christopher Lally"
   },
@@ -23,5 +23,5 @@
       }
     }
   },
-  "version": "0.0.0-20261231.2"
+  "version": "0.0.0-20270101.3"
 }

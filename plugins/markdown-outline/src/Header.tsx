@@ -152,7 +152,13 @@ export function Header({
         }}
       >
         <Toggle value="preview">Preview</Toggle>
-        <Toggle value="source">Source</Toggle>
+        <Toggle
+          value="source"
+          title="Changes to writable files autosave in this checkout"
+          aria-description="Changes to writable files autosave in this checkout"
+        >
+          Source
+        </Toggle>
       </ToggleGroup>
     </header>
   );

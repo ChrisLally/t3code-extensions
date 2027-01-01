@@ -26,8 +26,8 @@ export function Log({
   return (
     <>
       <p className="my-2 text-xs text-muted-foreground">
-        Only explicit saves stay on this device. Snapshot of up to {threadLimit} chats, last 500
-        loaded items each. Older or unopened history may be missing.
+        Saved copies stay on this device, even if you delete the chat. This list includes the last
+        500 loaded items from up to {threadLimit} chats. Older or unopened history may be missing.
       </p>
       <input
         type="search"
@@ -58,6 +58,11 @@ export function Log({
                   <button
                     type="button"
                     className="hover:underline"
+                    title={
+                      stored
+                        ? "Remove only this local copy. The answer may still appear in loaded history."
+                        : "Save a copy on this device"
+                    }
                     onClick={() => update(row, stored)}
                   >
                     {stored ? "Remove saved copy" : "Save decision"}

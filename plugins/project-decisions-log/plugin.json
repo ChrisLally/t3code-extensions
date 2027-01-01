@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "project-decisions-log",
   "displayName": "Decisions",
-  "description": "Save decisions from chat messages, selections and question cards in a searchable project log on this device.",
+  "description": "Save messages, selections and answers in a searchable project log on this device.",
   "author": {
     "name": "Christopher Lally"
   },
@@ -23,5 +23,5 @@
       ]
     }
   },
-  "version": "0.0.0-20261231.1"
+  "version": "0.0.0-20270101.2"
 }
