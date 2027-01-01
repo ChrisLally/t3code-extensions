@@ -1,13 +1,12 @@
 import { FolderOpenIcon, RefreshCwIcon } from "lucide-react";
 import { useRef } from "react";
-
 import { Button } from "~/components/ui/button";
-import { useEnvironmentConnectedWithConfig } from "~/state/environments";
-import { Tooltip, TooltipTrigger, TooltipPopup } from "~/components/ui/tooltip";
+import { Tooltip, TooltipPopup, TooltipTrigger } from "~/components/ui/tooltip";
 import { pluginDisplayName as displayName } from "~/plugins/catalog";
 import { pluginManagement } from "~/plugins/managerHost";
-
 import type { Row as PluginRow } from "~/plugins/registry";
+import { useEnvironmentConnectedWithConfig } from "~/state/environments";
+
 export function UpdateButton({
   name,
   disabled,

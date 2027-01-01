@@ -1,18 +1,17 @@
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
-import { ApproveEnable } from "~/plugins/managerHost";
 import { Spinner } from "~/components/ui/spinner";
+import { pluginDisplayName as displayName } from "~/plugins/catalog";
+import { type Snapshot } from "~/plugins/installSource";
+import type { Run } from "~/plugins/managerHost";
+import { ApproveEnable } from "~/plugins/managerHost";
+import type { Row as PluginRow } from "~/plugins/registry";
 import {
   PluginPackagePreview,
   PluginReviewLayout,
   PluginSourceText,
 } from "../shared/PluginPackagePreview";
-import { pluginDisplayName as displayName } from "~/plugins/catalog";
 import { PluginUses } from "../shared/PluginUses";
-import { type Snapshot } from "~/plugins/installSource";
-
-import type { Row as PluginRow } from "~/plugins/registry";
-import type { Run } from "~/plugins/managerHost";
 import type { useInspectablePackage } from "./useInspectablePackage";
 
 export function EnableReview({

@@ -1,15 +1,14 @@
 import { ChevronRightIcon } from "lucide-react";
 import { SettingsGroup } from "~/components/settings/SettingsGroup";
-
 import { Button } from "~/components/ui/button";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "~/components/ui/collapsible";
-import { status } from "../installed/InstalledList";
+import { environmentDirectory, type Snapshot } from "~/plugins/installSource";
+import type { Row as PluginRow } from "~/plugins/registry";
 import { PluginOverview, PluginSourceText } from "../shared/PluginPackagePreview";
 import { PluginUses } from "../shared/PluginUses";
-import { environmentDirectory, type Snapshot } from "~/plugins/installSource";
-
-import type { Row as PluginRow } from "~/plugins/registry";
+import { status } from "./InstalledList";
 import type { useInspectablePackage } from "./useInspectablePackage";
+
 function formatOrigin(snapshot: Snapshot | undefined) {
   const origin = snapshot?.origin;
   if (!origin) return null;

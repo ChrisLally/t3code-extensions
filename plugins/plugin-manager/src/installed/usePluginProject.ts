@@ -1,7 +1,7 @@
-import { useProjects } from "~/state/entities";
-import { useEnvironmentConnectedWithConfig } from "~/state/environments";
 import { environmentDirectory, type Snapshot } from "~/plugins/installSource";
 import { workspaceRelativeFilePath } from "~/plugins/managerHost";
+import { useProjects } from "~/state/entities";
+import { useEnvironmentConnectedWithConfig } from "~/state/environments";
 
 export function usePluginProject(clientSnapshot: Snapshot | undefined) {
   const projects = useProjects();

@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
-
 import { type InspectablePackage } from "~/plugins/inspectablePackage";
 import { pluginManagement } from "~/plugins/managerHost";
-
 import type { Row as PluginRow } from "~/plugins/registry";
+
 export function useInspectablePackage(row: PluginRow | undefined) {
   const [loaded, setLoaded] = useState<{
     key: string;

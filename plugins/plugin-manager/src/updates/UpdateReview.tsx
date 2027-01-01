@@ -1,25 +1,21 @@
-import { ownerChange } from "~/plugins/installSource";
 import { Suspense, useState } from "react";
-
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
-import { ApproveInstall } from "~/plugins/managerHost";
 import { Spinner } from "~/components/ui/spinner";
 import { ToggleGroup, ToggleGroupItem } from "~/components/ui/toggle-group";
+import { pluginDisplayName as displayName } from "~/plugins/catalog";
+import { preparedToPackage } from "~/plugins/inspectablePackage";
+import { ownerChange, type Prepared, type Snapshot } from "~/plugins/installSource";
+import { ApproveInstall, pluginCompatibilityError } from "~/plugins/managerHost";
+import type { Row as PluginRow } from "~/plugins/registry";
 import {
   PluginPackagePreview,
   PluginReviewLayout,
   PluginSourceText,
 } from "../shared/PluginPackagePreview";
-import { pluginDisplayName as displayName } from "~/plugins/catalog";
-import { preparedToPackage } from "~/plugins/inspectablePackage";
 import { PluginUses } from "../shared/PluginUses";
-import { type Prepared, type Snapshot } from "~/plugins/installSource";
-import { pluginCompatibilityError } from "~/plugins/managerHost";
+import PluginDiffView from "./PluginDiffView";
 
-import PluginDiffView from "../updates/PluginDiffView";
-
-import type { Row as PluginRow } from "~/plugins/registry";
 type UpdateViewTab = "Changes" | "Preview";
 
 export function UpdateReview({

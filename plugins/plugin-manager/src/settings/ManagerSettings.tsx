@@ -1,10 +1,8 @@
 import { useState } from "react";
-import { Switch } from "~/components/ui/switch";
 import { SettingsRow, SettingsSection } from "~/components/settings/settingsLayout";
-import { setDefaultCatalog, defaultCatalog } from "~/plugins/savedSources";
-
+import { Switch } from "~/components/ui/switch";
 import { useAutomaticChecks, usePluginUpdatesOff } from "~/plugins/automaticUpdates";
-
+import { defaultCatalog, setDefaultCatalog } from "~/plugins/savedSources";
 import { CatalogSelect } from "./CatalogSelect";
 import { PluginSources, libraryList } from "./PluginSources";
 

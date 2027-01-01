@@ -1,9 +1,8 @@
-import { PluginSourceFiles } from "../shared/PluginPackagePreview";
 import { type InspectablePackage } from "~/plugins/inspectablePackage";
 import { type Prepared, type Snapshot } from "~/plugins/installSource";
 import { pluginManagement } from "~/plugins/managerHost";
-
 import type { Row as PluginRow } from "~/plugins/registry";
+import { PluginSourceFiles } from "../shared/PluginPackagePreview";
 
 export function PluginSource({
   selected,

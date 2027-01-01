@@ -1,5 +1,3 @@
-import { libraryId, type Library } from "~/plugins/savedSources";
-
 import {
   Select,
   SelectItem,
@@ -7,6 +5,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/select";
+import { libraryId, type Library } from "~/plugins/savedSources";
 
 export function CatalogSelect({
   label,

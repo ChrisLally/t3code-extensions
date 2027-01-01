@@ -1,22 +1,20 @@
 import { SettingsIcon } from "lucide-react";
+import type { ReactNode } from "react";
 import { useState } from "react";
-
 import { Badge } from "~/components/ui/badge";
 import {
   Dialog,
   DialogDescription,
-  DialogTitle,
-  DialogPopup,
   DialogHeader,
   DialogPanel,
+  DialogPopup,
+  DialogTitle,
 } from "~/components/ui/dialog";
 import { ToggleGroup, ToggleGroupItem } from "~/components/ui/toggle-group";
-import { ManagerSettings } from "../settings/ManagerSettings";
-import { PluginSourceText } from "../shared/PluginPackagePreview";
 import { usePluginState } from "~/plugins/managerHost";
-
 import type { ManagerInfo } from "~/plugins/managerSession";
-import type { ReactNode } from "react";
+import { PluginSourceText } from "../shared/PluginPackagePreview";
+import { ManagerSettings } from "./ManagerSettings";
 
 export function ManagerDialog({
   manager,

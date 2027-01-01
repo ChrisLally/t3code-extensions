@@ -1,16 +1,14 @@
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
-import { ApproveInstall } from "~/plugins/managerHost";
-
-import { PluginUses } from "../shared/PluginUses";
+import { preparedToPackage } from "~/plugins/inspectablePackage";
+import { type Prepared } from "~/plugins/installSource";
+import { ApproveInstall, pluginCompatibilityError, usePluginState } from "~/plugins/managerHost";
 import {
   PluginPackagePreview,
   PluginReviewLayout,
   PluginSourceText,
 } from "../shared/PluginPackagePreview";
-import { preparedToPackage } from "~/plugins/inspectablePackage";
-import { type Prepared } from "~/plugins/installSource";
-import { pluginCompatibilityError, usePluginState } from "~/plugins/managerHost";
+import { PluginUses } from "../shared/PluginUses";
 
 export function InstallReview({
   review,

@@ -1,20 +1,13 @@
 import {
+  BlocksIcon,
   CodeIcon,
   LayoutGridIcon,
-  SettingsIcon,
   PlusIcon,
-  BlocksIcon,
   RefreshCwIcon,
+  SettingsIcon,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AppRouteModalClose } from "~/components/AppRouteModal";
-
-import {
-  WorkspaceBreadcrumb,
-  WorkspaceBreadcrumbItem,
-  WorkspaceBreadcrumbSeparator,
-  WorkspaceBreadcrumbText,
-} from "~/components/WorkspaceBreadcrumb";
 import { SettingsSection } from "~/components/settings/settingsLayout";
 import {
   AlertDialog,
@@ -26,37 +19,42 @@ import {
   AlertDialogTitle,
 } from "~/components/ui/alert-dialog";
 import { Button } from "~/components/ui/button";
-import {
-  useAvailableUpdates,
-  usePluginUpdatesOff,
-  checkedUpdate,
-  checkInstalledUpdate,
-} from "~/plugins/automaticUpdates";
 import { Dialog, DialogDescription, DialogTitle } from "~/components/ui/dialog";
 import { Switch } from "~/components/ui/switch";
 import { toastManager } from "~/components/ui/toast";
-import { Tooltip, TooltipTrigger, TooltipPopup } from "~/components/ui/tooltip";
-import { DialogSidebar, DialogNavItem } from "~/plugins/DialogSidebar";
-import { ToolDetailPopup } from "~/plugins/ToolDetailDialog";
-import { InstalledList } from "./installed/InstalledList";
+import { Tooltip, TooltipPopup, TooltipTrigger } from "~/components/ui/tooltip";
+import {
+  WorkspaceBreadcrumb,
+  WorkspaceBreadcrumbItem,
+  WorkspaceBreadcrumbSeparator,
+  WorkspaceBreadcrumbText,
+} from "~/components/WorkspaceBreadcrumb";
+import {
+  checkedUpdate,
+  checkInstalledUpdate,
+  useAvailableUpdates,
+  usePluginUpdatesOff,
+} from "~/plugins/automaticUpdates";
 import { pluginDisplayName as displayName } from "~/plugins/catalog";
-import { useDevelopmentReview } from "~/plugins/PluginDevelopment";
-import { PluginLogo } from "./shared/PluginLogo";
-import { InstallPluginDialog } from "./install/InstallPluginDialog";
+import { DialogNavItem, DialogSidebar } from "~/plugins/DialogSidebar";
 import { type Prepared } from "~/plugins/installSource";
 import { pluginCompatibilityError, pluginManagement, usePluginState } from "~/plugins/managerHost";
-
 import type { ManagerInfo } from "~/plugins/managerSession";
+import { useDevelopmentReview } from "~/plugins/PluginDevelopment";
 import type { Row as PluginRow } from "~/plugins/registry";
-import { UpdateReview } from "./updates/UpdateReview";
-import { UpdateButton, PluginUpdateButton } from "./updates/UpdateButton";
-import { ManagerDialog } from "./settings/ManagerDialog";
-import { PluginDetails } from "./installed/PluginDetails";
-import { EnableReview } from "./installed/EnableReview";
-import { PluginSource } from "./installed/PluginSource";
-import { PluginSettings } from "./installed/PluginSettings";
+import { ToolDetailPopup } from "~/plugins/ToolDetailDialog";
+import { InstallPluginDialog } from "./install/InstallPluginDialog";
 import { AgentTask } from "./installed/AgentTask";
+import { EnableReview } from "./installed/EnableReview";
+import { InstalledList } from "./installed/InstalledList";
+import { PluginDetails } from "./installed/PluginDetails";
+import { PluginSettings } from "./installed/PluginSettings";
+import { PluginSource } from "./installed/PluginSource";
 import { useInspectablePackage } from "./installed/useInspectablePackage";
+import { ManagerDialog } from "./settings/ManagerDialog";
+import { PluginLogo } from "./shared/PluginLogo";
+import { PluginUpdateButton, UpdateButton } from "./updates/UpdateButton";
+import { UpdateReview } from "./updates/UpdateReview";
 
 type Panel = "install" | "manager" | { id: string; confirmRevision?: string };
 type DetailTab = "Overview" | "Source" | "Settings";

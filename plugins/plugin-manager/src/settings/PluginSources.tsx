@@ -1,31 +1,31 @@
-import { githubSource, discoverCatalog } from "~/plugins/installSource";
+import { PlusIcon, Trash2Icon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { SettingsRow, SettingsSection } from "~/components/settings/settingsLayout";
+import { Button } from "~/components/ui/button";
+import { Input } from "~/components/ui/input";
 import { Switch } from "~/components/ui/switch";
 import {
   Table,
   TableBody,
-  TableRow,
   TableCell,
-  TableHeader,
   TableHead,
+  TableHeader,
+  TableRow,
 } from "~/components/ui/table";
-import { PlusIcon, Trash2Icon } from "lucide-react";
-import { SettingsRow, SettingsSection } from "~/components/settings/settingsLayout";
-import { Button } from "~/components/ui/button";
-import { Input } from "~/components/ui/input";
-import { useEnvironmentConnected } from "~/state/environments";
-import { EnvironmentFolder } from "../install/EnvironmentFolder";
+import { discoverCatalog, githubSource } from "~/plugins/installSource";
 import {
-  readLibraries,
   address,
   changeLibraries,
+  defaultLibrary,
   libraryId,
   loadLibrary,
-  defaultLibrary,
+  readLibraries,
   resetLibraries,
   type Library,
   type LibraryAction,
 } from "~/plugins/savedSources";
+import { useEnvironmentConnected } from "~/state/environments";
+import { EnvironmentFolder } from "../install/EnvironmentFolder";
 
 export function libraryList(installation?: string) {
   try {

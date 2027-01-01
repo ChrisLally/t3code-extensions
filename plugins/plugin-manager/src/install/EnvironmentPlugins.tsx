@@ -1,9 +1,7 @@
-import { discoverEnvironmentPlugins, pluginHome } from "~/plugins/environmentSource";
 import { useEffect, useState } from "react";
 import { Button } from "~/components/ui/button";
-
+import { discoverEnvironmentPlugins, pluginHome } from "~/plugins/environmentSource";
 import { type EnvironmentOrigin } from "~/plugins/installSource";
-
 import { CatalogCardGrid } from "./CatalogCardGrid";
 
 export function EnvironmentPlugins({

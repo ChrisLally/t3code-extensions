@@ -1,11 +1,8 @@
-import { samePluginOrigin } from "~/plugins/savedSources";
 import { SearchIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Badge } from "~/components/ui/badge";
-
 import { InputGroup, InputGroupAddon, InputGroupInput } from "~/components/ui/input-group";
 import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
-import { PluginLogo } from "../shared/PluginLogo";
 import { catalogSearchText, pluginDisplayName } from "~/plugins/catalog";
 import {
   readCatalogLogo,
@@ -13,6 +10,8 @@ import {
   type Choice,
   type Source,
 } from "~/plugins/installSource";
+import { samePluginOrigin } from "~/plugins/savedSources";
+import { PluginLogo } from "../shared/PluginLogo";
 
 function entryLabel(entry: Choice) {
   return pluginDisplayName({ id: entry.name });

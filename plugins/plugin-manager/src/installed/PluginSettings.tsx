@@ -1,18 +1,15 @@
-import { PluginBoundary } from "~/plugins/PluginBoundary";
 import { Suspense } from "react";
-
 import { Button } from "~/components/ui/button";
-import { IncludeInUpdates } from "~/plugins/managerHost";
-import { PluginAppearanceRows } from "../shared/PluginAppearanceRows";
-import { pluginViews } from "~/plugins/views";
-import { ViewSettings } from "../views/ViewSettings";
-import { listUses, pluginDisplayName as displayName } from "~/plugins/catalog";
-import { DevelopmentSetting } from "../installed/DevelopmentSetting";
+import { pluginDisplayName as displayName, listUses } from "~/plugins/catalog";
 import { clientEditSource, environmentDirectory, type Snapshot } from "~/plugins/installSource";
-import { runningPlugin, usePlugins } from "~/plugins/managerHost";
-
-import type { Row as PluginRow } from "~/plugins/registry";
 import type { Run } from "~/plugins/managerHost";
+import { IncludeInUpdates, runningPlugin, usePlugins } from "~/plugins/managerHost";
+import { PluginBoundary } from "~/plugins/PluginBoundary";
+import type { Row as PluginRow } from "~/plugins/registry";
+import { pluginViews } from "~/plugins/views";
+import { PluginAppearanceRows } from "../shared/PluginAppearanceRows";
+import { ViewSettings } from "../views/ViewSettings";
+import { DevelopmentSetting } from "./DevelopmentSetting";
 import { usePluginProject } from "./usePluginProject";
 
 export function PluginSettings({

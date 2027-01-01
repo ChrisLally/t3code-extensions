@@ -1,38 +1,27 @@
-import {
-  type CatalogTransfer,
-  acceptTransfer,
-  defaultCatalog,
-  loadLibrary,
-  libraryId,
-} from "~/plugins/savedSources";
-import { EnvironmentFolder } from "./EnvironmentFolder";
-import { environmentSource, pluginHome } from "~/plugins/environmentSource";
-import { ToolDetailPopup } from "~/plugins/ToolDetailDialog";
-import { DialogNavItem, DialogSidebar } from "~/plugins/DialogSidebar";
-import { ServerIcon, FolderOpenIcon, GitBranchIcon, BlocksIcon, StoreIcon } from "lucide-react";
+import { BlocksIcon, FolderOpenIcon, GitBranchIcon, ServerIcon, StoreIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AppRouteModalClose } from "~/components/AppRouteModal";
+import { Button } from "~/components/ui/button";
+import {
+  Dialog,
+  DialogHeader,
+  DialogPanel,
+  DialogPopup,
+  DialogTitle,
+  DialogTrigger,
+} from "~/components/ui/dialog";
+import { Input } from "~/components/ui/input";
+import { Spinner } from "~/components/ui/spinner";
+import { toastManager } from "~/components/ui/toast";
 import {
   WorkspaceBreadcrumb,
   WorkspaceBreadcrumbItem,
   WorkspaceBreadcrumbSeparator,
   WorkspaceBreadcrumbText,
 } from "~/components/WorkspaceBreadcrumb";
-import { Button } from "~/components/ui/button";
-import { PluginSources, libraryList } from "../settings/PluginSources";
-
-import {
-  Dialog,
-  DialogTrigger,
-  DialogPopup,
-  DialogHeader,
-  DialogTitle,
-  DialogPanel,
-} from "~/components/ui/dialog";
-import { Input } from "~/components/ui/input";
-import { Spinner } from "~/components/ui/spinner";
-import { toastManager } from "~/components/ui/toast";
 import { pluginDisplayName } from "~/plugins/catalog";
+import { DialogNavItem, DialogSidebar } from "~/plugins/DialogSidebar";
+import { environmentSource, pluginHome } from "~/plugins/environmentSource";
 import {
   folderSource,
   githubSource,
@@ -41,9 +30,18 @@ import {
   type Source,
 } from "~/plugins/installSource";
 import { pluginManagement, usePluginState } from "~/plugins/managerHost";
-
-import { CatalogCardGrid } from "./CatalogCardGrid";
+import {
+  acceptTransfer,
+  defaultCatalog,
+  libraryId,
+  loadLibrary,
+  type CatalogTransfer,
+} from "~/plugins/savedSources";
+import { ToolDetailPopup } from "~/plugins/ToolDetailDialog";
 import { CatalogSelect } from "../settings/CatalogSelect";
+import { PluginSources, libraryList } from "../settings/PluginSources";
+import { CatalogCardGrid } from "./CatalogCardGrid";
+import { EnvironmentFolder } from "./EnvironmentFolder";
 import { EnvironmentPlugins } from "./EnvironmentPlugins";
 import { InstallReview } from "./InstallReview";
 

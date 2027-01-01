@@ -1,11 +1,10 @@
 import { Button } from "~/components/ui/button";
 import { useNewThreadHandler } from "~/hooks/useHandleNewThread";
-import { useEnvironmentConnectedWithConfig } from "~/state/environments";
 import { checkoutProject } from "~/plugins/checkout";
 import { environmentDirectory, type Snapshot } from "~/plugins/installSource";
-import { useLocalEnvironmentId, usePluginState } from "~/plugins/managerHost";
-
 import type { Run } from "~/plugins/managerHost";
+import { useLocalEnvironmentId, usePluginState } from "~/plugins/managerHost";
+import { useEnvironmentConnectedWithConfig } from "~/state/environments";
 import { usePluginProject } from "./usePluginProject";
 
 export function AgentTask({
