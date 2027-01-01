@@ -1,6 +1,11 @@
 {
   "plugins": [
     {
+      "name": "cache-clock",
+      "description": "See context usage and estimated prompt cache time remaining in the chat header.",
+      "source": "./plugins/cache-clock"
+    },
+    {
       "name": "live-file-activity",
       "description": "Follow file reads, edits and observed commands in the current thread.",
       "source": "./plugins/live-file-activity"

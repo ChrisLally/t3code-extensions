@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "cache-clock",
+  "displayName": "Cache Clock",
+  "description": "See context usage and estimated prompt cache time remaining in the chat header.",
+  "author": {
+    "name": "Christopher Lally"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.christopherlally.t3code-plugins": {
+      "apiVersion": 1,
+      "hostModules": true,
+      "icon": {
+        "mask": "com.christopherlally.t3code-plugins/mark.png"
+      },
+      "screenshots": [
+        {
+          "light": "com.christopherlally.t3code-plugins/screenshots/clock-light.png",
+          "dark": "com.christopherlally.t3code-plugins/screenshots/clock-dark.png",
+          "alt": "Sample chat header showing 34% context used and an estimated 4 minutes 12 seconds of prompt cache time remaining"
+        }
+      ]
+    }
+  },
+  "version": "0.0.0-20261231.1"
+}

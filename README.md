@@ -18,6 +18,10 @@ You can also change this option in **Settings → Plugins → Interface Extras**
 
 [Markdown Outline](plugins/markdown-outline/) previews Markdown with a collapsible heading sidebar, searches workspace Markdown files and edits source with T3 autosave in a thread’s right panel.
 
+## Cache Clock
+
+[Cache Clock](plugins/cache-clock/) shows current context usage in the chat header and counts down when the active provider reports an estimated prompt cache expiry.
+
 ## Live Activity
 
 [Live Activity](plugins/live-file-activity/) shows recent file reads, edits and observed commands in a thread. Switch between a list and a folder tree in the right panel.
