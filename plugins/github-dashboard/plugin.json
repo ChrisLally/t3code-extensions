@@ -22,6 +22,11 @@
       ],
       "screenshots": [
         {
+          "light": "com.christopherlally.t3code-plugins/screenshots/list-light.png",
+          "dark": "com.christopherlally.t3code-plugins/screenshots/list-dark.png",
+          "alt": "Close-up of sample open pull requests in the right panel"
+        },
+        {
           "light": "com.christopherlally.t3code-plugins/screenshots/pull-requests-light.png",
           "dark": "com.christopherlally.t3code-plugins/screenshots/pull-requests-dark.png",
           "alt": "Sample pull requests in the right panel beside a thread"
@@ -32,5 +37,5 @@
       }
     }
   },
-  "version": "0.0.0-20270101.5"
+  "version": "0.0.0-20270101.6"
 }

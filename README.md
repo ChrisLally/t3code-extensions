@@ -69,6 +69,8 @@ Each frontend release checks the committed bundles on this catalog’s `main` br
 
 Every listed plugin needs at least one screenshot with alt text and both themes. `pnpm test` checks this. Follow [Capture screenshots](https://github.com/ChrisLally/t3code-plugins/blob/main/docs/user/plugins-development.md#capture-screenshots) for panel plugins with their own `src/preview.tsx`.
 
+The catalog card shows the first screenshot, so make it a close-up of the feature that stays readable at 500 pixels wide. Put a view of the whole app second.
+
 [previews/](previews/) holds sample scenes for plugins without a build and for UI outside a panel, such as toasts, Settings and dialogs. Run `pnpm --dir previews dev`, then open `/?plugin=same-file-edit-warning&theme=light` and `&theme=dark` at 960×600. Add `&frame=sidebar&width=560` for `github-dashboard` and `settings-surfaces`. Interface Extras, Project Notes and GitHub run their published code inside the scene. Edit Warnings, Settings Surfaces and Fide are redrawn, so update their scenes when that UI changes.
 
 To try local edits to Interface Extras, choose **Local folder** in the installer and select `plugins/interface-extras/`. Choose **Update from folder…** after each edit.

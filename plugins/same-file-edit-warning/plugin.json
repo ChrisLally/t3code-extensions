@@ -23,6 +23,11 @@
       },
       "screenshots": [
         {
+          "light": "com.christopherlally.t3code-plugins/screenshots/overlap-light.png",
+          "dark": "com.christopherlally.t3code-plugins/screenshots/overlap-dark.png",
+          "alt": "Close-up of a sample warning that two agents edited the same file"
+        },
+        {
           "light": "com.christopherlally.t3code-plugins/screenshots/warning-light.png",
           "dark": "com.christopherlally.t3code-plugins/screenshots/warning-dark.png",
           "alt": "Sample warning that two agents edited the same file within five minutes"
@@ -30,5 +35,5 @@
       ]
     }
   },
-  "version": "0.0.0-20270101.4"
+  "version": "0.0.0-20270101.5"
 }

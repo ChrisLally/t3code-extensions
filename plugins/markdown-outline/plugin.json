@@ -20,6 +20,11 @@
       "hostModules": true,
       "screenshots": [
         {
+          "light": "com.christopherlally.t3code-plugins/screenshots/reader-light.png",
+          "dark": "com.christopherlally.t3code-plugins/screenshots/reader-dark.png",
+          "alt": "Close-up of a sample README with its headings listed beside it"
+        },
+        {
           "light": "com.christopherlally.t3code-plugins/screenshots/outline-light.png",
           "dark": "com.christopherlally.t3code-plugins/screenshots/outline-dark.png",
           "alt": "Markdown Outline showing the collapsible On this page sidebar beside a rendered README"
@@ -30,5 +35,5 @@
       }
     }
   },
-  "version": "0.0.0-20270101.4"
+  "version": "0.0.0-20270101.5"
 }

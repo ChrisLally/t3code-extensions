@@ -114,6 +114,11 @@
             },
             "screenshots": [
               {
+                "light": "com.christopherlally.t3code-plugins/screenshots/controls-light.png",
+                "dark": "com.christopherlally.t3code-plugins/screenshots/controls-dark.png",
+                "alt": "Close-up of sample Appearance settings in the right panel"
+              },
+              {
                 "light": "com.christopherlally.t3code-plugins/screenshots/appearance-light.png",
                 "dark": "com.christopherlally.t3code-plugins/screenshots/appearance-dark.png",
                 "alt": "Sample Appearance settings open in the right panel beside a thread"
@@ -121,7 +126,7 @@
             ]
           }
         },
-        "version": "0.0.0-20270101.4"
+        "version": "0.0.0-20270101.5"
       }
     },
     {
@@ -188,6 +193,11 @@
             },
             "screenshots": [
               {
+                "light": "com.christopherlally.t3code-plugins/screenshots/overlap-light.png",
+                "dark": "com.christopherlally.t3code-plugins/screenshots/overlap-dark.png",
+                "alt": "Close-up of a sample warning that two agents edited the same file"
+              },
+              {
                 "light": "com.christopherlally.t3code-plugins/screenshots/warning-light.png",
                 "dark": "com.christopherlally.t3code-plugins/screenshots/warning-dark.png",
                 "alt": "Sample warning that two agents edited the same file within five minutes"
@@ -195,7 +205,7 @@
             ]
           }
         },
-        "version": "0.0.0-20270101.4"
+        "version": "0.0.0-20270101.5"
       }
     },
     {
@@ -223,6 +233,11 @@
             "apiVersion": 1,
             "screenshots": [
               {
+                "light": "com.christopherlally.t3code-plugins/screenshots/search-light.png",
+                "dark": "com.christopherlally.t3code-plugins/screenshots/search-dark.png",
+                "alt": "Close-up of a sample Settings sidebar with search pinned above the scrolled list"
+              },
+              {
                 "light": "com.christopherlally.t3code-plugins/screenshots/settings-light.png",
                 "dark": "com.christopherlally.t3code-plugins/screenshots/settings-dark.png",
                 "alt": "Sample Settings sidebar scrolled down with its search field still visible at the top"
@@ -230,7 +245,7 @@
             ]
           }
         },
-        "version": "0.0.0-20270101.5"
+        "version": "0.0.0-20270101.6"
       }
     },
     {
@@ -294,6 +309,11 @@
             "hostModules": true,
             "screenshots": [
               {
+                "light": "com.christopherlally.t3code-plugins/screenshots/reader-light.png",
+                "dark": "com.christopherlally.t3code-plugins/screenshots/reader-dark.png",
+                "alt": "Close-up of a sample README with its headings listed beside it"
+              },
+              {
                 "light": "com.christopherlally.t3code-plugins/screenshots/outline-light.png",
                 "dark": "com.christopherlally.t3code-plugins/screenshots/outline-dark.png",
                 "alt": "Markdown Outline showing the collapsible On this page sidebar beside a rendered README"
@@ -304,7 +324,7 @@
             }
           }
         },
-        "version": "0.0.0-20270101.4"
+        "version": "0.0.0-20270101.5"
       }
     },
     {
@@ -333,6 +353,11 @@
             ],
             "screenshots": [
               {
+                "light": "com.christopherlally.t3code-plugins/screenshots/list-light.png",
+                "dark": "com.christopherlally.t3code-plugins/screenshots/list-dark.png",
+                "alt": "Close-up of sample open pull requests in the right panel"
+              },
+              {
                 "light": "com.christopherlally.t3code-plugins/screenshots/pull-requests-light.png",
                 "dark": "com.christopherlally.t3code-plugins/screenshots/pull-requests-dark.png",
                 "alt": "Sample pull requests in the right panel beside a thread"
@@ -343,7 +368,7 @@
             }
           }
         },
-        "version": "0.0.0-20270101.5"
+        "version": "0.0.0-20270101.6"
       }
     },
     {
@@ -405,6 +430,11 @@
             },
             "screenshots": [
               {
+                "light": "com.christopherlally.t3code-plugins/screenshots/notes-tab-light.png",
+                "dark": "com.christopherlally.t3code-plugins/screenshots/notes-tab-dark.png",
+                "alt": "Close-up of sample notes in the Notes tab"
+              },
+              {
                 "light": "com.christopherlally.t3code-plugins/screenshots/notes-light.png",
                 "dark": "com.christopherlally.t3code-plugins/screenshots/notes-dark.png",
                 "alt": "Sample notes in the Notes tab under Settings, Tools"
@@ -412,7 +442,7 @@
             ]
           }
         },
-        "version": "0.0.0-20270101.5",
+        "version": "0.0.0-20270101.6",
         "description": "Use a temporary scratchpad in Settings → Tools. Notes disappear when the tab unloads."
       }
     }

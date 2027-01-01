@@ -19,6 +19,11 @@
       },
       "screenshots": [
         {
+          "light": "com.christopherlally.t3code-plugins/screenshots/notes-tab-light.png",
+          "dark": "com.christopherlally.t3code-plugins/screenshots/notes-tab-dark.png",
+          "alt": "Close-up of sample notes in the Notes tab"
+        },
+        {
           "light": "com.christopherlally.t3code-plugins/screenshots/notes-light.png",
           "dark": "com.christopherlally.t3code-plugins/screenshots/notes-dark.png",
           "alt": "Sample notes in the Notes tab under Settings, Tools"
@@ -26,6 +31,6 @@
       ]
     }
   },
-  "version": "0.0.0-20270101.5",
+  "version": "0.0.0-20270101.6",
   "description": "Use a temporary scratchpad in Settings → Tools. Notes disappear when the tab unloads."
 }
