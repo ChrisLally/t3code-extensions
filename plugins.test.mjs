@@ -9,13 +9,16 @@ async function json(url) {
 test("catalog entries point to matching plugin manifests", async () => {
   const { plugins } = await json(new URL("./marketplace.json", import.meta.url));
   const names = new Set();
-  for (const { name, source } of plugins) {
+  for (const { name, source, description } of plugins) {
     assert.match(name, /^[a-z0-9]+(-[a-z0-9]+)*$/);
     assert.equal(names.has(name), false);
     names.add(name);
     assert.equal(source, "./plugins/" + name);
     const manifest = await json(new URL(source + "/plugin.json", import.meta.url));
     assert.equal(manifest.name, name);
+    assert.ok(description?.trim(), name);
+    assert.equal(description, manifest.description, name);
+    assert.ok((await readFile(new URL(source + "/README.md", import.meta.url), "utf8")).trim(), name);
     assert.match(manifest.version, /^0\.0\.0-\d{8}\.[1-9]\d*$/);
     assert.equal(manifest.$schema, "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json");
     const ui = manifest.extensions["com.christopherlally.t3code-plugins"];
