@@ -69,12 +69,12 @@ Every JavaScript plugin lists what it touches in `uses` in its `plugin.json`. Fo
 
 ### Theme list
 
-[themes.json](https://github.com/ChrisLally/t3code-plugin-catalog/blob/theme-list/themes.json) lists the community themes from [T3 Themes](https://t3themes.com), for a Themes plugin that isn’t published yet. [A GitHub Action](.github/workflows/refresh-themes.yml) rebuilds it daily and commits only when a theme changes. It fails without changing the list if T3’s parser rejects a theme. Themes with a background image are left out, because T3 doesn’t load that image for a theme saved in the app.
+[themes/themes.json](themes/themes.json) lists the community themes from [T3 Themes](https://t3themes.com), for a Themes plugin that isn’t published yet. [A GitHub Action](.github/workflows/refresh-themes.yml) rebuilds it daily and commits only when a theme changes. It fails without changing the list if T3’s parser rejects a theme. Themes with a background image are left out, because T3 doesn’t load that image for a theme saved in the app.
 
-The list has its own `theme-list` branch. Any commit to `main` makes T3 Code download each installed plugin again to check for updates, so a daily commit belongs elsewhere. To build a copy locally, use an installed frontend checkout and a T3 Themes clone with its full history:
+The list stays outside `plugins/`, because T3 Code treats any change to a plugin’s folder as an update. To rebuild it locally, use an installed frontend checkout and a T3 Themes clone with its full history:
 
 ```sh
-pnpm run themes /path/to/frontend /path/to/t3-themes /path/to/themes.json
+pnpm run themes /path/to/frontend /path/to/t3-themes
 ```
 
 ### Preview images

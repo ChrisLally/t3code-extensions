@@ -49,13 +49,13 @@ export function buildThemeList(checkout, { parseThemeFile, getThemeModes }) {
 }
 
 if (import.meta.main) {
-  const [frontend, checkout, output] = process.argv.slice(2);
-  if (!frontend || !checkout || !output) throw Error("Run pnpm run themes <path-to-frontend-checkout> <path-to-t3-themes-checkout> <output-file>");
+  const [frontend, checkout] = process.argv.slice(2);
+  if (!frontend || !checkout) throw Error("Run pnpm run themes <path-to-frontend-checkout> <path-to-t3-themes-checkout>");
   const parser = await import(pathToFileURL(resolve(frontend, "packages/shared/src/themeFile.ts")));
   const themes = buildThemeList(resolve(checkout), parser);
   // One theme per line keeps daily diffs readable.
   writeFileSync(
-    output,
+    new URL("./themes.json", import.meta.url),
     `{"themes":[\n${themes.map((theme) => JSON.stringify(theme)).join(",\n")}\n]}\n`,
   );
   console.log(`Listed ${themes.length} themes`);

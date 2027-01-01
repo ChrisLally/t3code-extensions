@@ -20,12 +20,6 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           path: catalog
-          persist-credentials: false
-      # The list has its own branch. A commit to main makes every client download its plugins again to check for updates.
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          ref: theme-list
-          path: list
       # T3's own theme parser, so the list holds only themes the frontend accepts.
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -45,11 +39,11 @@ jobs:
           npm install --global "$(node -p "require('./package.json').packageManager")"
           pnpm install --frozen-lockfile --ignore-scripts --filter @t3tools/shared...
         working-directory: frontend
-      - run: node catalog/themes/build.mjs frontend t3-themes list/themes.json
+      - run: node catalog/themes/build.mjs frontend t3-themes
       - run: |
-          git diff --quiet -- themes.json && exit 0
+          git diff --quiet -- themes/themes.json && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit --message "Refresh the theme list" -- themes.json
+          git commit --message "Refresh the theme list" -- themes/themes.json
           git push
-        working-directory: list
+        working-directory: catalog
