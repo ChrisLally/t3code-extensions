@@ -1,0 +1,43 @@
+import { Badge } from "~/components/ui/badge";
+import type { ManagerInfo } from "~/plugins/managerSession";
+import { PluginSourceText } from "../shared/PluginPackagePreview";
+
+export function ManagerDetails({ manager }: { manager: ManagerInfo }) {
+  return (
+    <div className={manager.review ? "space-y-4" : "mx-auto w-full max-w-3xl space-y-4"}>
+      {!manager.review && (
+        <>
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-lg font-semibold">Plugin Manager</h3>
+            {manager.builtIn && (
+              <Badge size="sm" variant="outline">
+                Built-in
+              </Badge>
+            )}
+          </div>
+          <p>{manager.description} Plugin Manager is required and always enabled.</p>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
+            <dt className="text-muted-foreground">Version</dt>
+            <dd>{manager.version}</dd>
+            <dt className="text-muted-foreground">
+              {manager.builtIn ? "Update source" : "Source"}
+            </dt>
+            <dd className="min-w-0">
+              <PluginSourceText source={manager.source} />
+            </dd>
+          </dl>
+        </>
+      )}
+      {manager.error && (
+        <p role="alert" className="text-destructive">
+          {manager.error}
+        </p>
+      )}
+      {manager.notice && <p role="status">{manager.notice}</p>}
+      {manager.review}
+      {!manager.review && (
+        <div className="flex flex-wrap items-center gap-2">{manager.recovery}</div>
+      )}
+    </div>
+  );
+}

@@ -17,24 +17,24 @@ export default function activate({ modules }) {
 	const { PluginBoundary } = modules["~/plugins/PluginBoundary"];
 	const { pluginViews, surfacePluginId, useSidebarActions, useViewChoices, viewOptions } = modules["~/plugins/views"];
 	const { Dialog, DialogDescription, DialogHeader, DialogPanel, DialogPopup, DialogTitle, DialogTrigger } = modules["~/components/ui/dialog"];
-	const { AppRouteModalClose } = modules["~/components/AppRouteModal"];
 	const { SettingResetButton, SettingsRow, SettingsSection } = modules["~/components/settings/settingsLayout"];
 	const { AlertDialog, AlertDialogClose, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogPopup, AlertDialogTitle } = modules["~/components/ui/alert-dialog"];
 	const { Button, InlineButton } = modules["~/components/ui/button"];
 	const { Switch } = modules["~/components/ui/switch"];
 	const { toastManager } = modules["~/components/ui/toast"];
 	const { Tooltip, TooltipPopup, TooltipTrigger } = modules["~/components/ui/tooltip"];
-	const { WorkspaceBreadcrumb, WorkspaceBreadcrumbItem, WorkspaceBreadcrumbSeparator, WorkspaceBreadcrumbText } = modules["~/components/WorkspaceBreadcrumb"];
 	const { checkInstalledUpdate, checkedUpdate, useAutomaticChecks, useAvailableUpdates, usePluginUpdatesOff } = modules["~/plugins/automaticUpdates"];
 	const { catalogSearchText, describeUses, formatSourceUrlLabel, listUses, pluginDisplayName, pluginSourceWebUrl } = modules["~/plugins/catalog"];
-	const { DialogNavItem, DialogSidebar } = modules["~/plugins/DialogSidebar"];
 	const { useDevelopmentReview, useDevelopmentStatus } = modules["~/plugins/PluginDevelopment"];
-	const { ToolDetailPopup } = modules["~/plugins/ToolDetailDialog"];
+	const { AppRouteModalClose } = modules["~/components/AppRouteModal"];
 	const { Input } = modules["~/components/ui/input"];
 	const { Spinner } = modules["~/components/ui/spinner"];
+	const { WorkspaceBreadcrumb, WorkspaceBreadcrumbItem, WorkspaceBreadcrumbSeparator, WorkspaceBreadcrumbText } = modules["~/components/WorkspaceBreadcrumb"];
+	const { DialogNavItem, DialogSidebar } = modules["~/plugins/DialogSidebar"];
 	const { discoverEnvironmentPlugins, environmentSource, pluginHome } = modules["~/plugins/environmentSource"];
 	const { clientEditSource, discoverCatalog, environmentDirectory, folderSource, githubSource, ownerChange, readCatalogLogo } = modules["~/plugins/installSource"];
 	const { acceptTransfer, address, changeLibraries, defaultCatalog, defaultLibrary, libraryId, loadLibrary, readLibraries, resetLibraries, samePluginOrigin, setDefaultCatalog } = modules["~/plugins/savedSources"];
+	const { ToolDetailPopup } = modules["~/plugins/ToolDetailDialog"];
 	const { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } = modules["~/components/ui/select"];
 	const { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } = modules["~/components/ui/table"];
 	const { useConnectedEnvironmentIds, useEnvironmentConnected, useEnvironmentConnectedWithConfig, useEnvironmentLabel } = modules["~/state/environments"];
@@ -833,7 +833,7 @@ export default function activate({ modules }) {
 			})]
 		});
 	}
-	function PluginOverview({ item, pkg, origin, children }) {
+	function PluginOverview({ item, pkg, origin, status, children }) {
 		return /* @__PURE__ */ jsxs("div", {
 			className: "space-y-5",
 			children: [
@@ -856,6 +856,11 @@ export default function activate({ modules }) {
 										size: "sm",
 										variant: "outline",
 										children: item.version
+									}),
+									status && /* @__PURE__ */ jsx(Badge, {
+										size: "sm",
+										variant: "outline",
+										children: status
 									}),
 									item.license && /* @__PURE__ */ jsxs(Badge, {
 										size: "sm",
@@ -2043,6 +2048,7 @@ export default function activate({ modules }) {
 			className: "mx-auto w-full max-w-3xl space-y-6",
 			children: [
 				/* @__PURE__ */ jsx(PluginOverview, {
+					status: status(selected),
 					item: selected,
 					pkg: inspectable.pkg,
 					origin,
@@ -2121,9 +2127,6 @@ export default function activate({ modules }) {
 								className: "break-all font-mono text-xs",
 								children: selected.id
 							}),
-							/* @__PURE__ */ jsx("dt", { children: "Status" }),
-							/* @__PURE__ */ jsx("dd", { children: status(selected) }),
-							selected.version && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("dt", { children: "Version" }), /* @__PURE__ */ jsx("dd", { children: selected.version })] }),
 							/* @__PURE__ */ jsx("dt", { children: "Minimum frontend" }),
 							/* @__PURE__ */ jsx("dd", { children: selected.minFrontendVersion }),
 							/* @__PURE__ */ jsx("dt", { children: "Format" }),
@@ -2385,19 +2388,6 @@ export default function activate({ modules }) {
 					disabled,
 					run
 				}, selected.id),
-				selected.clientInstalled && clientSnapshot && /* @__PURE__ */ jsxs("div", {
-					className: "space-y-3 border-t border-border/50 pt-4",
-					children: [!origin && /* @__PURE__ */ jsx("p", {
-						className: "text-xs text-muted-foreground",
-						children: "Reinstall once from Install plugin to record its update source and enable update checks here."
-					}), /* @__PURE__ */ jsx(Button, {
-						size: "sm",
-						variant: "destructive-outline",
-						disabled,
-						onClick: () => requestRemoval(selected.id, pluginDisplayName(selected), listUses(selected)?.includes("saves-on-device")),
-						children: "Uninstall plugin"
-					})]
-				}),
 				remote && /* @__PURE__ */ jsxs("div", {
 					className: "space-y-2",
 					children: [/* @__PURE__ */ jsx(Button, {
@@ -2426,6 +2416,19 @@ export default function activate({ modules }) {
 							onClick: () => prepare(action + " the " + selected.id + " plugin."),
 							children: [action, "…"]
 						}, action))
+					})]
+				}),
+				selected.clientInstalled && clientSnapshot && /* @__PURE__ */ jsxs("div", {
+					className: "space-y-3 border-t border-border/50 pt-4",
+					children: [!origin && /* @__PURE__ */ jsx("p", {
+						className: "text-xs text-muted-foreground",
+						children: "Reinstall once from Install plugin to record its update source and enable update checks here."
+					}), /* @__PURE__ */ jsx(Button, {
+						size: "sm",
+						variant: "destructive-outline",
+						disabled,
+						onClick: () => requestRemoval(selected.id, pluginDisplayName(selected), listUses(selected)?.includes("saves-on-device")),
+						children: "Uninstall plugin"
 					})]
 				})
 			]
@@ -2484,6 +2487,60 @@ export default function activate({ modules }) {
 			error: loaded.error
 		};
 	}
+	// src/settings/ManagerDetails.tsx
+	function ManagerDetails({ manager }) {
+		return /* @__PURE__ */ jsxs("div", {
+			className: manager.review ? "space-y-4" : "mx-auto w-full max-w-3xl space-y-4",
+			children: [
+				!manager.review && /* @__PURE__ */ jsxs(Fragment, { children: [
+					/* @__PURE__ */ jsxs("div", {
+						className: "flex flex-wrap items-center gap-2",
+						children: [/* @__PURE__ */ jsx("h3", {
+							className: "text-lg font-semibold",
+							children: "Plugin Manager"
+						}), manager.builtIn && /* @__PURE__ */ jsx(Badge, {
+							size: "sm",
+							variant: "outline",
+							children: "Built-in"
+						})]
+					}),
+					/* @__PURE__ */ jsxs("p", { children: [manager.description, " Plugin Manager is required and always enabled."] }),
+					/* @__PURE__ */ jsxs("dl", {
+						className: "grid grid-cols-[auto_1fr] gap-x-4 gap-y-2",
+						children: [
+							/* @__PURE__ */ jsx("dt", {
+								className: "text-muted-foreground",
+								children: "Version"
+							}),
+							/* @__PURE__ */ jsx("dd", { children: manager.version }),
+							/* @__PURE__ */ jsx("dt", {
+								className: "text-muted-foreground",
+								children: manager.builtIn ? "Update source" : "Source"
+							}),
+							/* @__PURE__ */ jsx("dd", {
+								className: "min-w-0",
+								children: /* @__PURE__ */ jsx(PluginSourceText, { source: manager.source })
+							})
+						]
+					})
+				] }),
+				manager.error && /* @__PURE__ */ jsx("p", {
+					role: "alert",
+					className: "text-destructive",
+					children: manager.error
+				}),
+				manager.notice && /* @__PURE__ */ jsx("p", {
+					role: "status",
+					children: manager.notice
+				}),
+				manager.review,
+				!manager.review && /* @__PURE__ */ jsx("div", {
+					className: "flex flex-wrap items-center gap-2",
+					children: manager.recovery
+				})
+			]
+		});
+	}
 	// src/settings/ManagerSettings.tsx
 	function ManagerSettings({ installation }) {
 		const [libraries, setLibraries] = useState(() => libraryList(installation));
@@ -2540,86 +2597,87 @@ export default function activate({ modules }) {
 			}
 		})] });
 	}
-	// src/settings/ManagerDialog.tsx
-	function ManagerDialog({ manager, updateButton, onClose }) {
-		const [detailTab, setDetailTab] = useState("Overview");
-		const { catalog } = usePluginState();
+	// src/shared/PluginDialog.tsx
+	var sections = [
+		["Overview", LayoutGridIcon],
+		["Settings", SettingsIcon],
+		["Source", CodeIcon]
+	];
+	function PluginDialog({ open, name, description, icon, locked, tab, onTab, hasSource, onBack, confirming, actions, onClose, children }) {
+		const title = confirming ? `Enable ${name}?` : name;
 		return /* @__PURE__ */ jsx(Dialog, {
-			open: true,
-			onOpenChange: (open) => {
-				if (!open && !manager.task) {
-					manager.dismiss();
-					onClose();
-				}
+			open,
+			onOpenChange: (value) => {
+				if (!value && !locked) onClose();
 			},
-			children: /* @__PURE__ */ jsxs(DialogPopup, {
-				className: manager.review ? "sm:max-w-5xl" : "sm:max-w-3xl",
-				children: [/* @__PURE__ */ jsxs(DialogHeader, { children: [/* @__PURE__ */ jsxs(DialogTitle, {
-					className: "flex items-center gap-2",
-					children: [
-						/* @__PURE__ */ jsx(SettingsIcon, {
-							"aria-hidden": true,
-							className: "size-5"
-						}),
-						"Plugin Manager",
-						manager.builtIn && /* @__PURE__ */ jsx(Badge, {
-							size: "sm",
-							variant: "outline",
-							children: "Built-in"
-						})
-					]
-				}), /* @__PURE__ */ jsxs(DialogDescription, { children: [manager.description, " Plugin Manager is required and always enabled."] })] }), /* @__PURE__ */ jsxs(DialogPanel, {
-					className: "space-y-4 text-sm",
-					children: [!manager.review && /* @__PURE__ */ jsxs(ToggleGroup, {
-						"aria-label": "Plugin Manager section",
-						value: [detailTab],
-						onValueChange: ([next]) => {
-							if (next === "Overview" || next === "Settings") setDetailTab(next);
-						},
-						children: [/* @__PURE__ */ jsx(ToggleGroupItem, {
-							value: "Overview",
-							children: "Overview"
-						}), /* @__PURE__ */ jsx(ToggleGroupItem, {
-							value: "Settings",
-							disabled: !!manager.task,
-							children: "Settings"
-						})]
-					}), detailTab === "Settings" && catalog && !manager.review ? /* @__PURE__ */ jsx(ManagerSettings, { installation: catalog.installation }) : /* @__PURE__ */ jsxs(Fragment, { children: [
-						/* @__PURE__ */ jsxs("dl", {
-							className: "grid grid-cols-[auto_1fr] gap-x-4 gap-y-2",
-							children: [
-								/* @__PURE__ */ jsx("dt", {
-									className: "text-muted-foreground",
-									children: "Version"
+			children: /* @__PURE__ */ jsx(ToolDetailPopup, { children: /* @__PURE__ */ jsxs("div", {
+				className: "flex min-h-0 flex-1 flex-col bg-background text-sm md:flex-row",
+				children: [tab && /* @__PURE__ */ jsx(DialogSidebar, {
+					title: name,
+					icon,
+					description,
+					children: /* @__PURE__ */ jsx("nav", {
+						"aria-label": "Plugin section",
+						className: "flex flex-wrap gap-1 px-3 md:flex-col md:flex-nowrap",
+						children: sections.map(([label, Icon]) => (label !== "Source" || hasSource) && /* @__PURE__ */ jsx(DialogNavItem, {
+							active: tab === label,
+							icon: /* @__PURE__ */ jsx(Icon, { "aria-hidden": true }),
+							label,
+							disabled: locked,
+							onSelect: () => onTab(label)
+						}, label))
+					})
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "flex min-h-0 min-w-0 flex-1 flex-col",
+					children: [/* @__PURE__ */ jsxs("header", {
+						className: "flex min-h-12 shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b ps-4 pe-2",
+						children: [
+							tab ? /* @__PURE__ */ jsx("h2", {
+								className: "min-w-0 flex-1 font-medium",
+								children: tab
+							}) : /* @__PURE__ */ jsxs(Fragment, { children: [
+								/* @__PURE__ */ jsx(DialogTitle, {
+									className: "sr-only",
+									children: onBack ? `Update ${name}` : title
 								}),
-								/* @__PURE__ */ jsx("dd", { children: manager.version }),
-								/* @__PURE__ */ jsx("dt", {
-									className: "text-muted-foreground",
-									children: manager.builtIn ? "Update source" : "Source"
+								/* @__PURE__ */ jsx(DialogDescription, {
+									className: "sr-only",
+									children: description
 								}),
-								/* @__PURE__ */ jsx("dd", {
-									className: "min-w-0",
-									children: /* @__PURE__ */ jsx(PluginSourceText, { source: manager.source })
+								/* @__PURE__ */ jsxs("div", {
+									className: "flex min-w-0 flex-1 items-center gap-2",
+									children: [icon, /* @__PURE__ */ jsxs(WorkspaceBreadcrumb, {
+										ariaLabel: "Plugin breadcrumb",
+										className: "min-w-0 flex-1",
+										children: [/* @__PURE__ */ jsx(WorkspaceBreadcrumbItem, {
+											current: !onBack,
+											className: "shrink",
+											children: onBack ? /* @__PURE__ */ jsx("button", {
+												type: "button",
+												className: "cursor-pointer truncate hover:text-foreground hover:underline",
+												disabled: locked,
+												onClick: onBack,
+												children: name
+											}) : /* @__PURE__ */ jsx(WorkspaceBreadcrumbText, { children: title })
+										}), onBack && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(WorkspaceBreadcrumbSeparator, {}), /* @__PURE__ */ jsx(WorkspaceBreadcrumbItem, {
+											current: true,
+											children: "Update"
+										})] })]
+									})]
 								})
-							]
-						}),
-						manager.error && /* @__PURE__ */ jsx("p", {
-							role: "alert",
-							className: "text-destructive",
-							children: manager.error
-						}),
-						manager.notice && /* @__PURE__ */ jsx("p", {
-							role: "status",
-							children: manager.notice
-						}),
-						manager.review,
-						!manager.review && /* @__PURE__ */ jsxs("div", {
-							className: "flex flex-wrap items-center gap-2",
-							children: [updateButton, manager.recovery]
-						})
-					] })]
+							] }),
+							actions,
+							/* @__PURE__ */ jsx("div", {
+								className: "flex h-11 shrink-0 items-center",
+								children: !locked && /* @__PURE__ */ jsx(AppRouteModalClose, {})
+							})
+						]
+					}), /* @__PURE__ */ jsx("div", {
+						className: "scrollbar-gutter-both flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain p-5 md:px-8 md:py-6",
+						children
+					}, tab ?? (onBack ? "update" : title))]
 				})]
-			})
+			}) })
 		});
 	}
 	// src/updates/UpdateButton.tsx
@@ -2954,6 +3012,7 @@ export default function activate({ modules }) {
 			label: manager.task === "checking" ? "Checking…" : "Check for updates",
 			onClick: () => {
 				if (compact) show("manager");
+				else setDetailTab("Overview");
 				manager.check();
 			}
 		});
@@ -2970,7 +3029,9 @@ export default function activate({ modules }) {
 		};
 		const hasSourceFiles = Boolean(inspectable.pkg?.files.length);
 		const activeDetailTab = detailTab === "Source" && !hasSourceFiles ? "Overview" : detailTab;
-		const managing = selected && !confirming && !task && !pendingUpdate;
+		const isManager = panel === "manager";
+		const reviewing = isManager ? Boolean(manager.review) : Boolean(pendingUpdate);
+		const managing = !reviewing && (isManager || selected && !confirming && !task);
 		return /* @__PURE__ */ jsxs(Fragment, { children: [
 			/* @__PURE__ */ jsxs(SettingsSection, {
 				id: "frontend-plugins",
@@ -3059,159 +3120,87 @@ export default function activate({ modules }) {
 				onClick: () => window.location.reload(),
 				children: "Reload frontend"
 			}),
-			panel === "manager" && /* @__PURE__ */ jsx(ManagerDialog, {
-				manager,
-				updateButton: managerUpdate(false),
-				onClose: () => show(null)
-			}),
 			panel === "install" && /* @__PURE__ */ jsx(InstallPluginDialog, { onClose: () => show(null) }),
-			/* @__PURE__ */ jsx(Dialog, {
-				open: Boolean(panel && typeof panel === "object"),
-				onOpenChange: (value) => {
-					if (!value && !saving && !editingSource) show(null);
+			/* @__PURE__ */ jsx(PluginDialog, {
+				open: isManager || Boolean(panel && typeof panel === "object"),
+				name: isManager ? "Plugin Manager" : selected ? pluginDisplayName(selected) : "Plugin unavailable",
+				description: isManager ? manager.description : selected?.description ?? "Inspect and configure this frontend plugin.",
+				icon: isManager ? /* @__PURE__ */ jsx(SettingsIcon, {
+					"aria-hidden": true,
+					className: "size-5 shrink-0"
+				}) : selected ? /* @__PURE__ */ jsx(PluginLogo, { row: selected }) : /* @__PURE__ */ jsx(BlocksIcon, {
+					"aria-hidden": true,
+					className: "size-4 shrink-0"
+				}),
+				locked: isManager ? !!manager.task : saving || editingSource,
+				tab: managing ? activeDetailTab : null,
+				onTab: setDetailTab,
+				hasSource: !isManager && hasSourceFiles,
+				onBack: reviewing ? isManager ? manager.dismiss : resetUpdateState : void 0,
+				confirming: !!confirming,
+				actions: managing && (isManager ? managerUpdate(false) : selected && renderActions(selected, false)),
+				onClose: () => {
+					if (isManager) manager.dismiss();
+					show(null);
 				},
-				children: /* @__PURE__ */ jsx(ToolDetailPopup, { children: /* @__PURE__ */ jsxs("div", {
-					className: "flex min-h-0 flex-1 flex-col bg-background text-sm md:flex-row",
-					children: [managing && /* @__PURE__ */ jsx(DialogSidebar, {
-						title: "Plugin",
-						icon: /* @__PURE__ */ jsx(BlocksIcon, {
-							"aria-hidden": true,
-							className: "size-5 shrink-0"
-						}),
-						description: selected.description ?? "Inspect and configure this frontend plugin.",
-						children: /* @__PURE__ */ jsxs("nav", {
-							inert: editingSource,
-							"aria-label": "Plugin section",
-							className: "flex flex-wrap gap-1 px-3 md:flex-col md:flex-nowrap",
-							children: [
-								/* @__PURE__ */ jsx(DialogNavItem, {
-									active: activeDetailTab === "Overview",
-									icon: /* @__PURE__ */ jsx(LayoutGridIcon, { "aria-hidden": true }),
-									label: "Overview",
-									onSelect: () => setDetailTab("Overview")
-								}),
-								hasSourceFiles && /* @__PURE__ */ jsx(DialogNavItem, {
-									active: activeDetailTab === "Source",
-									icon: /* @__PURE__ */ jsx(CodeIcon, { "aria-hidden": true }),
-									label: "Source",
-									onSelect: () => setDetailTab("Source")
-								}),
-								/* @__PURE__ */ jsx(DialogNavItem, {
-									active: activeDetailTab === "Settings",
-									icon: /* @__PURE__ */ jsx(SettingsIcon, { "aria-hidden": true }),
-									label: "Settings",
-									onSelect: () => setDetailTab("Settings")
-								})
-							]
-						})
-					}), /* @__PURE__ */ jsxs("div", {
-						className: "flex min-h-0 min-w-0 flex-1 flex-col",
-						children: [/* @__PURE__ */ jsxs("header", {
-							className: "flex min-h-12 shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b ps-4 pe-2",
-							children: [
-								!managing && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(DialogTitle, {
-									className: "sr-only",
-									children: selected ? pendingUpdate ? `Update ${pluginDisplayName(selected)}` : confirming ? `Enable ${pluginDisplayName(selected)}?` : pluginDisplayName(selected) : "Plugin unavailable"
-								}), /* @__PURE__ */ jsx(DialogDescription, {
-									className: "sr-only",
-									children: selected?.description ?? "Inspect and configure this frontend plugin."
-								})] }),
-								/* @__PURE__ */ jsxs("div", {
-									className: "flex min-w-0 flex-1 items-center gap-2",
-									children: [selected ? /* @__PURE__ */ jsx(PluginLogo, { row: selected }) : /* @__PURE__ */ jsx(BlocksIcon, {
-										className: "size-4 shrink-0 text-muted-foreground",
-										"aria-hidden": true
-									}), /* @__PURE__ */ jsxs(WorkspaceBreadcrumb, {
-										ariaLabel: "Plugin breadcrumb",
-										className: "min-w-0 flex-1",
-										children: [
-											/* @__PURE__ */ jsx(WorkspaceBreadcrumbItem, {
-												current: !pendingUpdate && !managing,
-												children: pendingUpdate && selected ? /* @__PURE__ */ jsx("button", {
-													type: "button",
-													className: "cursor-pointer hover:text-foreground hover:underline",
-													disabled: saving,
-													onClick: resetUpdateState,
-													children: pluginDisplayName(selected)
-												}) : /* @__PURE__ */ jsx(WorkspaceBreadcrumbText, { children: selected ? confirming ? `Enable ${pluginDisplayName(selected)}?` : pluginDisplayName(selected) : "Unavailable" })
-											}),
-											managing && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(WorkspaceBreadcrumbSeparator, {}), /* @__PURE__ */ jsx(WorkspaceBreadcrumbItem, {
-												current: true,
-												children: activeDetailTab
-											})] }),
-											pendingUpdate && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(WorkspaceBreadcrumbSeparator, {}), /* @__PURE__ */ jsx(WorkspaceBreadcrumbItem, {
-												current: true,
-												children: /* @__PURE__ */ jsx(WorkspaceBreadcrumbText, { children: "Update" })
-											})] })
-										]
-									})]
-								}),
-								managing && renderActions(selected, false),
-								/* @__PURE__ */ jsx("div", {
-									className: "flex h-11 shrink-0 items-center",
-									children: !saving && !editingSource && /* @__PURE__ */ jsx(AppRouteModalClose, {})
-								})
-							]
-						}), /* @__PURE__ */ jsxs("div", {
-							className: "scrollbar-gutter-both flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain p-5 md:px-8 md:py-6",
-							children: [!removal && (failure || error) && /* @__PURE__ */ jsx("p", {
-								role: "alert",
-								className: "mb-4 text-destructive",
-								children: failure || error
-							}), task ? /* @__PURE__ */ jsx(AgentTask, {
-								task,
-								clientSnapshot,
-								disabled,
-								saving,
-								run,
-								onClose: () => show(null),
-								onBack: () => {
-									setTask("");
-									setFailure("");
-								}
-							}) : !selected ? /* @__PURE__ */ jsx("p", {
-								className: "text-muted-foreground",
-								children: "Refresh the list to check installed plugins."
-							}) : pendingUpdate && clientSnapshot ? /* @__PURE__ */ jsx(UpdateReview, {
-								selected,
-								pendingUpdate,
-								clientSnapshot,
-								disabled: disabled || updatesOff,
-								saving,
-								applyPendingUpdate,
-								resetUpdateState
-							}, pendingUpdate.item.revision) : confirming ? /* @__PURE__ */ jsx(EnableReview, {
-								selected,
-								clientSnapshot,
-								inspectable,
-								disabled,
-								saving,
-								run,
-								onClose: () => show(null)
-							}) : activeDetailTab === "Source" && inspectable.pkg ? /* @__PURE__ */ jsx(PluginSource, {
-								selected,
-								clientSnapshot,
-								pkg: inspectable.pkg,
-								editingSource,
-								setEditingSource,
-								checkingUpdate,
-								startUpdateReview
-							}) : activeDetailTab === "Overview" ? /* @__PURE__ */ jsx(PluginDetails, {
-								selected,
-								clientSnapshot,
-								inspectable,
-								disabled
-							}) : /* @__PURE__ */ jsx(PluginSettings, {
-								selected,
-								clientSnapshot,
-								disabled,
-								run,
-								requestRemoval,
-								setTask
-							})]
-						}, activeDetailTab)]
-					})]
-				}) })
+				children: isManager ? manager.review || activeDetailTab === "Overview" ? /* @__PURE__ */ jsx(ManagerDetails, { manager }) : catalog && /* @__PURE__ */ jsx("div", {
+					className: "mx-auto w-full max-w-3xl space-y-4",
+					children: /* @__PURE__ */ jsx(ManagerSettings, { installation: catalog.installation })
+				}) : /* @__PURE__ */ jsxs(Fragment, { children: [!removal && (failure || error) && /* @__PURE__ */ jsx("p", {
+					role: "alert",
+					className: "mb-4 text-destructive",
+					children: failure || error
+				}), task ? /* @__PURE__ */ jsx(AgentTask, {
+					task,
+					clientSnapshot,
+					disabled,
+					saving,
+					run,
+					onClose: () => show(null),
+					onBack: () => {
+						setTask("");
+						setFailure("");
+					}
+				}) : !selected ? /* @__PURE__ */ jsx("p", {
+					className: "text-muted-foreground",
+					children: "Refresh the list to check installed plugins."
+				}) : pendingUpdate && clientSnapshot ? /* @__PURE__ */ jsx(UpdateReview, {
+					selected,
+					pendingUpdate,
+					clientSnapshot,
+					disabled: disabled || updatesOff,
+					saving,
+					applyPendingUpdate,
+					resetUpdateState
+				}, pendingUpdate.item.revision) : confirming ? /* @__PURE__ */ jsx(EnableReview, {
+					selected,
+					clientSnapshot,
+					inspectable,
+					disabled,
+					saving,
+					run,
+					onClose: () => show(null)
+				}) : activeDetailTab === "Source" && inspectable.pkg ? /* @__PURE__ */ jsx(PluginSource, {
+					selected,
+					clientSnapshot,
+					pkg: inspectable.pkg,
+					editingSource,
+					setEditingSource,
+					checkingUpdate,
+					startUpdateReview
+				}) : activeDetailTab === "Overview" ? /* @__PURE__ */ jsx(PluginDetails, {
+					selected,
+					clientSnapshot,
+					inspectable,
+					disabled
+				}) : /* @__PURE__ */ jsx(PluginSettings, {
+					selected,
+					clientSnapshot,
+					disabled,
+					run,
+					requestRemoval,
+					setTask
+				})] })
 			}),
 			/* @__PURE__ */ jsx(AlertDialog, {
 				open: removal !== null,

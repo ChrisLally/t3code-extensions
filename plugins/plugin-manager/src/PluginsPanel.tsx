@@ -1,13 +1,5 @@
-import {
-  BlocksIcon,
-  CodeIcon,
-  LayoutGridIcon,
-  PlusIcon,
-  RefreshCwIcon,
-  SettingsIcon,
-} from "lucide-react";
+import { BlocksIcon, PlusIcon, RefreshCwIcon, SettingsIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { AppRouteModalClose } from "~/components/AppRouteModal";
 import { SettingsSection } from "~/components/settings/settingsLayout";
 import {
   AlertDialog,
@@ -19,16 +11,9 @@ import {
   AlertDialogTitle,
 } from "~/components/ui/alert-dialog";
 import { Button } from "~/components/ui/button";
-import { Dialog, DialogDescription, DialogTitle } from "~/components/ui/dialog";
 import { Switch } from "~/components/ui/switch";
 import { toastManager } from "~/components/ui/toast";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "~/components/ui/tooltip";
-import {
-  WorkspaceBreadcrumb,
-  WorkspaceBreadcrumbItem,
-  WorkspaceBreadcrumbSeparator,
-  WorkspaceBreadcrumbText,
-} from "~/components/WorkspaceBreadcrumb";
 import {
   checkedUpdate,
   checkInstalledUpdate,
@@ -36,13 +21,11 @@ import {
   usePluginUpdatesOff,
 } from "~/plugins/automaticUpdates";
 import { pluginDisplayName as displayName } from "~/plugins/catalog";
-import { DialogNavItem, DialogSidebar } from "~/plugins/DialogSidebar";
 import { type Prepared } from "~/plugins/installSource";
 import { pluginCompatibilityError, pluginManagement, usePluginState } from "~/plugins/managerHost";
 import type { ManagerInfo } from "~/plugins/managerSession";
 import { useDevelopmentReview } from "~/plugins/PluginDevelopment";
 import type { Row as PluginRow } from "~/plugins/registry";
-import { ToolDetailPopup } from "~/plugins/ToolDetailDialog";
 import { InstallPluginDialog } from "./install/InstallPluginDialog";
 import { AgentTask } from "./installed/AgentTask";
 import { EnableReview } from "./installed/EnableReview";
@@ -51,13 +34,14 @@ import { PluginDetails } from "./installed/PluginDetails";
 import { PluginSettings } from "./installed/PluginSettings";
 import { PluginSource } from "./installed/PluginSource";
 import { useInspectablePackage } from "./installed/useInspectablePackage";
-import { ManagerDialog } from "./settings/ManagerDialog";
+import { ManagerDetails } from "./settings/ManagerDetails";
+import { ManagerSettings } from "./settings/ManagerSettings";
+import { PluginDialog, type DetailTab } from "./shared/PluginDialog";
 import { PluginLogo } from "./shared/PluginLogo";
 import { PluginUpdateButton, UpdateButton } from "./updates/UpdateButton";
 import { UpdateReview } from "./updates/UpdateReview";
 
 type Panel = "install" | "manager" | { id: string; confirmRevision?: string };
-type DetailTab = "Overview" | "Source" | "Settings";
 
 function canToggle(row: PluginRow) {
   return row.enabled || !pluginCompatibilityError(row);
@@ -231,6 +215,7 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
         label={manager.task === "checking" ? "Checking…" : "Check for updates"}
         onClick={() => {
           if (compact) show("manager");
+          else setDetailTab("Overview");
           manager.check();
         }}
       />
@@ -248,7 +233,9 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
   const hasSourceFiles = Boolean(inspectable.pkg?.files.length);
   const activeDetailTab: DetailTab =
     detailTab === "Source" && !hasSourceFiles ? "Overview" : detailTab;
-  const managing = selected && !confirming && !task && !pendingUpdate;
+  const isManager = panel === "manager";
+  const reviewing = isManager ? Boolean(manager.review) : Boolean(pendingUpdate);
+  const managing = !reviewing && (isManager || (selected && !confirming && !task));
 
   return (
     <>
@@ -352,205 +339,126 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
         </Button>
       )}
 
-      {panel === "manager" && (
-        <ManagerDialog
-          manager={manager}
-          updateButton={managerUpdate(false)}
-          onClose={() => show(null)}
-        />
-      )}
-
       {panel === "install" && <InstallPluginDialog onClose={() => show(null)} />}
 
-      <Dialog
-        open={Boolean(panel && typeof panel === "object")}
-        onOpenChange={(value) => {
-          if (!value && !saving && !editingSource) show(null);
+      <PluginDialog
+        open={isManager || Boolean(panel && typeof panel === "object")}
+        name={
+          isManager ? "Plugin Manager" : selected ? displayName(selected) : "Plugin unavailable"
+        }
+        description={
+          isManager
+            ? manager.description
+            : (selected?.description ?? "Inspect and configure this frontend plugin.")
+        }
+        icon={
+          isManager ? (
+            <SettingsIcon aria-hidden className="size-5 shrink-0" />
+          ) : selected ? (
+            <PluginLogo row={selected} />
+          ) : (
+            <BlocksIcon aria-hidden className="size-4 shrink-0" />
+          )
+        }
+        locked={isManager ? !!manager.task : saving || editingSource}
+        tab={managing ? activeDetailTab : null}
+        onTab={setDetailTab}
+        hasSource={!isManager && hasSourceFiles}
+        onBack={reviewing ? (isManager ? manager.dismiss : resetUpdateState) : undefined}
+        confirming={!!confirming}
+        actions={
+          managing &&
+          (isManager ? managerUpdate(false) : selected && renderActions(selected, false))
+        }
+        onClose={() => {
+          if (isManager) manager.dismiss();
+          show(null);
         }}
       >
-        <ToolDetailPopup>
-          <div className="flex min-h-0 flex-1 flex-col bg-background text-sm md:flex-row">
-            {managing && (
-              <DialogSidebar
-                title="Plugin"
-                icon={<BlocksIcon aria-hidden className="size-5 shrink-0" />}
-                description={selected.description ?? "Inspect and configure this frontend plugin."}
-              >
-                <nav
-                  inert={editingSource}
-                  aria-label="Plugin section"
-                  className="flex flex-wrap gap-1 px-3 md:flex-col md:flex-nowrap"
-                >
-                  <DialogNavItem
-                    active={activeDetailTab === "Overview"}
-                    icon={<LayoutGridIcon aria-hidden />}
-                    label="Overview"
-                    onSelect={() => setDetailTab("Overview")}
-                  />
-                  {hasSourceFiles && (
-                    <DialogNavItem
-                      active={activeDetailTab === "Source"}
-                      icon={<CodeIcon aria-hidden />}
-                      label="Source"
-                      onSelect={() => setDetailTab("Source")}
-                    />
-                  )}
-                  <DialogNavItem
-                    active={activeDetailTab === "Settings"}
-                    icon={<SettingsIcon aria-hidden />}
-                    label="Settings"
-                    onSelect={() => setDetailTab("Settings")}
-                  />
-                </nav>
-              </DialogSidebar>
-            )}
-            <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-              <header className="flex min-h-12 shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b ps-4 pe-2">
-                {!managing && (
-                  <>
-                    <DialogTitle className="sr-only">
-                      {selected
-                        ? pendingUpdate
-                          ? `Update ${displayName(selected)}`
-                          : confirming
-                            ? `Enable ${displayName(selected)}?`
-                            : displayName(selected)
-                        : "Plugin unavailable"}
-                    </DialogTitle>
-                    <DialogDescription className="sr-only">
-                      {selected?.description ?? "Inspect and configure this frontend plugin."}
-                    </DialogDescription>
-                  </>
-                )}
-                <div className="flex min-w-0 flex-1 items-center gap-2">
-                  {selected ? (
-                    <PluginLogo row={selected} />
-                  ) : (
-                    <BlocksIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-                  )}
-                  <WorkspaceBreadcrumb ariaLabel="Plugin breadcrumb" className="min-w-0 flex-1">
-                    <WorkspaceBreadcrumbItem current={!pendingUpdate && !managing}>
-                      {pendingUpdate && selected ? (
-                        <button
-                          type="button"
-                          className="cursor-pointer hover:text-foreground hover:underline"
-                          disabled={saving}
-                          onClick={resetUpdateState}
-                        >
-                          {displayName(selected)}
-                        </button>
-                      ) : (
-                        <WorkspaceBreadcrumbText>
-                          {selected
-                            ? confirming
-                              ? `Enable ${displayName(selected)}?`
-                              : displayName(selected)
-                            : "Unavailable"}
-                        </WorkspaceBreadcrumbText>
-                      )}
-                    </WorkspaceBreadcrumbItem>
-                    {managing && (
-                      <>
-                        <WorkspaceBreadcrumbSeparator />
-                        <WorkspaceBreadcrumbItem current>{activeDetailTab}</WorkspaceBreadcrumbItem>
-                      </>
-                    )}
-                    {pendingUpdate && (
-                      <>
-                        <WorkspaceBreadcrumbSeparator />
-                        <WorkspaceBreadcrumbItem current>
-                          <WorkspaceBreadcrumbText>Update</WorkspaceBreadcrumbText>
-                        </WorkspaceBreadcrumbItem>
-                      </>
-                    )}
-                  </WorkspaceBreadcrumb>
-                </div>
-                {managing && renderActions(selected, false)}
-                <div className="flex h-11 shrink-0 items-center">
-                  {!saving && !editingSource && <AppRouteModalClose />}
-                </div>
-              </header>
-
-              <div
-                key={activeDetailTab}
-                className="scrollbar-gutter-both flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain p-5 md:px-8 md:py-6"
-              >
-                {!removal && (failure || error) && (
-                  <p role="alert" className="mb-4 text-destructive">
-                    {failure || error}
-                  </p>
-                )}
-
-                {task ? (
-                  <AgentTask
-                    task={task}
-                    clientSnapshot={clientSnapshot}
-                    disabled={disabled}
-                    saving={saving}
-                    run={run}
-                    onClose={() => show(null)}
-                    onBack={() => {
-                      setTask("");
-                      setFailure("");
-                    }}
-                  />
-                ) : !selected ? (
-                  <p className="text-muted-foreground">
-                    Refresh the list to check installed plugins.
-                  </p>
-                ) : pendingUpdate && clientSnapshot ? (
-                  <UpdateReview
-                    key={pendingUpdate.item.revision}
-                    selected={selected}
-                    pendingUpdate={pendingUpdate}
-                    clientSnapshot={clientSnapshot}
-                    disabled={disabled || updatesOff}
-                    saving={saving}
-                    applyPendingUpdate={applyPendingUpdate}
-                    resetUpdateState={resetUpdateState}
-                  />
-                ) : confirming ? (
-                  <EnableReview
-                    selected={selected}
-                    clientSnapshot={clientSnapshot}
-                    inspectable={inspectable}
-                    disabled={disabled}
-                    saving={saving}
-                    run={run}
-                    onClose={() => show(null)}
-                  />
-                ) : activeDetailTab === "Source" && inspectable.pkg ? (
-                  <PluginSource
-                    selected={selected}
-                    clientSnapshot={clientSnapshot}
-                    pkg={inspectable.pkg}
-                    editingSource={editingSource}
-                    setEditingSource={setEditingSource}
-                    checkingUpdate={checkingUpdate}
-                    startUpdateReview={startUpdateReview}
-                  />
-                ) : activeDetailTab === "Overview" ? (
-                  <PluginDetails
-                    selected={selected}
-                    clientSnapshot={clientSnapshot}
-                    inspectable={inspectable}
-                    disabled={disabled}
-                  />
-                ) : (
-                  <PluginSettings
-                    selected={selected}
-                    clientSnapshot={clientSnapshot}
-                    disabled={disabled}
-                    run={run}
-                    requestRemoval={requestRemoval}
-                    setTask={setTask}
-                  />
-                )}
+        {isManager ? (
+          manager.review || activeDetailTab === "Overview" ? (
+            <ManagerDetails manager={manager} />
+          ) : (
+            catalog && (
+              <div className="mx-auto w-full max-w-3xl space-y-4">
+                <ManagerSettings installation={catalog.installation} />
               </div>
-            </div>
-          </div>
-        </ToolDetailPopup>
-      </Dialog>
+            )
+          )
+        ) : (
+          <>
+            {!removal && (failure || error) && (
+              <p role="alert" className="mb-4 text-destructive">
+                {failure || error}
+              </p>
+            )}
+
+            {task ? (
+              <AgentTask
+                task={task}
+                clientSnapshot={clientSnapshot}
+                disabled={disabled}
+                saving={saving}
+                run={run}
+                onClose={() => show(null)}
+                onBack={() => {
+                  setTask("");
+                  setFailure("");
+                }}
+              />
+            ) : !selected ? (
+              <p className="text-muted-foreground">Refresh the list to check installed plugins.</p>
+            ) : pendingUpdate && clientSnapshot ? (
+              <UpdateReview
+                key={pendingUpdate.item.revision}
+                selected={selected}
+                pendingUpdate={pendingUpdate}
+                clientSnapshot={clientSnapshot}
+                disabled={disabled || updatesOff}
+                saving={saving}
+                applyPendingUpdate={applyPendingUpdate}
+                resetUpdateState={resetUpdateState}
+              />
+            ) : confirming ? (
+              <EnableReview
+                selected={selected}
+                clientSnapshot={clientSnapshot}
+                inspectable={inspectable}
+                disabled={disabled}
+                saving={saving}
+                run={run}
+                onClose={() => show(null)}
+              />
+            ) : activeDetailTab === "Source" && inspectable.pkg ? (
+              <PluginSource
+                selected={selected}
+                clientSnapshot={clientSnapshot}
+                pkg={inspectable.pkg}
+                editingSource={editingSource}
+                setEditingSource={setEditingSource}
+                checkingUpdate={checkingUpdate}
+                startUpdateReview={startUpdateReview}
+              />
+            ) : activeDetailTab === "Overview" ? (
+              <PluginDetails
+                selected={selected}
+                clientSnapshot={clientSnapshot}
+                inspectable={inspectable}
+                disabled={disabled}
+              />
+            ) : (
+              <PluginSettings
+                selected={selected}
+                clientSnapshot={clientSnapshot}
+                disabled={disabled}
+                run={run}
+                requestRemoval={requestRemoval}
+                setTask={setTask}
+              />
+            )}
+          </>
+        )}
+      </PluginDialog>
       <AlertDialog
         open={removal !== null}
         onOpenChange={(open) => {

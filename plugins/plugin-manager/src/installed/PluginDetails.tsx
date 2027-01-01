@@ -32,7 +32,12 @@ export function PluginDetails({
   const origin = clientSnapshot?.origin;
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6">
-      <PluginOverview item={selected} pkg={inspectable.pkg} origin={origin}>
+      <PluginOverview
+        status={status(selected)}
+        item={selected}
+        pkg={inspectable.pkg}
+        origin={origin}
+      >
         <PluginUses item={selected} />
       </PluginOverview>
       {inspectable.loading && (
@@ -98,14 +103,6 @@ export function PluginDetails({
           <dl className="grid border-t border-border/50 p-4 grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2 text-sm [&_dt]:text-muted-foreground">
             <dt>ID</dt>
             <dd className="break-all font-mono text-xs">{selected.id}</dd>
-            <dt>Status</dt>
-            <dd>{status(selected)}</dd>
-            {selected.version && (
-              <>
-                <dt>Version</dt>
-                <dd>{selected.version}</dd>
-              </>
-            )}
             <dt>Minimum frontend</dt>
             <dd>{selected.minFrontendVersion}</dd>
             <dt>Format</dt>

@@ -118,8 +118,10 @@ export function PluginOverview({
   item,
   pkg,
   origin,
+  status,
   children,
 }: {
+  readonly status?: string;
   readonly children?: ReactNode;
   readonly item: Installed;
   readonly pkg: InspectablePackage | null;
@@ -135,6 +137,11 @@ export function PluginOverview({
             {item.version && (
               <Badge size="sm" variant="outline">
                 {item.version}
+              </Badge>
+            )}
+            {status && (
+              <Badge size="sm" variant="outline">
+                {status}
               </Badge>
             )}
             {item.license && (

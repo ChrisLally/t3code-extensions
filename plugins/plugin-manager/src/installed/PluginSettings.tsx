@@ -87,31 +87,6 @@ export function PluginSettings({
           run={run}
         />
       )}
-      {selected.clientInstalled && clientSnapshot && (
-        <div className="space-y-3 border-t border-border/50 pt-4">
-          {!origin && (
-            <p className="text-xs text-muted-foreground">
-              Reinstall once from Install plugin to record its update source and enable update
-              checks here.
-            </p>
-          )}
-          <Button
-            size="sm"
-            variant="destructive-outline"
-            disabled={disabled}
-            onClick={() =>
-              requestRemoval(
-                selected.id,
-                displayName(selected),
-                listUses(selected)?.includes("saves-on-device"),
-              )
-            }
-          >
-            Uninstall plugin
-          </Button>
-        </div>
-      )}
-
       {remote && (
         <div className="space-y-2">
           <Button
@@ -157,6 +132,30 @@ export function PluginSettings({
               </Button>
             ))}
           </div>
+        </div>
+      )}
+      {selected.clientInstalled && clientSnapshot && (
+        <div className="space-y-3 border-t border-border/50 pt-4">
+          {!origin && (
+            <p className="text-xs text-muted-foreground">
+              Reinstall once from Install plugin to record its update source and enable update
+              checks here.
+            </p>
+          )}
+          <Button
+            size="sm"
+            variant="destructive-outline"
+            disabled={disabled}
+            onClick={() =>
+              requestRemoval(
+                selected.id,
+                displayName(selected),
+                listUses(selected)?.includes("saves-on-device"),
+              )
+            }
+          >
+            Uninstall plugin
+          </Button>
         </div>
       )}
     </div>
