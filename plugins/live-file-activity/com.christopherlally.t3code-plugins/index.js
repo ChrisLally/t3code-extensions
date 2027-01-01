@@ -101,7 +101,7 @@ function x({ file: e, nested: t }) {
 			children: [
 				p,
 				m && /* @__PURE__ */ u("small", { children: m }),
-				!o && /* @__PURE__ */ u("small", { children: r === "Command" ? "Observed command" : "Unverified path" }),
+				!o && /* @__PURE__ */ u("small", { children: r === "Command" ? "Command mentioned this path. A read isn’t confirmed." : "Couldn’t confirm this path is in the workspace." }),
 				e.edited && (r === "Read" || r === "Command" || i !== "done") && /* @__PURE__ */ u("small", { children: "Edited in this thread" })
 			]
 		}),
@@ -119,8 +119,8 @@ function x({ file: e, nested: t }) {
 		type: "button",
 		className: "row",
 		onClick: () => c(a),
-		title: a,
-		"aria-label": "Open " + a,
+		title: "Open in Files · " + a,
+		"aria-label": "Open in Files · " + a,
 		children: g
 	}) : /* @__PURE__ */ u("div", {
 		className: "row",

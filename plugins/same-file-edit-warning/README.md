@@ -10,4 +10,6 @@ Install Edit Warnings from the catalog on a plugins frontend that shares the act
 - Explicit completed file changes in loaded history. Commands, missing file paths, separate worktrees, linked environments and inherited events do not count.
 - The newest edit must have happened since you opened the chat and be less than a minute old on the environment’s clock. Loading older messages does not make them new. Earlier edits still count if T3 folds them out of view. Opening a thread does not replay old warnings. Continued edits by the same pair on the same file are grouped.
 
-Missing history and unavailable threads can hide overlaps. T3 estimates the clock difference for each environment. If a server does not provide a time sample, clock differences can affect coverage and warning timing. The plugin keeps recent activity in memory for the open chat and sends no data to a separate service.
+## Why didn’t I get a warning?
+
+Open **Settings → Plugins → Edit Warnings → Settings** and check the number of watched threads. If coverage is partial, check both agents’ diffs directly. Missing history and unavailable threads can hide overlaps. T3 estimates the clock difference for each environment. If a server does not provide a time sample, clock differences can affect coverage and warning timing. The plugin keeps recent activity in memory for the open chat and sends no data to a separate service.

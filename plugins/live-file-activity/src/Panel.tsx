@@ -35,7 +35,13 @@ function Line({ file, nested }: { file: FileActivity; nested: boolean }) {
       <span className="path">
         {name}
         {folder && <small>{folder}</small>}
-        {!verified && <small>{kind === "Command" ? "Observed command" : "Unverified path"}</small>}
+        {!verified && (
+          <small>
+            {kind === "Command"
+              ? "Command mentioned this path. A read isn’t confirmed."
+              : "Couldn’t confirm this path is in the workspace."}
+          </small>
+        )}
         {file.edited && (kind === "Read" || kind === "Command" || state !== "done") && (
           <small>Edited in this thread</small>
         )}
@@ -51,8 +57,8 @@ function Line({ file, nested }: { file: FileActivity; nested: boolean }) {
       type="button"
       className="row"
       onClick={() => open(path)}
-      title={path}
-      aria-label={"Open " + path}
+      title={"Open in Files · " + path}
+      aria-label={"Open in Files · " + path}
     >
       {content}
     </button>

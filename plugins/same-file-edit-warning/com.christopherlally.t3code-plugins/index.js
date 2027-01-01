@@ -166,7 +166,7 @@ function M({ author: n, root: r, detect: i }) {
 		a.add({
 			type: "warning",
 			title: "Overlapping edits" + u,
-			description: `${n} and ${c} both edited ${l} within five minutes.`,
+			description: `${n} and ${c} both edited ${l} within five minutes. Check the diff before continuing.`,
 			timeout: 12e3
 		});
 	}, [

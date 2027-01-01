@@ -97,7 +97,7 @@ function Watch({
     toastManager.add({
       type: "warning",
       title: "Overlapping edits" + more,
-      description: `${first} and ${second} both edited ${path} within five minutes.`,
+      description: `${first} and ${second} both edited ${path} within five minutes. Check the diff before continuing.`,
       timeout: 12000,
     });
   }, [live, root, rows, environmentId, threadId, name, detect]);

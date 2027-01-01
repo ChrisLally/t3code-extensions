@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "live-file-activity",
   "displayName": "Live Activity",
-  "description": "Follow file reads, edits and observed commands in the current thread.",
+  "description": "Follow file reads, edits and commands by path in the current chat’s right panel.",
   "author": {
     "name": "Christopher Lally"
   },
@@ -23,5 +23,5 @@
       ]
     }
   },
-  "version": "0.0.0-20261231.1"
+  "version": "0.0.0-20270101.2"
 }
