@@ -35,6 +35,7 @@ import { Button } from "~/components/ui/button";
 import {
   useAvailableUpdates,
   usePluginUpdatesOff,
+  checkedUpdate,
   clearPluginUpdate,
 } from "~/plugins/automaticUpdates";
 import { IncludeInUpdates, ApproveInstall, ApproveEnable } from "~/plugins/managerHost";
@@ -244,7 +245,7 @@ function PluginUpdateButton({
 }
 
 export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
-  const { updates, failures } = useAvailableUpdates();
+  const { updates, failures, managerNotice } = useAvailableUpdates();
   const updatesOff = usePluginUpdatesOff();
   const { rows, busy, catalog, error, rejected } = usePluginState();
   const [removal, setRemoval] = useState<{
@@ -392,8 +393,8 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
     try {
       const check = await checkPluginUpdate(row, snapshot, controller.signal, files);
       if (controller.signal.aborted) return;
+      clearPluginUpdate(row.id);
       if (check.status === "up-to-date") {
-        clearPluginUpdate(row.id);
         toastManager.add({ type: "success", title: `${displayName(row)} is up to date` });
       } else {
         startUpdateReview(row, check.prepared);
@@ -524,6 +525,11 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
             </Button>
           </div>
         ))}
+        {managerNotice && !manager.staged && (
+          <p className="px-4 py-2 text-xs text-muted-foreground" role="status">
+            Plugin Manager: {managerNotice}
+          </p>
+        )}
         {failures.map((reason) => (
           <p key={reason} className="px-4 py-2 text-xs text-destructive" role="alert">
             {reason}
@@ -536,11 +542,25 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
             description: manager.description,
             builtIn: manager.builtIn,
             staged: manager.staged,
-            open: () => show("manager"),
+            open: () => {
+              show("manager");
+              if (
+                !manager.staged &&
+                !manager.task &&
+                updates.some((o) => o.id === "plugin-manager")
+              )
+                manager.reviewChecked();
+            },
             actions: managerUpdate(true),
           }}
           rows={rows}
-          open={(id) => show({ id })}
+          open={(id) => {
+            show({ id });
+            const row = rows.find((r) => r.id === id);
+            if (!row || !updates.some((o) => o.id === id)) return;
+            const next = checkedUpdate(id, row.revision);
+            if (next) startUpdateReview(row, next);
+          }}
           renderLogo={(row) => <PluginLogo row={row} />}
           renderActions={(row) => renderActions(row, true)}
         />

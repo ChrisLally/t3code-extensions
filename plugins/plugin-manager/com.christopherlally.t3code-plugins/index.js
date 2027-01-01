@@ -1,4 +1,4 @@
-// @t3-plugin-imports {"lucide-react":["BlocksIcon","ChevronLeftIcon","ChevronRightIcon","CodeIcon","EllipsisIcon","ExpandIcon","ExternalLinkIcon","FolderOpenIcon","GitBranchIcon","ImageIcon","LayoutGridIcon","MoonIcon","PlusIcon","RefreshCwIcon","SearchIcon","ServerIcon","SettingsIcon","StoreIcon","SunIcon","Trash2Icon","TriangleAlertIcon","WrapTextIcon"],"react":["Suspense","createElement","useEffect","useRef","useState"],"react/jsx-runtime":["Fragment","jsx","jsxs"],"~/components/AppRouteModal":["AppRouteModalClose"],"~/components/WorkspaceBreadcrumb":["WorkspaceBreadcrumb","WorkspaceBreadcrumbItem","WorkspaceBreadcrumbSeparator","WorkspaceBreadcrumbText"],"~/components/diffs/StyledDiffCodeView":["StyledDiffCodeView"],"~/components/files/fileSurfaceChrome":["FileSurfaceAction"],"~/components/settings/SettingsGroup":["SettingsGroup"],"~/components/settings/settingsLayout":["SettingResetButton","SettingsRow","SettingsSection"],"~/components/ui/alert-dialog":["AlertDialog","AlertDialogClose","AlertDialogDescription","AlertDialogFooter","AlertDialogHeader","AlertDialogPopup","AlertDialogTitle"],"~/components/ui/badge":["Badge"],"~/components/ui/button":["Button","InlineButton"],"~/components/ui/checkbox":["Checkbox"],"~/components/ui/collapsible":["Collapsible","CollapsiblePanel","CollapsibleTrigger"],"~/components/ui/dialog":["Dialog","DialogDescription","DialogHeader","DialogPanel","DialogPopup","DialogTitle","DialogTrigger"],"~/components/ui/input":["Input"],"~/components/ui/input-group":["InputGroup","InputGroupAddon","InputGroupInput"],"~/components/ui/menu":["Menu","MenuCheckboxItem","MenuGroup","MenuGroupLabel","MenuItem","MenuPopup","MenuTrigger"],"~/components/ui/select":["Select","SelectItem","SelectPopup","SelectTrigger","SelectValue"],"~/components/ui/shared-tooltip":["SharedTooltipTrigger"],"~/components/ui/sidebar":["SidebarMenuButton","SidebarMenuItem"],"~/components/ui/spinner":["Spinner"],"~/components/ui/switch":["Switch"],"~/components/ui/table":["Table","TableBody","TableCell","TableHead","TableHeader","TableRow"],"~/components/ui/toast":["toastManager"],"~/components/ui/toggle-group":["ToggleGroup","ToggleGroupItem"],"~/components/ui/tooltip":["Tooltip","TooltipPopup","TooltipTrigger"],"~/hooks/useHandleNewThread":["useNewThreadHandler"],"~/hooks/useSettings":["useClientSettings"],"~/hooks/useTheme":["useTheme"],"~/lib/diffRendering":["useDiffThemeName"],"~/lib/syntaxHighlighting":["PREFERRED_HIGHLIGHTER"],"~/lib/utils":["cn"],"~/plugins/DialogSidebar":["DialogNavItem","DialogSidebar"],"~/plugins/PluginBoundary":["PluginBoundary"],"~/plugins/PluginDevelopment":["useDevelopmentReview","useDevelopmentStatus"],"~/plugins/SourceFileBrowser":["SourceFileBrowser","SourceMarkdown","SourcePreview"],"~/plugins/SourceFileHeader":["SourceEditorPicker","useSourceEditorPickerConfig"],"~/plugins/ToolDetailDialog":["ToolDetailPopup"],"~/plugins/appearance":["appearanceToggles","useAppearancePreferences"],"~/plugins/automaticUpdates":["clearPluginUpdate","useAutomaticChecks","useAvailableUpdates","usePluginUpdatesOff"],"~/plugins/catalog":["catalogSearchText","describeUses","formatSourceUrlLabel","listUses","pluginDisplayName","pluginSourceWebUrl"],"~/plugins/checkout":["checkoutProject"],"~/plugins/environmentSource":["discoverEnvironmentPlugins","environmentSource","pluginHome"],"~/plugins/inspectablePackage":["preparedToPackage"],"~/plugins/installSource":["checkPluginUpdate","clientEditSource","discoverCatalog","environmentDirectory","folderSource","githubSource","ownerChange","readCatalogLogo"],"~/plugins/managerDiff":["prepareDiff"],"~/plugins/managerHost":["ApproveEnable","ApproveInstall","DevelopmentApproval","IncludeInUpdates","isAbsolutePath","pluginCompatibilityError","pluginIconUrl","pluginManagement","runningPlugin","useLocalEnvironmentId","usePluginState","usePlugins","workspaceRelativeFilePath"],"~/plugins/savedSources":["acceptTransfer","address","changeLibraries","defaultCatalog","defaultLibrary","libraryId","loadLibrary","readLibraries","resetLibraries","samePluginOrigin","setDefaultCatalog"],"~/plugins/usePluginSourceLocation":["usePluginFolderLocation","usePluginSourceLocation"],"~/plugins/views":["pluginViews","surfacePluginId","useSidebarActions","useViewChoices","viewOptions"],"~/state/entities":["useProjects"],"~/state/environments":["useConnectedEnvironmentIds","useEnvironmentConnected","useEnvironmentConnectedWithConfig","useEnvironmentLabel"],"~/state/filesystem":["filesystemEnvironment","useFilesystemReadAccess"],"~/state/query":["useEnvironmentQuery"]}
+// @t3-plugin-imports {"lucide-react":["BlocksIcon","ChevronLeftIcon","ChevronRightIcon","CodeIcon","EllipsisIcon","ExpandIcon","ExternalLinkIcon","FolderOpenIcon","GitBranchIcon","ImageIcon","LayoutGridIcon","MoonIcon","PlusIcon","RefreshCwIcon","SearchIcon","ServerIcon","SettingsIcon","StoreIcon","SunIcon","Trash2Icon","TriangleAlertIcon","WrapTextIcon"],"react":["Suspense","createElement","useEffect","useRef","useState"],"react/jsx-runtime":["Fragment","jsx","jsxs"],"~/components/AppRouteModal":["AppRouteModalClose"],"~/components/WorkspaceBreadcrumb":["WorkspaceBreadcrumb","WorkspaceBreadcrumbItem","WorkspaceBreadcrumbSeparator","WorkspaceBreadcrumbText"],"~/components/diffs/StyledDiffCodeView":["StyledDiffCodeView"],"~/components/files/fileSurfaceChrome":["FileSurfaceAction"],"~/components/settings/SettingsGroup":["SettingsGroup"],"~/components/settings/settingsLayout":["SettingResetButton","SettingsRow","SettingsSection"],"~/components/ui/alert-dialog":["AlertDialog","AlertDialogClose","AlertDialogDescription","AlertDialogFooter","AlertDialogHeader","AlertDialogPopup","AlertDialogTitle"],"~/components/ui/badge":["Badge"],"~/components/ui/button":["Button","InlineButton"],"~/components/ui/checkbox":["Checkbox"],"~/components/ui/collapsible":["Collapsible","CollapsiblePanel","CollapsibleTrigger"],"~/components/ui/dialog":["Dialog","DialogDescription","DialogHeader","DialogPanel","DialogPopup","DialogTitle","DialogTrigger"],"~/components/ui/input":["Input"],"~/components/ui/input-group":["InputGroup","InputGroupAddon","InputGroupInput"],"~/components/ui/menu":["Menu","MenuCheckboxItem","MenuGroup","MenuGroupLabel","MenuItem","MenuPopup","MenuTrigger"],"~/components/ui/select":["Select","SelectItem","SelectPopup","SelectTrigger","SelectValue"],"~/components/ui/shared-tooltip":["SharedTooltipTrigger"],"~/components/ui/sidebar":["SidebarMenuButton","SidebarMenuItem"],"~/components/ui/spinner":["Spinner"],"~/components/ui/switch":["Switch"],"~/components/ui/table":["Table","TableBody","TableCell","TableHead","TableHeader","TableRow"],"~/components/ui/toast":["toastManager"],"~/components/ui/toggle-group":["ToggleGroup","ToggleGroupItem"],"~/components/ui/tooltip":["Tooltip","TooltipPopup","TooltipTrigger"],"~/hooks/useHandleNewThread":["useNewThreadHandler"],"~/hooks/useSettings":["useClientSettings"],"~/hooks/useTheme":["useTheme"],"~/lib/diffRendering":["useDiffThemeName"],"~/lib/syntaxHighlighting":["PREFERRED_HIGHLIGHTER"],"~/lib/utils":["cn"],"~/plugins/DialogSidebar":["DialogNavItem","DialogSidebar"],"~/plugins/PluginBoundary":["PluginBoundary"],"~/plugins/PluginDevelopment":["useDevelopmentReview","useDevelopmentStatus"],"~/plugins/SourceFileBrowser":["SourceFileBrowser","SourceMarkdown","SourcePreview"],"~/plugins/SourceFileHeader":["SourceEditorPicker","useSourceEditorPickerConfig"],"~/plugins/ToolDetailDialog":["ToolDetailPopup"],"~/plugins/appearance":["appearanceToggles","useAppearancePreferences"],"~/plugins/automaticUpdates":["checkedUpdate","clearPluginUpdate","useAutomaticChecks","useAvailableUpdates","usePluginUpdatesOff"],"~/plugins/catalog":["catalogSearchText","describeUses","formatSourceUrlLabel","listUses","pluginDisplayName","pluginSourceWebUrl"],"~/plugins/checkout":["checkoutProject"],"~/plugins/environmentSource":["discoverEnvironmentPlugins","environmentSource","pluginHome"],"~/plugins/inspectablePackage":["preparedToPackage"],"~/plugins/installSource":["checkPluginUpdate","clientEditSource","discoverCatalog","environmentDirectory","folderSource","githubSource","ownerChange","readCatalogLogo"],"~/plugins/managerDiff":["prepareDiff"],"~/plugins/managerHost":["ApproveEnable","ApproveInstall","DevelopmentApproval","IncludeInUpdates","isAbsolutePath","pluginCompatibilityError","pluginIconUrl","pluginManagement","runningPlugin","useLocalEnvironmentId","usePluginState","usePlugins","workspaceRelativeFilePath"],"~/plugins/savedSources":["acceptTransfer","address","changeLibraries","defaultCatalog","defaultLibrary","libraryId","loadLibrary","readLibraries","resetLibraries","samePluginOrigin","setDefaultCatalog"],"~/plugins/usePluginSourceLocation":["usePluginFolderLocation","usePluginSourceLocation"],"~/plugins/views":["pluginViews","surfacePluginId","useSidebarActions","useViewChoices","viewOptions"],"~/state/entities":["useProjects"],"~/state/environments":["useConnectedEnvironmentIds","useEnvironmentConnected","useEnvironmentConnectedWithConfig","useEnvironmentLabel"],"~/state/filesystem":["filesystemEnvironment","useFilesystemReadAccess"],"~/state/query":["useEnvironmentQuery"]}
 export default function activate({ modules }) {
 	const { prepareDiff } = modules["~/plugins/managerDiff"];
 	const { BlocksIcon, ChevronLeftIcon, ChevronRightIcon, CodeIcon, EllipsisIcon, ExpandIcon, ExternalLinkIcon, FolderOpenIcon, GitBranchIcon, ImageIcon, LayoutGridIcon, MoonIcon, PlusIcon, RefreshCwIcon, SearchIcon, ServerIcon, SettingsIcon, StoreIcon, SunIcon, Trash2Icon, TriangleAlertIcon, WrapTextIcon } = modules["lucide-react"];
@@ -24,7 +24,7 @@ export default function activate({ modules }) {
 	const { SettingResetButton, SettingsRow, SettingsSection } = modules["~/components/settings/settingsLayout"];
 	const { AlertDialog, AlertDialogClose, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogPopup, AlertDialogTitle } = modules["~/components/ui/alert-dialog"];
 	const { Button, InlineButton } = modules["~/components/ui/button"];
-	const { clearPluginUpdate, useAutomaticChecks, useAvailableUpdates, usePluginUpdatesOff } = modules["~/plugins/automaticUpdates"];
+	const { checkedUpdate, clearPluginUpdate, useAutomaticChecks, useAvailableUpdates, usePluginUpdatesOff } = modules["~/plugins/automaticUpdates"];
 	const { Collapsible, CollapsiblePanel, CollapsibleTrigger } = modules["~/components/ui/collapsible"];
 	const { Spinner } = modules["~/components/ui/spinner"];
 	const { Switch } = modules["~/components/ui/switch"];
@@ -2151,7 +2151,7 @@ export default function activate({ modules }) {
 		})] });
 	}
 	function PluginsPanel({ manager }) {
-		const { updates, failures } = useAvailableUpdates();
+		const { updates, failures, managerNotice } = useAvailableUpdates();
 		const updatesOff = usePluginUpdatesOff();
 		const { rows, busy, catalog, error, rejected } = usePluginState();
 		const [removal, setRemoval] = useState(null);
@@ -2268,13 +2268,12 @@ export default function activate({ modules }) {
 			try {
 				const check = await checkPluginUpdate(row, snapshot, controller.signal, files);
 				if (controller.signal.aborted) return;
-				if (check.status === "up-to-date") {
-					clearPluginUpdate(row.id);
-					toastManager.add({
-						type: "success",
-						title: `${pluginDisplayName(row)} is up to date`
-					});
-				} else startUpdateReview(row, check.prepared);
+				clearPluginUpdate(row.id);
+				if (check.status === "up-to-date") toastManager.add({
+					type: "success",
+					title: `${pluginDisplayName(row)} is up to date`
+				});
+				else startUpdateReview(row, check.prepared);
 			} catch (cause) {
 				if (!controller.signal.aborted) setFailure(pluginDisplayName(row) + ": " + (cause instanceof Error ? cause.message : String(cause)));
 			} finally {
@@ -2369,6 +2368,11 @@ export default function activate({ modules }) {
 							children: ["Uninstall stored copy of ", id]
 						})
 					}, id)),
+					managerNotice && !manager.staged && /* @__PURE__ */ jsxs("p", {
+						className: "px-4 py-2 text-xs text-muted-foreground",
+						role: "status",
+						children: ["Plugin Manager: ", managerNotice]
+					}),
 					failures.map((reason) => /* @__PURE__ */ jsx("p", {
 						className: "px-4 py-2 text-xs text-destructive",
 						role: "alert",
@@ -2381,11 +2385,20 @@ export default function activate({ modules }) {
 							description: manager.description,
 							builtIn: manager.builtIn,
 							staged: manager.staged,
-							open: () => show("manager"),
+							open: () => {
+								show("manager");
+								if (!manager.staged && !manager.task && updates.some((o) => o.id === "plugin-manager")) manager.reviewChecked();
+							},
 							actions: managerUpdate(true)
 						},
 						rows,
-						open: (id) => show({ id }),
+						open: (id) => {
+							show({ id });
+							const row = rows.find((r) => r.id === id);
+							if (!row || !updates.some((o) => o.id === id)) return;
+							const next = checkedUpdate(id, row.revision);
+							if (next) startUpdateReview(row, next);
+						},
 						renderLogo: (row) => /* @__PURE__ */ jsx(PluginLogo, { row }),
 						renderActions: (row) => renderActions(row, true)
 					})
