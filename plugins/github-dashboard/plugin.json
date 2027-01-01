@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "github-dashboard",
   "displayName": "GitHub",
-  "description": "Recent public pull requests for T3 Code.",
+  "description": "See the ten newest open pull requests for pingdotgg/t3code in the right panel.",
   "author": {
     "name": "Christopher Lally"
   },
@@ -25,5 +25,5 @@
       }
     }
   },
-  "version": "0.0.0-20261231.2"
+  "version": "0.0.0-20270101.3"
 }

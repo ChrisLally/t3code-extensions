@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "counter",
   "displayName": "Counter",
-  "description": "A self-contained counter for testing HTML plugin isolation.",
+  "description": "Try a sandboxed counter and check how HTML plugins handle themes and storage.",
   "author": {
     "name": "Christopher Lally"
   },
@@ -23,5 +23,5 @@
       }
     }
   },
-  "version": "0.0.0-20261231.2"
+  "version": "0.0.0-20270101.3"
 }

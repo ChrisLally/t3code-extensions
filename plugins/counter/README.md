@@ -1,12 +1,12 @@
 # Counter
 
-A self-contained HTML surface for testing right-panel tabs, theme synchronization, and sandbox isolation without network access.
+Open **Counter** from a chat’s right-panel add menu. Choose **+** or **−** to change the count and **Reset** to return to zero.
 
-## What it adds
+## Try the frame checks
 
-- Opens as a **Counter** tab in any thread’s right panel.
-- Keeps the current count while switching light and dark themes.
-- Includes a **Frame checks** panel showing blocked host DOM, storage, and fetch access.
+Expand **Frame checks** and switch between light and dark themes. The theme should change and the number should stay the same. Blocked access to the host page, storage and data URL fetches is expected in this sandbox.
+
+The count lives in the open frame. Switching panel tabs keeps it. Closing the tab, switching threads or reloading resets it. This example needs no network access.
 
 ## License
 

@@ -51,17 +51,17 @@
     {
       "name": "counter",
       "source": "./plugins/counter",
-      "description": "Count clicks in a sandboxed HTML surface."
+      "description": "Try a sandboxed counter and check how HTML plugins handle themes and storage."
     },
     {
       "name": "github-dashboard",
       "source": "./plugins/github-dashboard",
-      "description": "Show open T3 Code pull requests in the right panel."
+      "description": "See the ten newest open pull requests for pingdotgg/t3code in the right panel."
     },
     {
       "name": "project-notes",
       "source": "./plugins/project-notes",
-      "description": "Add a temporary Notes tab to Settings → Tools using JavaScript."
+      "description": "Use a temporary scratchpad in Settings → Tools. Notes disappear when the tab unloads."
     }
   ]
 }

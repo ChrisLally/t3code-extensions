@@ -13,5 +13,6 @@
       }
     }
   },
-  "version": "0.0.0-20261231.2"
+  "version": "0.0.0-20270101.3",
+  "description": "Use a temporary scratchpad in Settings → Tools. Notes disappear when the tab unloads."
 }

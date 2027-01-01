@@ -1,8 +1,8 @@
 # Project Notes
 
-Minimal JavaScript plugin example that adds a temporary **Notes** tab to **Settings → Tools**.
+Open **Settings → Tools → Notes** and type into the scratchpad. This JavaScript example keeps text only while the Notes view is loaded.
 
-Use it as a starting point for self-contained JavaScript plugins exporting `export default function activate({ React })`.
+Copy anything you want to keep before leaving the tab or closing Settings. The plugin doesn’t write a project file, save a draft or share text with teammates.
 
 ## License
 

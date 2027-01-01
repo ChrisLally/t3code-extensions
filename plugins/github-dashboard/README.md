@@ -1,11 +1,12 @@
-# GitHub pull requests
+# GitHub
 
-Displays the ten most recent open pull requests for `pingdotgg/t3code` directly inside a thread’s right panel.
+Open **GitHub** from a chat’s right-panel add menu to see up to ten of the newest open pull requests for `pingdotgg/t3code`. The repository stays the same when you switch projects.
 
-## Network access
+Each row shows the title, draft or open status, number, author and creation date. Choose **Refresh** to check again. To review or comment, look up the number on [GitHub](https://github.com/pingdotgg/t3code/pulls).
 
-- Connects only to `https://api.github.com`.
-- Sends public, unauthenticated requests (`credentials: "omit"`, redirects rejected).
+## If the list won’t load
+
+Check your connection and try **Refresh**. If GitHub reports a request limit, wait before trying again. The panel reads public data from `api.github.com` without sending account credentials or following redirects. Signing into GitHub in another tab won’t change that limit.
 
 ## License
 
