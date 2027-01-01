@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "project-decisions-log",
+  "displayName": "Decisions",
+  "description": "Save decisions from chat messages, selections and question cards in a searchable project log on this device.",
+  "author": {
+    "name": "Christopher Lally"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.christopherlally.t3code-plugins": {
+      "apiVersion": 1,
+      "hostModules": true,
+      "icon": {
+        "mask": "com.christopherlally.t3code-plugins/mark.png"
+      },
+      "screenshots": [
+        {
+          "light": "com.christopherlally.t3code-plugins/screenshots/decisions-light.png",
+          "dark": "com.christopherlally.t3code-plugins/screenshots/decisions-dark.png",
+          "alt": "Sample project log with an open question, a saved decision and a question card answer."
+        }
+      ]
+    }
+  },
+  "version": "0.0.0-20261231.1"
+}

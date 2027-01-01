@@ -1,0 +1,71 @@
+import { useState } from "react";
+import { Log } from "./LogView";
+import { identity, type Decision } from "./log";
+const sample: Decision = {
+  threadId: "a",
+  role: "assistant",
+  messageId: "msg",
+  text: "Use a single sign-in across the web and desktop apps.",
+};
+function Sample() {
+  const [query, setQuery] = useState("");
+  const [saved, setSaved] = useState([sample]);
+  const [source, setSource] = useState("");
+  const titles = new Map([
+    ["a", "Account setup"],
+    ["b", "Launch checklist"],
+  ]);
+  return (
+    <div
+      style={{
+        maxWidth: 384,
+        margin: "20px auto",
+        border: "1px solid var(--border)",
+        borderRadius: 12,
+        padding: 16,
+        background: "var(--popover)",
+      }}
+    >
+      <strong>Project decisions</strong>
+      <Log
+        query={query}
+        setQuery={setQuery}
+        go={async (id) => setSource(titles.get(id)!)}
+        update={(row, remove) =>
+          setSaved(
+            remove ? saved.filter((item) => identity(item) !== identity(row)) : [row, ...saved],
+          )
+        }
+        data={{
+          titles,
+          saved,
+          cards: [
+            {
+              row: {
+                threadId: "b",
+                requestId: "release",
+                text: "When should we invite the first testers?",
+              },
+              open: true,
+            },
+            {
+              row: {
+                threadId: "a",
+                requestId: "access",
+                text: "Which sign-in method?\nEmail link",
+              },
+              open: false,
+            },
+          ],
+        }}
+      />
+      {source && <p>Sample chat · {source}</p>}
+    </div>
+  );
+}
+export default function activate() {
+  return {
+    id: "project-decisions-log",
+    contribute: { surface: { title: "Decisions", Component: Sample } },
+  };
+}

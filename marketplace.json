@@ -1,6 +1,11 @@
 {
   "plugins": [
     {
+      "name": "project-decisions-log",
+      "description": "Save decisions from chat messages, selections and question cards in a searchable project log on this device.",
+      "source": "./plugins/project-decisions-log"
+    },
+    {
       "name": "cache-clock",
       "description": "See context usage and estimated prompt cache time remaining in the chat header.",
       "source": "./plugins/cache-clock"

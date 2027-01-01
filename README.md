@@ -18,6 +18,10 @@ You can also change this option in **Settings → Plugins → Interface Extras**
 
 [Markdown Outline](plugins/markdown-outline/) previews Markdown with a collapsible heading sidebar, searches workspace Markdown files and edits source with T3 autosave in a thread’s right panel.
 
+## Decisions
+
+[Decisions](plugins/project-decisions-log/) saves messages, selected text and question card answers to a searchable project log on this device.
+
 ## Cache Clock
 
 [Cache Clock](plugins/cache-clock/) shows current context usage in the chat header and counts down when the active provider reports an estimated prompt cache expiry.
