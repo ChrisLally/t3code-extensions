@@ -5,6 +5,7 @@
   "scripts": {
     "bump": "node bump.mjs",
     "build": "pnpm -r run build",
+    "check:host": "node check-host.mjs",
     "test": "node --test plugins.test.mjs"
   }
 }
