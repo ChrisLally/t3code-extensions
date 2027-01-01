@@ -2,7 +2,7 @@ import {
   type CatalogTransfer,
   acceptTransfer,
   samePluginOrigin,
-  readLibraries,
+  defaultCatalog,
   loadLibrary,
   libraryId,
 } from "~/plugins/savedSources";
@@ -33,14 +33,8 @@ import {
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
 import { ApproveInstall } from "~/plugins/managerHost";
-import { PluginSources } from "./PluginSources";
-import {
-  Select,
-  SelectItem,
-  SelectPopup,
-  SelectTrigger,
-  SelectValue,
-} from "~/components/ui/select";
+import { PluginSources, libraryList, CatalogSelect } from "./PluginSources";
+
 import {
   Dialog,
   DialogTrigger,
@@ -301,21 +295,15 @@ function EnvironmentPlugins({
   );
 }
 
-function libraryList(installation?: string) {
-  try {
-    return { items: installation ? readLibraries(installation) : [], error: "" };
-  } catch (error) {
-    return { items: [], error: String(error) };
-  }
-}
-
 export function InstallPluginDialog({ onClose }: { readonly onClose: () => void }) {
   const { catalog, rows, busy } = usePluginState();
   const [scan, setScan] = useState(0);
   const [tab, setTab] = useState<SourceTab>("Browse");
   const [url, setUrl] = useState("");
   const [libraries, setLibraries] = useState(() => libraryList(catalog?.installation));
-  const [scope, setScope] = useState("");
+  const [scope, setScope] = useState(() =>
+    catalog ? defaultCatalog(catalog.installation, libraries.items) : "",
+  );
   const [groups, setGroups] = useState<
     { id: string; name: string; entries?: Choice[]; errors: string[]; transfer?: CatalogTransfer }[]
   >([]);
@@ -360,10 +348,6 @@ export function InstallPluginDialog({ onClose }: { readonly onClose: () => void 
           transfer: undefined,
         },
     );
-  const options = [
-    { value: "", label: "All catalogs" },
-    ...sources.map(({ id, name }) => ({ value: id, label: name })),
-  ];
   const visible = sources.filter((group) => !scope || scope === group.id);
   const entries = visible.flatMap((group) =>
     (group.entries ?? []).map((entry) => ({ ...entry, library: group.name })),
@@ -714,25 +698,15 @@ export function InstallPluginDialog({ onClose }: { readonly onClose: () => void 
                 {tab === "Browse" ? (
                   <>
                     <div className="mb-4 flex items-center gap-2">
-                      <Select
-                        items={options}
+                      <CatalogSelect
+                        label="Filter by catalog"
+                        libraries={libraries.items}
                         value={scope}
-                        onValueChange={(value) => {
-                          setScope(value ?? "");
+                        onChange={(value) => {
+                          setScope(value);
                           setFilter("");
                         }}
-                      >
-                        <SelectTrigger aria-label="Filter by catalog" className="min-w-0 flex-1">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectPopup>
-                          {options.map(({ value, label }) => (
-                            <SelectItem key={value} value={value}>
-                              {label}
-                            </SelectItem>
-                          ))}
-                        </SelectPopup>
-                      </Select>
+                      />
                       <Dialog>
                         <DialogTrigger render={<Button variant="outline" disabled={!catalog} />}>
                           Manage

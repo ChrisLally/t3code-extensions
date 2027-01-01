@@ -20,7 +20,7 @@ import {
   WorkspaceBreadcrumbSeparator,
   WorkspaceBreadcrumbText,
 } from "~/components/WorkspaceBreadcrumb";
-import { SettingsRow, SettingsSection } from "~/components/settings/settingsLayout";
+import { SettingsSection } from "~/components/settings/settingsLayout";
 import {
   AlertDialog,
   AlertDialogClose,
@@ -32,9 +32,21 @@ import {
 } from "~/components/ui/alert-dialog";
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
-import { ApproveInstall, ApproveEnable } from "~/plugins/managerHost";
+import {
+  useAvailableUpdates,
+  usePluginUpdatesOff,
+  clearPluginUpdate,
+} from "~/plugins/automaticUpdates";
+import { IncludeInUpdates, ApproveInstall, ApproveEnable } from "~/plugins/managerHost";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "~/components/ui/collapsible";
-import { Dialog, DialogDescription, DialogTitle } from "~/components/ui/dialog";
+import {
+  Dialog,
+  DialogDescription,
+  DialogTitle,
+  DialogPopup,
+  DialogHeader,
+  DialogPanel,
+} from "~/components/ui/dialog";
 import { Spinner } from "~/components/ui/spinner";
 import { Switch } from "~/components/ui/switch";
 import { toastManager } from "~/components/ui/toast";
@@ -46,6 +58,7 @@ import { Tooltip, TooltipTrigger, TooltipPopup } from "~/components/ui/tooltip";
 import { DialogSidebar, DialogNavItem } from "~/plugins/DialogSidebar";
 import { ToolDetailPopup } from "~/plugins/ToolDetailDialog";
 import { checkoutProject } from "~/plugins/checkout";
+import { ManagerSettings } from "./PluginSources";
 import { InstalledList, status } from "./InstalledList";
 import { PluginAppearanceRows } from "./PluginAppearanceRows";
 import { pluginViews } from "~/plugins/views";
@@ -83,7 +96,9 @@ import {
 
 import PluginDiffView from "./PluginDiffView";
 
-type Panel = "install" | { id: string; confirmRevision?: string };
+import type { ManagerInfo } from "~/plugins/managerSession";
+
+type Panel = "install" | "manager" | { id: string; confirmRevision?: string };
 type PluginRow = ReturnType<typeof usePluginState>["rows"][number];
 type DetailTab = "Overview" | "Source" | "Settings";
 type UpdateViewTab = "Changes" | "Preview";
@@ -137,6 +152,44 @@ function useInspectablePackage(row: PluginRow | undefined) {
   return { loading: false, pkg: loaded.pkg, error: loaded.error };
 }
 
+function UpdateButton({
+  name,
+  disabled,
+  compact,
+  checking,
+  label,
+  hint = label,
+  Icon = RefreshCwIcon,
+  onClick,
+}: {
+  name: string;
+  disabled: boolean;
+  compact: boolean;
+  checking: boolean;
+  label: string;
+  hint?: string;
+  Icon?: typeof RefreshCwIcon;
+  onClick: () => void;
+}) {
+  return (
+    <Tooltip>
+      <TooltipTrigger render={<span className="inline-flex" />}>
+        <Button
+          size={compact ? "icon-sm" : "sm"}
+          variant={compact ? "ghost" : "outline"}
+          aria-label={hint + " · " + name}
+          disabled={disabled}
+          onClick={onClick}
+        >
+          <Icon aria-hidden className={checking ? "motion-safe:animate-spin" : undefined} />
+          {!compact && <span className="hidden sm:inline">{label}</span>}
+        </Button>
+      </TooltipTrigger>
+      <TooltipPopup side="top">{hint}</TooltipPopup>
+    </Tooltip>
+  );
+}
+
 function PluginUpdateButton({
   row,
   disabled,
@@ -162,21 +215,16 @@ function PluginUpdateButton({
   const Icon = folder && !checking ? FolderOpenIcon : RefreshCwIcon;
   return (
     <>
-      <Tooltip>
-        <TooltipTrigger render={<span className="inline-flex" />}>
-          <Button
-            size={compact ? "icon-sm" : "sm"}
-            variant={compact ? "ghost" : "outline"}
-            aria-label={hint + " · " + displayName(row)}
-            disabled={disabled || !!offline}
-            onClick={() => (folder ? input.current?.click() : onCheck())}
-          >
-            <Icon aria-hidden className={checking ? "motion-safe:animate-spin" : undefined} />
-            {!compact && <span className="hidden sm:inline">{label}</span>}
-          </Button>
-        </TooltipTrigger>
-        <TooltipPopup side="top">{hint}</TooltipPopup>
-      </Tooltip>
+      <UpdateButton
+        name={displayName(row)}
+        disabled={disabled || !!offline}
+        compact={compact}
+        checking={checking}
+        label={label}
+        hint={hint}
+        Icon={Icon}
+        onClick={() => (folder ? input.current?.click() : onCheck())}
+      />
       {folder && (
         <input
           type="file"
@@ -195,7 +243,9 @@ function PluginUpdateButton({
   );
 }
 
-export default function PluginsPanel() {
+export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
+  const { updates, failures } = useAvailableUpdates();
+  const updatesOff = usePluginUpdatesOff();
   const { rows, busy, catalog, error, rejected } = usePluginState();
   const [removal, setRemoval] = useState<{
     id: string;
@@ -309,7 +359,14 @@ export default function PluginsPanel() {
   };
 
   useDevelopmentReview(
-    editingSource || pendingUpdate || checkingUpdate || saving || removal || task || confirming
+    panel === "manager" ||
+      editingSource ||
+      pendingUpdate ||
+      checkingUpdate ||
+      saving ||
+      removal ||
+      task ||
+      confirming
       ? (selected?.id ?? checkingUpdate ?? "*")
       : null,
     (row, next) => {
@@ -336,6 +393,7 @@ export default function PluginsPanel() {
       const check = await checkPluginUpdate(row, snapshot, controller.signal, files);
       if (controller.signal.aborted) return;
       if (check.status === "up-to-date") {
+        clearPluginUpdate(row.id);
         toastManager.add({ type: "success", title: `${displayName(row)} is up to date` });
       } else {
         startUpdateReview(row, check.prepared);
@@ -355,13 +413,29 @@ export default function PluginsPanel() {
       <PluginUpdateButton
         row={row}
         compact={compact}
-        disabled={disabled || editingSource}
+        disabled={disabled || editingSource || updatesOff}
         checking={checkingUpdate === row.id}
         onCheck={(files) => void checkForUpdates(row, files)}
       />
       {renderSwitch(row)}
     </div>
   );
+
+  const managerUpdate = (compact: boolean) =>
+    !manager.staged &&
+    !manager.review && (
+      <UpdateButton
+        name="Plugin Manager"
+        compact={compact}
+        disabled={!!manager.task || disabled || updatesOff}
+        checking={manager.task === "checking"}
+        label={manager.task === "checking" ? "Checking…" : "Check for updates"}
+        onClick={() => {
+          if (compact) show("manager");
+          manager.check();
+        }}
+      />
+    );
 
   const applyPendingUpdate = async (commit: () => Promise<void>) => {
     if (!pendingUpdate || !selected) return;
@@ -450,20 +524,105 @@ export default function PluginsPanel() {
             </Button>
           </div>
         ))}
+        {failures.map((reason) => (
+          <p key={reason} className="px-4 py-2 text-xs text-destructive" role="alert">
+            {reason}
+          </p>
+        ))}
         <InstalledList
+          updates={updates}
+          manager={{
+            version: manager.version,
+            description: manager.description,
+            builtIn: manager.builtIn,
+            staged: manager.staged,
+            open: () => show("manager"),
+            actions: managerUpdate(true),
+          }}
           rows={rows}
           open={(id) => show({ id })}
           renderLogo={(row) => <PluginLogo row={row} />}
           renderActions={(row) => renderActions(row, true)}
         />
-        {!rows.length && !error && (
-          <SettingsRow title={busy ? "Loading plugins…" : "No plugins installed"} />
-        )}
       </SettingsSection>
       {rows.some((r) => r.pending) && (
         <Button className="self-start" onClick={() => window.location.reload()}>
           Reload frontend
         </Button>
+      )}
+
+      {panel === "manager" && (
+        <Dialog
+          open
+          onOpenChange={(open) => {
+            if (!open && !manager.task) {
+              manager.dismiss();
+              show(null);
+            }
+          }}
+        >
+          <DialogPopup className={manager.review ? "sm:max-w-5xl" : "sm:max-w-3xl"}>
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-2">
+                <SettingsIcon aria-hidden className="size-5" />
+                Plugin Manager
+                {manager.builtIn && (
+                  <Badge size="sm" variant="outline">
+                    Built-in
+                  </Badge>
+                )}
+              </DialogTitle>
+              <DialogDescription>
+                {manager.description} Plugin Manager is required and always enabled.
+              </DialogDescription>
+            </DialogHeader>
+            <DialogPanel className="space-y-4 text-sm">
+              {!manager.review && (
+                <ToggleGroup
+                  aria-label="Plugin Manager section"
+                  value={[detailTab]}
+                  onValueChange={([next]) => {
+                    if (next === "Overview" || next === "Settings") setDetailTab(next);
+                  }}
+                >
+                  <ToggleGroupItem value="Overview">Overview</ToggleGroupItem>
+                  <ToggleGroupItem value="Settings" disabled={!!manager.task}>
+                    Settings
+                  </ToggleGroupItem>
+                </ToggleGroup>
+              )}
+              {detailTab === "Settings" && catalog && !manager.review ? (
+                <ManagerSettings installation={catalog.installation} />
+              ) : (
+                <>
+                  <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
+                    <dt className="text-muted-foreground">Version</dt>
+                    <dd>{manager.version}</dd>
+                    <dt className="text-muted-foreground">
+                      {manager.builtIn ? "Update source" : "Source"}
+                    </dt>
+                    <dd className="min-w-0">
+                      <PluginSourceText source={manager.source} />
+                    </dd>
+                  </dl>
+                  {manager.error && (
+                    <p role="alert" className="text-destructive">
+                      {manager.error}
+                    </p>
+                  )}
+                  {manager.notice && <p role="status">{manager.notice}</p>}
+                  {manager.review}
+                  {!manager.review && (
+                    <div className="flex flex-wrap items-center gap-2">
+                      {managerUpdate(false)}
+                      {manager.recovery}
+                    </div>
+                  )}
+                </>
+              )}
+            </DialogPanel>
+          </DialogPopup>
+        </Dialog>
       )}
 
       {panel === "install" && <InstallPluginDialog onClose={() => show(null)} />}
@@ -794,7 +953,7 @@ export default function PluginsPanel() {
                           prepared={pendingUpdate}
                           current={selected}
                           baseRevision={pendingUpdate.baseRevision}
-                          disabled={disabled || !!incompatibleUpdate}
+                          disabled={disabled || updatesOff || !!incompatibleUpdate}
                           run={applyPendingUpdate}
                           label={saving ? "Updating…" : "Apply update"}
                         />
@@ -1079,6 +1238,13 @@ export default function PluginsPanel() {
                       </PluginBoundary>
                     )}
 
+                    {selected.clientInstalled &&
+                      origin &&
+                      origin.kind !== "folder" &&
+                      !selected.development &&
+                      clientSnapshot?.source !== clientEditSource && (
+                        <IncludeInUpdates row={selected} disabled={disabled} run={run} />
+                      )}
                     {remote && clientSnapshot?.source !== clientEditSource && (
                       <DevelopmentSetting
                         key={selected.id}

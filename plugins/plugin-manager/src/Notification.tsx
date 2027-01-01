@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { toastManager } from "~/components/ui/toast";
 import type { DevelopmentNotice } from "~/plugins/managerSession";
-
 export function Notification({ notice }: { notice: DevelopmentNotice }) {
   useEffect(() => {
     const id =

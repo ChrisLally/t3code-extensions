@@ -2,6 +2,7 @@ import { useState } from "react";
 import { BlocksIcon } from "lucide-react";
 import { Switch } from "~/components/ui/switch";
 import type { Row } from "~/plugins/registry";
+import manifest from "../plugin.json";
 import { InstalledList } from "./InstalledList";
 import { ViewControls } from "./ViewControls";
 import "~/index.css";
@@ -55,9 +56,17 @@ function Preview() {
       {scenario === "Offline" && (
         <p role="alert">Cannot reach GitHub. Installed plugins are still available.</p>
       )}
-      {!visible.length && <p>{busy ? "Loading plugins…" : "No plugins installed"}</p>}
+      {busy && <p>Loading plugins…</p>}
       {current?.error && <p role="alert">{current.error}</p>}
       <InstalledList
+        manager={{
+          version: manifest.version,
+          description: manifest.description,
+          builtIn: true,
+          staged: false,
+          open: () => select(manifest.name),
+          actions: null,
+        }}
         rows={visible}
         open={select}
         renderLogo={() => <BlocksIcon className="size-5" />}
@@ -72,6 +81,7 @@ function Preview() {
           />
         )}
       />
+      {selected === manifest.name && <p>Plugin Manager is required and always enabled.</p>}
       {current?.enabled && (
         <ViewControls
           view={{ title: current.title ?? selected, places: ["panel", "dialog"] }}
