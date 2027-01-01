@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "live-file-activity",
+  "displayName": "Live Activity",
+  "description": "Follow file reads, edits and observed commands in the current thread.",
+  "author": {
+    "name": "Christopher Lally"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.christopherlally.t3code-plugins": {
+      "apiVersion": 1,
+      "hostModules": true,
+      "icon": {
+        "mask": "com.christopherlally.t3code-plugins/mark.png"
+      },
+      "screenshots": [
+        {
+          "light": "com.christopherlally.t3code-plugins/screenshots/activity-light.png",
+          "dark": "com.christopherlally.t3code-plugins/screenshots/activity-dark.png",
+          "alt": "Recent file activity with an active read, two edits and an observed command in a sample thread"
+        }
+      ]
+    }
+  },
+  "version": "0.0.0-20261231.1"
+}

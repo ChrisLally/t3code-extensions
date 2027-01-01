@@ -1,6 +1,11 @@
 {
   "plugins": [
     {
+      "name": "live-file-activity",
+      "description": "Follow file reads, edits and observed commands in the current thread.",
+      "source": "./plugins/live-file-activity"
+    },
+    {
       "name": "same-file-edit-warning",
       "description": "Get a warning when two agents edit the same file in the same checkout within five minutes.",
       "source": "./plugins/same-file-edit-warning"
