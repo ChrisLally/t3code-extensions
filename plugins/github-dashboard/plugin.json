@@ -22,8 +22,9 @@
       ],
       "screenshots": [
         {
-          "dark": "com.christopherlally.t3code-plugins/screenshots/pull-requests.png",
-          "alt": "Open pull requests for pingdotgg/t3code in the right panel"
+          "light": "com.christopherlally.t3code-plugins/screenshots/pull-requests-light.png",
+          "dark": "com.christopherlally.t3code-plugins/screenshots/pull-requests-dark.png",
+          "alt": "Sample pull requests in the right panel beside a thread"
         }
       ],
       "icon": {
@@ -31,5 +32,5 @@
       }
     }
   },
-  "version": "0.0.0-20270101.4"
+  "version": "0.0.0-20270101.5"
 }
