@@ -65,6 +65,10 @@ Start a compiled plugin with the [React surface template](templates/react-surfac
 
 Each frontend release checks the committed bundles on this catalog’s `main` branch, including unlisted plugins and the React starter. A missing static import or missing SDK import metadata in a plugin that requests host modules blocks publication. See [how to run the check locally](https://github.com/ChrisLally/t3code-plugins/blob/main/AGENTS.md#publishing-the-frontend).
 
+### What each plugin uses
+
+Every JavaScript plugin lists what it touches in `uses` in its `plugin.json`. Follow [What the plugin uses](https://github.com/ChrisLally/t3code-plugins/blob/main/docs/user/plugins-api.md#what-the-plugin-uses) and update the list when the code changes. `pnpm test` checks `saves-on-device` against the built code. Check the other values by reading the source.
+
 ### Preview images
 
 Every listed plugin needs at least one screenshot with alt text and both themes. `pnpm test` checks this. Follow [Capture screenshots](https://github.com/ChrisLally/t3code-plugins/blob/main/docs/user/plugins-development.md#capture-screenshots) for panel plugins with their own `src/preview.tsx`.

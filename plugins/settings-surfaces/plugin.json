@@ -32,8 +32,11 @@
           "dark": "com.christopherlally.t3code-plugins/screenshots/appearance-dark.png",
           "alt": "Sample Appearance settings open in the right panel beside a thread"
         }
+      ],
+      "uses": [
+        "changes-settings"
       ]
     }
   },
-  "version": "0.0.0-20270101.5"
+  "version": "0.0.0-20270101.6"
 }

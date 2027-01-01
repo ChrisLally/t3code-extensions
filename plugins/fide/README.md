@@ -17,6 +17,10 @@ Open **Settings → Plugins → Fide → Settings**. The main sidebar switch put
 
 Both switches start on. If you hide both selectors, return here and enable either one to sign in or switch workspaces again. Hiding a selector leaves your workspace and membership unchanged.
 
+## Saved on this device
+
+Fide remembers your last workspace and sidebar choices in this client’s local storage. They stay after you uninstall the plugin. Clearing T3 Code’s app or browser data removes them, along with T3 Code’s own saved data on this device.
+
 ## License
 
 [MIT](https://github.com/ChrisLally/t3code-plugin-catalog/blob/main/LICENSE-fide) © T3 Tools Inc. and Fide Holdings, Inc.

@@ -44,10 +44,14 @@
                 "dark": "com.christopherlally.t3code-plugins/screenshots/decisions-dark.png",
                 "alt": "Sample project log with an open question, a saved decision and a question card answer."
               }
+            ],
+            "uses": [
+              "reads-chats",
+              "saves-on-device"
             ]
           }
         },
-        "version": "0.0.0-20270101.4"
+        "version": "0.0.0-20270101.5"
       }
     },
     {
@@ -81,10 +85,11 @@
                 "dark": "com.christopherlally.t3code-plugins/screenshots/clock-dark.png",
                 "alt": "Sample chat header showing 34% context used and an estimated 4 minutes 12 seconds of prompt cache time remaining"
               }
-            ]
+            ],
+            "uses": []
           }
         },
-        "version": "0.0.0-20270101.3"
+        "version": "0.0.0-20270101.4"
       }
     },
     {
@@ -123,10 +128,13 @@
                 "dark": "com.christopherlally.t3code-plugins/screenshots/appearance-dark.png",
                 "alt": "Sample Appearance settings open in the right panel beside a thread"
               }
+            ],
+            "uses": [
+              "changes-settings"
             ]
           }
         },
-        "version": "0.0.0-20270101.5"
+        "version": "0.0.0-20270101.6"
       }
     },
     {
@@ -160,10 +168,13 @@
                 "dark": "com.christopherlally.t3code-plugins/screenshots/activity-dark.png",
                 "alt": "Recent file activity with an active read, two edits and an observed command in a sample thread"
               }
+            ],
+            "uses": [
+              "reads-chats"
             ]
           }
         },
-        "version": "0.0.0-20270101.3"
+        "version": "0.0.0-20270101.4"
       }
     },
     {
@@ -202,10 +213,13 @@
                 "dark": "com.christopherlally.t3code-plugins/screenshots/warning-dark.png",
                 "alt": "Sample warning that two agents edited the same file within five minutes"
               }
+            ],
+            "uses": [
+              "reads-chats"
             ]
           }
         },
-        "version": "0.0.0-20270101.5"
+        "version": "0.0.0-20270101.6"
       }
     },
     {
@@ -242,10 +256,11 @@
                 "dark": "com.christopherlally.t3code-plugins/screenshots/settings-dark.png",
                 "alt": "Sample Settings sidebar scrolled down with its search field still visible at the top"
               }
-            ]
+            ],
+            "uses": []
           }
         },
-        "version": "0.0.0-20270101.6"
+        "version": "0.0.0-20270101.7"
       }
     },
     {
@@ -279,10 +294,16 @@
                 "dark": "com.christopherlally.t3code-plugins/screenshots/members-dark.png",
                 "alt": "Sample Fide workspace with three members and a pending invitation"
               }
+            ],
+            "uses": [
+              "edits-files",
+              "changes-settings",
+              "network",
+              "saves-on-device"
             ]
           }
         },
-        "version": "0.0.0-20270101.7"
+        "version": "0.0.0-20270101.8"
       }
     },
     {
@@ -321,10 +342,13 @@
             ],
             "icon": {
               "mask": "com.christopherlally.t3code-plugins/mark.png"
-            }
+            },
+            "uses": [
+              "edits-files"
+            ]
           }
         },
-        "version": "0.0.0-20270101.5"
+        "version": "0.0.0-20270101.6"
       }
     },
     {
@@ -439,10 +463,11 @@
                 "dark": "com.christopherlally.t3code-plugins/screenshots/notes-dark.png",
                 "alt": "Sample notes in the Notes tab under Settings, Tools"
               }
-            ]
+            ],
+            "uses": []
           }
         },
-        "version": "0.0.0-20270101.6",
+        "version": "0.0.0-20270101.7",
         "description": "Use a temporary scratchpad in Settings → Tools. Notes disappear when the tab unloads."
       }
     }

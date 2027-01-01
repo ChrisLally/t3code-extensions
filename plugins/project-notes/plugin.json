@@ -28,9 +28,10 @@
           "dark": "com.christopherlally.t3code-plugins/screenshots/notes-dark.png",
           "alt": "Sample notes in the Notes tab under Settings, Tools"
         }
-      ]
+      ],
+      "uses": []
     }
   },
-  "version": "0.0.0-20270101.6",
+  "version": "0.0.0-20270101.7",
   "description": "Use a temporary scratchpad in Settings → Tools. Notes disappear when the tab unloads."
 }

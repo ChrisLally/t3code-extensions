@@ -6,7 +6,8 @@
   "extensions": {
     "com.christopherlally.t3code-plugins": {
       "apiVersion": 1,
-      "hostModules": true
+      "hostModules": true,
+      "uses": []
     }
   }
 }

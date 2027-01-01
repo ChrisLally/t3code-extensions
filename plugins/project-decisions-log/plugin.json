@@ -27,8 +27,12 @@
           "dark": "com.christopherlally.t3code-plugins/screenshots/decisions-dark.png",
           "alt": "Sample project log with an open question, a saved decision and a question card answer."
         }
+      ],
+      "uses": [
+        "reads-chats",
+        "saves-on-device"
       ]
     }
   },
-  "version": "0.0.0-20270101.4"
+  "version": "0.0.0-20270101.5"
 }

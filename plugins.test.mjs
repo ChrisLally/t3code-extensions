@@ -3,6 +3,8 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { buildIndex, indexFile } from "./build-index.mjs";
 
+const knownUses = new Set(["reads-chats", "edits-files", "changes-settings", "runs-commands", "network", "saves-on-device"]);
+
 async function json(url) {
   return JSON.parse(await readFile(url, "utf8"));
 }
@@ -36,6 +38,14 @@ test("catalog entries point to matching plugin manifests", async () => {
     const html = ui.format === "html";
     const entry = await readFile(new URL(source + "/com.christopherlally.t3code-plugins" + (html ? "/index.html" : "/index.js"), import.meta.url));
     assert.ok(entry.length > 0 && entry.length <= (html ? 1 : 2) * 1024 * 1024, name);
+    if (html) assert.equal(ui.uses, undefined, name + " is HTML, so it declares connect instead of uses");
+    else {
+      assert.ok(Array.isArray(ui.uses), name + " needs a uses list. Use [] if none apply.");
+      // The website and frontend reject unknown values, which would take down the whole listing.
+      for (const use of ui.uses) assert.ok(knownUses.has(use), name + " has an unknown uses value: " + use);
+      assert.equal(new Set(ui.uses).size, ui.uses.length, name);
+      assert.equal(ui.uses.includes("saves-on-device"), /localStorage|indexedDB/i.test(entry.toString()), name + " must list saves-on-device exactly when its code uses browser storage");
+    }
     assert.ok(ui.screenshots?.length, name + " needs a screenshot. See Preview images in README.md.");
     for (const { src, light, dark, alt } of ui.screenshots) {
       assert.ok(src || (light && dark), name + " needs light and dark screenshots");

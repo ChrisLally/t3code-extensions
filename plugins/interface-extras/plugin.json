@@ -30,8 +30,9 @@
           "dark": "com.christopherlally.t3code-plugins/screenshots/settings-dark.png",
           "alt": "Sample Settings sidebar scrolled down with its search field still visible at the top"
         }
-      ]
+      ],
+      "uses": []
     }
   },
-  "version": "0.0.0-20270101.6"
+  "version": "0.0.0-20270101.7"
 }

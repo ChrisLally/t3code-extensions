@@ -27,8 +27,9 @@
           "dark": "com.christopherlally.t3code-plugins/screenshots/clock-dark.png",
           "alt": "Sample chat header showing 34% context used and an estimated 4 minutes 12 seconds of prompt cache time remaining"
         }
-      ]
+      ],
+      "uses": []
     }
   },
-  "version": "0.0.0-20270101.3"
+  "version": "0.0.0-20270101.4"
 }

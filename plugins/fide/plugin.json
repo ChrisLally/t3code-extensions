@@ -27,8 +27,14 @@
           "dark": "com.christopherlally.t3code-plugins/screenshots/members-dark.png",
           "alt": "Sample Fide workspace with three members and a pending invitation"
         }
+      ],
+      "uses": [
+        "edits-files",
+        "changes-settings",
+        "network",
+        "saves-on-device"
       ]
     }
   },
-  "version": "0.0.0-20270101.7"
+  "version": "0.0.0-20270101.8"
 }

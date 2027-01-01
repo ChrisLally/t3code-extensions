@@ -32,8 +32,11 @@
           "dark": "com.christopherlally.t3code-plugins/screenshots/warning-dark.png",
           "alt": "Sample warning that two agents edited the same file within five minutes"
         }
+      ],
+      "uses": [
+        "reads-chats"
       ]
     }
   },
-  "version": "0.0.0-20270101.5"
+  "version": "0.0.0-20270101.6"
 }

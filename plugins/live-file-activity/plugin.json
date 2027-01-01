@@ -27,8 +27,11 @@
           "dark": "com.christopherlally.t3code-plugins/screenshots/activity-dark.png",
           "alt": "Recent file activity with an active read, two edits and an observed command in a sample thread"
         }
+      ],
+      "uses": [
+        "reads-chats"
       ]
     }
   },
-  "version": "0.0.0-20270101.3"
+  "version": "0.0.0-20270101.4"
 }
