@@ -14,6 +14,7 @@ function InstalledRow({
   version,
   description,
   badge,
+  development,
   open,
   logo,
   actions,
@@ -23,6 +24,7 @@ function InstalledRow({
   version?: string | undefined;
   description?: string | undefined;
   badge?: string | undefined;
+  development: boolean;
   open: () => void;
   logo: ReactNode;
   actions: ReactNode;
@@ -46,6 +48,11 @@ function InstalledRow({
             {badge && (
               <Badge size="sm" variant="outline">
                 {badge}
+              </Badge>
+            )}
+            {development && (
+              <Badge size="sm" variant="secondary">
+                Development
               </Badge>
             )}
           </span>
@@ -78,6 +85,7 @@ export function InstalledList({
     description: string;
     builtIn: boolean;
     staged: boolean;
+    development: boolean;
     open: () => void;
     actions: ReactNode;
   };
@@ -103,6 +111,7 @@ export function InstalledList({
         version={manager.version}
         description={manager.description}
         badge={manager.builtIn ? "Built-in" : undefined}
+        development={manager.development}
         open={manager.open}
         logo={<SettingsIcon aria-hidden className="size-5 shrink-0 text-muted-foreground" />}
         actions={manager.actions}
@@ -117,6 +126,7 @@ export function InstalledList({
           version={row.version}
           description={row.description}
           badge={row.format === "html" ? "HTML" : undefined}
+          development={!!row.development}
           open={() => open(row.id)}
           logo={renderLogo(row)}
           actions={renderActions(row)}

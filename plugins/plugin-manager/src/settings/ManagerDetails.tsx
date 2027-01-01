@@ -1,8 +1,10 @@
 import { Badge } from "~/components/ui/badge";
+import { environmentDirectory } from "~/plugins/installSource";
 import type { ManagerInfo } from "~/plugins/managerSession";
 import { PluginSourceText } from "../shared/PluginPackagePreview";
 
 export function ManagerDetails({ manager }: { manager: ManagerInfo }) {
+  const { origin, state } = manager.development;
   return (
     <div className={manager.review ? "space-y-4" : "mx-auto w-full max-w-3xl space-y-4"}>
       {!manager.review && (
@@ -12,6 +14,11 @@ export function ManagerDetails({ manager }: { manager: ManagerInfo }) {
             {manager.builtIn && (
               <Badge size="sm" variant="outline">
                 Built-in
+              </Badge>
+            )}
+            {state !== "off" && (
+              <Badge size="sm" variant="secondary">
+                Development
               </Badge>
             )}
           </div>
@@ -25,6 +32,14 @@ export function ManagerDetails({ manager }: { manager: ManagerInfo }) {
             <dd className="min-w-0">
               <PluginSourceText source={manager.source} />
             </dd>
+            {origin && (
+              <>
+                <dt className="text-muted-foreground">Development folder</dt>
+                <dd className="min-w-0 break-all">
+                  {origin.label} · {environmentDirectory(origin)}
+                </dd>
+              </>
+            )}
           </dl>
         </>
       )}

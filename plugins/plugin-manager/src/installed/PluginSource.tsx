@@ -30,7 +30,7 @@ export function PluginSource({
       editing={editingSource}
       onEditing={setEditingSource}
       onReview={
-        clientSnapshot && !selected.pending && !checkingUpdate
+        clientSnapshot && !selected.development && !selected.pending && !checkingUpdate
           ? async (path, text) => {
               startUpdateReview(
                 selected,

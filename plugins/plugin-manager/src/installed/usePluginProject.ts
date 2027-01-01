@@ -1,11 +1,10 @@
-import { environmentDirectory, type Snapshot } from "~/plugins/installSource";
+import { environmentDirectory, type InstallOrigin } from "~/plugins/installSource";
 import { workspaceRelativeFilePath } from "~/plugins/managerHost";
 import { useProjects } from "~/state/entities";
 import { useEnvironmentConnectedWithConfig } from "~/state/environments";
 
-export function usePluginProject(clientSnapshot: Snapshot | undefined) {
+export function usePluginProject(origin: InstallOrigin | undefined) {
   const projects = useProjects();
-  const origin = clientSnapshot?.origin;
   const remote = origin?.kind === "environment" ? origin : null;
   const remoteConnected = useEnvironmentConnectedWithConfig(remote?.environmentId ?? null);
   const remoteProject =

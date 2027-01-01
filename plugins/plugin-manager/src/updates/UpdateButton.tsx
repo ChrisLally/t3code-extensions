@@ -62,7 +62,7 @@ export function PluginUpdateButton({
   const origin = row.clientInstalled ? pluginManagement.installedCopy(row.id)?.origin : undefined;
   const remote = origin?.kind === "environment" ? origin : null;
   const connected = useEnvironmentConnectedWithConfig(remote?.environmentId ?? null);
-  if (!origin) return null;
+  if (!origin || row.development) return null;
   const folder = origin.kind === "folder";
   const label = checking ? "Checking…" : folder ? "Update from folder…" : "Check for updates";
   const offline = remote && !connected;

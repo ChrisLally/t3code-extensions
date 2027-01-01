@@ -137,7 +137,10 @@ export function InstallPluginDialog({ onClose }: { readonly onClose: () => void 
     rows.map((row) => [
       row.id,
       {
-        origin: row.clientInstalled ? pluginManagement.installedCopy(row.id)?.origin : undefined,
+        // Compare the original. A development copy comes from a different folder.
+        origin: row.clientInstalled
+          ? (pluginManagement.originalCopy(row.id) ?? pluginManagement.installedCopy(row.id))?.origin
+          : undefined,
         enabled: row.enabled,
       },
     ]),

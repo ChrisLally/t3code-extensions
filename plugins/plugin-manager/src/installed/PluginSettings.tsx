@@ -1,16 +1,17 @@
 import { Suspense } from "react";
 import { Button } from "~/components/ui/button";
 import { pluginDisplayName as displayName, listUses } from "~/plugins/catalog";
-import { clientEditSource, environmentDirectory, type Snapshot } from "~/plugins/installSource";
+import { clientEditSource, type Snapshot } from "~/plugins/installSource";
 import type { Run } from "~/plugins/managerHost";
 import { IncludeInUpdates, runningPlugin, usePlugins } from "~/plugins/managerHost";
 import { PluginBoundary } from "~/plugins/PluginBoundary";
+import { useDevelopmentControls } from "~/plugins/PluginDevelopment";
 import type { Row as PluginRow } from "~/plugins/registry";
 import { pluginViews } from "~/plugins/views";
 import { PluginAppearanceRows } from "../shared/PluginAppearanceRows";
 import { ViewSettings } from "../views/ViewSettings";
-import { DevelopmentSetting } from "./DevelopmentSetting";
-import { usePluginProject } from "./usePluginProject";
+import { CustomizeWithAgent } from "./CustomizeWithAgent";
+import { DevelopmentSetting, type DevelopmentDraft } from "./DevelopmentSetting";
 
 export function PluginSettings({
   selected,
@@ -19,6 +20,8 @@ export function PluginSettings({
   run,
   requestRemoval,
   setTask,
+  draft,
+  onDraft,
 }: {
   selected: PluginRow;
   clientSnapshot: Snapshot | undefined;
@@ -26,6 +29,8 @@ export function PluginSettings({
   run: Run;
   requestRemoval: (id: string, name: string, savesData?: boolean) => void;
   setTask: (task: string) => void;
+  draft: DevelopmentDraft | null;
+  onDraft: (draft: DevelopmentDraft | null) => void;
 }) {
   const plugins = usePlugins();
   const active = runningPlugin(selected, plugins);
@@ -36,7 +41,8 @@ export function PluginSettings({
     );
 
   const origin = clientSnapshot?.origin;
-  const { remote, remoteConnected, remoteProject } = usePluginProject(clientSnapshot);
+  const development = useDevelopmentControls(selected);
+  const developing = development.state !== "off";
   return (
     <div className="mx-auto w-full max-w-3xl space-y-4">
       {active && (
@@ -73,48 +79,30 @@ export function PluginSettings({
       {selected.clientInstalled &&
         origin &&
         origin.kind !== "folder" &&
-        !selected.development &&
+        !developing &&
         clientSnapshot?.source !== clientEditSource && (
           <IncludeInUpdates row={selected} disabled={disabled} run={run} />
         )}
-      {remote && clientSnapshot?.source !== clientEditSource && (
+      {selected.clientInstalled && (
         <DevelopmentSetting
           key={selected.id}
-          row={selected}
-          origin={remote}
-          connected={remoteConnected}
+          id={selected.id}
+          name={displayName(selected)}
+          development={development}
+          draft={draft}
+          onDraft={onDraft}
           disabled={disabled}
           run={run}
+          setTask={setTask}
         />
       )}
-      {remote && (
-        <div className="space-y-2">
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={disabled}
-            onClick={() =>
-              setTask(
-                "Customize the " +
-                  selected.id +
-                  " plugin in " +
-                  JSON.stringify(environmentDirectory(remote)) +
-                  " on " +
-                  remote.label +
-                  ". Inspect the existing files and ask what changes I want. Preserve local edits, rebuild if needed and leave installation to me.",
-              )
-            }
-          >
-            Customize with agent…
-          </Button>
-          {!remoteConnected ? (
-            <p>Reconnect to the source environment to update or open a draft.</p>
-          ) : (
-            !remoteProject && (
-              <p>Open the source folder as a T3 project to start a draft, or copy the task.</p>
-            )
-          )}
-        </div>
+      {!developing && origin?.kind === "environment" && (
+        <CustomizeWithAgent
+          id={selected.id}
+          origin={origin}
+          disabled={disabled}
+          setTask={setTask}
+        />
       )}
       {!selected.clientInstalled && (
         <div className="space-y-2 border-t border-border/50 pt-4">

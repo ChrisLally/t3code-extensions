@@ -85,12 +85,14 @@ export function InstallReview({
             <dd className="break-all font-mono">{item.revision.slice(0, 12)}</dd>
           </dl>
 
-          {reserved ? (
+          {reserved || existing?.development ? (
             <p
               role="alert"
               className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-xs text-destructive"
             >
-              This plugin ID belongs to the frontend checkout. Manage it from Settings → Plugins.
+              {reserved
+                ? "This plugin ID belongs to the frontend checkout. Manage it from Settings → Plugins."
+                : "Development mode is on for this plugin. Turn it off in the plugin’s Settings before installing another copy."}
             </p>
           ) : (
             <>

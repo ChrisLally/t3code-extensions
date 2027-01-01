@@ -28,6 +28,8 @@ import { useDevelopmentReview } from "~/plugins/PluginDevelopment";
 import type { Row as PluginRow } from "~/plugins/registry";
 import { InstallPluginDialog } from "./install/InstallPluginDialog";
 import { AgentTask } from "./installed/AgentTask";
+import { DevelopmentReview } from "./installed/DevelopmentReview";
+import { DevelopmentSetting, type DevelopmentDraft } from "./installed/DevelopmentSetting";
 import { EnableReview } from "./installed/EnableReview";
 import { InstalledList } from "./installed/InstalledList";
 import { PluginDetails } from "./installed/PluginDetails";
@@ -48,9 +50,15 @@ function canToggle(row: PluginRow) {
 }
 
 export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
-  const { updates, failures, managerNotice } = useAvailableUpdates();
+  const { updates: offers, failures, managerNotice } = useAvailableUpdates();
   const updatesOff = usePluginUpdatesOff();
   const { rows, busy, catalog, error, rejected } = usePluginState();
+  const managerDeveloping = manager.development.state !== "off";
+  const updates = offers.filter(({ id }) =>
+    id === "plugin-manager"
+      ? !managerDeveloping
+      : !rows.some((row) => row.id === id && row.development),
+  );
   const [removal, setRemoval] = useState<{
     id: string;
     name: string;
@@ -82,12 +90,17 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
   const show = (next: Panel | null) => {
     setFailure("");
     setTask("");
+    setDraft(null);
     setDetailTab("Overview");
     resetUpdateState();
     setPanel(next);
   };
   const [failure, setFailure] = useState("");
   const [task, setTask] = useState("");
+  const [openDraft, setDraft] = useState<DevelopmentDraft | null>(null);
+  // Setup ends once the copy is saved, even if that build then failed to start.
+  const developing = panel === "manager" ? managerDeveloping : Boolean(selected?.development);
+  const draft = developing ? null : openDraft;
   const [saving, setSaving] = useState(false);
   const inspectable = useInspectablePackage(selected);
   const clientSnapshot = selected?.clientInstalled
@@ -151,6 +164,7 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
       saving ||
       removal ||
       task ||
+      draft ||
       confirming
       ? (selected?.id ?? checkingUpdate ?? "*")
       : null,
@@ -206,7 +220,8 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
 
   const managerUpdate = (compact: boolean) =>
     !manager.staged &&
-    !manager.review && (
+    !manager.review &&
+    !managerDeveloping && (
       <UpdateButton
         name="Plugin Manager"
         compact={compact}
@@ -234,8 +249,22 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
   const activeDetailTab: DetailTab =
     detailTab === "Source" && !hasSourceFiles ? "Overview" : detailTab;
   const isManager = panel === "manager";
-  const reviewing = isManager ? Boolean(manager.review) : Boolean(pendingUpdate);
-  const managing = !reviewing && (isManager || (selected && !confirming && !task));
+  const developmentReview = draft?.review;
+  const developmentBase = isManager
+    ? manager.active
+    : selected && clientSnapshot && { item: selected, snapshot: clientSnapshot };
+  const name = isManager
+    ? "Plugin Manager"
+    : selected
+      ? displayName(selected)
+      : "Plugin unavailable";
+  const reviewing =
+    Boolean(developmentReview) || (isManager ? Boolean(manager.review) : Boolean(pendingUpdate));
+  const managing = !reviewing && !task && (isManager || (selected && !confirming));
+  const closeDevelopmentReview = () => {
+    setFailure("");
+    setDraft((current) => current && { environmentId: current.environmentId });
+  };
 
   return (
     <>
@@ -310,6 +339,7 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
             description: manager.description,
             builtIn: manager.builtIn,
             staged: manager.staged,
+            development: managerDeveloping,
             open: () => {
               show("manager");
               if (
@@ -343,9 +373,7 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
 
       <PluginDialog
         open={isManager || Boolean(panel && typeof panel === "object")}
-        name={
-          isManager ? "Plugin Manager" : selected ? displayName(selected) : "Plugin unavailable"
-        }
+        name={name}
         description={
           isManager
             ? manager.description
@@ -360,11 +388,21 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
             <BlocksIcon aria-hidden className="size-4 shrink-0" />
           )
         }
-        locked={isManager ? !!manager.task : saving || editingSource}
+        locked={saving || (isManager ? !!manager.task : editingSource)}
         tab={managing ? activeDetailTab : null}
         onTab={setDetailTab}
         hasSource={!isManager && hasSourceFiles}
-        onBack={reviewing ? (isManager ? manager.dismiss : resetUpdateState) : undefined}
+        onBack={
+          developmentReview
+            ? closeDevelopmentReview
+            : reviewing
+              ? isManager
+                ? manager.dismiss
+                : resetUpdateState
+              : undefined
+        }
+        step={developmentReview ? "Development mode" : "Update"}
+        development={developing}
         confirming={!!confirming}
         actions={
           managing &&
@@ -375,88 +413,117 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
           show(null);
         }}
       >
-        {isManager ? (
+        {!removal && (failure || (!isManager && error)) && (
+          <p role="alert" className="mb-4 text-destructive">
+            {failure || error}
+          </p>
+        )}
+        {task ? (
+          <AgentTask
+            task={task}
+            origin={isManager ? manager.development.origin : clientSnapshot?.origin}
+            development={developing}
+            disabled={disabled}
+            saving={saving}
+            run={run}
+            onClose={() => show(null)}
+            onBack={() => {
+              setTask("");
+              setFailure("");
+            }}
+          />
+        ) : developmentReview && developmentBase ? (
+          <DevelopmentReview
+            key={developmentReview.item.revision}
+            name={name}
+            review={developmentReview}
+            installed={developmentBase}
+            disabled={disabled}
+            saving={saving}
+            run={(commit) =>
+              run(async () => {
+                await commit();
+                setDraft(null);
+                toastManager.add({
+                  type: "success",
+                  title: `Development mode is on for ${name}`,
+                });
+              })
+            }
+            onBack={closeDevelopmentReview}
+          />
+        ) : isManager ? (
           manager.review || activeDetailTab === "Overview" ? (
             <ManagerDetails manager={manager} />
           ) : (
             catalog && (
               <div className="mx-auto w-full max-w-3xl space-y-4">
+                <DevelopmentSetting
+                  id="plugin-manager"
+                  name={name}
+                  development={manager.development}
+                  draft={draft}
+                  onDraft={setDraft}
+                  disabled={disabled || !!manager.task}
+                  blocked={updatesOff}
+                  run={run}
+                  setTask={setTask}
+                />
                 <ManagerSettings installation={catalog.installation} />
               </div>
             )
           )
+        ) : !selected ? (
+          <p className="text-muted-foreground">Refresh the list to check installed plugins.</p>
+        ) : pendingUpdate && clientSnapshot ? (
+          <UpdateReview
+            key={pendingUpdate.item.revision}
+            selected={selected}
+            pendingUpdate={pendingUpdate}
+            clientSnapshot={clientSnapshot}
+            disabled={disabled || (updatesOff && !selected.development)}
+            saving={saving}
+            applyPendingUpdate={applyPendingUpdate}
+            resetUpdateState={resetUpdateState}
+          />
+        ) : confirming ? (
+          <EnableReview
+            selected={selected}
+            clientSnapshot={clientSnapshot}
+            inspectable={inspectable}
+            disabled={disabled}
+            saving={saving}
+            run={run}
+            onClose={() => show(null)}
+          />
+        ) : activeDetailTab === "Source" && inspectable.pkg ? (
+          <PluginSource
+            selected={selected}
+            clientSnapshot={clientSnapshot}
+            pkg={inspectable.pkg}
+            editingSource={editingSource}
+            setEditingSource={setEditingSource}
+            checkingUpdate={checkingUpdate}
+            startUpdateReview={startUpdateReview}
+          />
+        ) : activeDetailTab === "Overview" ? (
+          <PluginDetails
+            selected={selected}
+            clientSnapshot={clientSnapshot}
+            inspectable={inspectable}
+            disabled={disabled}
+          />
         ) : (
-          <>
-            {!removal && (failure || error) && (
-              <p role="alert" className="mb-4 text-destructive">
-                {failure || error}
-              </p>
-            )}
-
-            {task ? (
-              <AgentTask
-                task={task}
-                clientSnapshot={clientSnapshot}
-                disabled={disabled}
-                saving={saving}
-                run={run}
-                onClose={() => show(null)}
-                onBack={() => {
-                  setTask("");
-                  setFailure("");
-                }}
-              />
-            ) : !selected ? (
-              <p className="text-muted-foreground">Refresh the list to check installed plugins.</p>
-            ) : pendingUpdate && clientSnapshot ? (
-              <UpdateReview
-                key={pendingUpdate.item.revision}
-                selected={selected}
-                pendingUpdate={pendingUpdate}
-                clientSnapshot={clientSnapshot}
-                disabled={disabled || updatesOff}
-                saving={saving}
-                applyPendingUpdate={applyPendingUpdate}
-                resetUpdateState={resetUpdateState}
-              />
-            ) : confirming ? (
-              <EnableReview
-                selected={selected}
-                clientSnapshot={clientSnapshot}
-                inspectable={inspectable}
-                disabled={disabled}
-                saving={saving}
-                run={run}
-                onClose={() => show(null)}
-              />
-            ) : activeDetailTab === "Source" && inspectable.pkg ? (
-              <PluginSource
-                selected={selected}
-                clientSnapshot={clientSnapshot}
-                pkg={inspectable.pkg}
-                editingSource={editingSource}
-                setEditingSource={setEditingSource}
-                checkingUpdate={checkingUpdate}
-                startUpdateReview={startUpdateReview}
-              />
-            ) : activeDetailTab === "Overview" ? (
-              <PluginDetails
-                selected={selected}
-                clientSnapshot={clientSnapshot}
-                inspectable={inspectable}
-                disabled={disabled}
-              />
-            ) : (
-              <PluginSettings
-                selected={selected}
-                clientSnapshot={clientSnapshot}
-                disabled={disabled}
-                run={run}
-                requestRemoval={requestRemoval}
-                setTask={setTask}
-              />
-            )}
-          </>
+          <PluginSettings
+            selected={selected}
+            clientSnapshot={clientSnapshot}
+            disabled={disabled}
+            run={run}
+            requestRemoval={requestRemoval}
+            setTask={setTask}
+            draft={draft}
+            onDraft={setDraft}
+          />
         )}
       </PluginDialog>
       <AlertDialog

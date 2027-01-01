@@ -1,6 +1,7 @@
 import { CodeIcon, LayoutGridIcon, SettingsIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { AppRouteModalClose } from "~/components/AppRouteModal";
+import { Badge } from "~/components/ui/badge";
 import { Dialog, DialogDescription, DialogTitle } from "~/components/ui/dialog";
 import {
   WorkspaceBreadcrumb,
@@ -28,6 +29,8 @@ export function PluginDialog({
   onTab,
   hasSource,
   onBack,
+  step,
+  development,
   confirming,
   actions,
   onClose,
@@ -42,6 +45,9 @@ export function PluginDialog({
   onTab: (tab: DetailTab) => void;
   hasSource: boolean;
   onBack: (() => void) | undefined;
+  /** Names the review that Back leaves. */
+  step: "Update" | "Development mode";
+  development: boolean;
   confirming: boolean;
   actions: ReactNode;
   onClose: () => void;
@@ -85,7 +91,9 @@ export function PluginDialog({
                 <h2 className="min-w-0 flex-1 font-medium">{tab}</h2>
               ) : (
                 <>
-                  <DialogTitle className="sr-only">{onBack ? `Update ${name}` : title}</DialogTitle>
+                  <DialogTitle className="sr-only">
+                    {onBack ? `${step}: ${name}` : title}
+                  </DialogTitle>
                   <DialogDescription className="sr-only">{description}</DialogDescription>
                   <div className="flex min-w-0 flex-1 items-center gap-2">
                     {icon}
@@ -107,12 +115,17 @@ export function PluginDialog({
                       {onBack && (
                         <>
                           <WorkspaceBreadcrumbSeparator />
-                          <WorkspaceBreadcrumbItem current>Update</WorkspaceBreadcrumbItem>
+                          <WorkspaceBreadcrumbItem current>{step}</WorkspaceBreadcrumbItem>
                         </>
                       )}
                     </WorkspaceBreadcrumb>
                   </div>
                 </>
+              )}
+              {development && (
+                <Badge size="sm" variant="secondary">
+                  Development
+                </Badge>
               )}
               {actions}
               <div className="flex h-11 shrink-0 items-center">

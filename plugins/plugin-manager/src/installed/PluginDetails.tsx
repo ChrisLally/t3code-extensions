@@ -3,6 +3,7 @@ import { SettingsGroup } from "~/components/settings/SettingsGroup";
 import { Button } from "~/components/ui/button";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "~/components/ui/collapsible";
 import { environmentDirectory, type Snapshot } from "~/plugins/installSource";
+import { pluginManagement } from "~/plugins/managerHost";
 import type { Row as PluginRow } from "~/plugins/registry";
 import { PluginOverview, PluginSourceText } from "../shared/PluginPackagePreview";
 import { PluginUses } from "../shared/PluginUses";
@@ -30,8 +31,17 @@ export function PluginDetails({
   disabled: boolean;
 }) {
   const origin = clientSnapshot?.origin;
+  const original = selected.development ? pluginManagement.originalCopy(selected.id) : undefined;
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6">
+      {selected.development && (
+        <p role="status" className="rounded-lg border bg-muted/20 p-3 text-xs wrap-anywhere">
+          Development mode is on. This page describes the copy from{" "}
+          {formatOrigin(clientSnapshot) ?? "the development folder"}.
+          {original &&
+            ` The original installation from ${formatOrigin(original) ?? original.source} is unchanged.`}
+        </p>
+      )}
       <PluginOverview
         status={status(selected)}
         item={selected}
@@ -121,11 +131,17 @@ export function PluginDetails({
             )}
             {formatOrigin(clientSnapshot) && (
               <>
-                <dt>Update source</dt>
+                <dt>{selected.development ? "Development folder" : "Update source"}</dt>
                 <dd className="break-all">{formatOrigin(clientSnapshot)}</dd>
               </>
             )}
-            <dt>Installed revision</dt>
+            {original && (
+              <>
+                <dt>Original source</dt>
+                <dd className="break-all">{formatOrigin(original) ?? original.source}</dd>
+              </>
+            )}
+            <dt>{selected.development ? "Development revision" : "Installed revision"}</dt>
             <dd className="break-all font-mono text-xs">{selected.revision}</dd>
             {selected.running &&
               selected.running !== "source" &&

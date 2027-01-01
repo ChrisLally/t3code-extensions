@@ -1,7 +1,7 @@
 import { Button } from "~/components/ui/button";
 import { useNewThreadHandler } from "~/hooks/useHandleNewThread";
 import { checkoutProject } from "~/plugins/checkout";
-import { environmentDirectory, type Snapshot } from "~/plugins/installSource";
+import { environmentDirectory, type InstallOrigin } from "~/plugins/installSource";
 import type { Run } from "~/plugins/managerHost";
 import { useLocalEnvironmentId, usePluginState } from "~/plugins/managerHost";
 import { useEnvironmentConnectedWithConfig } from "~/state/environments";
@@ -9,7 +9,8 @@ import { usePluginProject } from "./usePluginProject";
 
 export function AgentTask({
   task,
-  clientSnapshot,
+  origin,
+  development,
   disabled,
   saving,
   run,
@@ -17,7 +18,8 @@ export function AgentTask({
   onBack,
 }: {
   task: string;
-  clientSnapshot: Snapshot | undefined;
+  origin: InstallOrigin | undefined;
+  development: boolean;
   disabled: boolean;
   saving: boolean;
   run: Run;
@@ -25,7 +27,7 @@ export function AgentTask({
   onBack: () => void;
 }) {
   const { catalog } = usePluginState();
-  const { remote, remoteConnected, remoteProject, projects } = usePluginProject(clientSnapshot);
+  const { remote, remoteConnected, remoteProject, projects } = usePluginProject(origin);
   const local = useLocalEnvironmentId();
   const connected = useEnvironmentConnectedWithConfig(local);
   const registered = projects.some(
@@ -35,9 +37,11 @@ export function AgentTask({
   return (
     <div className="mx-auto w-full max-w-2xl space-y-4">
       <p className="text-xs text-muted-foreground">
-        {remote
-          ? "Review the draft before sending. Check for updates after the agent finishes."
-          : "Review the task before sending it. Refresh plugins after the agent finishes."}
+        {development
+          ? "Review the draft before sending. The folder is checked for changes after the agent finishes."
+          : remote
+            ? "Review the draft before sending. Check for updates after the agent finishes."
+            : "Review the task before sending it. Refresh plugins after the agent finishes."}
       </p>
       <div className="space-y-3 rounded-xl border p-4">
         <p className="wrap-anywhere">{task}</p>

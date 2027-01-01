@@ -64,6 +64,7 @@ function Preview() {
           description: manifest.description,
           builtIn: true,
           staged: false,
+          development: false,
           open: () => select(manifest.name),
           actions: null,
         }}

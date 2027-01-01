@@ -1,22 +1,12 @@
-import { Suspense, useState } from "react";
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
-import { Spinner } from "~/components/ui/spinner";
-import { ToggleGroup, ToggleGroupItem } from "~/components/ui/toggle-group";
 import { pluginDisplayName as displayName } from "~/plugins/catalog";
-import { preparedToPackage } from "~/plugins/inspectablePackage";
 import { ownerChange, type Prepared, type Snapshot } from "~/plugins/installSource";
 import { ApproveInstall, pluginCompatibilityError } from "~/plugins/managerHost";
 import type { Row as PluginRow } from "~/plugins/registry";
-import {
-  PluginPackagePreview,
-  PluginReviewLayout,
-  PluginSourceText,
-} from "../shared/PluginPackagePreview";
+import { PluginReviewLayout, PluginSourceText } from "../shared/PluginPackagePreview";
 import { PluginUses } from "../shared/PluginUses";
-import PluginDiffView from "./PluginDiffView";
-
-type UpdateViewTab = "Changes" | "Preview";
+import { PackageComparison } from "./PackageComparison";
 
 export function UpdateReview({
   selected,
@@ -35,7 +25,6 @@ export function UpdateReview({
   applyPendingUpdate: (commit: () => Promise<void>) => Promise<void>;
   resetUpdateState: () => void;
 }) {
-  const [updateTab, setUpdateTab] = useState<UpdateViewTab>("Changes");
   const incompatibleUpdate = pluginCompatibilityError(pendingUpdate.item);
   const transfer = ownerChange(clientSnapshot.origin, pendingUpdate.snapshot.origin);
   const connectChanged =
@@ -43,42 +32,11 @@ export function UpdateReview({
   return (
     <PluginReviewLayout
       preview={
-        <section aria-label="Plugin update review" className="flex min-h-0 flex-1 flex-col gap-3">
-          <ToggleGroup
-            aria-label="Update view"
-            className="shrink-0"
-            value={[updateTab]}
-            onValueChange={([next]) => {
-              if (next === "Changes" || next === "Preview") setUpdateTab(next);
-            }}
-          >
-            <ToggleGroupItem value="Changes">Changes</ToggleGroupItem>
-            <ToggleGroupItem value="Preview">Preview</ToggleGroupItem>
-          </ToggleGroup>
-          {updateTab === "Changes" ? (
-            <Suspense
-              fallback={
-                <div className="flex flex-1 items-center justify-center gap-2 rounded-lg border text-muted-foreground">
-                  <Spinner className="size-4" />
-                  Preparing diff…
-                </div>
-              }
-            >
-              <PluginDiffView
-                current={clientSnapshot}
-                {...(selected.format ? { currentFormat: selected.format } : {})}
-                next={pendingUpdate}
-              />
-            </Suspense>
-          ) : (
-            <PluginPackagePreview
-              key={pendingUpdate.item.revision}
-              item={pendingUpdate.item}
-              pkg={preparedToPackage(pendingUpdate)}
-              origin={pendingUpdate.snapshot.origin}
-            />
-          )}
-        </section>
+        <PackageComparison
+          current={clientSnapshot}
+          currentFormat={selected.format}
+          next={pendingUpdate}
+        />
       }
     >
       <div className="space-y-4">
