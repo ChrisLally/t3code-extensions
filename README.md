@@ -93,3 +93,7 @@ Each plugin lives in its own directory under `plugins/`. Register its relative p
 ## License
 
 [MIT](LICENSE) © Christopher Lally. The Fide plugin includes code from T3 Tools Inc. and Fide Holdings, Inc. under [their MIT license](LICENSE-fide).
+
+## Plugin packs
+
+Thread Essentials groups Edit Warnings, Live Activity, Cache Clock and Decisions in `marketplace.json`. Each member has its own review and lifecycle. See the [catalog guide](https://plugins.christopherlally.com/plugins-catalog) for the pack format.

@@ -93,3 +93,10 @@ test("the React surface template ships an installable build", async () => {
     delete globalThis.__t3PluginHost;
   }
 });
+
+test("Thread Essentials lists independent plugins in review order", async () => {
+  const { plugins, packs } = await json(new URL("./marketplace.json", import.meta.url));
+  const pack = packs.find(({ id }) => id === "thread-essentials");
+  assert.deepEqual(pack.plugins, ["same-file-edit-warning", "live-file-activity", "cache-clock", "project-decisions-log"]);
+  for (const name of pack.plugins) assert.ok(plugins.some((entry) => entry.name === name), name);
+});

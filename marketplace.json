@@ -1,4 +1,12 @@
 {
+  "packs": [
+    {
+      "id": "thread-essentials",
+      "title": "Thread Essentials",
+      "description": "Spot overlapping edits, follow file activity, check cache time and save project decisions.",
+      "plugins": ["same-file-edit-warning", "live-file-activity", "cache-clock", "project-decisions-log"]
+    }
+  ],
   "plugins": [
     {
       "name": "project-decisions-log",
