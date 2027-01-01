@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { change, read, keyFor, questions, threadLimit } from "./src/log.ts";
+import { change, read, keyFor, note, questions, threadLimit } from "./src/log.ts";
 const key = keyFor("env", "p");
 const row = { threadId: "gone", messageId: "m", role: "assistant", text: "  exact\ntext " };
 test("reload, distinct selections, project isolation, removal even without source", () => {
@@ -20,6 +20,18 @@ test("reload, distinct selections, project isolation, removal even without sourc
   assert.deepEqual(change(store, key, row, true), [other]);
   change(store, key, other, true);
   assert.equal(data.size, 0);
+});
+test("typed decisions stay separate even with the same text", () => {
+  const data = new Map();
+  const store = {
+    getItem: (k) => data.get(k) ?? null,
+    setItem: (k, v) => data.set(k, v),
+  };
+  const [first, second] = [note("a", " Use SSO "), note("a", "Use SSO")];
+  for (const item of [first, second, row]) change(store, key, item);
+  assert.equal(first.text, "Use SSO");
+  assert.deepEqual(read(store, key), [row, second, first]);
+  assert.deepEqual(change(store, key, second, true), [row, first]);
 });
 test("failed or invalid storage cannot report success or overwrite data", () => {
   assert.throws(

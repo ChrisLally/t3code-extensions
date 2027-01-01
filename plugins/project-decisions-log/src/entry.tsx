@@ -82,14 +82,17 @@ function ProjectLog({
       {data ? (
         <Log
           data={data}
+          threadId={threadId}
           query={query}
           setQuery={setQuery}
           update={(row, remove) => {
             try {
               const saved = change(localStorage, data.key, row, remove);
               setState({ data: { ...data, saved }, error: null });
+              return true;
             } catch (error) {
               failure(error);
+              return false;
             }
           }}
           go={async (id) => {

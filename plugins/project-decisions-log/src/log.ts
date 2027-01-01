@@ -5,10 +5,13 @@ export type Question = { requestId: string; text: string; open: boolean };
 export type Decision = { threadId: string; text: string } & (
   | { messageId: string; role: Message["role"] }
   | { requestId: string }
+  // Typed by the user. The thread is the chat that was open at the time.
+  | { noteId: string }
 );
 export const keyFor = (environmentId: string, projectId: string) =>
   "project-decisions-log." + JSON.stringify([environmentId, projectId]);
 export function identity(row: Decision) {
+  if ("noteId" in row) return JSON.stringify([row.threadId, "note", row.noteId]);
   return JSON.stringify([
     row.threadId,
     ...("requestId" in row ? ["question", row.requestId] : [row.role, row.messageId, row.text]),
@@ -24,9 +27,11 @@ export function read(storage: Storage, key: string): Decision[] {
       (row) =>
         typeof row?.threadId === "string" &&
         typeof row.text === "string" &&
-        ("requestId" in row
-          ? typeof row.requestId === "string"
-          : typeof row.messageId === "string" && ["assistant", "user"].includes(row.role)),
+        ("noteId" in row
+          ? typeof row.noteId === "string"
+          : "requestId" in row
+            ? typeof row.requestId === "string"
+            : typeof row.messageId === "string" && ["assistant", "user"].includes(row.role)),
     )
   )
     throw Error("Saved decisions are invalid. No changes were made.");
@@ -39,6 +44,9 @@ export function change(storage: Storage, key: string, row: Decision, remove = fa
   if (next.length) storage.setItem(key, JSON.stringify(next));
   else storage.removeItem(key);
   return next;
+}
+export function note(threadId: string, text: string): Decision {
+  return { threadId, text: text.trim(), noteId: `${Date.now()}-${Math.random()}` };
 }
 export const threadLimit = 12;
 export function questions(

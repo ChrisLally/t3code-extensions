@@ -30,12 +30,14 @@ function Sample() {
       <Log
         query={query}
         setQuery={setQuery}
+        threadId="a"
         go={async (id) => setSource(titles.get(id)!)}
-        update={(row, remove) =>
+        update={(row, remove) => {
           setSaved(
             remove ? saved.filter((item) => identity(item) !== identity(row)) : [row, ...saved],
-          )
-        }
+          );
+          return true;
+        }}
         data={{
           titles,
           saved,
