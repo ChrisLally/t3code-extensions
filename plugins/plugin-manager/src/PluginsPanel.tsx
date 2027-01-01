@@ -1,9 +1,7 @@
 import { PluginBoundary } from "~/plugins/PluginBoundary";
-import { ownerChange } from "~/plugins/installSource";
 import {
   ChevronRightIcon,
   CodeIcon,
-  FolderOpenIcon,
   LayoutGridIcon,
   SettingsIcon,
   PlusIcon,
@@ -38,20 +36,12 @@ import {
   checkedUpdate,
   checkInstalledUpdate,
 } from "~/plugins/automaticUpdates";
-import { IncludeInUpdates, ApproveInstall, ApproveEnable } from "~/plugins/managerHost";
+import { IncludeInUpdates, ApproveEnable } from "~/plugins/managerHost";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "~/components/ui/collapsible";
-import {
-  Dialog,
-  DialogDescription,
-  DialogTitle,
-  DialogPopup,
-  DialogHeader,
-  DialogPanel,
-} from "~/components/ui/dialog";
+import { Dialog, DialogDescription, DialogTitle } from "~/components/ui/dialog";
 import { Spinner } from "~/components/ui/spinner";
 import { Switch } from "~/components/ui/switch";
 import { toastManager } from "~/components/ui/toast";
-import { ToggleGroup, ToggleGroupItem } from "~/components/ui/toggle-group";
 import { useNewThreadHandler } from "~/hooks/useHandleNewThread";
 import { useProjects } from "~/state/entities";
 import { useEnvironmentConnectedWithConfig } from "~/state/environments";
@@ -59,7 +49,6 @@ import { Tooltip, TooltipTrigger, TooltipPopup } from "~/components/ui/tooltip";
 import { DialogSidebar, DialogNavItem } from "~/plugins/DialogSidebar";
 import { ToolDetailPopup } from "~/plugins/ToolDetailDialog";
 import { checkoutProject } from "~/plugins/checkout";
-import { ManagerSettings } from "./settings/ManagerSettings";
 import { InstalledList, status } from "./installed/InstalledList";
 import { PluginAppearanceRows } from "./shared/PluginAppearanceRows";
 import { pluginViews } from "~/plugins/views";
@@ -72,7 +61,7 @@ import {
   PluginSourceText,
 } from "./shared/PluginPackagePreview";
 import { listUses, pluginDisplayName as displayName } from "~/plugins/catalog";
-import { preparedToPackage, type InspectablePackage } from "~/plugins/inspectablePackage";
+import { type InspectablePackage } from "~/plugins/inspectablePackage";
 import { DevelopmentSetting } from "./installed/DevelopmentSetting";
 import { useDevelopmentReview } from "~/plugins/PluginDevelopment";
 import { PluginLogo } from "./shared/PluginLogo";
@@ -94,14 +83,14 @@ import {
   usePluginState,
 } from "~/plugins/managerHost";
 
-import PluginDiffView from "./updates/PluginDiffView";
-
 import type { ManagerInfo } from "~/plugins/managerSession";
+import type { Row as PluginRow } from "~/plugins/registry";
+import { UpdateReview } from "./updates/UpdateReview";
+import { UpdateButton, PluginUpdateButton } from "./updates/UpdateButton";
+import { ManagerDialog } from "./settings/ManagerDialog";
 
 type Panel = "install" | "manager" | { id: string; confirmRevision?: string };
-type PluginRow = ReturnType<typeof usePluginState>["rows"][number];
 type DetailTab = "Overview" | "Source" | "Settings";
-type UpdateViewTab = "Changes" | "Preview";
 
 function canToggle(row: PluginRow) {
   return row.enabled || !pluginCompatibilityError(row);
@@ -152,97 +141,6 @@ function useInspectablePackage(row: PluginRow | undefined) {
   return { loading: false, pkg: loaded.pkg, error: loaded.error };
 }
 
-function UpdateButton({
-  name,
-  disabled,
-  compact,
-  checking,
-  label,
-  hint = label,
-  Icon = RefreshCwIcon,
-  onClick,
-}: {
-  name: string;
-  disabled: boolean;
-  compact: boolean;
-  checking: boolean;
-  label: string;
-  hint?: string;
-  Icon?: typeof RefreshCwIcon;
-  onClick: () => void;
-}) {
-  return (
-    <Tooltip>
-      <TooltipTrigger render={<span className="inline-flex" />}>
-        <Button
-          size={compact ? "icon-sm" : "sm"}
-          variant={compact ? "ghost" : "outline"}
-          aria-label={hint + " · " + name}
-          disabled={disabled}
-          onClick={onClick}
-        >
-          <Icon aria-hidden className={checking ? "motion-safe:animate-spin" : undefined} />
-          {!compact && <span className="hidden sm:inline">{label}</span>}
-        </Button>
-      </TooltipTrigger>
-      <TooltipPopup side="top">{hint}</TooltipPopup>
-    </Tooltip>
-  );
-}
-
-function PluginUpdateButton({
-  row,
-  disabled,
-  checking,
-  compact,
-  onCheck,
-}: {
-  row: PluginRow;
-  disabled: boolean;
-  checking: boolean;
-  compact: boolean;
-  onCheck: (files?: File[]) => void;
-}) {
-  const input = useRef<HTMLInputElement>(null);
-  const origin = row.clientInstalled ? pluginManagement.installedCopy(row.id)?.origin : undefined;
-  const remote = origin?.kind === "environment" ? origin : null;
-  const connected = useEnvironmentConnectedWithConfig(remote?.environmentId ?? null);
-  if (!origin) return null;
-  const folder = origin.kind === "folder";
-  const label = checking ? "Checking…" : folder ? "Update from folder…" : "Check for updates";
-  const offline = remote && !connected;
-  const hint = offline ? `Reconnect to ${remote.label} to check for updates` : label;
-  const Icon = folder && !checking ? FolderOpenIcon : RefreshCwIcon;
-  return (
-    <>
-      <UpdateButton
-        name={displayName(row)}
-        disabled={disabled || !!offline}
-        compact={compact}
-        checking={checking}
-        label={label}
-        hint={hint}
-        Icon={Icon}
-        onClick={() => (folder ? input.current?.click() : onCheck())}
-      />
-      {folder && (
-        <input
-          type="file"
-          hidden
-          multiple
-          ref={input}
-          {...{ webkitdirectory: "" }}
-          onChange={(event) => {
-            const files = Array.from(event.currentTarget.files ?? []);
-            event.currentTarget.value = "";
-            if (files.length) onCheck(files);
-          }}
-        />
-      )}
-    </>
-  );
-}
-
 export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
   const { updates, failures, managerNotice } = useAvailableUpdates();
   const updatesOff = usePluginUpdatesOff();
@@ -269,8 +167,6 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
   const [pendingUpdate, setPendingUpdate] = useState<(Prepared & { baseRevision: string }) | null>(
     null,
   );
-  const [updateTab, setUpdateTab] = useState<UpdateViewTab>("Changes");
-  const incompatibleUpdate = pendingUpdate && pluginCompatibilityError(pendingUpdate.item);
   const [checkingUpdate, setCheckingUpdate] = useState<string | null>(null);
   const updateController = useRef<AbortController | null>(null);
 
@@ -278,7 +174,6 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
     updateController.current?.abort();
     setCheckingUpdate(null);
     setPendingUpdate(null);
-    setUpdateTab("Changes");
   };
 
   const show = (next: Panel | null) => {
@@ -354,7 +249,6 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
   const startUpdateReview = (row: PluginRow, prepared: Prepared) => {
     if (!panel) setPanel({ id: row.id });
     setFailure("");
-    setUpdateTab("Changes");
     setPendingUpdate({ ...prepared, baseRevision: row.revision });
   };
 
@@ -460,11 +354,6 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
           workspaceRelativeFilePath(environmentDirectory(remote), p.workspaceRoot) !== null,
       )
       .sort((a, b) => b.workspaceRoot.length - a.workspaceRoot.length)[0];
-  const transfer = ownerChange(clientSnapshot?.origin, pendingUpdate?.snapshot.origin);
-  const connectChanged =
-    pendingUpdate && selected
-      ? JSON.stringify(selected.connect ?? []) !== JSON.stringify(pendingUpdate.item.connect ?? [])
-      : false;
 
   return (
     <>
@@ -569,77 +458,11 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
       )}
 
       {panel === "manager" && (
-        <Dialog
-          open
-          onOpenChange={(open) => {
-            if (!open && !manager.task) {
-              manager.dismiss();
-              show(null);
-            }
-          }}
-        >
-          <DialogPopup className={manager.review ? "sm:max-w-5xl" : "sm:max-w-3xl"}>
-            <DialogHeader>
-              <DialogTitle className="flex items-center gap-2">
-                <SettingsIcon aria-hidden className="size-5" />
-                Plugin Manager
-                {manager.builtIn && (
-                  <Badge size="sm" variant="outline">
-                    Built-in
-                  </Badge>
-                )}
-              </DialogTitle>
-              <DialogDescription>
-                {manager.description} Plugin Manager is required and always enabled.
-              </DialogDescription>
-            </DialogHeader>
-            <DialogPanel className="space-y-4 text-sm">
-              {!manager.review && (
-                <ToggleGroup
-                  aria-label="Plugin Manager section"
-                  value={[detailTab]}
-                  onValueChange={([next]) => {
-                    if (next === "Overview" || next === "Settings") setDetailTab(next);
-                  }}
-                >
-                  <ToggleGroupItem value="Overview">Overview</ToggleGroupItem>
-                  <ToggleGroupItem value="Settings" disabled={!!manager.task}>
-                    Settings
-                  </ToggleGroupItem>
-                </ToggleGroup>
-              )}
-              {detailTab === "Settings" && catalog && !manager.review ? (
-                <ManagerSettings installation={catalog.installation} />
-              ) : (
-                <>
-                  <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
-                    <dt className="text-muted-foreground">Version</dt>
-                    <dd>{manager.version}</dd>
-                    <dt className="text-muted-foreground">
-                      {manager.builtIn ? "Update source" : "Source"}
-                    </dt>
-                    <dd className="min-w-0">
-                      <PluginSourceText source={manager.source} />
-                    </dd>
-                  </dl>
-                  {manager.error && (
-                    <p role="alert" className="text-destructive">
-                      {manager.error}
-                    </p>
-                  )}
-                  {manager.notice && <p role="status">{manager.notice}</p>}
-                  {manager.review}
-                  {!manager.review && (
-                    <div className="flex flex-wrap items-center gap-2">
-                      {managerUpdate(false)}
-                      {manager.recovery}
-                    </div>
-                  )}
-                </>
-              )}
-            </DialogPanel>
-          </DialogPopup>
-        </Dialog>
+        <ManagerDialog
+          manager={manager}
+          updateButton={managerUpdate(false)}
+          onClose={() => show(null)}
+        />
       )}
 
       {panel === "install" && <InstallPluginDialog onClose={() => show(null)} />}
@@ -841,151 +664,16 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
                     Refresh the list to check installed plugins.
                   </p>
                 ) : pendingUpdate && clientSnapshot ? (
-                  <PluginReviewLayout
-                    preview={
-                      <section
-                        aria-label="Plugin update review"
-                        className="flex min-h-0 flex-1 flex-col gap-3"
-                      >
-                        <ToggleGroup
-                          aria-label="Update view"
-                          className="shrink-0"
-                          value={[updateTab]}
-                          onValueChange={([next]) => {
-                            if (next === "Changes" || next === "Preview") setUpdateTab(next);
-                          }}
-                        >
-                          <ToggleGroupItem value="Changes">Changes</ToggleGroupItem>
-                          <ToggleGroupItem value="Preview">Preview</ToggleGroupItem>
-                        </ToggleGroup>
-                        {updateTab === "Changes" ? (
-                          <Suspense
-                            fallback={
-                              <div className="flex flex-1 items-center justify-center gap-2 rounded-lg border text-muted-foreground">
-                                <Spinner className="size-4" />
-                                Preparing diff…
-                              </div>
-                            }
-                          >
-                            <PluginDiffView
-                              current={clientSnapshot}
-                              {...(selected.format ? { currentFormat: selected.format } : {})}
-                              next={pendingUpdate}
-                            />
-                          </Suspense>
-                        ) : (
-                          <PluginPackagePreview
-                            key={pendingUpdate.item.revision}
-                            item={pendingUpdate.item}
-                            pkg={preparedToPackage(pendingUpdate)}
-                            origin={pendingUpdate.snapshot.origin}
-                          />
-                        )}
-                      </section>
-                    }
-                  >
-                    <div className="space-y-4">
-                      <div className="space-y-1.5">
-                        <h3 className="font-medium">Update {displayName(selected)}</h3>
-                        <div className="flex flex-wrap gap-1.5">
-                          {(selected.version || pendingUpdate.item.version) && (
-                            <Badge size="sm" variant="outline">
-                              {selected.version &&
-                              pendingUpdate.item.version &&
-                              selected.version !== pendingUpdate.item.version
-                                ? `v${selected.version} → v${pendingUpdate.item.version}`
-                                : `v${pendingUpdate.item.version ?? selected.version}`}
-                            </Badge>
-                          )}
-                          <Badge size="sm" variant="outline">
-                            {pendingUpdate.item.format === "html" ? "HTML view" : "JavaScript"}
-                          </Badge>
-                        </div>
-                      </div>
-
-                      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 rounded-lg border bg-muted/20 p-3 text-xs [&_dt]:text-muted-foreground">
-                        <dt>Current</dt>
-                        <dd className="break-all font-mono">{selected.revision.slice(0, 12)}</dd>
-                        <dt>Incoming</dt>
-                        <dd className="break-all font-mono">
-                          {pendingUpdate.item.revision.slice(0, 12)}
-                        </dd>
-                        <dt>Source</dt>
-                        <dd className="break-all">
-                          {pendingUpdate.item.source ? (
-                            <PluginSourceText source={pendingUpdate.item.source} />
-                          ) : null}
-                        </dd>
-                        {pendingUpdate.item.repository &&
-                          pendingUpdate.item.repository !== pendingUpdate.item.source && (
-                            <>
-                              <dt>Repository</dt>
-                              <dd className="break-all">
-                                <PluginSourceText source={pendingUpdate.item.repository} />
-                              </dd>
-                            </>
-                          )}
-                        {pendingUpdate.item.format === "html" && (
-                          <>
-                            <dt>API origins</dt>
-                            <dd className="break-all">
-                              {pendingUpdate.item.connect?.join(", ") || "None (offline)"}
-                            </dd>
-                          </>
-                        )}
-                      </dl>
-
-                      {transfer && (
-                        <p role="alert">
-                          {transfer} Review the new owner before trusting this update.
-                        </p>
-                      )}
-                      {connectChanged && (
-                        <p
-                          role="alert"
-                          className="rounded-lg border border-warning/30 bg-warning/10 p-3 text-xs text-warning-foreground"
-                        >
-                          Requested API origins changed from{" "}
-                          {selected.connect?.join(", ") || "None (offline)"} to{" "}
-                          {pendingUpdate.item.connect?.join(", ") || "None (offline)"}.
-                        </p>
-                      )}
-
-                      <PluginUses item={pendingUpdate.item} previous={selected} />
-                      {incompatibleUpdate && (
-                        <p role="alert" className="text-sm text-destructive">
-                          {incompatibleUpdate}
-                        </p>
-                      )}
-                      <p className="rounded-lg border bg-muted/20 p-3 text-xs leading-relaxed text-muted-foreground">
-                        {!selected.enabled
-                          ? "This plugin is off and stays off after the update. You can review it again when you turn it on."
-                          : pendingUpdate.item.format === "html"
-                            ? "HTML views reload immediately on update. Review the diff before applying."
-                            : "JavaScript updates run with full frontend privileges. Review every changed line before applying."}
-                      </p>
-
-                      <div className="flex flex-wrap gap-2">
-                        <ApproveInstall
-                          prepared={pendingUpdate}
-                          current={selected}
-                          baseRevision={pendingUpdate.baseRevision}
-                          disabled={disabled || updatesOff || !!incompatibleUpdate}
-                          run={applyPendingUpdate}
-                          label={saving ? "Updating…" : "Apply update"}
-                        />
-
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          disabled={saving}
-                          onClick={resetUpdateState}
-                        >
-                          Cancel
-                        </Button>
-                      </div>
-                    </div>
-                  </PluginReviewLayout>
+                  <UpdateReview
+                    key={pendingUpdate.item.revision}
+                    selected={selected}
+                    pendingUpdate={pendingUpdate}
+                    clientSnapshot={clientSnapshot}
+                    disabled={disabled || updatesOff}
+                    saving={saving}
+                    applyPendingUpdate={applyPendingUpdate}
+                    resetUpdateState={resetUpdateState}
+                  />
                 ) : confirming ? (
                   <PluginReviewLayout
                     preview={
