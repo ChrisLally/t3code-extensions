@@ -6,7 +6,8 @@
     "bump": "node bump.mjs",
     "build": "pnpm -r run build",
     "index": "node build-index.mjs",
+    "themes": "node themes/build.mjs",
     "check:host": "node check-host.mjs",
-    "test": "node --test plugins.test.mjs"
+    "test": "node --test plugins.test.mjs themes/build.test.mjs"
   }
 }

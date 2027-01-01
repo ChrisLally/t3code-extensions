@@ -67,6 +67,16 @@ Each frontend release checks the committed bundles on this catalog’s `main` br
 
 Every JavaScript plugin lists what it touches in `uses` in its `plugin.json`. Follow [What the plugin uses](https://github.com/ChrisLally/t3code-plugins/blob/main/docs/user/plugins-api.md#what-the-plugin-uses) and update the list when the code changes. `pnpm test` checks `saves-on-device` against the built code. Check the other values by reading the source.
 
+### Theme list
+
+[themes/themes.json](themes/themes.json) lists the community themes from [T3 Themes](https://t3themes.com), for a Themes plugin that isn’t published yet. [A GitHub Action](.github/workflows/refresh-themes.yml) rebuilds it daily and commits only when a theme changes. It fails without changing the list if T3’s parser rejects a theme. Themes with a background image are left out, because T3 doesn’t load that image for a theme saved in the app.
+
+The list stays outside `plugins/`, because T3 Code treats any change to a plugin’s folder as an update. To rebuild it locally, use an installed frontend checkout and a T3 Themes clone with its full history:
+
+```sh
+pnpm run themes /path/to/frontend /path/to/t3-themes
+```
+
 ### Preview images
 
 Every listed plugin needs at least one screenshot with alt text and both themes. `pnpm test` checks this. Follow [Capture screenshots](https://github.com/ChrisLally/t3code-plugins/blob/main/docs/user/plugins-development.md#capture-screenshots) for panel plugins with their own `src/preview.tsx`.
@@ -102,7 +112,7 @@ Each plugin lives in its own directory under `plugins/`. Write its `README.md` a
 
 Register its relative path in [marketplace.json](marketplace.json). Follow the [keyword guide](https://plugins.christopherlally.com/plugins-catalog#choose-search-keywords) and copy the same optional `keywords` list from the manifest into its catalog entry. List examples last. The website shows plugins in this order.
 
-Run `pnpm run index` after changing `marketplace.json` or any `plugin.json`, then commit `index.json`. The website reads only this generated file, so an outdated copy hides your change. `pnpm run bump` updates it for you. Run `node --test plugins.test.mjs` to check the catalog and plugin behavior. The tests require no build or dependency installation.
+Run `pnpm run index` after changing `marketplace.json` or any `plugin.json`, then commit `index.json`. The website reads only this generated file, so an outdated copy hides your change. `pnpm run bump` updates it for you. Run `pnpm test` to check the catalog and plugin behavior. The tests require no build or dependency installation.
 
 ## License
 
