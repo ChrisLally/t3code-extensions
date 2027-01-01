@@ -2,7 +2,7 @@
 
 My personal collection of plugins for [ChrisLally/t3code-plugins](https://github.com/ChrisLally/t3code-plugins), a custom frontend for T3 Code Desktop.
 
-If you don’t see **Settings → Plugins**, follow the [prebuilt frontend setup guide](https://github.com/ChrisLally/t3code-plugins/blob/main/docs/user/plugins.md#install-the-frontend) first. Each plugin is optional.
+If you don’t see **Settings → Plugins**, follow the [prebuilt frontend setup guide](https://github.com/ChrisLally/t3code-plugins/blob/main/docs/user/plugins.md#install-the-frontend) first. Each plugin listed in Browse is optional.
 
 ## Interface Extras
 
@@ -87,7 +87,7 @@ The catalog card shows the first screenshot, so make it a close-up of the featur
 
 To try local edits to Interface Extras, choose **Local folder** in the installer and select `plugins/interface-extras/`. Choose **Update from folder…** after each edit.
 
-Use Node 26 and pnpm from the catalog root to build Fide, Markdown Outline and the React surface template.
+Use Node 26 and pnpm from the catalog root to build Fide, Markdown Outline, Plugin Manager and the React surface template.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -95,11 +95,13 @@ pnpm build
 pnpm test
 ```
 
+[Plugin Manager](plugins/plugin-manager/) ships with the frontend. It checks this repository’s `main` branch directly for updates. Leave it out of `marketplace.json` and the public index. Run `pnpm run bump plugin-manager` and `pnpm --dir plugins/plugin-manager build` for a release. Keep the generated entry and manifest together with the source. For an in-memory preview, set `T3_FRONTEND` to the absolute path of the installed frontend source checkout and run `pnpm --dir plugins/plugin-manager dev`.
+
 To build only Fide, run `pnpm --dir plugins/fide run build`. It targets the public Fide service. Commit each rebuilt entry with its source changes so GitHub installs receive the reviewed code. You can also select the catalog root under **Local folder**. No frontend checkout is needed to build or install the package. Running it requires a compatible plugin host.
 
 For the first install, build the plugin and select its folder in **Install plugin → Environment** or **Local folder**. After editing, rebuild and [review the update](https://github.com/ChrisLally/t3code-plugins/blob/main/docs/user/plugins-install.md#update-or-remove). Environment installs remember the folder on the connected machine and support optional [development mode](https://github.com/ChrisLally/t3code-plugins/blob/main/docs/user/plugins-development.md#development-mode). For **Update from folder…**, select the local folder again. The development frontend runs the reviewed package. The Fide build uses the public service even when installed in the development frontend.
 
-Run `pnpm check:host /path/to/frontend` with an installed frontend checkout to verify the host types used by Decisions, Cache Clock, Live Activity, Edit Warnings and Settings Surfaces. This check uses the frontend’s TypeScript configuration and excludes the plugins’ local declarations. The standalone plugin builds and catalog tests do not need a frontend checkout.
+Run `pnpm check:host /path/to/frontend` with an installed frontend checkout to verify the host types used by Decisions, Cache Clock, Live Activity, Edit Warnings, Settings Surfaces and Plugin Manager. This check uses the frontend’s TypeScript configuration and excludes the plugins’ local declarations. The standalone plugin builds and catalog tests do not need a frontend checkout.
 
 The Fide integration tests use the frontend’s actual modules. With the frontend and catalog installed, run these from the frontend’s `apps/web` directory, replacing the example path.
 

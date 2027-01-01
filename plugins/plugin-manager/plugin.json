@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "plugin-manager",
+  "version": "0.0.0-20270101.1",
+  "description": "Manage plugins on this device.",
+  "author": { "name": "Christopher Lally" },
+  "license": "MIT",
+  "extensions": {
+    "com.christopherlally.t3code-plugins": {
+      "minFrontendVersion": "0.0.0-20270101.26",
+      "hostModules": true,
+      "uses": []
+    }
+  }
+}

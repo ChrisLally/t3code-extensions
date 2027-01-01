@@ -67,6 +67,73 @@ test("catalog entries point to matching plugin manifests", async () => {
   assert.ok(names.has("project-notes"));
 });
 
+test("Plugin Manager is a private release outside marketplace discovery", async () => {
+  const root = new URL("./plugins/plugin-manager/", import.meta.url);
+  const manifest = await json(new URL("plugin.json", root));
+  assert.equal(manifest.name, "plugin-manager");
+  assert.match(manifest.version, /^0\.0\.0-\d{8}\.[1-9]\d*$/);
+  const market = await json(new URL("./marketplace.json", import.meta.url));
+  assert.ok(!market.plugins.some(({name, source}) => name === manifest.name || source === "./plugins/plugin-manager"));
+  const entry = new URL("com.christopherlally.t3code-plugins/index.js", root);
+  const code = await readFile(entry, "utf8");
+  assert.ok(Buffer.byteLength(code) <= 2 * 1024 * 1024);
+  assert.doesNotMatch(code, /__t3PluginHost|Preview state/);
+  const imports = JSON.parse(code.split("\n", 1)[0].slice("// @t3-plugin-imports ".length));
+  assert.ok(imports["~/plugins/managerHost"].includes("usePluginState"));
+  const modules = Object.fromEntries(Object.keys(imports).map(path => [path, {}]));
+  const {default:activate} = await import(entry);
+
+  const counter = { id: "plugin:counter/main", view: {title:"Counter"}, sidebar:true, sidebarConfigured:true };
+  const untouched = { id:"plugin:other/main", view:{title:"Other"}, sidebar:false };
+  const standard = { id:"plugin:default/main", view:{title:"Default"}, sidebar:false, defaultSidebar:true };
+  const actions = [counter, untouched, standard];
+  modules["~/plugins/views"].useSidebarActions = () => ({
+    actions, setVisible(id, value) {
+      assert.equal(id, counter.id);
+      counter.sidebar = value;
+    },
+  });
+  const element = (type, props, key) => ({type, props, key});
+  modules["react/jsx-runtime"] = { jsx: element, jsxs: element };
+  const ui = activate({modules});
+  for (const name of ["Panel", "SidebarItems", "SidebarShortcuts", "PanelItems", "Appearance", "Notification", "ViewIcon", "ViewDialog", "DiffView"]) {
+    assert.equal(typeof ui[name], "function", name);
+  }
+  let managed = 0;
+  const menu = () => ui.SidebarItems({manage: () => managed++}).props.children;
+  const SidebarItems = () => menu()[0];
+  menu()[1].props.onClick();
+  assert.equal(managed, 1);
+  let closed = 0;
+  const dialog = ui.ViewDialog({title:"Counter",html:true,children:"view",close:()=>closed++});
+  dialog.props.onOpenChange(true);
+  assert.equal(closed,0);
+  dialog.props.onOpenChange(false);
+  assert.equal(closed,1);
+  const initial = SidebarItems();
+  assert.deepEqual(initial.map(item => item.key), [counter.id, standard.id]);
+  initial[0].props.onCheckedChange(false);
+  const unchecked = SidebarItems();
+  assert.equal(unchecked[0].key, counter.id);
+  assert.equal(unchecked[0].props.checked, false);
+  unchecked[0].props.onCheckedChange(true);
+  assert.equal(SidebarItems()[0].props.checked, true);
+
+  const opened = [];
+  const items = ["a", "b", "c", "d"].map(id => ({id, title: id, onClick: () => opened.push(id)}));
+  for (const place of ["menu", "launcher"]) {
+    const rows = ui.PanelItems({items, place}).props.children[1];
+    assert.deepEqual(rows.map(row => row.key), ["a", "b", "c", "d"]);
+    rows[1].props.onClick();
+  }
+  assert.deepEqual(opened, ["b", "b"]);
+  const shortcuts = count => ui.SidebarShortcuts({items:items.slice(0, count)}).props.children;
+  assert.equal(shortcuts(3)[0].length, 3);
+  const [inline, overflow] = shortcuts(4);
+  assert.deepEqual(inline.map(row => row.key), ["a", "b"]);
+  assert.equal(overflow.props["data-sidebar-entry"], "plugin-overflow");
+});
+
 test("index.json matches the catalog and manifests", async () => {
   const { plugins } = JSON.parse(await readFile(indexFile, "utf8"));
   assert.ok(plugins.length);

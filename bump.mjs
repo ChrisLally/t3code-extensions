@@ -7,7 +7,7 @@ const catalog = JSON.parse(readFileSync(new URL("./marketplace.json", import.met
 const day = new Date().toISOString().slice(0, 10).replaceAll("-", "");
 
 const changes = Array.from(names, (name) => {
-  const entry = catalog.plugins.find((plugin) => plugin.name === name);
+  const entry = name === "plugin-manager" ? {source:"./plugins/plugin-manager"} : catalog.plugins.find((plugin) => plugin.name === name);
   if (!entry) throw Error("Unknown catalog plugin: " + name);
   const file = new URL(entry.source + "/plugin.json", import.meta.url);
   const manifest = JSON.parse(readFileSync(file, "utf8"));

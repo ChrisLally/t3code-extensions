@@ -17,6 +17,7 @@ try {
       compilerOptions: { noEmit: true, rootDir: resolve(frontend, "/") },
       include: [
         join(import.meta.dirname, "host-contracts.ts"),
+        join(import.meta.dirname, "plugins/plugin-manager/src/**/*"),
         join(web, "src/vite-env.d.ts"),
         join(web, "src/plugins/runtime.d.ts"),
         join(web, "src/markdown/wordsWasm.d.ts"),

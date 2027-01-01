@@ -1,0 +1,46 @@
+import { Checkbox } from "~/components/ui/checkbox";
+import type { PluginView, ViewPlace } from "~/plugins/types";
+export function ViewControls({
+  view,
+  panel,
+  sidebar,
+  sidebarOpens,
+  update,
+}: {
+  view: Pick<PluginView, "places" | "title">;
+  panel: boolean;
+  sidebar: boolean;
+  sidebarOpens: ViewPlace;
+  update: (patch: NonNullable<PluginView["defaults"]>) => void;
+}) {
+  return (
+    <fieldset className="flex flex-wrap items-center gap-4 text-sm">
+      <legend className="mb-2 font-medium">{view.title}</legend>
+      {view.places.includes("panel") && (
+        <label className="flex items-center gap-2">
+          <Checkbox checked={panel} onCheckedChange={(checked) => update({ panel: checked })} />
+          Right panel tab
+        </label>
+      )}
+      <label className="flex items-center gap-2">
+        <Checkbox checked={sidebar} onCheckedChange={(checked) => update({ sidebar: checked })} />
+        Left sidebar shortcut
+      </label>
+      {sidebar && view.places.length > 1 && (
+        <label>
+          Opens in{" "}
+          <select
+            className="rounded border bg-background p-1"
+            value={sidebarOpens}
+            onChange={(e) =>
+              update({ sidebarOpens: e.target.value === "panel" ? "panel" : "dialog" })
+            }
+          >
+            <option value="panel">Right panel</option>
+            <option value="dialog">Dialog</option>
+          </select>
+        </label>
+      )}
+    </fieldset>
+  );
+}
