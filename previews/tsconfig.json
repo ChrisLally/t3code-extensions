@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "Preserve",
+    "jsx": "react-jsx",
+    "strict": true,
+    "allowJs": true,
+    "types": ["vite-plus/client"]
+  },
+  "include": ["src"]
+}

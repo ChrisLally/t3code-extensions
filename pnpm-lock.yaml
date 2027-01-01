@@ -357,6 +357,30 @@ importers:
         specifier: 1.9.0
         version: 1.9.0(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.0(esbuild@0.27.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3))(esbuild@0.27.0)(jiti@2.7.0)(typescript@6.0.3)(vitest@5.1.2)
 
+  previews:
+    devDependencies:
+      '@types/react':
+        specifier: 19.3.0
+        version: 19.3.0
+      lucide-react:
+        specifier: 0.564.0
+        version: 0.564.0(react@19.3.0)
+      react:
+        specifier: 19.3.0
+        version: 19.3.0
+      react-dom:
+        specifier: 19.3.0
+        version: 19.3.0(react@19.3.0)
+      t3code-plugins-sdk:
+        specifier: 0.0.0-20270101.6
+        version: 0.0.0-20270101.6
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
+      vite-plus:
+        specifier: 1.9.0
+        version: 1.9.0(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.0(esbuild@0.27.0)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3))(esbuild@0.27.0)(jiti@2.7.0)(typescript@6.0.3)(vitest@5.1.2)
+
   templates/react-surface:
     devDependencies:
       '@types/react':
@@ -1746,6 +1770,10 @@ packages:
     resolution: {integrity: sha512-tzJK55o1kiU3LI7Be9I40cyxqruZNkypp+2QsO5NPdNZdq/NcVzdME4j1HCHGRbbW1Td/gpCiR5YEt2PoyGIGA==}
     engines: {node: '>=22.14'}
 
+  t3code-plugins-sdk@0.0.0-20270101.6:
+    resolution: {integrity: sha512-GpEKw5tWXBqCQj5gBQOqdOFYsKj8jc9pkew+W4/S6AnKfryLs80iHtX7CPQCmIbhM2QptwRWkCiVpAeZTLdDBw==}
+    engines: {node: '>=22.14'}
+
   tailwindcss@4.3.3:
     resolution: {integrity: sha512-gOhV3P7ufE62QDGg1zVaTgCR+EtPv92k2nIhVcVKcLmxT1sUBsQGhnZj175j+MqRt4zLF7ic+sCYjfhxMxj7YQ==}
 
@@ -2801,6 +2829,8 @@ snapshots:
   std-env@4.3.0: {}
 
   t3code-plugins-sdk@0.0.0-20261231.4: {}
+
+  t3code-plugins-sdk@0.0.0-20270101.6: {}
 
   tailwindcss@4.3.3: {}
 

@@ -1,0 +1,43 @@
+/* Approximates T3 chrome with the SDK's theme variables. The preview has no T3 styles. */
+:root {
+  --sidebar-content-inset: 0.5rem;
+  --contrast-sidebar-row-hover: var(--accent-surface);
+  --faint: color-mix(in srgb, var(--muted-foreground) 30%, transparent);
+  --line: color-mix(in srgb, var(--foreground) 11%, transparent);
+  --row-selected: color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+.scene { position: relative; display: flex; flex: 1; min-height: 0; font-size: 13px; line-height: 1.45; }
+:where(.scene) :where(p, h2, h3) { margin: 0; }
+.scene svg { flex-shrink: 0; }
+.muted { color: var(--muted-foreground); }
+.small { font-size: 12px; }
+.grow { flex: 1; min-width: 0; }
+.row { display: flex; align-items: center; gap: 10px; }
+.button { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 11px; border: 1px solid transparent; border-radius: 8px; font-size: 13px; font-weight: 500; }
+.button.outline { border-color: var(--line); background: var(--card); }
+.button.selected { background: var(--row-selected); }
+
+.sidebar { display: flex; flex-direction: column; width: 236px; flex-shrink: 0; min-height: 0; background: var(--sidebar); border-right: 1px solid var(--line); }
+.sidebar-item { display: flex; align-items: center; gap: 9px; height: 30px; padding: 0 8px; border-radius: 7px; color: var(--muted-foreground); font-weight: 500; white-space: nowrap; }
+.sidebar-item[data-active] { background: var(--row-selected); color: var(--foreground); }
+.sidebar-heading { padding: 12px 8px 5px; font-size: 11.5px; font-weight: 500; color: var(--muted-foreground); }
+
+.switch { display: inline-flex; width: 32px; height: 19px; padding: 2px; border-radius: 99px; background: var(--faint); flex-shrink: 0; }
+.switch::before { content: ""; width: 15px; height: 15px; border-radius: 99px; background: #fff; }
+.switch[data-on] { justify-content: flex-end; background: var(--primary); }
+
+.settings-page { flex: 1; min-width: 0; padding: 26px 30px; background: var(--background); overflow: hidden; }
+.settings-page h2 { margin-bottom: 12px; font-size: 14px; font-weight: 600; }
+.settings-group { border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.settings-row { display: flex; align-items: center; gap: 20px; padding: 13px 16px; }
+.settings-row + .settings-row { border-top: 1px solid var(--line); }
+.settings-row h3 { font-size: 13px; font-weight: 500; }
+
+.chat { display: flex; flex: 1; min-width: 0; flex-direction: column; background: var(--background); }
+.chat-header { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+.chat-body { flex: 1; width: 100%; max-width: 620px; margin: 0 auto; padding: 80px 26px 20px; }
+.user-message { width: fit-content; max-width: 76%; margin: 0 0 22px auto; padding: 10px 14px; border-radius: 14px; background: var(--row-selected); }
+.composer { width: calc(100% - 52px); max-width: 568px; margin: 0 auto 20px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.code { font-family: var(--font-mono); font-size: 12px; }
+.added { color: var(--success-foreground); }
+.removed { color: var(--destructive-foreground); }

@@ -1,9 +1,11 @@
 packages:
   - plugins/*
   - templates/*
+  - previews
 overrides:
   vite: npm:@voidzero-dev/vite-plus-core@8.4.0
 allowBuilds:
   esbuild: false
 minimumReleaseAgeExclude:
   - t3code-plugins-sdk@0.0.0-20261231.4
+  - t3code-plugins-sdk@0.0.0-20270101.6
