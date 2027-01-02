@@ -1,4 +1,4 @@
-// @t3-plugin-imports {"@dnd-kit/core":["DndContext","PointerSensor","closestCenter","useSensor","useSensors"],"@dnd-kit/modifiers":["restrictToHorizontalAxis"],"@dnd-kit/sortable":["SortableContext","horizontalListSortingStrategy","useSortable"],"@dnd-kit/utilities":["CSS"],"lucide-react":["BlocksIcon","ChevronLeftIcon","ChevronRightIcon","CodeIcon","EllipsisIcon","ExpandIcon","ExternalLinkIcon","FolderOpenIcon","GitBranchIcon","ImageIcon","ImageUpIcon","LayoutGridIcon","MoonIcon","PencilIcon","PlusIcon","RefreshCwIcon","RotateCcwIcon","SearchIcon","ServerIcon","SettingsIcon","SmileIcon","StoreIcon","SunIcon","Trash2Icon","WrapTextIcon"],"react":["Suspense","useEffect","useRef","useState"],"react/jsx-runtime":["Fragment","jsx","jsxs"],"~/components/AppRouteModal":["AppRouteModalClose"],"~/components/ProjectFavicon":["ProjectIconGlyph"],"~/components/WorkspaceBreadcrumb":["WorkspaceBreadcrumb","WorkspaceBreadcrumbItem","WorkspaceBreadcrumbSeparator","WorkspaceBreadcrumbText"],"~/components/diffs/StyledDiffCodeView":["StyledDiffCodeView"],"~/components/files/fileSurfaceChrome":["FileSurfaceAction"],"~/components/settings/SettingsGroup":["SettingsGroup"],"~/components/settings/settingsLayout":["SettingResetButton","SettingsRow","SettingsSection"],"~/components/ui/alert-dialog":["AlertDialog","AlertDialogClose","AlertDialogDescription","AlertDialogFooter","AlertDialogHeader","AlertDialogPopup","AlertDialogTitle"],"~/components/ui/badge":["Badge"],"~/components/ui/button":["Button","InlineButton"],"~/components/ui/checkbox":["Checkbox"],"~/components/ui/collapsible":["Collapsible","CollapsiblePanel","CollapsibleTrigger"],"~/components/ui/dialog":["Dialog","DialogDescription","DialogHeader","DialogPanel","DialogPopup","DialogTitle","DialogTrigger"],"~/components/ui/input":["Input"],"~/components/ui/input-group":["InputGroup","InputGroupAddon","InputGroupInput"],"~/components/ui/menu":["Menu","MenuCheckboxItem","MenuGroup","MenuGroupLabel","MenuItem","MenuPopup","MenuSeparator","MenuTrigger"],"~/components/ui/select":["Select","SelectItem","SelectPopup","SelectTrigger","SelectValue"],"~/components/ui/shared-tooltip":["SharedTooltipTrigger"],"~/components/ui/sidebar":["SidebarMenuButton","SidebarMenuItem"],"~/components/ui/spinner":["Spinner"],"~/components/ui/switch":["Switch"],"~/components/ui/table":["Table","TableBody","TableCell","TableHead","TableHeader","TableRow"],"~/components/ui/toast":["toastManager"],"~/components/ui/toggle-group":["ToggleGroup","ToggleGroupItem"],"~/components/ui/tooltip":["Tooltip","TooltipPopup","TooltipTrigger"],"~/hooks/useSettings":["useClientSettings"],"~/hooks/useTheme":["useTheme"],"~/lib/diffRendering":["useDiffThemeName"],"~/lib/syntaxHighlighting":["PREFERRED_HIGHLIGHTER"],"~/lib/utils":["cn"],"~/plugins/AgentTaskDialog":["AgentTaskDialog"],"~/plugins/DialogSidebar":["DialogNavItem","DialogSidebar"],"~/plugins/PluginBoundary":["PluginBoundary"],"~/plugins/PluginDevelopment":["useDevelopmentControls","useDevelopmentReview"],"~/plugins/PluginViewIcon":["PluginViewIcon"],"~/plugins/SourceFileBrowser":["SourceFileBrowser","SourceMarkdown","SourcePreview"],"~/plugins/SourceFileHeader":["SourceEditorPicker","useSourceEditorPickerConfig"],"~/plugins/ToolDetailDialog":["ToolDetailPopup"],"~/plugins/appearance":["appearanceToggles","useAppearancePreferences"],"~/plugins/automaticUpdates":["checkInstalledUpdate","checkPluginUpdates","checkedUpdate","recheckPluginUpdates","useAutomaticChecks","useAvailableUpdates","useIncludeManager","usePluginUpdatesOff"],"~/plugins/catalog":["catalogSearchText","describeUses","formatSourceUrlLabel","listUses","pluginDisplayName","pluginSourceWebUrl"],"~/plugins/checkout":["verifyCheckout"],"~/plugins/developmentSources":["findDevelopmentSources"],"~/plugins/environmentSource":["discoverEnvironmentPlugins","environmentSource","pluginHome"],"~/plugins/inspectablePackage":["preparedToPackage"],"~/plugins/installSource":["clientEditSource","discoverCatalog","environmentDirectory","folderSource","githubSource","inspectSource","ownerChange","readCatalogLogo"],"~/plugins/managerDiff":["prepareDiff"],"~/plugins/managerHost":["ApproveDevelopment","ApproveEnable","ApproveInstall","IncludeInUpdates","isAbsolutePath","pluginCompatibilityError","pluginIconUrl","pluginManagement","runningPlugin","useLocalEnvironmentId","usePluginState","usePlugins"],"~/plugins/savedSources":["acceptTransfer","address","changeLibraries","defaultCatalog","defaultLibrary","followsLatest","libraryId","loadLibrary","openGithubLink","readLibraries","resetLibraries","samePluginOrigin","setDefaultCatalog"],"~/plugins/threadDetails":["setThreadDetail","useThreadDetailChoices"],"~/plugins/usePluginSourceLocation":["usePluginFolderLocation","usePluginSourceLocation"],"~/plugins/viewIcons":["IconPickerDialog","readIconImage","saveViewIconChoice","useViewIconChoice"],"~/plugins/views":["pluginViews","surfacePluginId","useSidebarActions","useViewChoices","viewOptions"],"~/state/entities":["readProjects"],"~/state/environments":["useConnectedEnvironmentIds","useEnvironmentConnected","useEnvironmentConnectedWithConfig","useEnvironmentLabel"],"~/state/filesystem":["filesystemEnvironment","useFilesystemReadAccess"],"~/state/query":["useEnvironmentQuery"]}
+// @t3-plugin-imports {"@dnd-kit/core":["DndContext","PointerSensor","closestCenter","useSensor","useSensors"],"@dnd-kit/modifiers":["restrictToHorizontalAxis"],"@dnd-kit/sortable":["SortableContext","horizontalListSortingStrategy","useSortable"],"@dnd-kit/utilities":["CSS"],"lucide-react":["BlocksIcon","ChevronLeftIcon","ChevronRightIcon","CodeIcon","EllipsisIcon","ExpandIcon","ExternalLinkIcon","FolderOpenIcon","GitBranchIcon","ImageIcon","ImageUpIcon","LayoutGridIcon","MoonIcon","PencilIcon","PlusIcon","RefreshCwIcon","RotateCcwIcon","SearchIcon","ServerIcon","SettingsIcon","SmileIcon","StoreIcon","SunIcon","Trash2Icon","WrapTextIcon"],"react":["Suspense","useEffect","useRef","useState"],"react/jsx-runtime":["Fragment","jsx","jsxs"],"~/components/AppRouteModal":["AppRouteModalClose"],"~/components/ProjectFavicon":["ProjectIconGlyph"],"~/components/WorkspaceBreadcrumb":["WorkspaceBreadcrumb","WorkspaceBreadcrumbItem","WorkspaceBreadcrumbSeparator","WorkspaceBreadcrumbText"],"~/components/diffs/StyledDiffCodeView":["StyledDiffCodeView"],"~/components/files/fileSurfaceChrome":["FileSurfaceAction"],"~/components/settings/SettingsGroup":["SettingsGroup"],"~/components/settings/settingsLayout":["SettingResetButton","SettingsRow","SettingsSection"],"~/components/ui/alert-dialog":["AlertDialog","AlertDialogClose","AlertDialogDescription","AlertDialogFooter","AlertDialogHeader","AlertDialogPopup","AlertDialogTitle"],"~/components/ui/badge":["Badge"],"~/components/ui/button":["Button","InlineButton"],"~/components/ui/checkbox":["Checkbox"],"~/components/ui/collapsible":["Collapsible","CollapsiblePanel","CollapsibleTrigger"],"~/components/ui/dialog":["Dialog","DialogDescription","DialogHeader","DialogPanel","DialogPopup","DialogTitle","DialogTrigger"],"~/components/ui/input":["Input"],"~/components/ui/input-group":["InputGroup","InputGroupAddon","InputGroupInput"],"~/components/ui/menu":["Menu","MenuCheckboxItem","MenuGroup","MenuGroupLabel","MenuItem","MenuPopup","MenuRadioGroup","MenuRadioItem","MenuRadioItemIndicator","MenuSeparator","MenuSub","MenuSubPopup","MenuSubTrigger","MenuTrigger"],"~/components/ui/select":["Select","SelectItem","SelectPopup","SelectTrigger","SelectValue"],"~/components/ui/shared-tooltip":["SharedTooltipTrigger"],"~/components/ui/sidebar":["SidebarMenuButton","SidebarMenuItem"],"~/components/ui/spinner":["Spinner"],"~/components/ui/switch":["Switch"],"~/components/ui/table":["Table","TableBody","TableCell","TableHead","TableHeader","TableRow"],"~/components/ui/toast":["toastManager"],"~/components/ui/toggle-group":["ToggleGroup","ToggleGroupItem"],"~/components/ui/tooltip":["Tooltip","TooltipPopup","TooltipTrigger"],"~/hooks/useSettings":["useClientSettings"],"~/hooks/useTheme":["useTheme"],"~/lib/diffRendering":["useDiffThemeName"],"~/lib/syntaxHighlighting":["PREFERRED_HIGHLIGHTER"],"~/lib/utils":["cn"],"~/plugins/AgentTaskDialog":["AgentTaskDialog"],"~/plugins/DialogSidebar":["DialogNavItem","DialogSidebar"],"~/plugins/PluginBoundary":["PluginBoundary"],"~/plugins/PluginDevelopment":["useDevelopmentControls","useDevelopmentReview"],"~/plugins/PluginViewIcon":["PluginViewIcon"],"~/plugins/SourceFileBrowser":["SourceFileBrowser","SourceMarkdown","SourcePreview"],"~/plugins/SourceFileHeader":["SourceEditorPicker","useSourceEditorPickerConfig"],"~/plugins/ToolDetailDialog":["ToolDetailPopup"],"~/plugins/appearance":["appearanceToggles","useAppearancePreferences"],"~/plugins/automaticUpdates":["checkInstalledUpdate","checkPluginUpdates","checkedUpdate","recheckPluginUpdates","useAutomaticChecks","useAvailableUpdates","useIncludeManager","usePluginUpdatesOff"],"~/plugins/catalog":["catalogSearchText","describeUses","formatSourceUrlLabel","listUses","pluginDisplayName","pluginSourceWebUrl"],"~/plugins/checkout":["verifyCheckout"],"~/plugins/developmentSources":["findDevelopmentSources"],"~/plugins/environmentSource":["discoverEnvironmentPlugins","environmentSource","pluginHome"],"~/plugins/inspectablePackage":["preparedToPackage"],"~/plugins/installSource":["clientEditSource","discoverCatalog","environmentDirectory","folderSource","githubSource","inspectSource","ownerChange","readCatalogLogo"],"~/plugins/managerDiff":["prepareDiff"],"~/plugins/managerHost":["ApproveDevelopment","ApproveEnable","ApproveInstall","IncludeInUpdates","isAbsolutePath","pluginCompatibilityError","pluginIconUrl","pluginManagement","runningPlugin","useLocalEnvironmentId","usePluginState","usePlugins"],"~/plugins/savedSources":["acceptTransfer","address","changeLibraries","defaultCatalog","defaultLibrary","followsLatest","libraryId","loadLibrary","openGithubLink","readLibraries","resetLibraries","samePluginOrigin","setDefaultCatalog"],"~/plugins/threadDetails":["setThreadDetail","useThreadDetailChoices"],"~/plugins/usePluginSourceLocation":["usePluginFolderLocation","usePluginSourceLocation"],"~/plugins/viewIcons":["IconPickerDialog","readIconImage","saveViewIconChoice","useViewIconChoice"],"~/plugins/views":["pluginViews","surfacePluginId","updateViewChoice","useSidebarActions","useViewChoices","viewOptions"],"~/state/entities":["readProjects"],"~/state/environments":["useConnectedEnvironmentIds","useEnvironmentConnected","useEnvironmentConnectedWithConfig","useEnvironmentLabel"],"~/state/filesystem":["filesystemEnvironment","useFilesystemReadAccess"],"~/state/query":["useEnvironmentQuery"]}
 export default function activate({ modules }) {
 	const { prepareDiff } = modules["~/plugins/managerDiff"];
 	const { BlocksIcon, ChevronLeftIcon, ChevronRightIcon, CodeIcon, EllipsisIcon, ExpandIcon, ExternalLinkIcon, FolderOpenIcon, GitBranchIcon, ImageIcon, ImageUpIcon, LayoutGridIcon, MoonIcon, PencilIcon, PlusIcon, RefreshCwIcon, RotateCcwIcon, SearchIcon, ServerIcon, SettingsIcon, SmileIcon, StoreIcon, SunIcon, Trash2Icon, WrapTextIcon } = modules["lucide-react"];
@@ -14,7 +14,7 @@ export default function activate({ modules }) {
 	const { Fragment, jsx, jsxs } = modules["react/jsx-runtime"];
 	const { ApproveDevelopment, ApproveEnable, ApproveInstall, IncludeInUpdates, isAbsolutePath, pluginCompatibilityError, pluginIconUrl, pluginManagement, runningPlugin, useLocalEnvironmentId, usePluginState, usePlugins } = modules["~/plugins/managerHost"];
 	const { IconPickerDialog, readIconImage, saveViewIconChoice, useViewIconChoice } = modules["~/plugins/viewIcons"];
-	const { pluginViews, surfacePluginId, useSidebarActions, useViewChoices, viewOptions } = modules["~/plugins/views"];
+	const { pluginViews, surfacePluginId, updateViewChoice, useSidebarActions, useViewChoices, viewOptions } = modules["~/plugins/views"];
 	const { ProjectIconGlyph } = modules["~/components/ProjectFavicon"];
 	const { PluginBoundary } = modules["~/plugins/PluginBoundary"];
 	const { PluginViewIcon } = modules["~/plugins/PluginViewIcon"];
@@ -54,7 +54,7 @@ export default function activate({ modules }) {
 	const { readProjects } = modules["~/state/entities"];
 	const { SettingsGroup } = modules["~/components/settings/SettingsGroup"];
 	const { Collapsible, CollapsiblePanel, CollapsibleTrigger } = modules["~/components/ui/collapsible"];
-	const { Menu, MenuCheckboxItem, MenuGroup, MenuGroupLabel, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } = modules["~/components/ui/menu"];
+	const { Menu, MenuCheckboxItem, MenuGroup, MenuGroupLabel, MenuItem, MenuPopup, MenuRadioGroup, MenuRadioItem, MenuRadioItemIndicator, MenuSeparator, MenuSub, MenuSubPopup, MenuSubTrigger, MenuTrigger } = modules["~/components/ui/menu"];
 	const { appearanceToggles, useAppearancePreferences } = modules["~/plugins/appearance"];
 	const { setThreadDetail, useThreadDetailChoices } = modules["~/plugins/threadDetails"];
 	const { Checkbox } = modules["~/components/ui/checkbox"];
@@ -3793,7 +3793,16 @@ Changes I want:
 			setDetailTab("Overview");
 			resetUpdateState();
 			setPanel(next);
+			manager.clearTarget();
 		};
+		const [seenTarget, setSeenTarget] = useState();
+		if (manager.target !== seenTarget) {
+			setSeenTarget(manager.target);
+			if (manager.target && !panel) {
+				setPanel({ id: manager.target });
+				setDetailTab("Settings");
+			}
+		}
 		const [failure, setFailure] = useState("");
 		const [task, setTask] = useState(null);
 		const [openDraft, setDraft] = useState(null);
@@ -4184,9 +4193,34 @@ Changes I want:
 		] });
 	}
 	// src/views/SidebarItems.tsx
-	function SidebarItems({ manage, entry }) {
+	function SidebarItems({ manage }) {
+		const { actions, setVisible } = useSidebarActions();
+		return /* @__PURE__ */ jsxs(Fragment, { children: [actions.filter((item) => item.defaultSidebar || item.sidebarConfigured).map((item) => /* @__PURE__ */ jsx(MenuCheckboxItem, {
+			indicatorPlacement: "end",
+			checked: item.sidebar,
+			onCheckedChange: (checked) => setVisible(item.id, checked),
+			children: /* @__PURE__ */ jsxs("span", {
+				className: "flex items-center gap-2 text-muted-foreground [&_svg]:size-3.5",
+				children: [/* @__PURE__ */ jsx(ViewIcon, { id: item.id }), /* @__PURE__ */ jsx("span", {
+					className: "text-foreground",
+					children: item.view.title
+				})]
+			})
+		}, item.id)), /* @__PURE__ */ jsx(MenuItem, {
+			onClick: manage,
+			children: "Manage plugin views…"
+		})] });
+	}
+	// src/views/ShortcutItems.tsx
+	function ShortcutItems({ id, chatOpen, open, manage, checklist }) {
 		const { actions, visible, setVisible, move } = useSidebarActions();
-		const index = visible.findIndex((item) => item.id === entry);
+		const { rows } = usePluginState();
+		const item = actions.find((action) => action.id === id);
+		if (!item) return null;
+		const { view, pluginId, sidebarOpens } = item;
+		const row = rows.find((candidate) => candidate.id === pluginId);
+		const places = destinations.filter(({ value }) => view.places.includes(value));
+		const index = visible.findIndex((action) => action.id === id);
 		const moves = [
 			{
 				label: "Move to start",
@@ -4202,34 +4236,50 @@ Changes I want:
 			}
 		];
 		return /* @__PURE__ */ jsxs(Fragment, { children: [
-			actions.filter((item) => item.defaultSidebar || item.sidebarConfigured).map((item) => /* @__PURE__ */ jsx(MenuCheckboxItem, {
-				indicatorPlacement: "end",
-				checked: item.sidebar,
-				onCheckedChange: (checked) => setVisible(item.id, checked),
-				children: /* @__PURE__ */ jsxs("span", {
-					className: "flex items-center gap-2 text-muted-foreground [&_svg]:size-3.5",
-					children: [/* @__PURE__ */ jsx(ViewIcon, { id: item.id }), /* @__PURE__ */ jsx("span", {
-						className: "text-foreground",
-						children: item.view.title
-					})]
-				})
-			}, item.id)),
-			entry && index >= 0 && visible.length > 1 && /* @__PURE__ */ jsxs(Fragment, { children: [
-				/* @__PURE__ */ jsx(MenuSeparator, {}),
-				moves.map(({ label, to }) => {
-					const target = visible[to];
-					return /* @__PURE__ */ jsx(MenuItem, {
-						disabled: !target || to === index,
-						onClick: () => target && move(entry, target.id),
-						children: label
-					}, label);
-				}),
-				/* @__PURE__ */ jsx(MenuSeparator, {})
-			] }),
+			places.map(({ value, label }) => {
+				const needsChat = !chatOpen && (view.needsChat || value === "panel");
+				const action = places.length > 1 ? `Open in ${label.toLowerCase()}` : "Open";
+				return /* @__PURE__ */ jsx(MenuItem, {
+					disabled: needsChat,
+					onClick: () => open(value),
+					children: needsChat ? `${action} (open a chat first)` : action
+				}, value);
+			}),
+			/* @__PURE__ */ jsx(MenuSeparator, {}),
+			places.length > 1 && /* @__PURE__ */ jsxs(MenuSub, { children: [/* @__PURE__ */ jsx(MenuSubTrigger, { children: "Shortcut opens in" }), /* @__PURE__ */ jsx(MenuSubPopup, { children: /* @__PURE__ */ jsx(MenuRadioGroup, {
+				value: sidebarOpens,
+				onValueChange: (next) => updateViewChoice(id, { sidebarOpens: next }),
+				children: places.map(({ value, label }) => /* @__PURE__ */ jsx(MenuRadioItem, {
+					value,
+					closeOnClick: true,
+					children: /* @__PURE__ */ jsxs("span", {
+						className: "flex flex-1 items-center justify-between gap-3",
+						children: [label, /* @__PURE__ */ jsx(MenuRadioItemIndicator, {})]
+					})
+				}, value))
+			}) })] }),
+			index >= 0 && visible.length > 1 && moves.map(({ label, to }) => {
+				const target = visible[to];
+				return /* @__PURE__ */ jsx(MenuItem, {
+					disabled: !target || to === index,
+					onClick: () => target && move(id, target.id),
+					children: label
+				}, label);
+			}),
 			/* @__PURE__ */ jsx(MenuItem, {
+				onClick: () => setVisible(id, false),
+				children: "Hide from sidebar"
+			}),
+			/* @__PURE__ */ jsx(MenuSeparator, {}),
+			/* @__PURE__ */ jsxs(MenuItem, {
 				onClick: manage,
-				children: "Manage plugin views…"
-			})
+				children: [
+					"Manage ",
+					row ? pluginDisplayName(row) : view.title,
+					"…"
+				]
+			}),
+			/* @__PURE__ */ jsxs(MenuSub, { children: [/* @__PURE__ */ jsx(MenuSubTrigger, { children: "Sidebar shortcuts" }), /* @__PURE__ */ jsx(MenuSubPopup, { children: checklist })] })
 		] });
 	}
 	// src/views/SidebarShortcuts.tsx
@@ -4403,6 +4453,7 @@ Changes I want:
 		ViewIcon,
 		ViewDialog,
 		SidebarItems,
+		ShortcutItems,
 		SidebarShortcuts,
 		PanelItems,
 		Appearance: PluginAppearanceRows,

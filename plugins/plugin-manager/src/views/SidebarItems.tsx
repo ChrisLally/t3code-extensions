@@ -1,22 +1,9 @@
-import { MenuItem, MenuCheckboxItem, MenuSeparator } from "~/components/ui/menu";
+import { MenuItem, MenuCheckboxItem } from "~/components/ui/menu";
 import { ViewIcon } from "./ViewIcon";
 import { useSidebarActions } from "~/plugins/views";
 
-export function SidebarItems({
-  manage,
-  entry,
-}: {
-  manage: () => void;
-  entry?: string | undefined;
-}) {
-  const { actions, visible, setVisible, move } = useSidebarActions();
-  const index = visible.findIndex((item) => item.id === entry);
-  // Dragging needs a pointer and can't reach shortcuts under the … button.
-  const moves = [
-    { label: "Move to start", to: 0 },
-    { label: "Move left", to: index - 1 },
-    { label: "Move right", to: index + 1 },
-  ];
+export function SidebarItems({ manage }: { manage: () => void }) {
+  const { actions, setVisible } = useSidebarActions();
   return (
     <>
       {actions
@@ -34,24 +21,6 @@ export function SidebarItems({
             </span>
           </MenuCheckboxItem>
         ))}
-      {entry && index >= 0 && visible.length > 1 && (
-        <>
-          <MenuSeparator />
-          {moves.map(({ label, to }) => {
-            const target = visible[to];
-            return (
-              <MenuItem
-                key={label}
-                disabled={!target || to === index}
-                onClick={() => target && move(entry, target.id)}
-              >
-                {label}
-              </MenuItem>
-            );
-          })}
-          <MenuSeparator />
-        </>
-      )}
       <MenuItem onClick={manage}>Manage plugin views…</MenuItem>
     </>
   );

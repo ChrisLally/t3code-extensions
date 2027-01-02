@@ -3,6 +3,7 @@ import { ViewIcon } from "./views/ViewIcon";
 import { ViewDialog } from "./views/ViewDialog";
 import Panel from "./PluginsPanel";
 import { SidebarItems } from "./views/SidebarItems";
+import { ShortcutItems } from "./views/ShortcutItems";
 import { SidebarShortcuts } from "./views/SidebarShortcuts";
 import { PanelItems } from "./views/PanelItems";
 import { PluginAppearanceRows as Appearance } from "./shared/PluginAppearanceRows";
@@ -15,6 +16,7 @@ export default {
   ViewIcon,
   ViewDialog,
   SidebarItems,
+  ShortcutItems,
   SidebarShortcuts,
   PanelItems,
   Appearance,

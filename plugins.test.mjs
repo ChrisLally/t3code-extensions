@@ -114,13 +114,13 @@ test("Plugin Manager builds on private imports and stays off the website", async
   globalThis.document = {body: {}};
   t.after(() => delete globalThis.document);
   const ui = activate({modules});
-  for (const name of ["Panel", "SidebarItems", "SidebarShortcuts", "PanelItems", "Appearance", "Notification", "ViewIcon", "ViewDialog", "DiffView"]) {
+  for (const name of ["Panel", "SidebarItems", "ShortcutItems", "SidebarShortcuts", "PanelItems", "Appearance", "Notification", "ViewIcon", "ViewDialog", "DiffView"]) {
     assert.equal(typeof ui[name], "function", name);
   }
   let managed = 0;
-  const menu = (entry) => ui.SidebarItems({entry, manage: () => managed++}).props.children;
-  const SidebarItems = () => menu()[0];
-  menu()[2].props.onClick();
+  const checklist = () => ui.SidebarItems({manage: () => managed++}).props.children;
+  const SidebarItems = () => checklist()[0];
+  checklist()[1].props.onClick();
   assert.equal(managed, 1);
   let closed = 0;
   const dialog = ui.ViewDialog({title:"Counter",html:true,children:"view",close:()=>closed++});
@@ -137,10 +137,49 @@ test("Plugin Manager builds on private imports and stays off the website", async
   unchecked[0].props.onCheckedChange(true);
   assert.equal(SidebarItems()[0].props.checked, true);
 
-  assert.ok(!menu("usage")[1], "T3's own entries can't move");
-  assert.ok(!menu(counter.id)[1], "A lone shortcut has nowhere to go");
-  standard.sidebar = untouched.sidebar = true;
-  const moves = entry => menu(entry)[1].props.children[1];
+  const choices = [];
+  modules["~/plugins/managerHost"].usePluginState = () => ({rows: [{id: "counter", title: "Counter"}]});
+  modules["~/plugins/catalog"].pluginDisplayName = row => row.title;
+  modules["~/plugins/views"].updateViewChoice = (...args) => choices.push(args);
+  for (const name of ["MenuItem", "MenuRadioGroup"]) modules["~/components/ui/menu"][name] = name;
+  const menus = activate({modules});
+  const launched = [];
+  const shortcut = (id, chatOpen = true) => {
+    const found = [];
+    const walk = (node) => {
+      if (Array.isArray(node)) return node.forEach(walk);
+      if (!node?.props) return;
+      if (node.type === "MenuItem" || node.type === "MenuRadioGroup")
+        found.push({...node.props, type: node.type, label: [node.props.children].flat().join("")});
+      if (node.type !== "MenuItem") walk(node.props.children);
+    };
+    walk(menus.ShortcutItems({id, chatOpen, open: place => launched.push(place), manage: () => managed++, checklist: null}));
+    return found;
+  };
+  const labels = (...args) => shortcut(...args).filter(({type}) => type === "MenuItem").map(({label}) => label);
+  Object.assign(counter, {pluginId: "counter", sidebarOpens: "panel"});
+  Object.assign(counter.view, {places: ["panel", "dialog"], needsChat: false});
+  Object.assign(standard, {pluginId: "default", sidebarOpens: "dialog"});
+  Object.assign(standard.view, {places: ["dialog"], needsChat: true});
+  untouched.view.places = ["panel"];
+  standard.sidebar = false;
+  assert.deepEqual(labels(counter.id), ["Open in right panel", "Open in dialog", "Hide from sidebar", "Manage Counter…"], "A lone shortcut has nowhere to go");
+  standard.sidebar = true;
+  const [panel, dialogItem, opens] = shortcut(counter.id, false);
+  assert.ok(panel.disabled, "The right panel needs a chat");
+  assert.ok(!dialogItem.disabled);
+  dialogItem.onClick();
+  assert.deepEqual(launched, ["dialog"]);
+  assert.equal(opens.value, "panel");
+  opens.onValueChange("dialog");
+  assert.deepEqual(choices, [[counter.id, {sidebarOpens: "dialog"}]]);
+  const [only, next] = shortcut(standard.id, false);
+  assert.equal(only.label, "Open (open a chat first)");
+  assert.equal(next.type, "MenuItem", "One location leaves no default to choose");
+  shortcut(counter.id).at(-1).onClick();
+  assert.equal(managed, 2);
+  untouched.sidebar = true;
+  const moves = id => shortcut(id).filter(({label}) => label.startsWith("Move ")).map(props => ({props}));
   assert.deepEqual(moves(counter.id).map(item => item.props.disabled), [true, true, false]);
   assert.deepEqual(moves(standard.id).map(item => item.props.disabled), [false, false, true]);
   for (const item of moves(standard.id).slice(0, 2)) item.props.onClick();

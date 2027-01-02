@@ -114,7 +114,17 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
     setDetailTab("Overview");
     resetUpdateState();
     setPanel(next);
+    manager.clearTarget();
   };
+  // A link can ask for one plugin's settings. It never replaces a dialog that is already open.
+  const [seenTarget, setSeenTarget] = useState<string>();
+  if (manager.target !== seenTarget) {
+    setSeenTarget(manager.target);
+    if (manager.target && !panel) {
+      setPanel({ id: manager.target });
+      setDetailTab("Settings");
+    }
+  }
   const [failure, setFailure] = useState("");
   const [task, setTask] = useState<AgentTaskRequest | null>(null);
   const [openDraft, setDraft] = useState<DevelopmentDraft | null>(null);

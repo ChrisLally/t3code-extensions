@@ -28,7 +28,7 @@ export type ViewRow = {
   update: (patch: NonNullable<PluginView["defaults"]>) => void;
 };
 
-const destinations: { value: ViewPlace; label: string }[] = [
+export const destinations: { value: ViewPlace; label: string }[] = [
   { value: "panel", label: "Right panel" },
   { value: "dialog", label: "Dialog" },
 ];
