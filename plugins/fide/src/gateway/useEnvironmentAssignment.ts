@@ -11,6 +11,7 @@ import { useContext } from "react";
 import { useManagedPolicy } from "~/state/managedPolicy";
 import { formatEnvironmentQueryError, useEnvironmentQuery } from "~/state/query";
 import { serverEnvironment } from "~/state/server";
+import { saveEnvironmentSettings } from "~/state/settingsWriter";
 import { useEnvironmentScope } from "~/state/session";
 import { useAtomCommand } from "~/state/use-atom-command";
 import type { FideWorkspace } from "../workspaceApi";
@@ -94,7 +95,6 @@ export function useEnvironmentAssignment({
 }) {
   const m = useMessages();
   const registry = useContext(RegistryContext);
-  const save = useAtomCommand(serverEnvironment.updateSettings, { reportFailure: false });
   const start = useAtomCommand(serverEnvironment.mcpGatewaySignInStart, { reportFailure: false });
   const complete = useAtomCommand(serverEnvironment.mcpGatewaySignInComplete, {
     reportFailure: false,
@@ -169,7 +169,6 @@ export function useEnvironmentAssignment({
       removing,
       changed,
       needsApproval,
-      patch,
       blocked,
       confirmAll,
     } = resolve(draft, busy);
@@ -178,14 +177,15 @@ export function useEnvironmentAssignment({
     if (!removing && hasAssignment && !saved && signIn !== "signed-in" && signIn !== "signed-out")
       throw new Error("Checking sign-in. Retry when ready.");
     async function persistSettings() {
-      const result = await save({
+      const result = await saveEnvironmentSettings(
         environmentId,
-        input: { patch },
-      });
+        (latest) => assignmentPatch(latest, name, url, before, selection),
+        m,
+      );
       if (result._tag === "Failure") {
         throw new Error(formatEnvironmentQueryError(result.cause, m));
       }
-      return result.value;
+      return result.value.settings;
     }
     if (removing) {
       return removeProjectAccess({

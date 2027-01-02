@@ -22,7 +22,6 @@ import { Tooltip, TooltipPopup, TooltipTrigger } from "~/components/ui/tooltip";
 import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
 import { Switch } from "~/components/ui/switch";
 import { toastManager } from "~/components/ui/toast";
-import { appAtomRegistry } from "~/rpc/atomRegistry";
 import {
   Select,
   SelectItem,
@@ -31,10 +30,10 @@ import {
   SelectValue,
 } from "~/components/ui/select";
 import { useManagedPolicy } from "~/state/managedPolicy";
-import { useEnvironmentQuery } from "~/state/query";
+import { formatEnvironmentQueryError, useEnvironmentQuery } from "~/state/query";
 import { serverEnvironment } from "~/state/server";
+import { saveEnvironmentSettings } from "~/state/settingsWriter";
 import { useEnvironmentScope } from "~/state/session";
-import { useAtomCommand } from "~/state/use-atom-command";
 import { isSkillDisabled } from "@t3tools/shared/agentTools";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "~/components/ui/input-group";
 import { ProviderInstanceIcon } from "~/components/chat/ProviderInstanceIcon";
@@ -201,14 +200,14 @@ function SkillList({
   environmentId: EnvironmentId;
   projectId: ProjectId | undefined;
 }) {
+  const m = useMessages();
   const query = useEnvironmentQuery(
     serverEnvironment.toolsList({ environmentId, input: projectId ? { projectId } : {} }),
-    useMessages(),
+    m,
   );
   const settings = useAtomValue(serverEnvironment.settingsValueAtom(environmentId));
   const config = useAtomValue(serverEnvironment.configValueAtom(environmentId));
   const providers = config?.providers;
-  const update = useAtomCommand(serverEnvironment.updateSettings);
   const canWrite = useEnvironmentScope(environmentId, AuthSettingsWriteScope);
   const policy = useManagedPolicy(environmentId);
   const locked = isManagedSettingPath(policy, "disabledSkills");
@@ -260,21 +259,30 @@ function SkillList({
   function save(name: string, enabled: boolean) {
     if (!settings || disabled) return;
     setSaving(true);
-    void update({
+    void saveEnvironmentSettings(
       environmentId,
-      input: { patch: skillPatch(settings, projectId, [name], enabled) },
-    }).finally(() => setSaving(false));
+      (latest) => skillPatch(latest, projectId, [name], enabled),
+      m,
+    )
+      .then((result) => {
+        if (result._tag === "Failure") {
+          toastManager.add({
+            type: "error",
+            title: `Couldn’t turn ${enabled ? "on" : "off"} ${name}`,
+            description: formatEnvironmentQueryError(result.cause, m),
+          });
+        }
+      })
+      .finally(() => setSaving(false));
   }
   async function saveGroup(group: readonly AgentToolsSkill[], enabled: boolean, undo = false) {
-    // Undo can run after this list has closed or other settings have changed, so read them again.
-    const latest = appAtomRegistry.get(serverEnvironment.settingsValueAtom(environmentId));
-    if (!latest) return;
     const names = group.map((skill) => skill.name);
     setSaving(true);
-    const result = await update({
+    const result = await saveEnvironmentSettings(
       environmentId,
-      input: { patch: skillPatch(latest, projectId, names, enabled) },
-    });
+      (latest) => skillPatch(latest, projectId, names, enabled),
+      m,
+    );
     setSaving(false);
     const count = `${names.length} ${names.length === 1 ? "skill" : "skills"}`;
     if (result._tag === "Failure") {

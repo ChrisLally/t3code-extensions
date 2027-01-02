@@ -378,7 +378,7 @@
             "icon": {
               "mask": "com.christopherlally.t3code-plugins/assets/mark.png"
             },
-            "minFrontendVersion": "0.0.0-20270101.25",
+            "minFrontendVersion": "0.0.0-20270102.40",
             "hostModules": true,
             "screenshots": [
               {
@@ -400,7 +400,7 @@
             ]
           }
         },
-        "version": "0.0.0-20270102.11"
+        "version": "0.0.0-20270102.12"
       }
     },
     {
