@@ -93,8 +93,8 @@
         "source": "git-subdir",
         "url": "https://github.com/ChrisLally/t3code-plugin-catalog.git",
         "path": "plugins/plugin-manager",
-        "sha": "e71d5eebfa33c5df763c531d6d403711e4e20c036e5a58165a8d00f9d524f2a4",
-        "ref": "plugin-manager-v0.0.0-20270102.30"
+        "sha": "5e8f15e95b7d701b16d71313579fe4a2620786f6854dc5144755cd6a534da247",
+        "ref": "plugin-manager-v0.0.0-20270102.31"
       }
     }
   ]
