@@ -12,6 +12,6 @@ Open questions appear first. T3 must report a pending request for a question to 
 
 Only explicit saves go into local storage, grouped by environment and project ID. Anyone using this client profile may see them. They can include sensitive text and attachment names. Files are never copied. Removing the original chat or uninstalling the plugin does not erase these copies. Use **Remove saved copy** to delete one. A decision you typed has no other copy, so **Remove** deletes it for good. An answer may still appear while its original card is loaded.
 
-If **Source unavailable** appears, the saved copy is still searchable. If **Save decision** is missing, check that the plugin is enabled and the frontend supports message and selection actions.
+If **Source unavailable** appears, the saved copy is still searchable. If **Save decision** is missing, check that the plugin is enabled.
 
-If the sidebar icon is missing, right-click the bottom row to check that it isn’t hidden. Older frontends show only the header button.
+If the sidebar icon is missing, right-click the bottom row to check that it isn’t hidden.

@@ -1,6 +1,6 @@
 # Live Activity
 
-Open **Live Activity** from the right panel’s add menu in a chat. To use it in a dialog, turn on **Left sidebar** in **Settings → Plugins → Live Activity → Settings → Views** and set **Open by default in** to **Dialog**. **Recent** shows the latest observed action for each path. **Folders** groups workspace files by directory. Select a completed read or edit to open it in Files on a frontend with workspace file opening. If you’re using the dialog, it closes so you can see the file. T3 handles missing files and access errors.
+Open **Live Activity** from the right panel’s add menu in a chat. To use it in a dialog, turn on **Left sidebar** in **Settings → Plugins → Live Activity → Settings → Views** and set **Open by default in** to **Dialog**. **Recent** shows the latest observed action for each path. **Folders** groups workspace files by directory. Select a completed read or edit to open it in Files. If you’re using the dialog, it closes so you can see the file. T3 handles missing files and access errors.
 
 To see the three most recent paths on the thread card, turn on **Thread details** in **Settings → Plugins → Live Activity → Settings → Views**. In ordinary chats, you can also right-click the card to toggle Live Activity.
 

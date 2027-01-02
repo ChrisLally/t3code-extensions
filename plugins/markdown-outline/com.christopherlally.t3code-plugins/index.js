@@ -43,46 +43,37 @@ function B(e, t, n) {
 	return [...a];
 }
 // src/Header.tsx
-function V(e) {
-	let t = e.query.trim(), n = l(e.environmentId, e.cwd, t, 200), r = n.isPending || !n.error && n.matchedQuery !== t;
-	return /* @__PURE__ */ C(H, {
-		...e,
-		pending: r,
-		error: n.error,
-		entries: r || n.error ? [] : n.entries
-	});
-}
-function H({ recent: e, query: t, entries: n, pending: r, error: i }) {
-	let a = B(t, e, n);
+function V({ environmentId: e, cwd: t, recent: n, query: r }) {
+	let i = r.trim(), a = l(e, t, i, 200), { error: o } = a, s = a.isPending || !o && a.matchedQuery !== i, c = s || o ? [] : a.entries, u = B(r, n, c);
 	return /* @__PURE__ */ w(S, { children: [/* @__PURE__ */ C(m, {
 		scrollAreaClassName: "max-h-64",
-		children: a.map((r) => /* @__PURE__ */ w(p, {
-			value: r,
+		children: u.map((e) => /* @__PURE__ */ w(p, {
+			value: e,
 			children: [/* @__PURE__ */ C("span", {
 				style: { overflowWrap: "anywhere" },
-				children: r
+				children: e
 			}), /* @__PURE__ */ C("small", {
 				style: {
 					marginInlineStart: "auto",
 					opacity: .65
 				},
-				children: e.includes(r) ? "Recent" : n.some((e) => e.path === r) ? "" : z(t) === r ? "Open path" : "Suggested"
+				children: n.includes(e) ? "Recent" : c.some((t) => t.path === e) ? "" : z(r) === e ? "Open path" : "Suggested"
 			})]
-		}, r))
-	}), (i || r || !a.length) && /* @__PURE__ */ C("small", {
+		}, e))
+	}), (o || s || !u.length) && /* @__PURE__ */ C("small", {
 		role: "status",
 		style: {
 			display: "block",
 			padding: "6px 12px"
 		},
-		children: i || (r ? "Searching…" : "No matches. Enter a relative .md or .markdown path.")
+		children: o || (s ? "Searching…" : "No matches. Enter a relative .md or .markdown path.")
 	})] });
 }
-function U({ environmentId: e, cwd: t, path: n, recent: r, open: i, refresh: o, pending: s, source: c, setSource: u }) {
-	let [p, m] = a(!1), [S, T] = a(""), E = {
+function H({ environmentId: e, cwd: t, path: n, recent: r, open: i, refresh: o, pending: s, source: c, setSource: l }) {
+	let [u, p] = a(!1), [m, S] = a(""), T = {
 		environmentId: e,
 		cwd: t,
-		query: S,
+		query: m,
 		recent: r
 	};
 	return /* @__PURE__ */ w("header", {
@@ -96,15 +87,15 @@ function U({ environmentId: e, cwd: t, path: n, recent: r, open: i, refresh: o, 
 			/* @__PURE__ */ w(f, {
 				filter: null,
 				autoHighlight: !0,
-				open: p,
+				open: u,
 				onOpenChange: (e) => {
-					m(e), e || T("");
+					p(e), e || S("");
 				},
-				inputValue: S,
-				onInputValueChange: T,
+				inputValue: m,
+				onInputValueChange: S,
 				value: null,
 				onValueChange: (e) => {
-					e && (i(e), m(!1), T(""));
+					e && (i(e), p(!1), S(""));
 				},
 				children: [/* @__PURE__ */ C(_, {
 					"aria-label": "Choose Markdown file, " + n,
@@ -131,11 +122,7 @@ function U({ environmentId: e, cwd: t, path: n, recent: r, open: i, refresh: o, 
 						"aria-label": "Find Markdown file",
 						placeholder: "Search or enter a relative Markdown path…",
 						maxLength: 256
-					}), p && (typeof l == "function" ? /* @__PURE__ */ C(V, { ...E }) : /* @__PURE__ */ C(H, {
-						...E,
-						entries: [],
-						error: "Update the frontend for workspace search. You can open a relative path now."
-					}))]
+					}), u && /* @__PURE__ */ C(V, { ...T })]
 				})]
 			}),
 			/* @__PURE__ */ C(d, {
@@ -154,7 +141,7 @@ function U({ environmentId: e, cwd: t, path: n, recent: r, open: i, refresh: o, 
 				"aria-label": "Markdown view",
 				value: [c ? "source" : "preview"],
 				onValueChange: ([e]) => {
-					e && u(e === "source");
+					e && l(e === "source");
 				},
 				children: [/* @__PURE__ */ C(b, {
 					value: "preview",
@@ -170,14 +157,14 @@ function U({ environmentId: e, cwd: t, path: n, recent: r, open: i, refresh: o, 
 	});
 }
 // src/outline.ts
-function W(e) {
+function U(e) {
 	let t = [];
 	return e.map((e) => {
 		for (; t.length && t.at(-1) >= e;) t.pop();
 		return t.push(e), t.length - 1;
 	});
 }
-function G(e, t, n) {
+function W(e, t, n) {
 	let r = 0, i = e;
 	for (; r < i;) {
 		let e = r + i >>> 1;
@@ -186,10 +173,10 @@ function G(e, t, n) {
 	return Math.max(0, r - 1);
 }
 // src/OutlinePreview.tsx
-function K({ children: e }) {
+function G({ children: e }) {
 	let t = i(null), r = i(null), o = i(null), [s, c] = a([]), [l, u] = a(0), [d, f] = a(!1), [p, m] = a(!1), [h, g] = a(!1), _ = d ? h : !p;
 	n(() => {
-		let e = Array.from(t.current.querySelectorAll("h1,h2,h3,h4,h5,h6")), n = W(e.map((e) => Number(e.tagName[1])));
+		let e = Array.from(t.current.querySelectorAll("h1,h2,h3,h4,h5,h6")), n = U(e.map((e) => Number(e.tagName[1])));
 		c(e.map((e, t) => ({
 			element: e,
 			depth: n[t]
@@ -204,7 +191,7 @@ function K({ children: e }) {
 		if (!s.length) return;
 		let e = t.current, n = () => {
 			let t = e.getBoundingClientRect().top + 20;
-			u(G(s.length, (e) => s[e].element.getBoundingClientRect().top, t));
+			u(W(s.length, (e) => s[e].element.getBoundingClientRect().top, t));
 		};
 		n();
 		let r = e.firstElementChild, i = new ResizeObserver(() => {
@@ -345,7 +332,7 @@ function K({ children: e }) {
 	});
 }
 // src/MarkdownDocument.tsx
-var q = O({
+var K = O({
 	markdown: {
 		math: !1,
 		breaks: !1,
@@ -359,11 +346,11 @@ var q = O({
 	},
 	urlTransform: () => ""
 });
-function J({ contents: e }) {
-	let t = r(() => q.element(q.parse(D(e))), [e]);
-	return /* @__PURE__ */ C(K, { children: e ? t : "This file is empty." });
+function q({ contents: e }) {
+	let t = r(() => K.element(K.parse(D(e))), [e]);
+	return /* @__PURE__ */ C(G, { children: e ? t : "This file is empty." });
 }
-function Y({ target: e, contents: t, editable: n }) {
+function J({ target: e, contents: t, editable: n }) {
 	let { environmentId: r, cwd: i, relativePath: s } = e, l = N((e) => e.wordWrap), { resolvedTheme: u } = P(), [d, f] = a({
 		contents: t,
 		revision: 0
@@ -383,7 +370,7 @@ function Y({ target: e, contents: t, editable: n }) {
 		} : void 0
 	}, u + d.revision);
 }
-function X({ target: n, file: r, source: i }) {
+function Y({ target: n, file: r, source: i }) {
 	let { environmentId: o, cwd: c, relativePath: l } = n, [u, f] = a(!1), p = t((e, t, n) => f(!!n), []);
 	M(n, p);
 	let m = T(s(o, c, l)), h = I(o, E), g = r.data, _ = g.truncated ? "Only part of the file was loaded." : g.readOnly ? "This file is read-only." : h ? null : "This connection cannot write files.", v = m?.saved === !1, y = r.changedOnDisk && !r.isOverwriting, b = {
@@ -442,16 +429,16 @@ function X({ target: n, file: r, source: i }) {
 				style: { padding: 12 },
 				children: "Opening editor…"
 			}),
-			children: /* @__PURE__ */ C(Y, {
+			children: /* @__PURE__ */ C(J, {
 				target: n,
 				contents: g.contents,
 				editable: !_ && !r.isOverwriting
 			})
-		}) : /* @__PURE__ */ C(J, { contents: g.contents })
+		}) : /* @__PURE__ */ C(q, { contents: g.contents })
 	] });
 }
 // src/Reader.tsx
-function Z(e) {
+function X(e) {
 	if (!e) return;
 	function t(e) {
 		let t = e.composedPath()[0];
@@ -459,7 +446,7 @@ function Z(e) {
 	}
 	return e.addEventListener("keydown", t), () => e.removeEventListener("keydown", t);
 }
-function Q(e, t, n) {
+function Z(e, t, n) {
 	function r({ chat: r, active: i, place: o }) {
 		if (!r) throw Error("Outline requires a chat.");
 		let { environmentId: s, workspaceRoot: c } = r, [l, u] = a([]), [d, f] = a(!1), [p, m] = a(null), h = p ?? "README.md", g = e(s, c ?? "", h, i && !!c);
@@ -474,7 +461,7 @@ function Q(e, t, n) {
 			e === h ? g.refresh() : f(!1), m(e);
 		}
 		return /* @__PURE__ */ w("section", {
-			ref: o === "dialog" ? Z : void 0,
+			ref: o === "dialog" ? X : void 0,
 			style: {
 				display: "flex",
 				flexDirection: "column",
@@ -531,11 +518,11 @@ function Q(e, t, n) {
 	};
 }
 // src/entry.tsx
-function $() {
-	return Q(u, X, U);
+function Q() {
+	return Z(u, Y, H);
 }
 
 
-return $;
+return Q;
 })(__host("react"),__host("~/components/files/projectFilesQueryState"),__host("~/components/ui/button"),__host("~/components/ui/combobox"),__host("~/components/ui/refresh-icon"),__host("~/components/ui/select"),__host("~/components/ui/toggle-group"),__host("react/jsx-runtime"),__host("@effect/atom-react"),__host("@t3tools/contracts/auth"),__host("@t3tools/shared/markdownFrontmatter"),__host("~/components/chat/markdownRenderer"),__host("~/components/files/fileSaveSessions"),__host("~/hooks/useSettings"),__host("~/hooks/useTheme"),__host("~/plugins/SourceFileBrowser"),__host("~/state/session"));
 export default function activate(context) { return __t3PluginFactory(context); }

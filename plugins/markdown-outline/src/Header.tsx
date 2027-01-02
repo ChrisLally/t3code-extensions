@@ -17,31 +17,12 @@ import { fileChoices, markdownPath } from "./path";
 
 type OptionsProps = Pick<HeaderProps, "environmentId" | "cwd" | "recent"> & { query: string };
 
-function WorkspaceOptions(props: OptionsProps) {
-  const query = props.query.trim();
-  const result = useProjectFilePickerQuery(props.environmentId, props.cwd, query, 200);
-  const pending = result.isPending || (!result.error && result.matchedQuery !== query);
-  return (
-    <Options
-      {...props}
-      pending={pending}
-      error={result.error}
-      entries={pending || result.error ? [] : result.entries}
-    />
-  );
-}
-
-function Options({
-  recent,
-  query,
-  entries,
-  pending,
-  error,
-}: OptionsProps & {
-  entries: readonly { path: string }[];
-  pending?: boolean;
-  error?: string | null;
-}) {
+function WorkspaceOptions({ environmentId, cwd, recent, query }: OptionsProps) {
+  const search = query.trim();
+  const result = useProjectFilePickerQuery(environmentId, cwd, search, 200);
+  const { error } = result;
+  const pending = result.isPending || (!error && result.matchedQuery !== search);
+  const entries = pending || error ? [] : result.entries;
   const paths = fileChoices(query, recent, entries);
   return (
     <>
@@ -122,16 +103,7 @@ export function Header({
             placeholder="Search or enter a relative Markdown path…"
             maxLength={256}
           />
-          {expanded &&
-            (typeof useProjectFilePickerQuery === "function" ? (
-              <WorkspaceOptions {...options} />
-            ) : (
-              <Options
-                {...options}
-                entries={[]}
-                error="Update the frontend for workspace search. You can open a relative path now."
-              />
-            ))}
+          {expanded && <WorkspaceOptions {...options} />}
         </ComboboxPopup>
       </Combobox>
       <Button

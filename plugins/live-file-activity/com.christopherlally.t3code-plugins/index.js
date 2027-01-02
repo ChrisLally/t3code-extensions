@@ -565,7 +565,7 @@ function Q({ environmentId: e, threadId: t, workspaceRoot: n, openWorkspaceFile:
 		open: r,
 		files: m.files,
 		partial: !!(m.partial || s.error || s.gaps?.length || s.hasMoreHistory),
-		status: c ? "Thread unavailable. Activity may be stale." : f === "live" ? n ? r ? "" : "Update the plugins frontend to open files here." : "No workspace available. Paths cannot be verified." : "Waiting for live thread data…"
+		status: c ? "Thread unavailable. Activity may be stale." : f === "live" ? n ? "" : "No workspace available. Paths cannot be verified." : "Waiting for live thread data…"
 	});
 }
 function $({ chat: e, onLeave: t }) {

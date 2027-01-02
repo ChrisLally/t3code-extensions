@@ -56,9 +56,7 @@ function Connected({ environmentId, threadId, workspaceRoot, openWorkspaceFile }
             ? "Waiting for live thread data…"
             : !workspaceRoot
               ? "No workspace available. Paths cannot be verified."
-              : !openWorkspaceFile
-                ? "Update the plugins frontend to open files here."
-                : ""
+              : ""
       }
     />
   );

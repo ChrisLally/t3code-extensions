@@ -52,14 +52,14 @@ If you don’t see **Settings → Plugins**, follow the [prebuilt frontend setup
 
 ## Install from GitHub
 
-Use a frontend that supports the [Agent Plugins 1.1.0 manifest with the T3 UI extension](https://github.com/ChrisLally/t3code-plugins/blob/main/docs/user/plugins-api.md). Save any client-only changes before upgrading. Reinstall plugins that used the earlier package format.
+Use a frontend that supports the [Agent Plugins 1.1.0 manifest with the T3 UI extension](https://github.com/ChrisLally/t3code-plugins/blob/main/docs/user/plugins-api.md).
 
 1. Open **Settings → Plugins → Install plugin → GitHub**.
 2. Paste `https://github.com/ChrisLally/t3code-plugin-catalog` and select **Inspect source**.
 3. Choose a plugin and review its files and revision. JavaScript plugins can read conversations and run commands in connected environments. Choose **Install plugin** only if you trust the code.
 4. Choose **Reload frontend** if prompted.
 
-In **Settings → Plugins**, choose **Check for updates** above the list, or open a plugin to check only that one. On older releases, open the plugin’s **Settings** to find this action. Review the changes before choosing **Apply update**.
+In **Settings → Plugins**, choose **Check for updates** above the list, or open a plugin to check only that one. Review the changes before choosing **Apply update**.
 
 ## Versioning
 

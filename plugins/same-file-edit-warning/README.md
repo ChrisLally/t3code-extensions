@@ -2,7 +2,7 @@
 
 When two watched threads edit the same file within five minutes, a warning names the agents and the file. Check the diff before letting either agent continue. The warning appears after edits complete and never blocks or undoes them.
 
-Install Edit Warnings from the catalog on a plugins frontend that shares the active thread and T3’s environment clock. Open a chat to start watching. **Settings → Plugins → Edit Warnings** shows current coverage. Disable the plugin there to stop watching.
+Install Edit Warnings from the catalog. Open a chat to start watching. **Settings → Plugins → Edit Warnings** shows current coverage. Disable the plugin there to stop watching.
 
 ## What counts
 

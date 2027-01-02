@@ -215,7 +215,6 @@ function N({ thread: i }) {
 	}, e))] });
 }
 function P({ activeThread: e }) {
-	if (e === void 0) throw Error("Edit Warnings needs a frontend with active thread support. Update the plugins frontend.");
 	return e && /* @__PURE__ */ h(N, { thread: e }, JSON.stringify([e.environmentId, e.threadId]));
 }
 function F() {

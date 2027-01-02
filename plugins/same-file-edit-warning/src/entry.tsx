@@ -151,10 +151,6 @@ function Checkout({ thread }: { thread: Thread }) {
 }
 
 function Runtime({ activeThread }: { activeThread: Thread | null }) {
-  if (activeThread === undefined)
-    throw Error(
-      "Edit Warnings needs a frontend with active thread support. Update the plugins frontend.",
-    );
   return (
     activeThread && (
       <Checkout
