@@ -61,6 +61,15 @@ function PluginCardIcon({ source }: { source: Source }) {
   );
 }
 
+export type InstalledIds = ReadonlyMap<string, { origin: Source["origin"]; enabled: boolean }>;
+
+export function catalogStatus(entry: Choice, installedIds: InstalledIds) {
+  const installed = installedIds.get(entry.name);
+  if (!installed) return null;
+  if (!samePluginOrigin(installed.origin, entry.source.origin)) return "ID in use";
+  return installed.enabled ? "Installed" : "Disabled";
+}
+
 export function CatalogCardGrid({
   entries,
   filter,
@@ -73,18 +82,12 @@ export function CatalogCardGrid({
   readonly entries: readonly (Choice & { library?: string })[];
   readonly filter: string;
   readonly onFilterChange: (value: string) => void;
-  readonly installedIds: ReadonlyMap<string, { origin: Source["origin"]; enabled: boolean }>;
+  readonly installedIds: InstalledIds;
   readonly disabled: boolean;
   readonly empty: string;
   readonly onSelect: (entry: Choice) => void;
 }) {
   const needle = filter.trim().toLowerCase();
-  function status(entry: Choice) {
-    const installed = installedIds.get(entry.name);
-    if (!installed) return null;
-    if (!samePluginOrigin(installed.origin, entry.source.origin)) return "ID in use";
-    return installed.enabled ? "Installed" : "Disabled";
-  }
   const matches = entries.filter((entry) =>
     catalogSearchText(entry.name, entryLabel(entry), entry.description, entry.keywords).includes(
       needle,
@@ -114,7 +117,7 @@ export function CatalogCardGrid({
       ) : (
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 xl:grid-cols-3">
           {matches.map((entry) => {
-            const installed = status(entry);
+            const installed = catalogStatus(entry, installedIds);
             return (
               <button
                 type="button"

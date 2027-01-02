@@ -1,6 +1,6 @@
 import { isAbsolutePath, type EnvironmentId } from "~/plugins/managerHost";
 import { FolderOpenIcon } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { useConnectedEnvironmentIds, useEnvironmentLabel } from "~/state/environments";
@@ -172,9 +172,7 @@ export function EnvironmentFolder({
   disabled,
   inspect,
   action,
-  children,
 }: {
-  children?: (id: EnvironmentId, label: string) => ReactNode;
   disabled: boolean;
   action?: string;
   inspect: (origin: EnvironmentOrigin) => void;
@@ -182,8 +180,6 @@ export function EnvironmentFolder({
   const ids = useConnectedEnvironmentIds();
   const [id, setId] = useState<EnvironmentId | null>(null);
   const target = id && ids.includes(id) ? id : null;
-  const label = useEnvironmentLabel(target);
-  const access = useFilesystemReadAccess(target);
   return (
     <div className="max-w-xl space-y-4">
       <EnvironmentSelect value={id} disabled={disabled} onChange={setId} />
@@ -196,7 +192,6 @@ export function EnvironmentFolder({
           inspect={inspect}
         />
       )}
-      {target && access.canReadFiles && children?.(target, label ?? target)}
     </div>
   );
 }

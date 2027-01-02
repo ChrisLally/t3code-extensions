@@ -28,7 +28,7 @@ import {
   type Prepared,
   type Source,
 } from "~/plugins/installSource";
-import { pluginManagement, usePluginState } from "~/plugins/managerHost";
+import { pluginManagement, usePluginState, type EnvironmentId } from "~/plugins/managerHost";
 import {
   acceptTransfer,
   defaultCatalog,
@@ -38,12 +38,14 @@ import {
   type CatalogTransfer,
 } from "~/plugins/savedSources";
 import { ToolDetailPopup } from "~/plugins/ToolDetailDialog";
+import { useEnvironmentLabel } from "~/state/environments";
 import { CatalogSelect } from "../settings/CatalogSelect";
 import { PluginSources, libraryList } from "../settings/PluginSources";
 import { CatalogCardGrid } from "./CatalogCardGrid";
-import { EnvironmentFolder } from "./EnvironmentFolder";
+import { EnvironmentList } from "./EnvironmentList";
 import { EnvironmentPlugins } from "./EnvironmentPlugins";
 import { InstallReview } from "./InstallReview";
+import { useEnvironmentPlugins } from "./useEnvironmentPlugins";
 
 type SourceTab = "Browse" | "GitHub" | "Local folder" | "Environment";
 
@@ -65,7 +67,7 @@ const sourceTabs: Record<
   },
   Environment: {
     icon: ServerIcon,
-    description: `Choose an environment to discover plugins in ${pluginHome} or inspect another folder. Review each plugin before installing.`,
+    description: `Choose an environment to see the plugins in its ${pluginHome} folder or inspect another folder. Review each plugin before installing.`,
   },
   "Local folder": {
     icon: FolderOpenIcon,
@@ -76,7 +78,10 @@ const sourceTabs: Record<
 
 export function InstallPluginDialog({ onClose }: { readonly onClose: () => void }) {
   const { catalog, rows, busy } = usePluginState();
-  const [scan, setScan] = useState(0);
+  const search = useEnvironmentPlugins();
+  // Set only on the Environment tab.
+  const [environmentId, setEnvironmentId] = useState<EnvironmentId | null>(null);
+  const environmentLabel = useEnvironmentLabel(environmentId) ?? environmentId;
   const [tab, setTab] = useState<SourceTab>("Browse");
   const [url, setUrl] = useState("");
   const [libraries, setLibraries] = useState(() => libraryList(catalog?.installation));
@@ -153,6 +158,7 @@ export function InstallPluginDialog({ onClose }: { readonly onClose: () => void 
     setChecking(false);
 
     setTab(next);
+    setEnvironmentId(null);
     setError("");
     setReview(undefined);
     setChoices(undefined);
@@ -255,8 +261,11 @@ export function InstallPluginDialog({ onClose }: { readonly onClose: () => void 
                   <WorkspaceBreadcrumbText>Install plugin</WorkspaceBreadcrumbText>
                 </WorkspaceBreadcrumbItem>
                 <WorkspaceBreadcrumbSeparator />
-                <WorkspaceBreadcrumbItem current={!review && !choices} className="shrink-0">
-                  {review || choices ? (
+                <WorkspaceBreadcrumbItem
+                  current={!review && !choices && !environmentId}
+                  className="shrink-0"
+                >
+                  {review || choices || environmentId ? (
                     <button
                       type="button"
                       className="cursor-pointer hover:text-foreground hover:underline"
@@ -265,6 +274,7 @@ export function InstallPluginDialog({ onClose }: { readonly onClose: () => void 
                         setError("");
                         setReview(undefined);
                         setChoices(undefined);
+                        setEnvironmentId(null);
                       }}
                     >
                       {tab}
@@ -273,6 +283,29 @@ export function InstallPluginDialog({ onClose }: { readonly onClose: () => void 
                     tab
                   )}
                 </WorkspaceBreadcrumbItem>
+                {environmentId && (
+                  <>
+                    <WorkspaceBreadcrumbSeparator />
+                    <WorkspaceBreadcrumbItem current={!review && !choices}>
+                      {review || choices ? (
+                        <button
+                          type="button"
+                          className="cursor-pointer truncate hover:text-foreground hover:underline"
+                          disabled={installing}
+                          onClick={() => {
+                            setError("");
+                            setReview(undefined);
+                            setChoices(undefined);
+                          }}
+                        >
+                          {environmentLabel}
+                        </button>
+                      ) : (
+                        <WorkspaceBreadcrumbText>{environmentLabel}</WorkspaceBreadcrumbText>
+                      )}
+                    </WorkspaceBreadcrumbItem>
+                  </>
+                )}
                 {choices && (
                   <>
                     <WorkspaceBreadcrumbSeparator />
@@ -355,7 +388,9 @@ export function InstallPluginDialog({ onClose }: { readonly onClose: () => void 
               </div>
             ) : (
               <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 md:px-8 md:pb-8">
-                <p className="mb-4 text-muted-foreground">{sourceTabs[tab].description}</p>
+                {!environmentId && (
+                  <p className="mb-4 text-muted-foreground">{sourceTabs[tab].description}</p>
+                )}
                 {error && (
                   <p
                     role="alert"
@@ -459,24 +494,29 @@ export function InstallPluginDialog({ onClose }: { readonly onClose: () => void 
                     )}
                   </>
                 ) : tab === "Environment" ? (
-                  <EnvironmentFolder
-                    disabled={disabled}
-                    inspect={(origin) => {
-                      void openSource((signal) => environmentSource(origin, signal));
-                    }}
-                  >
-                    {(environmentId, label) => (
-                      <EnvironmentPlugins
-                        key={JSON.stringify([environmentId, scan])}
-                        onRefresh={() => setScan((n) => n + 1)}
-                        environmentId={environmentId}
-                        label={label}
-                        installedIds={installedIds}
-                        disabled={disabled}
-                        onSelect={(entry) => void openSource(() => entry.source)}
-                      />
-                    )}
-                  </EnvironmentFolder>
+                  environmentId ? (
+                    <EnvironmentPlugins
+                      key={environmentId}
+                      environmentId={environmentId}
+                      search={search}
+                      installedIds={installedIds}
+                      disabled={disabled}
+                      onSelect={(entry) => void openSource(() => entry.source)}
+                      inspect={(origin) =>
+                        void openSource((signal) => environmentSource(origin, signal))
+                      }
+                    />
+                  ) : (
+                    <EnvironmentList
+                      search={search}
+                      installedIds={installedIds}
+                      disabled={disabled}
+                      onSelect={(id) => {
+                        setError("");
+                        setEnvironmentId(id);
+                      }}
+                    />
+                  )
                 ) : tab === "GitHub" ? (
                   <form
                     className="max-w-xl space-y-4"
