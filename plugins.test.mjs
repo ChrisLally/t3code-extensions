@@ -138,8 +138,6 @@ test("Plugin Manager builds on private imports and stays off the website", async
   assert.equal(SidebarItems()[0].props.checked, true);
 
   const choices = [];
-  modules["~/plugins/managerHost"].usePluginState = () => ({rows: [{id: "counter", title: "Counter"}]});
-  modules["~/plugins/catalog"].pluginDisplayName = row => row.title;
   modules["~/plugins/views"].updateViewChoice = (...args) => choices.push(args);
   for (const name of ["MenuItem", "MenuRadioGroup"]) modules["~/components/ui/menu"][name] = name;
   const menus = activate({modules});
@@ -150,7 +148,7 @@ test("Plugin Manager builds on private imports and stays off the website", async
       if (Array.isArray(node)) return node.forEach(walk);
       if (!node?.props) return;
       if (node.type === "MenuItem" || node.type === "MenuRadioGroup")
-        found.push({...node.props, type: node.type, label: [node.props.children].flat().join("")});
+        found.push({...node.props, type: node.type, label: [node.props.children].flat().filter(child => typeof child === "string").join("")});
       if (node.type !== "MenuItem") walk(node.props.children);
     };
     walk(menus.ShortcutItems({id, chatOpen, open: place => launched.push(place), manage: () => managed++, checklist: null}));
@@ -163,7 +161,7 @@ test("Plugin Manager builds on private imports and stays off the website", async
   Object.assign(standard.view, {places: ["dialog"], needsChat: true});
   untouched.view.places = ["panel"];
   standard.sidebar = false;
-  assert.deepEqual(labels(counter.id), ["Open in right panel", "Open in dialog", "Hide from sidebar", "Manage Counter…"], "A lone shortcut has nowhere to go");
+  assert.deepEqual(labels(counter.id), ["Open in right panel", "Open in dialog", "Hide from sidebar", "Plugin settings"], "A lone shortcut has nowhere to go");
   standard.sidebar = true;
   const [panel, dialogItem, opens] = shortcut(counter.id, false);
   assert.ok(panel.disabled, "The right panel needs a chat");

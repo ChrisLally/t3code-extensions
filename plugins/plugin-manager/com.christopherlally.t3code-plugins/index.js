@@ -172,6 +172,58 @@ export default function activate({ modules }) {
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
+	var AppWindow = createLucideIcon("app-window", [
+		["rect", {
+			x: "2",
+			y: "4",
+			width: "20",
+			height: "16",
+			rx: "2",
+			key: "izxlao"
+		}],
+		["path", {
+			d: "M10 4v4",
+			key: "pp8u80"
+		}],
+		["path", {
+			d: "M2 8h20",
+			key: "d11cs7"
+		}],
+		["path", {
+			d: "M6 4v4",
+			key: "1svtjw"
+		}]
+	]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var ArrowLeftRight = createLucideIcon("arrow-left-right", [
+		["path", {
+			d: "M8 3 4 7l4 4",
+			key: "9rb6wj"
+		}],
+		["path", {
+			d: "M4 7h16",
+			key: "6tx8e3"
+		}],
+		["path", {
+			d: "m16 21 4-4-4-4",
+			key: "siv7j2"
+		}],
+		["path", {
+			d: "M20 17H4",
+			key: "h6l3hr"
+		}]
+	]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
 	var Blocks = createLucideIcon("blocks", [["path", {
 		d: "M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2",
 		key: "1ah6g2"
@@ -332,6 +384,30 @@ export default function activate({ modules }) {
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
+	var EyeOff = createLucideIcon("eye-off", [
+		["path", {
+			d: "M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49",
+			key: "ct8e1f"
+		}],
+		["path", {
+			d: "M14.084 14.158a3 3 0 0 1-4.242-4.242",
+			key: "151rxh"
+		}],
+		["path", {
+			d: "M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143",
+			key: "13bj9a"
+		}],
+		["path", {
+			d: "m2 2 20 20",
+			key: "1ooewy"
+		}]
+	]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
 	var FolderOpen = createLucideIcon("folder-open", [["path", {
 		d: "m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2",
 		key: "usdka0"
@@ -469,9 +545,82 @@ export default function activate({ modules }) {
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
+	var ListChecks = createLucideIcon("list-checks", [
+		["path", {
+			d: "M13 5h8",
+			key: "a7qcls"
+		}],
+		["path", {
+			d: "M13 12h8",
+			key: "h98zly"
+		}],
+		["path", {
+			d: "M13 19h8",
+			key: "c3s6r1"
+		}],
+		["path", {
+			d: "m3 17 2 2 4-4",
+			key: "1jhpwq"
+		}],
+		["path", {
+			d: "m3 7 2 2 4-4",
+			key: "1obspn"
+		}]
+	]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
 	var Moon = createLucideIcon("moon", [["path", {
 		d: "M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401",
 		key: "kfwtm"
+	}]]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var MousePointerClick = createLucideIcon("mouse-pointer-click", [
+		["path", {
+			d: "M14 4.1 12 6",
+			key: "ita8i4"
+		}],
+		["path", {
+			d: "m5.1 8-2.9-.8",
+			key: "1go3kf"
+		}],
+		["path", {
+			d: "m6 12-1.9 2",
+			key: "mnht97"
+		}],
+		["path", {
+			d: "M7.2 2.2 8 5.1",
+			key: "1cfko1"
+		}],
+		["path", {
+			d: "M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z",
+			key: "s0h3yz"
+		}]
+	]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var PanelRight = createLucideIcon("panel-right", [["rect", {
+		width: "18",
+		height: "18",
+		x: "3",
+		y: "3",
+		rx: "2",
+		key: "afitv7"
+	}], ["path", {
+		d: "M15 3v18",
+		key: "14nvp0"
 	}]]);
 	/**
 	* @license lucide-react v0.564.0 - ISC
@@ -5156,13 +5305,15 @@ Changes I want:
 		})] });
 	}
 	// src/views/ShortcutItems.tsx
+	var placeIcons = {
+		panel: PanelRight,
+		dialog: AppWindow
+	};
 	function ShortcutItems({ id, chatOpen, open, manage, checklist }) {
 		const { actions, visible, setVisible, move } = useSidebarActions();
-		const { rows } = usePluginState();
 		const item = actions.find((action) => action.id === id);
 		if (!item) return null;
-		const { view, pluginId, sidebarOpens } = item;
-		const row = rows.find((candidate) => candidate.id === pluginId);
+		const { view, sidebarOpens } = item;
 		const places = destinations.filter(({ value }) => view.places.includes(value));
 		const index = visible.findIndex((action) => action.id === id);
 		const moves = [
@@ -5182,15 +5333,26 @@ Changes I want:
 		return /* @__PURE__ */ jsxs(Fragment, { children: [
 			places.map(({ value, label }) => {
 				const needsChat = !chatOpen && (view.needsChat || value === "panel");
+				const Icon = placeIcons[value];
 				const action = places.length > 1 ? `Open in ${label.toLowerCase()}` : "Open";
-				return /* @__PURE__ */ jsx(MenuItem, {
+				return /* @__PURE__ */ jsxs(MenuItem, {
 					disabled: needsChat,
 					onClick: () => open(value),
-					children: needsChat ? `${action} (open a chat first)` : action
+					children: [/* @__PURE__ */ jsx(Icon, { "aria-hidden": true }), needsChat ? `${action} (open a chat first)` : action]
 				}, value);
 			}),
 			/* @__PURE__ */ jsx(MenuSeparator, {}),
-			places.length > 1 && /* @__PURE__ */ jsxs(MenuSub, { children: [/* @__PURE__ */ jsx(MenuSubTrigger, { children: "Shortcut opens in" }), /* @__PURE__ */ jsx(MenuSubPopup, { children: /* @__PURE__ */ jsx(MenuRadioGroup, {
+			places.length > 1 && /* @__PURE__ */ jsxs(MenuSub, { children: [/* @__PURE__ */ jsxs(MenuSubTrigger, { children: [
+				/* @__PURE__ */ jsx(MousePointerClick, { "aria-hidden": true }),
+				/* @__PURE__ */ jsx("span", {
+					className: "flex-1",
+					children: "Click opens"
+				}),
+				/* @__PURE__ */ jsx("span", {
+					className: "text-xs text-muted-foreground",
+					children: places.find(({ value }) => value === sidebarOpens)?.label
+				})
+			] }), /* @__PURE__ */ jsx(MenuSubPopup, { children: /* @__PURE__ */ jsx(MenuRadioGroup, {
 				value: sidebarOpens,
 				onValueChange: (next) => updateViewChoice(id, { sidebarOpens: next }),
 				children: places.map(({ value, label }) => /* @__PURE__ */ jsx(MenuRadioItem, {
@@ -5202,28 +5364,24 @@ Changes I want:
 					})
 				}, value))
 			}) })] }),
-			index >= 0 && visible.length > 1 && moves.map(({ label, to }) => {
+			index >= 0 && visible.length > 1 && /* @__PURE__ */ jsxs(MenuSub, { children: [/* @__PURE__ */ jsxs(MenuSubTrigger, { children: [/* @__PURE__ */ jsx(ArrowLeftRight, { "aria-hidden": true }), "Move"] }), /* @__PURE__ */ jsx(MenuSubPopup, { children: moves.map(({ label, to }) => {
 				const target = visible[to];
 				return /* @__PURE__ */ jsx(MenuItem, {
 					disabled: !target || to === index,
 					onClick: () => target && move(id, target.id),
 					children: label
 				}, label);
-			}),
-			/* @__PURE__ */ jsx(MenuItem, {
+			}) })] }),
+			/* @__PURE__ */ jsxs(MenuItem, {
 				onClick: () => setVisible(id, false),
-				children: "Hide from sidebar"
+				children: [/* @__PURE__ */ jsx(EyeOff, { "aria-hidden": true }), "Hide from sidebar"]
 			}),
 			/* @__PURE__ */ jsx(MenuSeparator, {}),
 			/* @__PURE__ */ jsxs(MenuItem, {
 				onClick: manage,
-				children: [
-					"Manage ",
-					row ? pluginDisplayName(row) : view.title,
-					"…"
-				]
+				children: [/* @__PURE__ */ jsx(Settings, { "aria-hidden": true }), "Plugin settings"]
 			}),
-			/* @__PURE__ */ jsxs(MenuSub, { children: [/* @__PURE__ */ jsx(MenuSubTrigger, { children: "Sidebar shortcuts" }), /* @__PURE__ */ jsx(MenuSubPopup, { children: checklist })] })
+			/* @__PURE__ */ jsxs(MenuSub, { children: [/* @__PURE__ */ jsxs(MenuSubTrigger, { children: [/* @__PURE__ */ jsx(ListChecks, { "aria-hidden": true }), "Sidebar shortcuts"] }), /* @__PURE__ */ jsx(MenuSubPopup, { children: checklist })] })
 		] });
 	}
 	// src/views/SidebarShortcuts.tsx

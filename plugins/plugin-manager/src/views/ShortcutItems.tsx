@@ -1,3 +1,12 @@
+import {
+  AppWindowIcon,
+  ArrowLeftRightIcon,
+  EyeOffIcon,
+  ListChecksIcon,
+  MousePointerClickIcon,
+  PanelRightIcon,
+  SettingsIcon,
+} from "lucide-react";
 import type { ReactNode } from "react";
 import {
   MenuItem,
@@ -9,11 +18,11 @@ import {
   MenuSubPopup,
   MenuSubTrigger,
 } from "~/components/ui/menu";
-import { pluginDisplayName } from "~/plugins/catalog";
-import { usePluginState } from "~/plugins/managerHost";
 import type { ViewPlace } from "~/plugins/types";
 import { updateViewChoice, useSidebarActions, type PluginSurfaceId } from "~/plugins/views";
 import { destinations } from "./ViewControls";
+
+const placeIcons = { panel: PanelRightIcon, dialog: AppWindowIcon };
 
 export function ShortcutItems({
   id,
@@ -29,11 +38,9 @@ export function ShortcutItems({
   checklist: ReactNode;
 }) {
   const { actions, visible, setVisible, move } = useSidebarActions();
-  const { rows } = usePluginState();
   const item = actions.find((action) => action.id === id);
   if (!item) return null;
-  const { view, pluginId, sidebarOpens } = item;
-  const row = rows.find((candidate) => candidate.id === pluginId);
+  const { view, sidebarOpens } = item;
   const places = destinations.filter(({ value }) => view.places.includes(value));
   const index = visible.findIndex((action) => action.id === id);
   // Dragging needs a pointer and can't reach shortcuts under the … button.
@@ -46,9 +53,11 @@ export function ShortcutItems({
     <>
       {places.map(({ value, label }) => {
         const needsChat = !chatOpen && (view.needsChat || value === "panel");
+        const Icon = placeIcons[value];
         const action = places.length > 1 ? `Open in ${label.toLowerCase()}` : "Open";
         return (
           <MenuItem key={value} disabled={needsChat} onClick={() => open(value)}>
+            <Icon aria-hidden />
             {needsChat ? `${action} (open a chat first)` : action}
           </MenuItem>
         );
@@ -56,7 +65,13 @@ export function ShortcutItems({
       <MenuSeparator />
       {places.length > 1 && (
         <MenuSub>
-          <MenuSubTrigger>Shortcut opens in</MenuSubTrigger>
+          <MenuSubTrigger>
+            <MousePointerClickIcon aria-hidden />
+            <span className="flex-1">Click opens</span>
+            <span className="text-xs text-muted-foreground">
+              {places.find(({ value }) => value === sidebarOpens)?.label}
+            </span>
+          </MenuSubTrigger>
           <MenuSubPopup>
             <MenuRadioGroup
               value={sidebarOpens}
@@ -74,25 +89,42 @@ export function ShortcutItems({
           </MenuSubPopup>
         </MenuSub>
       )}
-      {index >= 0 &&
-        visible.length > 1 &&
-        moves.map(({ label, to }) => {
-          const target = visible[to];
-          return (
-            <MenuItem
-              key={label}
-              disabled={!target || to === index}
-              onClick={() => target && move(id, target.id)}
-            >
-              {label}
-            </MenuItem>
-          );
-        })}
-      <MenuItem onClick={() => setVisible(id, false)}>Hide from sidebar</MenuItem>
+      {index >= 0 && visible.length > 1 && (
+        <MenuSub>
+          <MenuSubTrigger>
+            <ArrowLeftRightIcon aria-hidden />
+            Move
+          </MenuSubTrigger>
+          <MenuSubPopup>
+            {moves.map(({ label, to }) => {
+              const target = visible[to];
+              return (
+                <MenuItem
+                  key={label}
+                  disabled={!target || to === index}
+                  onClick={() => target && move(id, target.id)}
+                >
+                  {label}
+                </MenuItem>
+              );
+            })}
+          </MenuSubPopup>
+        </MenuSub>
+      )}
+      <MenuItem onClick={() => setVisible(id, false)}>
+        <EyeOffIcon aria-hidden />
+        Hide from sidebar
+      </MenuItem>
       <MenuSeparator />
-      <MenuItem onClick={manage}>Manage {row ? pluginDisplayName(row) : view.title}…</MenuItem>
+      <MenuItem onClick={manage}>
+        <SettingsIcon aria-hidden />
+        Plugin settings
+      </MenuItem>
       <MenuSub>
-        <MenuSubTrigger>Sidebar shortcuts</MenuSubTrigger>
+        <MenuSubTrigger>
+          <ListChecksIcon aria-hidden />
+          Sidebar shortcuts
+        </MenuSubTrigger>
         <MenuSubPopup>{checklist}</MenuSubPopup>
       </MenuSub>
     </>
