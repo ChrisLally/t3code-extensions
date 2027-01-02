@@ -1,5 +1,4 @@
 import { ViewIconPicker } from "./ViewIconPicker";
-import { ViewIcon } from "./ViewIcon";
 import { usePluginState } from "~/plugins/managerHost";
 import { useThreadDetailChoices, setThreadDetail } from "~/plugins/threadDetails";
 import { ViewControls } from "./ViewControls";
@@ -19,9 +18,7 @@ export function ViewSettings({ plugin }: { plugin: FrontendPlugin }) {
         view={view}
         iconPicker={
           catalog && (
-            <ViewIconPicker installation={catalog.installation} id={id} title={view.title}>
-              <ViewIcon id={id} />
-            </ViewIconPicker>
+            <ViewIconPicker installation={catalog.installation} id={id} title={view.title} />
           )
         }
         threadDetails={

@@ -92,9 +92,7 @@ function Preview() {
               installation="preview"
               id={`plugin:${selected}/main`}
               title={current.title ?? selected}
-            >
-              <BlocksIcon className="size-4" />
-            </ViewIconPicker>
+            />
           }
           view={{ title: current.title ?? selected, places: ["panel", "dialog"] }}
           {...controls}

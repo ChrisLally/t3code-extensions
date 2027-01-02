@@ -1,163 +1,155 @@
-import { type ReactNode, useEffect, useState } from "react";
+import { ImageUpIcon, RotateCcwIcon, SmileIcon } from "lucide-react";
+import { Suspense, useRef, useState } from "react";
 import { Button } from "~/components/ui/button";
 import {
-  Dialog,
-  DialogHeader,
-  DialogPanel,
-  DialogPopup,
-  DialogTitle,
-  DialogTrigger,
-} from "~/components/ui/dialog";
-import { Input } from "~/components/ui/input";
-import { LucideIcon, loadLucideIconNames } from "~/plugins/PluginViewIcon";
-import type { PluginSurfaceId } from "~/plugins/views";
-import { useIconChoice } from "./iconChoice";
-import { searchIcons, saveIcon } from "./viewIcons";
+  Menu,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuItem,
+  MenuPopup,
+  MenuSeparator,
+  MenuTrigger,
+} from "~/components/ui/menu";
+import { toastManager } from "~/components/ui/toast";
+import { usePlugins, usePluginState } from "~/plugins/managerHost";
+import {
+  IconPickerDialog,
+  readIconImage,
+  saveViewIconChoice,
+  useViewIconChoice,
+  type ViewIconChoice,
+} from "~/plugins/viewIcons";
+import { pluginViews, surfacePluginId, type PluginSurfaceId } from "~/plugins/views";
+import { ViewIcon, ViewIconArtwork } from "./ViewIcon";
 
-const pageSize = 56;
-function label(name: string) {
-  return name.replace(/(^|-)([a-z])/g, (_, dash, letter) => (dash && " ") + letter.toUpperCase());
+type PluginIcon = { label: string; choice: ViewIconChoice };
+
+/** The plugin's other artwork: its logo, and each different icon its other views use. */
+function usePluginIcons(id: PluginSurfaceId): PluginIcon[] {
+  const pluginId = surfacePluginId(id);
+  const plugin = usePlugins().find((item) => item.id === pluginId);
+  const row = usePluginState().rows.find((item) => item.id === pluginId);
+  const views = plugin ? pluginViews(plugin) : [];
+  const own = views.find((view) => view.id === id.split("/")[1])?.icon;
+  const seen = new Set<unknown>([own]);
+  const icons: PluginIcon[] = [];
+  // Without its own icon, the view already shows the logo.
+  if (own && row?.icon) icons.push({ label: "Plugin logo", choice: { kind: "logo" } });
+  for (const { id: view, title, icon } of views) {
+    if (!icon || seen.has(icon)) continue;
+    seen.add(icon);
+    icons.push({ label: title, choice: { kind: "view", view } });
+  }
+  return icons;
 }
 
 export function ViewIconPicker({
   installation,
   id,
   title,
-  children,
 }: {
   installation: string;
   id: PluginSurfaceId;
   title: string;
-  children: ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const [limit, setLimit] = useState(pageSize);
-  const [failure, setFailure] = useState("");
-  const [names, setNames] = useState<readonly string[]>();
-  const { name, error } = useIconChoice(installation, id);
-  useEffect(() => {
-    if (!open || names) return;
-    let current = true;
-    loadLucideIconNames().then(
-      (loaded) => current && setNames(loaded),
-      () => current && setFailure("Could not load icons. Check your connection and reload T3 Code."),
-    );
-    return () => {
-      current = false;
-    };
-  }, [open, names]);
-  const matches = open && names ? searchIcons(names, query) : [];
-  const missing =
-    name && names && !names.includes(name)
-      ? "Saved icon unavailable. Choose another icon or reset to default."
-      : "";
-  const problem = failure || error || missing;
-  function choose(next: string | null) {
+  const [choosing, setChoosing] = useState(false);
+  const upload = useRef<HTMLInputElement>(null);
+  const choice = useViewIconChoice(installation, id);
+  const pluginIcons = usePluginIcons(id);
+  const fail = (error: unknown) =>
+    toastManager.add({
+      type: "error",
+      title: `Could not change the icon for ${title}`,
+      description: error instanceof Error ? error.message : String(error),
+    });
+  const save = (next: ViewIconChoice | null) => {
     try {
-      saveIcon(installation, id, next);
-      setOpen(false);
-    } catch {
-      setFailure("Could not save this icon. Check local storage permissions and available space.");
+      saveViewIconChoice(installation, id, next);
+    } catch (error) {
+      fail(error);
     }
-  }
+  };
+  const current =
+    choice && (choice.kind === "lucide" || choice.kind === "emoji" || choice.kind === "monogram")
+      ? choice
+      : null;
+
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(next) => {
-        setOpen(next);
-        setQuery("");
-        setLimit(pageSize);
-        setFailure("");
-      }}
-    >
-      <DialogTrigger
-        render={
-          <Button
-            type="button"
-            variant="outline"
-            size="icon-sm"
-            aria-label={`Change icon for ${title}`}
-            title="Change icon"
-          />
-        }
-      >
-        {children}
-      </DialogTrigger>
-      <DialogPopup>
-        <DialogHeader>
-          <DialogTitle>Icon for {title}</DialogTitle>
-        </DialogHeader>
-        <DialogPanel className="space-y-3">
-          <Input
-            autoFocus
-            type="search"
-            aria-label="Search Lucide icons"
-            placeholder="Search Lucide icons…"
-            value={query}
-            onChange={(event) => {
-              setQuery(event.target.value);
-              setLimit(pageSize);
-            }}
-          />
-          {problem && (
-            <p role="alert" className="text-sm text-destructive">
-              {problem}
-            </p>
-          )}
-          <div key={query} style={{ height: "min(18rem,40dvh)", overflowY: "auto", padding: 4 }}>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill,minmax(2.5rem,1fr))",
-                gap: 4,
-              }}
-            >
-              {matches.slice(0, limit).map((icon) => {
-                const selected = icon === name;
-                return (
-                  <Button
-                    key={icon}
-                    type="button"
-                    variant={selected ? "secondary" : "ghost"}
-                    aria-label={label(icon)}
-                    title={label(icon)}
-                    aria-pressed={selected}
-                    onClick={() => choose(icon)}
-                    size="icon-sm"
-                  >
-                    <LucideIcon name={icon} className="size-4" />
-                  </Button>
-                );
-              })}
-            </div>
-            {!matches.length && !failure && (
-              <p role="status" className="text-sm text-muted-foreground">
-                {names ? "No matching icons." : "Loading icons…"}
-              </p>
-            )}
-            {matches.length > limit && (
-              <Button type="button" variant="ghost" onClick={() => setLimit(limit + pageSize)}>
-                Show more icons
-              </Button>
-            )}
-          </div>
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-sm text-muted-foreground">
-              {name ? label(name) : "Default icon"}
-            </span>
+    <>
+      <Menu>
+        <MenuTrigger
+          render={
             <Button
               type="button"
               variant="outline"
-              size="sm"
-              disabled={!name && !error}
-              onClick={() => choose(null)}
-            >
-              Reset to default
-            </Button>
-          </div>
-        </DialogPanel>
-      </DialogPopup>
-    </Dialog>
+              size="icon-sm"
+              aria-label={`Change icon for ${title}`}
+              title="Change icon"
+            />
+          }
+        >
+          <ViewIcon id={id} />
+        </MenuTrigger>
+        <MenuPopup align="start">
+          <MenuItem onClick={() => setChoosing(true)}>
+            <SmileIcon aria-hidden />
+            Choose icon…
+          </MenuItem>
+          <MenuItem onClick={() => upload.current?.click()}>
+            <ImageUpIcon aria-hidden />
+            Upload image…
+          </MenuItem>
+          {pluginIcons.length > 0 && (
+            <>
+              <MenuSeparator />
+              <MenuGroup>
+                <MenuGroupLabel>From this plugin</MenuGroupLabel>
+                {pluginIcons.map((item) => (
+                  <MenuItem key={item.label} onClick={() => save(item.choice)}>
+                    <ViewIconArtwork id={id} choice={item.choice} />
+                    {item.label}
+                  </MenuItem>
+                ))}
+              </MenuGroup>
+            </>
+          )}
+          {choice && (
+            <>
+              <MenuSeparator />
+              <MenuItem onClick={() => save(null)}>
+                <RotateCcwIcon aria-hidden />
+                Reset to default
+              </MenuItem>
+            </>
+          )}
+        </MenuPopup>
+      </Menu>
+      <input
+        ref={upload}
+        type="file"
+        hidden
+        accept="image/png,image/jpeg,image/webp,image/svg+xml"
+        aria-label={`Upload an icon for ${title}`}
+        onChange={(event) => {
+          const file = event.target.files?.[0];
+          // Choosing the same file again must still fire.
+          event.target.value = "";
+          if (file) void readIconImage(file).then((src) => save({ kind: "image", src }), fail);
+        }}
+      />
+      {choosing && (
+        <Suspense fallback={null}>
+          <IconPickerDialog
+            // Gray is the closest to the sidebar's own icons.
+            current={current ?? { kind: "lucide", name: "blocks", color: "gray" }}
+            projectName={title}
+            title={`Choose icon for ${title}`}
+            open
+            onOpenChange={setChoosing}
+            onSelect={save}
+          />
+        </Suspense>
+      )}
+    </>
   );
 }
