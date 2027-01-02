@@ -2475,13 +2475,31 @@ Changes I want:
 			toggle
 		};
 	}
+	var columnsIcon = /* @__PURE__ */ jsxs("svg", {
+		"aria-hidden": true,
+		viewBox: "0 0 24 24",
+		fill: "none",
+		stroke: "currentColor",
+		strokeWidth: "2",
+		strokeLinecap: "round",
+		strokeLinejoin: "round",
+		children: [/* @__PURE__ */ jsx("rect", {
+			width: "18",
+			height: "18",
+			x: "3",
+			y: "3",
+			rx: "2"
+		}), /* @__PURE__ */ jsx("path", { d: "M9 3v18M15 3v18" })]
+	});
 	function ColumnsMenu({ columns, toggle }) {
-		return /* @__PURE__ */ jsxs(Menu, { children: [/* @__PURE__ */ jsx(MenuTrigger, {
-			render: /* @__PURE__ */ jsx(Button, {
-				size: "sm",
-				variant: "ghost"
-			}),
-			children: "Columns"
+		return /* @__PURE__ */ jsxs(Menu, { children: [/* @__PURE__ */ jsx(SharedTooltipTrigger, {
+			render: /* @__PURE__ */ jsx(MenuTrigger, { render: /* @__PURE__ */ jsx(Button, {
+				size: "icon-sm",
+				variant: "ghost",
+				"aria-label": "Choose columns"
+			}) }),
+			label: "Choose columns",
+			children: columnsIcon
 		}), /* @__PURE__ */ jsx(MenuPopup, {
 			align: "end",
 			children: optionalColumns.map(([id, label]) => /* @__PURE__ */ jsx(MenuCheckboxItem, {
@@ -2500,7 +2518,7 @@ Changes I want:
 	}
 	var versionColumn = "hidden @xl:table-cell";
 	var sourceColumn = "hidden @3xl:table-cell";
-	function InstalledRow({ columns, name, version, description, html = false, source, open, logo, status, control }) {
+	function InstalledRow({ columns, name, version, description, html = false, source, open, logo, badges, update, control }) {
 		return /* @__PURE__ */ jsxs(TableRow, {
 			className: "cursor-pointer",
 			onClick: open,
@@ -2513,17 +2531,21 @@ Changes I want:
 							className: "min-w-0 flex-1",
 							children: [
 								/* @__PURE__ */ jsxs("span", {
-									className: "flex items-center gap-2",
-									children: [/* @__PURE__ */ jsx("button", {
-										type: "button",
-										"aria-haspopup": "dialog",
-										className: "-mx-1 min-w-0 cursor-pointer truncate rounded-sm px-1 text-left text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-										children: name
-									}), html && /* @__PURE__ */ jsx(Badge, {
-										size: "sm",
-										variant: "outline",
-										children: "HTML"
-									})]
+									className: "flex flex-wrap items-center gap-x-2 gap-y-1",
+									children: [
+										/* @__PURE__ */ jsx("button", {
+											type: "button",
+											"aria-haspopup": "dialog",
+											className: "-mx-1 min-w-0 cursor-pointer truncate rounded-sm px-1 text-left text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+											children: name
+										}),
+										html && /* @__PURE__ */ jsx(Badge, {
+											size: "sm",
+											variant: "outline",
+											children: "HTML"
+										}),
+										badges
+									]
 								}),
 								source.note && /* @__PURE__ */ jsx("span", {
 									className: cn("block truncate text-xs text-muted-foreground", columns.includes("source") && "@3xl:hidden"),
@@ -2549,18 +2571,11 @@ Changes I want:
 					children: source.label
 				}),
 				/* @__PURE__ */ jsx(TableCell, {
-					className: "whitespace-normal",
-					children: /* @__PURE__ */ jsx("span", {
-						className: "flex flex-wrap items-center gap-1.5",
-						children: status
-					})
-				}),
-				/* @__PURE__ */ jsx(TableCell, {
 					className: "cursor-default",
 					onClick: (event) => event.stopPropagation(),
-					children: /* @__PURE__ */ jsx("span", {
-						className: "flex justify-end",
-						children: control
+					children: /* @__PURE__ */ jsxs("span", {
+						className: "flex flex-wrap items-center justify-end gap-2",
+						children: [update, control]
 					})
 				}),
 				/* @__PURE__ */ jsx(TableCell, {
@@ -2581,10 +2596,7 @@ Changes I want:
 				variant: "outline",
 				"aria-label": label + " · " + name,
 				disabled,
-				onClick: (event) => {
-					event.stopPropagation();
-					review(id);
-				},
+				onClick: () => review(id),
 				children: label
 			});
 		};
@@ -2613,12 +2625,7 @@ Changes I want:
 						}),
 						/* @__PURE__ */ jsx(TableHead, {
 							scope: "col",
-							className: "w-34",
-							children: "Status"
-						}),
-						/* @__PURE__ */ jsx(TableHead, {
-							scope: "col",
-							className: "w-16 text-right",
+							className: cn("text-right", updates.length ? "w-34 @xl:w-44" : "w-16"),
 							children: "On"
 						}),
 						/* @__PURE__ */ jsx(TableHead, {
@@ -2634,7 +2641,7 @@ Changes I want:
 					source: manager.source,
 					open: () => open("plugin-manager"),
 					logo: manager.logo,
-					status: /* @__PURE__ */ jsxs(Fragment, { children: [
+					badges: /* @__PURE__ */ jsxs(Fragment, { children: [
 						manager.development === "running" && /* @__PURE__ */ jsx(Badge, {
 							variant: "info",
 							children: "Development"
@@ -2643,11 +2650,12 @@ Changes I want:
 							variant: "error",
 							children: "Development failed"
 						}),
-						manager.staged ? /* @__PURE__ */ jsx(Badge, {
+						manager.staged && /* @__PURE__ */ jsx(Badge, {
 							variant: "warning",
 							children: "Reload required"
-						}) : updateButton("plugin-manager", "Plugin Manager")
+						})
 					] }),
+					update: !manager.staged && updateButton("plugin-manager", "Plugin Manager"),
 					control: /* @__PURE__ */ jsx("span", {
 						className: "sr-only",
 						children: "Always on"
@@ -2661,21 +2669,18 @@ Changes I want:
 					source: renderSource(row),
 					open: () => open(row.id),
 					logo: renderLogo(row),
-					status: /* @__PURE__ */ jsxs(Fragment, { children: [
-						row.development && /* @__PURE__ */ jsx(Badge, {
-							variant: "info",
-							children: "Development"
-						}),
-						row.error || row.pending ? /* @__PURE__ */ jsx(Badge, {
-							variant: row.error ? "error" : "warning",
-							children: status(row)
-						}) : row.failures && /* @__PURE__ */ jsx(Badge, {
-							variant: "warning",
-							title: "Failed during this session",
-							children: "Failed"
-						}),
-						updateButton(row.id, pluginDisplayName(row))
-					] }),
+					badges: /* @__PURE__ */ jsxs(Fragment, { children: [row.development && /* @__PURE__ */ jsx(Badge, {
+						variant: "info",
+						children: "Development"
+					}), row.error || row.pending ? /* @__PURE__ */ jsx(Badge, {
+						variant: row.error ? "error" : "warning",
+						children: status(row)
+					}) : row.failures && /* @__PURE__ */ jsx(Badge, {
+						variant: "warning",
+						title: "Failed during this session",
+						children: "Failed"
+					})] }),
+					update: updateButton(row.id, pluginDisplayName(row)),
 					control: renderSwitch(row)
 				}, row.id))] })]
 			})

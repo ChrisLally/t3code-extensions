@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "~/components/ui/button";
 import { Menu, MenuCheckboxItem, MenuPopup, MenuTrigger } from "~/components/ui/menu";
+import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
 
 const optionalColumns = [
   ["version", "Version"],
@@ -24,10 +25,35 @@ export function useColumns() {
   return { columns, toggle };
 }
 
+// Lucide's Columns3. Importing it would need a frontend whose built-in copy already does.
+const columnsIcon = (
+  <svg
+    aria-hidden
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <rect width="18" height="18" x="3" y="3" rx="2" />
+    <path d="M9 3v18M15 3v18" />
+  </svg>
+);
+
 export function ColumnsMenu({ columns, toggle }: ReturnType<typeof useColumns>) {
   return (
     <Menu>
-      <MenuTrigger render={<Button size="sm" variant="ghost" />}>Columns</MenuTrigger>
+      <SharedTooltipTrigger
+        render={
+          <MenuTrigger
+            render={<Button size="icon-sm" variant="ghost" aria-label="Choose columns" />}
+          />
+        }
+        label="Choose columns"
+      >
+        {columnsIcon}
+      </SharedTooltipTrigger>
       <MenuPopup align="end">
         {optionalColumns.map(([id, label]) => (
           <MenuCheckboxItem

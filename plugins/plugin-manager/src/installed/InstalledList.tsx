@@ -41,7 +41,8 @@ function InstalledRow({
   source,
   open,
   logo,
-  status,
+  badges,
+  update,
   control,
 }: {
   columns: readonly Column[];
@@ -52,7 +53,8 @@ function InstalledRow({
   source: SourceLabel;
   open: () => void;
   logo: ReactNode;
-  status: ReactNode;
+  badges: ReactNode;
+  update: ReactNode;
   control: ReactNode;
 }) {
   return (
@@ -62,7 +64,7 @@ function InstalledRow({
         <span className="flex min-w-0 items-center gap-3">
           {logo}
           <span className="min-w-0 flex-1">
-            <span className="flex items-center gap-2">
+            <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <button
                 type="button"
                 aria-haspopup="dialog"
@@ -75,6 +77,7 @@ function InstalledRow({
                   HTML
                 </Badge>
               )}
+              {badges}
             </span>
             {source.note && (
               <span
@@ -107,11 +110,11 @@ function InstalledRow({
           {source.label}
         </TableCell>
       )}
-      <TableCell className="whitespace-normal">
-        <span className="flex flex-wrap items-center gap-1.5">{status}</span>
-      </TableCell>
       <TableCell className="cursor-default" onClick={(event) => event.stopPropagation()}>
-        <span className="flex justify-end">{control}</span>
+        <span className="flex flex-wrap items-center justify-end gap-2">
+          {update}
+          {control}
+        </span>
       </TableCell>
       <TableCell aria-hidden className="pr-4 pl-0">
         <ChevronRightIcon className="ml-auto size-4 text-muted-foreground" />
@@ -160,10 +163,7 @@ export function InstalledList({
         variant="outline"
         aria-label={label + " · " + name}
         disabled={disabled}
-        onClick={(event) => {
-          event.stopPropagation();
-          review(id);
-        }}
+        onClick={() => review(id)}
       >
         {label}
       </Button>
@@ -187,10 +187,11 @@ export function InstalledList({
                 Source
               </TableHead>
             )}
-            <TableHead scope="col" className="w-34">
-              Status
-            </TableHead>
-            <TableHead scope="col" className="w-16 text-right">
+            {/* Wider for update buttons. On a narrow page they wrap above the switch. */}
+            <TableHead
+              scope="col"
+              className={cn("text-right", updates.length ? "w-34 @xl:w-44" : "w-16")}
+            >
               On
             </TableHead>
             <TableHead aria-hidden className="w-9 pr-4 pl-0" />
@@ -205,19 +206,16 @@ export function InstalledList({
             source={manager.source}
             open={() => open("plugin-manager")}
             logo={manager.logo}
-            status={
+            badges={
               <>
                 {manager.development === "running" && <Badge variant="info">Development</Badge>}
                 {manager.development === "failed" && (
                   <Badge variant="error">Development failed</Badge>
                 )}
-                {manager.staged ? (
-                  <Badge variant="warning">Reload required</Badge>
-                ) : (
-                  updateButton("plugin-manager", "Plugin Manager")
-                )}
+                {manager.staged && <Badge variant="warning">Reload required</Badge>}
               </>
             }
+            update={!manager.staged && updateButton("plugin-manager", "Plugin Manager")}
             control={<span className="sr-only">Always on</span>}
           />
           {rows.map((row) => (
@@ -231,7 +229,7 @@ export function InstalledList({
               source={renderSource(row)}
               open={() => open(row.id)}
               logo={renderLogo(row)}
-              status={
+              badges={
                 <>
                   {row.development && <Badge variant="info">Development</Badge>}
                   {row.error || row.pending ? (
@@ -243,9 +241,9 @@ export function InstalledList({
                       </Badge>
                     )
                   )}
-                  {updateButton(row.id, displayName(row))}
                 </>
               }
+              update={updateButton(row.id, displayName(row))}
               control={renderSwitch(row)}
             />
           ))}
