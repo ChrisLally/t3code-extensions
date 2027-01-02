@@ -3818,7 +3818,7 @@ Changes I want:
 						/* @__PURE__ */ jsx(TableHead, {
 							scope: "col",
 							className: cn("text-right", updates.length ? "w-34 @xl:w-44" : "w-16"),
-							children: "On"
+							children: "Status"
 						}),
 						/* @__PURE__ */ jsx(TableHead, {
 							"aria-hidden": true,

@@ -183,7 +183,7 @@ export function InstalledList({
               scope="col"
               className={cn("text-right", updates.length ? "w-34 @xl:w-44" : "w-16")}
             >
-              On
+              Status
             </TableHead>
             <TableHead aria-hidden className="w-9 pr-4 pl-0" />
           </TableRow>
