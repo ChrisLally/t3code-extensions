@@ -514,6 +514,7 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
                   id="plugin-manager"
                   name={name}
                   development={manager.development}
+                  original={manager.builtIn ? "built-in" : managerDeveloping ? "original" : "installed"}
                   draft={draft}
                   onDraft={setDraft}
                   disabled={disabled || !!manager.task}

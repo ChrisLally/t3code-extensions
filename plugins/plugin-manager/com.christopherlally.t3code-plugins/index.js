@@ -3437,22 +3437,23 @@ Changes I want:
 		if (typeof state === "object") return state.error;
 		switch (state) {
 			case "off": return "Off";
-			case "paused": return "Paused. Checks resume once the development copy is enabled and running.";
+			case "paused": return "Paused while the plugin is off.";
 			case "reload": return "Reload the frontend to run the saved build.";
 			case "disconnected": return `Not connected to ${origin?.label ?? "the environment"}. Checks resume after it reconnects.`;
 			case "updates-off": return "Checks are off because your organization turned off updates.";
-			case "enabled": return "On. Waiting for the next check.";
+			case "enabled": return "Waiting for the next check.";
 			case "checking": return "Checking for changes…";
-			case "current": return "Up to date with the built files in this folder.";
-			case "available": return "The built files have changed. Review or apply the update from its notification.";
+			case "current": return "Up to date. If it has a build step, rebuild to see source edits.";
+			case "available": return "Changes available. See the update notification.";
 		}
 	}
-	function DevelopmentSetting({ id, name, development, draft, onDraft, disabled, blocked = false, run, setTask }) {
+	function DevelopmentSetting({ id, name, development, draft, onDraft, disabled, original = "installed", blocked = false, run, setTask }) {
 		const { catalog } = usePluginState();
 		const ids = useConnectedEnvironmentIds();
 		const local = useLocalEnvironmentId();
 		const { origin, state, fallback, check, stop } = development;
 		const on = state !== "off";
+		const location = origin && `${origin.label} · ${environmentDirectory(origin)}`;
 		const preselected = ids.length === 1 ? ids[0] : ids.find((item) => item === local);
 		return /* @__PURE__ */ jsxs("section", {
 			className: "space-y-3 rounded-lg border p-4",
@@ -3467,11 +3468,7 @@ Changes I want:
 						}),
 						/* @__PURE__ */ jsx("p", {
 							className: "text-xs text-muted-foreground",
-							children: fallback ? "The development copy failed, so the original installation is running. Turn this off to stop checking the folder." : on ? "Development mode is on. This folder’s copy is used instead of the original. Turn this off to return to the original. The page may reload." : `Run ${name} from a folder you are working in. The original installation stays unchanged and returns when you turn this off.`
-						}),
-						/* @__PURE__ */ jsx("p", {
-							className: "text-xs text-muted-foreground",
-							children: "Checks look at built files. If the plugin has a build step, rebuild it to see source edits."
+							children: fallback ? `The development copy failed, so the ${original} copy is running.` : on ? `Runs from this folder instead of the ${original} copy.` : `Run this plugin from a folder you're working in. Your ${original} copy is kept.`
 						}),
 						blocked && !on && /* @__PURE__ */ jsx("p", {
 							className: "text-xs text-muted-foreground",
@@ -3490,13 +3487,15 @@ Changes I want:
 					}
 				})]
 			}), on ? /* @__PURE__ */ jsxs(Fragment, { children: [
-				origin && /* @__PURE__ */ jsxs("p", {
-					className: "break-all text-xs",
-					children: [
-						origin.label,
-						" · ",
-						environmentDirectory(origin)
-					]
+				location && /* @__PURE__ */ jsx(SharedTooltipTrigger, {
+					label: location,
+					className: "break-all",
+					selectable: true,
+					render: /* @__PURE__ */ jsx("p", {
+						tabIndex: 0,
+						className: "truncate text-xs"
+					}),
+					children: location
 				}),
 				/* @__PURE__ */ jsx("p", {
 					role: typeof state === "object" ? "alert" : "status",
@@ -5588,6 +5587,7 @@ Changes I want:
 							id: "plugin-manager",
 							name,
 							development: manager.development,
+							original: manager.builtIn ? "built-in" : managerDeveloping ? "original" : "installed",
 							draft,
 							onDraft: setDraft,
 							disabled: disabled || !!manager.task,

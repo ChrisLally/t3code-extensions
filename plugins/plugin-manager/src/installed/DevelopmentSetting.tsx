@@ -1,4 +1,5 @@
 import { Button } from "~/components/ui/button";
+import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
 import { Switch } from "~/components/ui/switch";
 import type { DevelopmentControls } from "~/plugins/developmentTypes";
 import { environmentDirectory, type Prepared } from "~/plugins/installSource";
@@ -22,7 +23,7 @@ function statusText({ state, origin }: DevelopmentControls) {
     case "off":
       return "Off";
     case "paused":
-      return "Paused. Checks resume once the development copy is enabled and running.";
+      return "Paused while the plugin is off.";
     case "reload":
       return "Reload the frontend to run the saved build.";
     case "disconnected":
@@ -30,13 +31,13 @@ function statusText({ state, origin }: DevelopmentControls) {
     case "updates-off":
       return "Checks are off because your organization turned off updates.";
     case "enabled":
-      return "On. Waiting for the next check.";
+      return "Waiting for the next check.";
     case "checking":
       return "Checking for changes…";
     case "current":
-      return "Up to date with the built files in this folder.";
+      return "Up to date. If it has a build step, rebuild to see source edits.";
     case "available":
-      return "The built files have changed. Review or apply the update from its notification.";
+      return "Changes available. See the update notification.";
   }
 }
 
@@ -47,6 +48,7 @@ export function DevelopmentSetting({
   draft,
   onDraft,
   disabled,
+  original = "installed",
   blocked = false,
   run,
   setTask,
@@ -59,6 +61,7 @@ export function DevelopmentSetting({
   disabled: boolean;
   /** Updates are turned off, so a new development copy cannot start. */
   blocked?: boolean;
+  original?: "installed" | "built-in" | "original";
   run: Run;
   setTask: (task: AgentTaskRequest) => void;
 }) {
@@ -67,6 +70,7 @@ export function DevelopmentSetting({
   const local = useLocalEnvironmentId();
   const { origin, state, fallback, check, stop } = development;
   const on = state !== "off";
+  const location = origin && `${origin.label} · ${environmentDirectory(origin)}`;
   const preselected = ids.length === 1 ? ids[0] : ids.find((item) => item === local);
   return (
     <section className="space-y-3 rounded-lg border p-4">
@@ -75,14 +79,10 @@ export function DevelopmentSetting({
           <h3 className="font-medium">Development mode</h3>
           <p className="text-xs text-muted-foreground">
             {fallback
-              ? "The development copy failed, so the original installation is running. Turn this off to stop checking the folder."
+              ? `The development copy failed, so the ${original} copy is running.`
               : on
-                ? "Development mode is on. This folder’s copy is used instead of the original. Turn this off to return to the original. The page may reload."
-                : `Run ${name} from a folder you are working in. The original installation stays unchanged and returns when you turn this off.`}
-          </p>
-          <p className="text-xs text-muted-foreground">
-            Checks look at built files. If the plugin has a build step, rebuild it to see source
-            edits.
+                ? `Runs from this folder instead of the ${original} copy.`
+                : `Run this plugin from a folder you're working in. Your ${original} copy is kept.`}
           </p>
           {blocked && !on && (
             <p className="text-xs text-muted-foreground">
@@ -104,10 +104,15 @@ export function DevelopmentSetting({
       </div>
       {on ? (
         <>
-          {origin && (
-            <p className="break-all text-xs">
-              {origin.label} · {environmentDirectory(origin)}
-            </p>
+          {location && (
+            <SharedTooltipTrigger
+              label={location}
+              className="break-all"
+              selectable
+              render={<p tabIndex={0} className="truncate text-xs" />}
+            >
+              {location}
+            </SharedTooltipTrigger>
           )}
           <p
             role={typeof state === "object" ? "alert" : "status"}
