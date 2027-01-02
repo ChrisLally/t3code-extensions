@@ -165,7 +165,6 @@ export default function activate() {
           title: "Decisions",
           icon: "bookmark",
           Component: Decisions,
-          places: ["panel", "dialog"],
           needsChat: true,
           defaults: { panel: false, sidebar: true, sidebarOpens: "dialog" },
         },

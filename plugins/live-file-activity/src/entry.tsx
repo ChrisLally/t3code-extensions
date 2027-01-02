@@ -78,7 +78,6 @@ export default function activate() {
       views: [
         {
           id: "main",
-          places: ["panel", "dialog"],
           needsChat: true,
           title: "Live Activity",
           Component: Surface,

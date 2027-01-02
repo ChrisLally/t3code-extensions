@@ -182,7 +182,6 @@ export default function activate() {
           title: "Themes",
           icon: "palette",
           Component: GalleryView,
-          places: ["panel", "dialog"],
           needsChat: false,
           defaults: { sidebar: true, sidebarOpens: "dialog" },
           dialogSize: "wide",

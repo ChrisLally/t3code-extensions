@@ -257,7 +257,6 @@ function D() {
 		id: "live-file-activity",
 		contribute: { views: [{
 			id: "main",
-			places: ["panel", "dialog"],
 			needsChat: !0,
 			title: "Live Activity",
 			Component: E,

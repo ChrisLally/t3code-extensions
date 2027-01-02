@@ -76,8 +76,8 @@ export function createOutline(
         style={{
           display: "flex",
           flexDirection: "column",
-          // A dialog grows with its content, but the outline and editor scroll inside a set height.
-          ...(place === "dialog" ? { height: "min(70dvh, calc(100dvh - 9rem))", flexShrink: 0 } : { flex: 1, minHeight: 0 }),
+          flex: 1,
+          minHeight: 0,
           minWidth: 0,
           color: "var(--foreground)",
         }}
@@ -126,10 +126,10 @@ export function createOutline(
       views: [
         {
           id: "main",
-          places: ["panel", "dialog"],
           needsChat: true,
           title: "Outline",
           Component: Outline,
+          dialogSize: "wide",
         },
       ],
     },

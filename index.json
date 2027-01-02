@@ -56,7 +56,7 @@
             ]
           }
         },
-        "version": "0.0.0-20270102.3"
+        "version": "0.0.0-20270102.4"
       }
     },
     {
@@ -102,7 +102,7 @@
             ]
           }
         },
-        "version": "0.0.0-20270102.10"
+        "version": "0.0.0-20270102.11"
       }
     },
     {
@@ -208,7 +208,7 @@
         "license": "MIT",
         "extensions": {
           "com.christopherlally.t3code-plugins": {
-            "minFrontendVersion": "0.0.0-20270101.28",
+            "minFrontendVersion": "0.0.0-20270102.31",
             "hostModules": true,
             "icon": {
               "mask": "com.christopherlally.t3code-plugins/mark.png"
@@ -225,7 +225,7 @@
             ]
           }
         },
-        "version": "0.0.0-20270102.8"
+        "version": "0.0.0-20270102.9"
       }
     },
     {
@@ -382,7 +382,7 @@
         "license": "MIT",
         "extensions": {
           "com.christopherlally.t3code-plugins": {
-            "minFrontendVersion": "0.0.0-20270101.25",
+            "minFrontendVersion": "0.0.0-20270102.31",
             "hostModules": true,
             "screenshots": [
               {
@@ -404,7 +404,7 @@
             ]
           }
         },
-        "version": "0.0.0-20270102.9"
+        "version": "0.0.0-20270102.10"
       }
     },
     {

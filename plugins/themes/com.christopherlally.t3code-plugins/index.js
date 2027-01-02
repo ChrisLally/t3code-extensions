@@ -451,7 +451,6 @@ function ee() {
 			title: "Themes",
 			icon: "palette",
 			Component: $,
-			places: ["panel", "dialog"],
 			needsChat: !1,
 			defaults: {
 				sidebar: !0,

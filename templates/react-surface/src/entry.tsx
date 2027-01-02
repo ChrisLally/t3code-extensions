@@ -31,7 +31,6 @@ export default function activate(): FrontendPlugin {
       views: [
         {
           id: "main",
-          places: ["panel"],
           needsChat: true,
           title: "React surface",
           Component: Surface,

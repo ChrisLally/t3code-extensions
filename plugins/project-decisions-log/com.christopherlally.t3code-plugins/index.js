@@ -324,7 +324,6 @@ function A() {
 				title: "Decisions",
 				icon: "bookmark",
 				Component: O,
-				places: ["panel", "dialog"],
 				needsChat: !0,
 				defaults: {
 					panel: !1,

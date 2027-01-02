@@ -16,7 +16,7 @@
   "license": "MIT",
   "extensions": {
     "com.christopherlally.t3code-plugins": {
-      "minFrontendVersion": "0.0.0-20270101.25",
+      "minFrontendVersion": "0.0.0-20270102.31",
       "hostModules": true,
       "screenshots": [
         {
@@ -38,5 +38,5 @@
       ]
     }
   },
-  "version": "0.0.0-20270102.9"
+  "version": "0.0.0-20270102.10"
 }

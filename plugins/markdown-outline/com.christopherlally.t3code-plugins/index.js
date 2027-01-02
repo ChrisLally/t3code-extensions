@@ -478,13 +478,8 @@ function Q(e, t, n) {
 			style: {
 				display: "flex",
 				flexDirection: "column",
-				...o === "dialog" ? {
-					height: "min(70dvh, calc(100dvh - 9rem))",
-					flexShrink: 0
-				} : {
-					flex: 1,
-					minHeight: 0
-				},
+				flex: 1,
+				minHeight: 0,
 				minWidth: 0,
 				color: "var(--foreground)"
 			},
@@ -528,10 +523,10 @@ function Q(e, t, n) {
 		id: "markdown-outline",
 		contribute: { views: [{
 			id: "main",
-			places: ["panel", "dialog"],
 			needsChat: !0,
 			title: "Outline",
-			Component: r
+			Component: r,
+			dialogSize: "wide"
 		}] }
 	};
 }

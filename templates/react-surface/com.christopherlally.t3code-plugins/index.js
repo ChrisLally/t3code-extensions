@@ -36,7 +36,6 @@ function i() {
 		id: "react-surface",
 		contribute: { views: [{
 			id: "main",
-			places: ["panel"],
 			needsChat: !0,
 			title: "React surface",
 			Component: r

@@ -264,8 +264,8 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
       t3code-plugins-sdk:
-        specifier: 0.0.0-20270101.8
-        version: 0.0.0-20270101.8
+        specifier: 0.0.0-20270102.9
+        version: 0.0.0-20270102.9
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -285,8 +285,8 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
       t3code-plugins-sdk:
-        specifier: 0.0.0-20270101.8
-        version: 0.0.0-20270101.8
+        specifier: 0.0.0-20270102.9
+        version: 0.0.0-20270102.9
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -333,8 +333,8 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
       t3code-plugins-sdk:
-        specifier: 0.0.0-20270101.8
-        version: 0.0.0-20270101.8
+        specifier: 0.0.0-20270102.9
+        version: 0.0.0-20270102.9
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -414,8 +414,8 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
       t3code-plugins-sdk:
-        specifier: 0.0.0-20270101.8
-        version: 0.0.0-20270101.8
+        specifier: 0.0.0-20270102.9
+        version: 0.0.0-20270102.9
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -459,8 +459,8 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
       t3code-plugins-sdk:
-        specifier: 0.0.0-20270101.8
-        version: 0.0.0-20270101.8
+        specifier: 0.0.0-20270102.9
+        version: 0.0.0-20270102.9
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -1836,6 +1836,10 @@ packages:
     resolution: {integrity: sha512-4qDyHje+/HgYzGmgv8whfdg3kkTjdiNSuKbuvpZOVmZsO8gLBbq/BYCVNQrz046xXM4aFw94bLUJ3bv5lMhoIg==}
     engines: {node: '>=22.14'}
 
+  t3code-plugins-sdk@0.0.0-20270102.9:
+    resolution: {integrity: sha512-2ueXeNI5ShFwf674DjXyK/OJN9U4UB682btNTpkmEnK2JSSZNmGA1LUbDGQvye+ztMa/GeyxpxjKE8X5vsLfPw==}
+    engines: {node: '>=22.14'}
+
   tailwindcss@4.3.3:
     resolution: {integrity: sha512-gOhV3P7ufE62QDGg1zVaTgCR+EtPv92k2nIhVcVKcLmxT1sUBsQGhnZj175j+MqRt4zLF7ic+sCYjfhxMxj7YQ==}
 
@@ -2891,6 +2895,8 @@ snapshots:
   std-env@4.3.0: {}
 
   t3code-plugins-sdk@0.0.0-20270101.8: {}
+
+  t3code-plugins-sdk@0.0.0-20270102.9: {}
 
   tailwindcss@4.3.3: {}
 
