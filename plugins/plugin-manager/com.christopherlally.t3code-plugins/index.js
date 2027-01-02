@@ -5350,6 +5350,18 @@ Changes I want:
 		] });
 	}
 	// src/views/SidebarItems.tsx
+	/**
+	* Row padding that leaves a column for the grip. The dots fill only the middle of their 12px icon,
+	* so this shows about 7px before them and 5px after.
+	*/
+	var gripColumn = { paddingInlineStart: "1.125rem" };
+	/**
+	* T3 draws its own rows just above this list, in the same menu. They get the same column, so every
+	* icon lines up.
+	*/
+	var alignRowsAbove = `[data-slot="menu-checkbox-item"]:has(~ [data-plugin-shortcuts]) {
+  padding-inline-start: ${gripColumn.paddingInlineStart};
+}`;
 	/** Moves rows only up and down, within the list. */
 	var withinList = ({ transform, draggingNodeRect: row, containerNodeRect: list }) => ({
 		...transform,
@@ -5390,6 +5402,7 @@ Changes I want:
 		return /* @__PURE__ */ jsxs(MenuCheckboxItem, {
 			ref: setNodeRef,
 			style: {
+				...movable && gripColumn,
 				transform: CSS.Translate.toString(transform),
 				transition
 			},
@@ -5402,11 +5415,21 @@ Changes I want:
 				...listeners,
 				onPointerDownCapture: (event) => event.currentTarget.setPointerCapture(event.pointerId),
 				"aria-hidden": true,
-				className: "absolute inset-y-0 start-0 flex w-7 cursor-grab touch-none items-center text-muted-foreground/60 hover:text-foreground active:cursor-grabbing",
-				children: /* @__PURE__ */ jsx(GripVertical, { className: "-ms-0.5 size-3" })
+				className: "absolute inset-y-0 start-0 flex cursor-grab touch-none items-center text-muted-foreground/60 hover:text-foreground active:cursor-grabbing",
+				style: {
+					width: "2rem",
+					paddingInlineStart: "0.25rem"
+				},
+				children: /* @__PURE__ */ jsx(GripVertical, { className: "size-3" })
 			}), /* @__PURE__ */ jsxs("span", {
 				className: "flex items-center gap-2 text-muted-foreground [&_svg]:size-3.5",
-				children: [/* @__PURE__ */ jsx(ViewIcon, { id: item.id }), /* @__PURE__ */ jsx("span", {
+				children: [/* @__PURE__ */ jsx("span", {
+					className: "flex size-3.5 shrink-0 items-center justify-center",
+					children: /* @__PURE__ */ jsx(ViewIcon, {
+						id: item.id,
+						className: "size-3.5"
+					})
+				}), /* @__PURE__ */ jsx("span", {
 					className: "text-foreground",
 					children: item.view.title
 				})]
@@ -5418,28 +5441,37 @@ Changes I want:
 		const { actions, setVisible, move } = useSidebarActions();
 		const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
 		const items = actions.filter((item) => item.defaultSidebar || item.sidebarConfigured);
+		const movable = items.length > 1;
 		const handleDragEnd = ({ active, over }) => {
 			if (over && active.id !== over.id) move(String(active.id), String(over.id));
 		};
-		return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(DndContext, {
-			accessibility: { container: document.body },
-			sensors,
-			collisionDetection: closestCenter,
-			modifiers: [withinList],
-			onDragStart: shieldMenu,
-			onDragEnd: handleDragEnd,
-			children: /* @__PURE__ */ jsx(SortableContext, {
-				items: items.map((item) => item.id),
-				children: /* @__PURE__ */ jsx("div", { children: items.map((item) => /* @__PURE__ */ jsx(ShortcutRow, {
-					item,
-					movable: items.length > 1,
-					onVisible: (visible) => setVisible(item.id, visible)
-				}, item.id)) })
-			})
-		}), /* @__PURE__ */ jsx(MenuItem, {
-			onClick: manage,
-			children: "Manage plugin views…"
-		})] });
+		return /* @__PURE__ */ jsxs(Fragment, { children: [
+			/* @__PURE__ */ jsx(DndContext, {
+				accessibility: { container: document.body },
+				sensors,
+				collisionDetection: closestCenter,
+				modifiers: [withinList],
+				onDragStart: shieldMenu,
+				onDragEnd: handleDragEnd,
+				children: /* @__PURE__ */ jsx(SortableContext, {
+					items: items.map((item) => item.id),
+					children: /* @__PURE__ */ jsx("div", {
+						"data-plugin-shortcuts": true,
+						children: items.map((item) => /* @__PURE__ */ jsx(ShortcutRow, {
+							item,
+							movable,
+							onVisible: (visible) => setVisible(item.id, visible)
+						}, item.id))
+					})
+				})
+			}),
+			/* @__PURE__ */ jsx(MenuItem, {
+				onClick: manage,
+				...movable && { style: gripColumn },
+				children: "Manage plugin views…"
+			}),
+			movable && /* @__PURE__ */ jsx("style", { children: alignRowsAbove })
+		] });
 	}
 	// src/views/ShortcutItems.tsx
 	var placeIcons = {

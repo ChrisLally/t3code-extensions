@@ -15,6 +15,19 @@ import { MenuCheckboxItem, MenuItem } from "~/components/ui/menu";
 import { type SidebarAction, useSidebarActions } from "~/plugins/views";
 import { ViewIcon } from "./ViewIcon";
 
+/**
+ * Row padding that leaves a column for the grip. The dots fill only the middle of their 12px icon,
+ * so this shows about 7px before them and 5px after.
+ */
+const gripColumn = { paddingInlineStart: "1.125rem" };
+/**
+ * T3 draws its own rows just above this list, in the same menu. They get the same column, so every
+ * icon lines up.
+ */
+const alignRowsAbove = `[data-slot="menu-checkbox-item"]:has(~ [data-plugin-shortcuts]) {
+  padding-inline-start: ${gripColumn.paddingInlineStart};
+}`;
+
 /** Moves rows only up and down, within the list. */
 const withinList: Modifier = ({ transform, draggingNodeRect: row, containerNodeRect: list }) => ({
   ...transform,
@@ -69,28 +82,35 @@ function ShortcutRow({
   return (
     <MenuCheckboxItem
       ref={setNodeRef}
-      style={{ transform: CSS.Translate.toString(transform), transition }}
+      style={{
+        ...(movable && gripColumn),
+        transform: CSS.Translate.toString(transform),
+        transition,
+      }}
       className={isDragging ? "relative z-10 bg-popover shadow-sm" : "relative"}
       indicatorPlacement="end"
       checked={item.sidebar}
       onCheckedChange={onVisible}
     >
       {movable && (
-        // Sits in the row's padding so icons line up with T3's rows, and covers the icon to be
-        // easier to grab. A press without a drag still toggles the row.
+        // Covers the icon too, to be easier to grab. A press without a drag still toggles the row.
         <span
           ref={setActivatorNodeRef}
           {...listeners}
           // The menu sees no hovering outside this row while the pointer is down.
           onPointerDownCapture={(event) => event.currentTarget.setPointerCapture(event.pointerId)}
           aria-hidden
-          className="absolute inset-y-0 start-0 flex w-7 cursor-grab touch-none items-center text-muted-foreground/60 hover:text-foreground active:cursor-grabbing"
+          className="absolute inset-y-0 start-0 flex cursor-grab touch-none items-center text-muted-foreground/60 hover:text-foreground active:cursor-grabbing"
+          style={{ width: "2rem", paddingInlineStart: "0.25rem" }}
         >
-          <GripVerticalIcon className="-ms-0.5 size-3" />
+          <GripVerticalIcon className="size-3" />
         </span>
       )}
       <span className="flex items-center gap-2 text-muted-foreground [&_svg]:size-3.5">
-        <ViewIcon id={item.id} />
+        {/* One width for every kind of icon, so labels line up. */}
+        <span className="flex size-3.5 shrink-0 items-center justify-center">
+          <ViewIcon id={item.id} className="size-3.5" />
+        </span>
         <span className="text-foreground">{item.view.title}</span>
       </span>
     </MenuCheckboxItem>
@@ -102,6 +122,7 @@ export function SidebarItems({ manage }: { manage: () => void }) {
   const { actions, setVisible, move } = useSidebarActions();
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
   const items = actions.filter((item) => item.defaultSidebar || item.sidebarConfigured);
+  const movable = items.length > 1;
   const handleDragEnd = ({ active, over }: DragEndEvent) => {
     if (over && active.id !== over.id) move(String(active.id), String(over.id));
   };
@@ -117,19 +138,22 @@ export function SidebarItems({ manage }: { manage: () => void }) {
         onDragEnd={handleDragEnd}
       >
         <SortableContext items={items.map((item) => item.id)}>
-          <div>
+          <div data-plugin-shortcuts>
             {items.map((item) => (
               <ShortcutRow
                 key={item.id}
                 item={item}
-                movable={items.length > 1}
+                movable={movable}
                 onVisible={(visible) => setVisible(item.id, visible)}
               />
             ))}
           </div>
         </SortableContext>
       </DndContext>
-      <MenuItem onClick={manage}>Manage plugin views…</MenuItem>
+      <MenuItem onClick={manage} {...(movable && { style: gripColumn })}>
+        Manage plugin views…
+      </MenuItem>
+      {movable && <style>{alignRowsAbove}</style>}
     </>
   );
 }
