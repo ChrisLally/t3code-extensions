@@ -153,22 +153,6 @@ function Decisions(props: PluginViewProps) {
     />
   );
 }
-function BookmarkIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-    </svg>
-  );
-}
 const action = { id: "save", label: "Save decision", run: save };
 export default function activate() {
   return {
@@ -179,7 +163,7 @@ export default function activate() {
         {
           id: "log",
           title: "Decisions",
-          icon: BookmarkIcon,
+          icon: "bookmark",
           Component: Decisions,
           places: ["panel", "dialog"],
           needsChat: true,

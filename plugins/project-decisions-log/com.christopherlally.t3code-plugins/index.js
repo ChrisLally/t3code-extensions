@@ -306,25 +306,12 @@ function O(e) {
 		...e.place === "dialog" ? { close: e.close } : {}
 	});
 }
-function k({ className: e }) {
-	return /* @__PURE__ */ r("svg", {
-		"aria-hidden": !0,
-		className: e,
-		viewBox: "0 0 24 24",
-		fill: "none",
-		stroke: "currentColor",
-		strokeWidth: 2,
-		strokeLinecap: "round",
-		strokeLinejoin: "round",
-		children: /* @__PURE__ */ r("path", { d: "m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" })
-	});
-}
-var A = {
+var k = {
 	id: "save",
 	label: "Save decision",
 	run: C
 };
-function j() {
+function A() {
 	return {
 		id: "project-decisions-log",
 		contribute: {
@@ -335,7 +322,7 @@ function j() {
 			views: [{
 				id: "log",
 				title: "Decisions",
-				icon: k,
+				icon: "bookmark",
 				Component: O,
 				places: ["panel", "dialog"],
 				needsChat: !0,
@@ -345,13 +332,13 @@ function j() {
 					sidebarOpens: "dialog"
 				}
 			}],
-			messageActions: [A],
-			selectionMenu: [A]
+			messageActions: [k],
+			selectionMenu: [k]
 		}
 	};
 }
 
 
-return j;
+return A;
 })(__host("react"),__host("react/jsx-runtime"),__host("@tanstack/react-router"),__host("~/components/ui/popover"),__host("~/components/ui/toast"),__host("~/state/entities"),__host("~/plugins/loadedQuestions"));
 export default function activate(context) { return __t3PluginFactory(context); }

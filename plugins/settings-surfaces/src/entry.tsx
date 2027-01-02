@@ -1,31 +1,9 @@
-import {
-  ArchiveIcon,
-  BlocksIcon,
-  GlobeIcon,
-  KeyboardIcon,
-  MicIcon,
-  PaletteIcon,
-  SmartphoneIcon,
-  WrenchIcon,
-} from "lucide-react";
 import type { PluginViewProps } from "t3code-plugins-sdk/types";
 import { SettingsPageSurface } from "~/plugins/SettingsPageSurface";
 import { pages } from "./pages";
 
-const icons = {
-  plugins: BlocksIcon,
-  appearance: PaletteIcon,
-  keybindings: KeyboardIcon,
-  browser: GlobeIcon,
-  devices: SmartphoneIcon,
-  voice: MicIcon,
-  archived: ArchiveIcon,
-  diagnostics: WrenchIcon,
-};
-
 const views = pages.map((page) => ({
   ...page,
-  icon: icons[page.id],
   places: ["panel"] as const,
   needsChat: false,
   defaults: { panel: page.id === "plugins" },
