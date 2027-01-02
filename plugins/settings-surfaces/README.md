@@ -4,7 +4,7 @@ Keep Settings pages open beside your chat. In **Settings → Plugins → Setting
 
 Choose from **Plugins**, **Appearance**, **Keybindings**, **Browser settings**, **Device settings**, **Voice**, **Archived threads** and **Diagnostics**.
 
-Each page starts with its Settings navigation icon. Click the icon beside a view name to search Lucide icons. Your choice applies to both shortcuts on this device and survives plugin updates. Choose **Reset to default** to use the plugin’s icon again.
+Each page starts with its Settings navigation icon. To change it, click the icon beside a view name. Choose an icon, emoji or monogram, upload an image, or use another icon from this plugin. Your choice applies to both shortcuts on this device and survives plugin updates. Choose **Reset to default** to use the plugin’s icon again.
 
 ## If a surface disappears
 
