@@ -89,7 +89,13 @@
     {
       "name": "plugin-manager",
       "description": "Manage plugins on this device.",
-      "source": "./plugins/plugin-manager"
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/ChrisLally/t3code-plugin-catalog.git",
+        "path": "plugins/plugin-manager",
+        "sha": "915ef35af63b7b96bc5f4d23bbd36e167cd26c7c7b0ef6602f714abd91ea864b",
+        "ref": "plugin-manager-v0.0.0-20270102.26"
+      }
     }
   ]
 }
