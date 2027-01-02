@@ -1,12 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { glyphs, iconKey, readIcon, saveIcon, searchIcons } from "./src/views/viewIcons.ts";
+import { iconKey, readIcon, saveIcon, searchIcons } from "./src/views/viewIcons.ts";
 
-test("search matches multiword names and shows each Lucide drawing once", () => {
-  assert.ok(searchIcons("git branch").includes("GitBranch"));
-  assert.deepEqual(searchIcons("git-branch"), searchIcons("Git Branch"));
-  assert.equal(searchIcons("").length, new Set(glyphs.values()).size);
-  assert.deepEqual(searchIcons("no such symbol xyz"), []);
+test("search matches names however they are spaced", () => {
+  const names = ["git-branch", "git-branch-plus", "grid-2x-2", "palette"];
+  for (const query of ["git branch", "Git-Branch", "gitbranch"])
+    assert.deepEqual(searchIcons(names, query), names.slice(0, 2));
+  assert.deepEqual(searchIcons(names, "grid 2x2"), ["grid-2x-2"]);
+  assert.deepEqual(searchIcons(names, ""), names);
+  assert.deepEqual(searchIcons(names, "no such icon"), []);
 });
 
 test("a view icon survives reloads, stays scoped and signals changes and reset", () => {
@@ -27,15 +29,13 @@ test("a view icon survives reloads, stays scoped and signals changes and reset",
     window: { configurable: true, value: events },
   });
   try {
-    saveIcon("desktop", id, "Puzzle");
-    assert.equal(readIcon(iconKey("desktop", id)).name, "Puzzle");
+    saveIcon("desktop", id, "puzzle");
+    assert.equal(readIcon(iconKey("desktop", id)).name, "puzzle");
     assert.equal(readIcon(iconKey("desktop", "plugin:settings-surfaces/appearance")).name, null);
     assert.equal(readIcon(iconKey("dev", id)).name, null);
     saveIcon("desktop", id, null);
-    assert.deepEqual(changes, ["Puzzle", null]);
+    assert.deepEqual(changes, ["puzzle", null]);
     assert.equal(items.size, 0);
-    items.set(key, "toString");
-    assert.match(readIcon(key).error, /unavailable/);
   } finally {
     for (const name of ["localStorage", "window"]) {
       if (previous[name]) Object.defineProperty(globalThis, name, previous[name]);

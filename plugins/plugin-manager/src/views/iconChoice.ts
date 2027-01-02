@@ -1,25 +1,6 @@
-import { createElement, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import type { PluginSurfaceId } from "~/plugins/views";
-import { glyphs, iconKey, readIcon } from "./viewIcons";
-
-export function LucideGlyph({ name, className }: { name: string; className: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={className}
-      viewBox="0 0 24 24"
-      width="16"
-      height="16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      {glyphs.get(name)?.map(([tag, attrs], key) => createElement(tag, { ...attrs, key }))}
-    </svg>
-  );
-}
+import { iconKey, readIcon } from "./viewIcons";
 
 export function useIconChoice(installation: string | undefined, id: PluginSurfaceId) {
   const key = installation && iconKey(installation, id);

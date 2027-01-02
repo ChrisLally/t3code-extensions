@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import tailwind from "@tailwindcss/vite";
 import { t3Plugin } from "t3code-plugins-sdk/vite";
@@ -35,9 +34,8 @@ const privateImports = {
     }
     if (!entry || !imports.size) this.error("Expected a manager entry with host imports.");
     const required = Object.fromEntries([...imports.keys()].sort().map(path => [path, [...imports.get(path)].sort()]));
-    const license = readFileSync(new URL("./node_modules/lucide/LICENSE", import.meta.url), "utf8");
     return "// @t3-plugin-imports " + JSON.stringify(required) +
-      "\n/*! Lucide icons\n" + license + "\n*/\nexport default function activate({modules}) {\n" + body + code.slice(cursor) + "\nreturn " + entry + ";\n}\n";
+      "\nexport default function activate({modules}) {\n" + body + code.slice(cursor) + "\nreturn " + entry + ";\n}\n";
   },
 };
 
@@ -56,7 +54,7 @@ export default defineConfig(({command}) => {
       outDir: "com.christopherlally.t3code-plugins",
       minify: false,
       lib: { entry: "src/entry.ts", formats: ["es"], fileName: () => "index.js" },
-      rolldownOptions: {external: /^(?!lucide$)[a-z~@]/},
+      rolldownOptions: {external: /^[a-z~@]/},
     },
   };
 });
