@@ -8,6 +8,6 @@ The first 80 paths appear initially. Choose **Show more paths** to reveal anothe
 
 ## Why a file might be missing or unavailable
 
-- The panel uses loaded events from the current thread. Folded history, shell edits and providers that omit file events can leave gaps. A file with no recorded edits may still have changed.
+- The panel uses loaded events from the current thread. Folded history, shell edits and providers that omit file events can leave gaps. Subagents’ files appear in their own chats. To include earlier activity, scroll up or expand folded work in the chat. A file with no recorded edits may still have changed.
 - A command label means the agent named a path in a simple command such as `cat` or `head`. It does not establish a successful read. Commands, unverified paths, deletions and unsuccessful actions cannot open files.
 - The panel reads no file contents itself, requests no earlier history and sends no activity to another service. Switching away releases its thread subscription. Disable or remove it in **Settings → Plugins**.

@@ -197,8 +197,8 @@ function C({ files: e, partial: t, status: i, open: a }) {
 					role: "status",
 					children: i
 				}),
-				t && /* @__PURE__ */ l("p", { children: "Some history is folded or unavailable. Only loaded activity appears." }),
-				!e.length && !i && /* @__PURE__ */ l("p", { children: "No file activity found in the loaded part of this thread." }),
+				t && /* @__PURE__ */ l("p", { children: "Only loaded history appears. Scroll up or expand folded work in the chat to see more." }),
+				!e.length && !i && /* @__PURE__ */ l("p", { children: "No file activity in this chat yet. Files changed by shell commands or subagents don’t appear here." }),
 				o ? /* @__PURE__ */ l(S, { folder: g(f) }) : f.map((e) => /* @__PURE__ */ l(x, {
 					file: e,
 					nested: !1

@@ -115,9 +115,12 @@ export function Panel({
           </small>
         </header>
         {status && <p role="status">{status}</p>}
-        {partial && <p>Some history is folded or unavailable. Only loaded activity appears.</p>}
+        {partial && <p>Only loaded history appears. Scroll up or expand folded work in the chat to see more.</p>}
         {!files.length && !status && (
-          <p>No file activity found in the loaded part of this thread.</p>
+          <p>
+            No file activity in this chat yet. Files changed by shell commands or subagents don’t
+            appear here.
+          </p>
         )}
         {folders ? (
           <Branch folder={tree(shown)} />
