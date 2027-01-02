@@ -1,4 +1,4 @@
-// @t3-plugin-imports {"lucide-react":["BlocksIcon","ChevronLeftIcon","ChevronRightIcon","CodeIcon","EllipsisIcon","ExpandIcon","ExternalLinkIcon","FolderOpenIcon","GitBranchIcon","ImageIcon","LayoutGridIcon","MoonIcon","PlusIcon","RefreshCwIcon","SearchIcon","ServerIcon","SettingsIcon","StoreIcon","SunIcon","Trash2Icon","TriangleAlertIcon","WrapTextIcon"],"react":["Suspense","createElement","useEffect","useRef","useState"],"react/jsx-runtime":["Fragment","jsx","jsxs"],"~/components/AppRouteModal":["AppRouteModalClose"],"~/components/WorkspaceBreadcrumb":["WorkspaceBreadcrumb","WorkspaceBreadcrumbItem","WorkspaceBreadcrumbSeparator","WorkspaceBreadcrumbText"],"~/components/diffs/StyledDiffCodeView":["StyledDiffCodeView"],"~/components/files/fileSurfaceChrome":["FileSurfaceAction"],"~/components/settings/SettingsGroup":["SettingsGroup"],"~/components/settings/settingsLayout":["SettingResetButton","SettingsRow","SettingsSection"],"~/components/ui/alert-dialog":["AlertDialog","AlertDialogClose","AlertDialogDescription","AlertDialogFooter","AlertDialogHeader","AlertDialogPopup","AlertDialogTitle"],"~/components/ui/badge":["Badge"],"~/components/ui/button":["Button","InlineButton"],"~/components/ui/checkbox":["Checkbox"],"~/components/ui/collapsible":["Collapsible","CollapsiblePanel","CollapsibleTrigger"],"~/components/ui/dialog":["Dialog","DialogDescription","DialogHeader","DialogPanel","DialogPopup","DialogTitle","DialogTrigger"],"~/components/ui/input":["Input"],"~/components/ui/input-group":["InputGroup","InputGroupAddon","InputGroupInput"],"~/components/ui/menu":["Menu","MenuCheckboxItem","MenuGroup","MenuGroupLabel","MenuItem","MenuPopup","MenuTrigger"],"~/components/ui/select":["Select","SelectItem","SelectPopup","SelectTrigger","SelectValue"],"~/components/ui/shared-tooltip":["SharedTooltipTrigger"],"~/components/ui/sidebar":["SidebarMenuButton","SidebarMenuItem"],"~/components/ui/spinner":["Spinner"],"~/components/ui/switch":["Switch"],"~/components/ui/table":["Table","TableBody","TableCell","TableHead","TableHeader","TableRow"],"~/components/ui/toast":["toastManager"],"~/components/ui/toggle-group":["ToggleGroup","ToggleGroupItem"],"~/components/ui/tooltip":["Tooltip","TooltipPopup","TooltipTrigger"],"~/hooks/useHandleNewThread":["useNewThreadHandler"],"~/hooks/useSettings":["useClientSettings"],"~/hooks/useTheme":["useTheme"],"~/lib/diffRendering":["useDiffThemeName"],"~/lib/syntaxHighlighting":["PREFERRED_HIGHLIGHTER"],"~/lib/utils":["cn"],"~/plugins/DialogSidebar":["DialogNavItem","DialogSidebar"],"~/plugins/PluginBoundary":["PluginBoundary"],"~/plugins/PluginDevelopment":["useDevelopmentControls","useDevelopmentReview"],"~/plugins/SourceFileBrowser":["SourceFileBrowser","SourceMarkdown","SourcePreview"],"~/plugins/SourceFileHeader":["SourceEditorPicker","useSourceEditorPickerConfig"],"~/plugins/ToolDetailDialog":["ToolDetailPopup"],"~/plugins/appearance":["appearanceToggles","useAppearancePreferences"],"~/plugins/automaticUpdates":["checkInstalledUpdate","checkedUpdate","useAutomaticChecks","useAvailableUpdates","usePluginUpdatesOff"],"~/plugins/catalog":["catalogSearchText","describeUses","formatSourceUrlLabel","listUses","pluginDisplayName","pluginSourceWebUrl"],"~/plugins/checkout":["checkoutProject"],"~/plugins/developmentSources":["findDevelopmentSources"],"~/plugins/environmentSource":["discoverEnvironmentPlugins","environmentSource","pluginHome"],"~/plugins/inspectablePackage":["preparedToPackage"],"~/plugins/installSource":["clientEditSource","discoverCatalog","environmentDirectory","folderSource","githubSource","inspectSource","ownerChange","readCatalogLogo"],"~/plugins/managerDiff":["prepareDiff"],"~/plugins/managerHost":["ApproveDevelopment","ApproveEnable","ApproveInstall","IncludeInUpdates","isAbsolutePath","pluginCompatibilityError","pluginIconUrl","pluginManagement","runningPlugin","useLocalEnvironmentId","usePluginState","usePlugins","workspaceRelativeFilePath"],"~/plugins/savedSources":["acceptTransfer","address","changeLibraries","defaultCatalog","defaultLibrary","libraryId","loadLibrary","readLibraries","resetLibraries","samePluginOrigin","setDefaultCatalog"],"~/plugins/threadDetails":["setThreadDetail","useThreadDetailChoices"],"~/plugins/usePluginSourceLocation":["usePluginFolderLocation","usePluginSourceLocation"],"~/plugins/views":["pluginViews","surfacePluginId","useSidebarActions","useViewChoices","viewOptions"],"~/state/entities":["readProjects","useProjects"],"~/state/environments":["useConnectedEnvironmentIds","useEnvironmentConnected","useEnvironmentConnectedWithConfig","useEnvironmentLabel"],"~/state/filesystem":["filesystemEnvironment","useFilesystemReadAccess"],"~/state/query":["useEnvironmentQuery"]}
+// @t3-plugin-imports {"lucide-react":["BlocksIcon","ChevronLeftIcon","ChevronRightIcon","CodeIcon","EllipsisIcon","ExpandIcon","ExternalLinkIcon","FolderOpenIcon","GitBranchIcon","ImageIcon","LayoutGridIcon","MoonIcon","PlusIcon","RefreshCwIcon","SearchIcon","ServerIcon","SettingsIcon","StoreIcon","SunIcon","Trash2Icon","TriangleAlertIcon","WrapTextIcon"],"react":["Suspense","createElement","useEffect","useRef","useState"],"react/jsx-runtime":["Fragment","jsx","jsxs"],"~/components/AppRouteModal":["AppRouteModalClose"],"~/components/WorkspaceBreadcrumb":["WorkspaceBreadcrumb","WorkspaceBreadcrumbItem","WorkspaceBreadcrumbSeparator","WorkspaceBreadcrumbText"],"~/components/diffs/StyledDiffCodeView":["StyledDiffCodeView"],"~/components/files/fileSurfaceChrome":["FileSurfaceAction"],"~/components/settings/SettingsGroup":["SettingsGroup"],"~/components/settings/settingsLayout":["SettingResetButton","SettingsRow","SettingsSection"],"~/components/ui/alert-dialog":["AlertDialog","AlertDialogClose","AlertDialogDescription","AlertDialogFooter","AlertDialogHeader","AlertDialogPopup","AlertDialogTitle"],"~/components/ui/badge":["Badge"],"~/components/ui/button":["Button","InlineButton"],"~/components/ui/checkbox":["Checkbox"],"~/components/ui/collapsible":["Collapsible","CollapsiblePanel","CollapsibleTrigger"],"~/components/ui/dialog":["Dialog","DialogDescription","DialogHeader","DialogPanel","DialogPopup","DialogTitle","DialogTrigger"],"~/components/ui/input":["Input"],"~/components/ui/input-group":["InputGroup","InputGroupAddon","InputGroupInput"],"~/components/ui/menu":["Menu","MenuCheckboxItem","MenuGroup","MenuGroupLabel","MenuItem","MenuPopup","MenuTrigger"],"~/components/ui/select":["Select","SelectItem","SelectPopup","SelectTrigger","SelectValue"],"~/components/ui/shared-tooltip":["SharedTooltipTrigger"],"~/components/ui/sidebar":["SidebarMenuButton","SidebarMenuItem"],"~/components/ui/spinner":["Spinner"],"~/components/ui/switch":["Switch"],"~/components/ui/table":["Table","TableBody","TableCell","TableHead","TableHeader","TableRow"],"~/components/ui/toast":["toastManager"],"~/components/ui/toggle-group":["ToggleGroup","ToggleGroupItem"],"~/components/ui/tooltip":["Tooltip","TooltipPopup","TooltipTrigger"],"~/hooks/useSettings":["useClientSettings"],"~/hooks/useTheme":["useTheme"],"~/lib/diffRendering":["useDiffThemeName"],"~/lib/syntaxHighlighting":["PREFERRED_HIGHLIGHTER"],"~/lib/utils":["cn"],"~/plugins/AgentTaskDialog":["AgentTaskDialog"],"~/plugins/DialogSidebar":["DialogNavItem","DialogSidebar"],"~/plugins/PluginBoundary":["PluginBoundary"],"~/plugins/PluginDevelopment":["useDevelopmentControls","useDevelopmentReview"],"~/plugins/SourceFileBrowser":["SourceFileBrowser","SourceMarkdown","SourcePreview"],"~/plugins/SourceFileHeader":["SourceEditorPicker","useSourceEditorPickerConfig"],"~/plugins/ToolDetailDialog":["ToolDetailPopup"],"~/plugins/appearance":["appearanceToggles","useAppearancePreferences"],"~/plugins/automaticUpdates":["checkInstalledUpdate","checkedUpdate","useAutomaticChecks","useAvailableUpdates","usePluginUpdatesOff"],"~/plugins/catalog":["catalogSearchText","describeUses","formatSourceUrlLabel","listUses","pluginDisplayName","pluginSourceWebUrl"],"~/plugins/checkout":["verifyCheckout"],"~/plugins/developmentSources":["findDevelopmentSources"],"~/plugins/environmentSource":["discoverEnvironmentPlugins","environmentSource","pluginHome"],"~/plugins/inspectablePackage":["preparedToPackage"],"~/plugins/installSource":["clientEditSource","discoverCatalog","environmentDirectory","folderSource","githubSource","inspectSource","ownerChange","readCatalogLogo"],"~/plugins/managerDiff":["prepareDiff"],"~/plugins/managerHost":["ApproveDevelopment","ApproveEnable","ApproveInstall","IncludeInUpdates","isAbsolutePath","pluginCompatibilityError","pluginIconUrl","pluginManagement","runningPlugin","useLocalEnvironmentId","usePluginState","usePlugins"],"~/plugins/savedSources":["acceptTransfer","address","changeLibraries","defaultCatalog","defaultLibrary","libraryId","loadLibrary","readLibraries","resetLibraries","samePluginOrigin","setDefaultCatalog"],"~/plugins/threadDetails":["setThreadDetail","useThreadDetailChoices"],"~/plugins/usePluginSourceLocation":["usePluginFolderLocation","usePluginSourceLocation"],"~/plugins/views":["pluginViews","surfacePluginId","useSidebarActions","useViewChoices","viewOptions"],"~/state/entities":["readProjects"],"~/state/environments":["useConnectedEnvironmentIds","useEnvironmentConnected","useEnvironmentConnectedWithConfig","useEnvironmentLabel"],"~/state/filesystem":["filesystemEnvironment","useFilesystemReadAccess"],"~/state/query":["useEnvironmentQuery"]}
 export default function activate({ modules }) {
 	const { prepareDiff } = modules["~/plugins/managerDiff"];
 	const { BlocksIcon, ChevronLeftIcon, ChevronRightIcon, CodeIcon, EllipsisIcon, ExpandIcon, ExternalLinkIcon, FolderOpenIcon, GitBranchIcon, ImageIcon, LayoutGridIcon, MoonIcon, PlusIcon, RefreshCwIcon, SearchIcon, ServerIcon, SettingsIcon, StoreIcon, SunIcon, Trash2Icon, TriangleAlertIcon, WrapTextIcon } = modules["lucide-react"];
@@ -13,7 +13,7 @@ export default function activate({ modules }) {
 	const { PREFERRED_HIGHLIGHTER } = modules["~/lib/syntaxHighlighting"];
 	const { Fragment, jsx, jsxs } = modules["react/jsx-runtime"];
 	const { cn } = modules["~/lib/utils"];
-	const { ApproveDevelopment, ApproveEnable, ApproveInstall, IncludeInUpdates, isAbsolutePath, pluginCompatibilityError, pluginIconUrl, pluginManagement, runningPlugin, useLocalEnvironmentId, usePluginState, usePlugins, workspaceRelativeFilePath } = modules["~/plugins/managerHost"];
+	const { ApproveDevelopment, ApproveEnable, ApproveInstall, IncludeInUpdates, isAbsolutePath, pluginCompatibilityError, pluginIconUrl, pluginManagement, runningPlugin, useLocalEnvironmentId, usePluginState, usePlugins } = modules["~/plugins/managerHost"];
 	const { PluginBoundary } = modules["~/plugins/PluginBoundary"];
 	const { pluginViews, surfacePluginId, useSidebarActions, useViewChoices, viewOptions } = modules["~/plugins/views"];
 	const { Dialog, DialogDescription, DialogHeader, DialogPanel, DialogPopup, DialogTitle, DialogTrigger } = modules["~/components/ui/dialog"];
@@ -46,10 +46,10 @@ export default function activate({ modules }) {
 	const { usePluginFolderLocation, usePluginSourceLocation } = modules["~/plugins/usePluginSourceLocation"];
 	const { SourceFileBrowser, SourceMarkdown, SourcePreview } = modules["~/plugins/SourceFileBrowser"];
 	const { SourceEditorPicker, useSourceEditorPickerConfig } = modules["~/plugins/SourceFileHeader"];
-	const { useNewThreadHandler } = modules["~/hooks/useHandleNewThread"];
-	const { checkoutProject } = modules["~/plugins/checkout"];
-	const { readProjects, useProjects } = modules["~/state/entities"];
+	const { AgentTaskDialog } = modules["~/plugins/AgentTaskDialog"];
+	const { verifyCheckout } = modules["~/plugins/checkout"];
 	const { findDevelopmentSources } = modules["~/plugins/developmentSources"];
+	const { readProjects } = modules["~/state/entities"];
 	const { SettingsGroup } = modules["~/components/settings/SettingsGroup"];
 	const { Collapsible, CollapsiblePanel, CollapsibleTrigger } = modules["~/components/ui/collapsible"];
 	const { appearanceToggles, useAppearancePreferences } = modules["~/plugins/appearance"];
@@ -1781,82 +1781,32 @@ export default function activate({ modules }) {
 			}) })
 		});
 	}
-	// src/installed/usePluginProject.ts
-	function usePluginProject(origin) {
-		const projects = useProjects();
-		const remote = origin?.kind === "environment" ? origin : null;
-		return {
-			remote,
-			remoteConnected: useEnvironmentConnectedWithConfig(remote?.environmentId ?? null),
-			remoteProject: remote && projects.filter((p) => p.environmentId === remote.environmentId && workspaceRelativeFilePath(environmentDirectory(remote), p.workspaceRoot) !== null).sort((a, b) => b.workspaceRoot.length - a.workspaceRoot.length)[0],
-			projects
-		};
-	}
 	// src/installed/AgentTask.tsx
-	function AgentTask({ task, origin, development, disabled, saving, run, onClose, onBack }) {
+	function AgentTask({ task, origin, development, onClose, onOpened }) {
 		const { catalog } = usePluginState();
-		const { remote, remoteConnected, remoteProject, projects } = usePluginProject(origin);
 		const local = useLocalEnvironmentId();
-		const connected = useEnvironmentConnectedWithConfig(local);
-		const registered = projects.some((p) => p.environmentId === local && p.workspaceRoot === catalog?.root);
-		const open = useNewThreadHandler();
-		return /* @__PURE__ */ jsxs("div", {
-			className: "mx-auto w-full max-w-2xl space-y-4",
-			children: [/* @__PURE__ */ jsx("p", {
-				className: "text-xs text-muted-foreground",
-				children: development ? "Review the draft before sending. The folder is checked for changes after the agent finishes." : remote ? "Review the draft before sending. Check for updates after the agent finishes." : "Review the task before sending it. Refresh plugins after the agent finishes."
-			}), /* @__PURE__ */ jsxs("div", {
-				className: "space-y-3 rounded-xl border p-4",
-				children: [
-					/* @__PURE__ */ jsx("p", {
-						className: "wrap-anywhere",
-						children: task
-					}),
-					/* @__PURE__ */ jsx("p", {
-						className: "break-all text-xs text-muted-foreground",
-						children: remote ? remote.label + " · " + environmentDirectory(remote) : connected ? catalog?.root : "Local environment unavailable. Copy this task to the agent on the desktop."
-					}),
-					/* @__PURE__ */ jsxs("div", {
-						className: "flex flex-wrap gap-2",
-						children: [
-							/* @__PURE__ */ jsx(Button, {
-								size: "sm",
-								disabled: disabled || (remote ? !remoteConnected || !remoteProject : !catalog || !connected),
-								onClick: () => void run(async () => {
-									if (!catalog) return;
-									const project = remote ? remoteProject && {
-										environmentId: remote.environmentId,
-										projectId: remoteProject.id
-									} : await checkoutProject(catalog, !registered);
-									if (!project) throw Error("Open the source folder as a T3 project first.");
-									if (!await open(project, {
-										prompt: task,
-										envMode: "local",
-										branch: null,
-										worktreePath: null,
-										startFromOrigin: false
-									})) throw Error("Unable to open the project draft.");
-									onClose();
-								}),
-								children: remote || registered ? "Open agent draft" : "Add local project and open draft"
-							}),
-							/* @__PURE__ */ jsx(Button, {
-								size: "sm",
-								variant: "outline",
-								onClick: () => void run(() => navigator.clipboard.writeText(task)),
-								children: "Copy task"
-							}),
-							/* @__PURE__ */ jsx(Button, {
-								size: "sm",
-								variant: "ghost",
-								disabled: saving,
-								onClick: onBack,
-								children: "Back"
-							})
-						]
-					})
-				]
-			})]
+		const remote = origin?.kind === "environment" ? origin : null;
+		let target = null;
+		if (remote) target = {
+			environmentId: remote.environmentId,
+			directory: environmentDirectory(remote)
+		};
+		else if (catalog?.root && local) target = {
+			environmentId: local,
+			directory: catalog.root,
+			projectRoot: catalog.root,
+			verify: () => verifyCheckout(catalog, local)
+		};
+		const afterward = development ? "The folder is checked for changes after the agent finishes." : remote ? "Check for updates after the agent finishes." : "Refresh plugins after the agent finishes.";
+		return /* @__PURE__ */ jsx(AgentTaskDialog, {
+			...task,
+			open: true,
+			onOpenChange: (open) => {
+				if (!open) onClose();
+			},
+			description: "Opens a draft for you to review before sending. " + afterward,
+			target,
+			onOpened
 		});
 	}
 	// src/updates/PackageComparison.tsx
@@ -1974,17 +1924,17 @@ export default function activate({ modules }) {
 		});
 	}
 	// src/installed/CustomizeWithAgent.tsx
-	function CustomizeWithAgent({ id, origin, disabled, setTask }) {
-		const { remoteConnected, remoteProject } = usePluginProject(origin);
-		return /* @__PURE__ */ jsxs("div", {
-			className: "space-y-2",
-			children: [/* @__PURE__ */ jsx(Button, {
-				variant: "outline",
-				size: "sm",
-				disabled,
-				onClick: () => setTask("Customize the " + id + " plugin in " + JSON.stringify(environmentDirectory(origin)) + " on " + origin.label + ". Inspect the existing files and ask what changes I want. Preserve local edits, rebuild if needed and leave installation to me."),
-				children: "Customize with agent…"
-			}), !remoteConnected ? /* @__PURE__ */ jsx("p", { children: "Reconnect to the source environment to update or open a draft." }) : !remoteProject && /* @__PURE__ */ jsx("p", { children: "Open the source folder as a T3 project to start a draft, or copy the task." })]
+	function CustomizeWithAgent({ id, name, origin, disabled, setTask }) {
+		return /* @__PURE__ */ jsx(Button, {
+			variant: "outline",
+			size: "sm",
+			disabled,
+			onClick: () => setTask({
+				title: `Customize ${name}`,
+				label: "What would you like to change?",
+				buildPrompt: (request) => `Customize the ${id} plugin in ${JSON.stringify(environmentDirectory(origin))} on ${origin.label}. ` + (request ? "Inspect the existing files first. " : "Inspect the existing files and ask what changes I want. ") + "Preserve local edits, rebuild if needed and leave installation to me." + (request && `\n\n${request}`)
+			}),
+			children: "Customize with agent…"
 		});
 	}
 	// src/installed/DevelopmentSetup.tsx
@@ -2270,6 +2220,7 @@ export default function activate({ modules }) {
 						}),
 						origin && /* @__PURE__ */ jsx(CustomizeWithAgent, {
 							id,
+							name,
 							origin,
 							disabled,
 							setTask
@@ -2751,7 +2702,11 @@ export default function activate({ modules }) {
 		const plugins = usePlugins();
 		const active = runningPlugin(selected, plugins);
 		const SettingsPanel = active?.SettingsPanel;
-		const prepare = (action) => setTask(`In this T3 frontend checkout, follow AGENTS.md for plugins. ${action} Inspect local changes first. Preserve edits, do not activate code, and report the resulting revision for review.`);
+		const prepare = (action) => setTask({
+			title: `${action} ${pluginDisplayName(selected)}`,
+			label: action === "Customize" ? "What would you like to change?" : "Anything the agent should know? (optional)",
+			buildPrompt: (request) => `In this T3 frontend checkout, follow AGENTS.md for plugins. ${action} the ${selected.id} plugin. Inspect local changes first. Preserve edits, do not activate code, and report the resulting revision for review.` + (request ? `\n\n${request}` : action === "Customize" ? " Ask what changes I want." : "")
+		});
 		const origin = clientSnapshot?.origin;
 		const development = useDevelopmentControls(selected);
 		const developing = development.state !== "off";
@@ -2819,6 +2774,7 @@ export default function activate({ modules }) {
 				}, selected.id),
 				!developing && origin?.kind === "environment" && /* @__PURE__ */ jsx(CustomizeWithAgent, {
 					id: selected.id,
+					name: pluginDisplayName(selected),
 					origin,
 					disabled,
 					setTask
@@ -2838,7 +2794,7 @@ export default function activate({ modules }) {
 							variant: action === "Uninstall" ? "destructive-outline" : "outline",
 							size: "sm",
 							disabled,
-							onClick: () => prepare(action + " the " + selected.id + " plugin."),
+							onClick: () => prepare(action),
 							children: [action, "…"]
 						}, action))
 					})]
@@ -3322,14 +3278,14 @@ export default function activate({ modules }) {
 		};
 		const show = (next) => {
 			setFailure("");
-			setTask("");
+			setTask(null);
 			setDraft(null);
 			setDetailTab("Overview");
 			resetUpdateState();
 			setPanel(next);
 		};
 		const [failure, setFailure] = useState("");
-		const [task, setTask] = useState("");
+		const [task, setTask] = useState(null);
 		const [openDraft, setDraft] = useState(null);
 		const developing = panel === "manager" ? managerDeveloping : Boolean(selected?.development);
 		const draft = developing ? null : openDraft;
@@ -3464,7 +3420,7 @@ export default function activate({ modules }) {
 		};
 		const name = isManager ? "Plugin Manager" : selected ? pluginDisplayName(selected) : "Plugin unavailable";
 		const reviewing = Boolean(developmentReview) || (isManager ? Boolean(manager.review) : Boolean(pendingUpdate));
-		const managing = !reviewing && !task && (isManager || selected && !confirming);
+		const managing = !reviewing && (isManager || selected && !confirming);
 		const closeDevelopmentReview = () => {
 			setFailure("");
 			setDraft((current) => current && { environmentId: current.environmentId });
@@ -3583,92 +3539,90 @@ export default function activate({ modules }) {
 					if (isManager) manager.dismiss();
 					show(null);
 				},
-				children: [!removal && (failure || !isManager && error) && /* @__PURE__ */ jsx("p", {
-					role: "alert",
-					className: "mb-4 text-destructive",
-					children: failure || error
-				}), task ? /* @__PURE__ */ jsx(AgentTask, {
-					task,
-					origin: isManager ? manager.development.origin : clientSnapshot?.origin,
-					development: developing,
-					disabled,
-					saving,
-					run,
-					onClose: () => show(null),
-					onBack: () => {
-						setTask("");
-						setFailure("");
-					}
-				}) : developmentReview && developmentBase ? /* @__PURE__ */ jsx(DevelopmentReview, {
-					name,
-					review: developmentReview,
-					installed: developmentBase,
-					disabled,
-					saving,
-					run: (commit) => run(async () => {
-						await commit();
-						setDraft(null);
-						toastManager.add({
-							type: "success",
-							title: `Development mode is on for ${name}`
-						});
+				children: [
+					!removal && (failure || !isManager && error) && /* @__PURE__ */ jsx("p", {
+						role: "alert",
+						className: "mb-4 text-destructive",
+						children: failure || error
 					}),
-					onBack: closeDevelopmentReview
-				}, developmentReview.item.revision) : isManager ? manager.review || activeDetailTab === "Overview" ? /* @__PURE__ */ jsx(ManagerDetails, { manager }) : catalog && /* @__PURE__ */ jsxs("div", {
-					className: "mx-auto w-full max-w-3xl space-y-4",
-					children: [/* @__PURE__ */ jsx(DevelopmentSetting, {
-						id: "plugin-manager",
+					task && /* @__PURE__ */ jsx(AgentTask, {
+						task,
+						origin: isManager ? manager.development.origin : clientSnapshot?.origin,
+						development: developing,
+						onClose: () => setTask(null),
+						onOpened: () => show(null)
+					}),
+					developmentReview && developmentBase ? /* @__PURE__ */ jsx(DevelopmentReview, {
 						name,
-						development: manager.development,
-						draft,
-						onDraft: setDraft,
-						disabled: disabled || !!manager.task,
-						blocked: updatesOff,
+						review: developmentReview,
+						installed: developmentBase,
+						disabled,
+						saving,
+						run: (commit) => run(async () => {
+							await commit();
+							setDraft(null);
+							toastManager.add({
+								type: "success",
+								title: `Development mode is on for ${name}`
+							});
+						}),
+						onBack: closeDevelopmentReview
+					}, developmentReview.item.revision) : isManager ? manager.review || activeDetailTab === "Overview" ? /* @__PURE__ */ jsx(ManagerDetails, { manager }) : catalog && /* @__PURE__ */ jsxs("div", {
+						className: "mx-auto w-full max-w-3xl space-y-4",
+						children: [/* @__PURE__ */ jsx(DevelopmentSetting, {
+							id: "plugin-manager",
+							name,
+							development: manager.development,
+							draft,
+							onDraft: setDraft,
+							disabled: disabled || !!manager.task,
+							blocked: updatesOff,
+							run,
+							setTask
+						}), /* @__PURE__ */ jsx(ManagerSettings, { installation: catalog.installation })]
+					}) : !selected ? /* @__PURE__ */ jsx("p", {
+						className: "text-muted-foreground",
+						children: "Refresh the list to check installed plugins."
+					}) : pendingUpdate && clientSnapshot ? /* @__PURE__ */ jsx(UpdateReview, {
+						selected,
+						pendingUpdate,
+						clientSnapshot,
+						disabled: disabled || updatesOff && !selected.development,
+						saving,
+						applyPendingUpdate,
+						resetUpdateState
+					}, pendingUpdate.item.revision) : confirming ? /* @__PURE__ */ jsx(EnableReview, {
+						selected,
+						clientSnapshot,
+						inspectable,
+						disabled,
+						saving,
 						run,
-						setTask
-					}), /* @__PURE__ */ jsx(ManagerSettings, { installation: catalog.installation })]
-				}) : !selected ? /* @__PURE__ */ jsx("p", {
-					className: "text-muted-foreground",
-					children: "Refresh the list to check installed plugins."
-				}) : pendingUpdate && clientSnapshot ? /* @__PURE__ */ jsx(UpdateReview, {
-					selected,
-					pendingUpdate,
-					clientSnapshot,
-					disabled: disabled || updatesOff && !selected.development,
-					saving,
-					applyPendingUpdate,
-					resetUpdateState
-				}, pendingUpdate.item.revision) : confirming ? /* @__PURE__ */ jsx(EnableReview, {
-					selected,
-					clientSnapshot,
-					inspectable,
-					disabled,
-					saving,
-					run,
-					onClose: () => show(null)
-				}) : activeDetailTab === "Source" && inspectable.pkg ? /* @__PURE__ */ jsx(PluginSource, {
-					selected,
-					clientSnapshot,
-					pkg: inspectable.pkg,
-					editingSource,
-					setEditingSource,
-					checkingUpdate,
-					startUpdateReview
-				}) : activeDetailTab === "Overview" ? /* @__PURE__ */ jsx(PluginDetails, {
-					selected,
-					clientSnapshot,
-					inspectable,
-					disabled
-				}) : /* @__PURE__ */ jsx(PluginSettings, {
-					selected,
-					clientSnapshot,
-					disabled,
-					run,
-					requestRemoval,
-					setTask,
-					draft,
-					onDraft: setDraft
-				})]
+						onClose: () => show(null)
+					}) : activeDetailTab === "Source" && inspectable.pkg ? /* @__PURE__ */ jsx(PluginSource, {
+						selected,
+						clientSnapshot,
+						pkg: inspectable.pkg,
+						editingSource,
+						setEditingSource,
+						checkingUpdate,
+						startUpdateReview
+					}) : activeDetailTab === "Overview" ? /* @__PURE__ */ jsx(PluginDetails, {
+						selected,
+						clientSnapshot,
+						inspectable,
+						disabled
+					}) : /* @__PURE__ */ jsx(PluginSettings, {
+						selected,
+						clientSnapshot,
+						disabled,
+						run,
+						requestRemoval,
+						setTask,
+						draft,
+						onDraft: setDraft
+					})
+				]
 			}),
 			/* @__PURE__ */ jsx(AlertDialog, {
 				open: removal !== null,

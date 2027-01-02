@@ -27,7 +27,7 @@ import type { ManagerInfo } from "~/plugins/managerSession";
 import { useDevelopmentReview } from "~/plugins/PluginDevelopment";
 import type { Row as PluginRow } from "~/plugins/registry";
 import { InstallPluginDialog } from "./install/InstallPluginDialog";
-import { AgentTask } from "./installed/AgentTask";
+import { AgentTask, type AgentTaskRequest } from "./installed/AgentTask";
 import { DevelopmentReview } from "./installed/DevelopmentReview";
 import { DevelopmentSetting, type DevelopmentDraft } from "./installed/DevelopmentSetting";
 import { EnableReview } from "./installed/EnableReview";
@@ -89,14 +89,14 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
 
   const show = (next: Panel | null) => {
     setFailure("");
-    setTask("");
+    setTask(null);
     setDraft(null);
     setDetailTab("Overview");
     resetUpdateState();
     setPanel(next);
   };
   const [failure, setFailure] = useState("");
-  const [task, setTask] = useState("");
+  const [task, setTask] = useState<AgentTaskRequest | null>(null);
   const [openDraft, setDraft] = useState<DevelopmentDraft | null>(null);
   // Setup ends once the copy is saved, even if that build then failed to start.
   const developing = panel === "manager" ? managerDeveloping : Boolean(selected?.development);
@@ -260,7 +260,7 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
       : "Plugin unavailable";
   const reviewing =
     Boolean(developmentReview) || (isManager ? Boolean(manager.review) : Boolean(pendingUpdate));
-  const managing = !reviewing && !task && (isManager || (selected && !confirming));
+  const managing = !reviewing && (isManager || (selected && !confirming));
   const closeDevelopmentReview = () => {
     setFailure("");
     setDraft((current) => current && { environmentId: current.environmentId });
@@ -418,21 +418,17 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
             {failure || error}
           </p>
         )}
-        {task ? (
+        {/* Nested so that closing it leaves the plugin dialog open. */}
+        {task && (
           <AgentTask
             task={task}
             origin={isManager ? manager.development.origin : clientSnapshot?.origin}
             development={developing}
-            disabled={disabled}
-            saving={saving}
-            run={run}
-            onClose={() => show(null)}
-            onBack={() => {
-              setTask("");
-              setFailure("");
-            }}
+            onClose={() => setTask(null)}
+            onOpened={() => show(null)}
           />
-        ) : developmentReview && developmentBase ? (
+        )}
+        {developmentReview && developmentBase ? (
           <DevelopmentReview
             key={developmentReview.item.revision}
             name={name}

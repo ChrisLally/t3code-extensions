@@ -9,6 +9,7 @@ import {
   type Run,
 } from "~/plugins/managerHost";
 import { useConnectedEnvironmentIds } from "~/state/environments";
+import type { AgentTaskRequest } from "./AgentTask";
 import { CustomizeWithAgent } from "./CustomizeWithAgent";
 import { DevelopmentSetup } from "./DevelopmentSetup";
 
@@ -59,7 +60,7 @@ export function DevelopmentSetting({
   /** Updates are turned off, so a new development copy cannot start. */
   blocked?: boolean;
   run: Run;
-  setTask: (task: string) => void;
+  setTask: (task: AgentTaskRequest) => void;
 }) {
   const { catalog } = usePluginState();
   const ids = useConnectedEnvironmentIds();
@@ -76,11 +77,12 @@ export function DevelopmentSetting({
             {fallback
               ? "The development copy failed, so the original installation is running. Turn this off to stop checking the folder."
               : on
-              ? "Development mode is on. This folder’s copy is used instead of the original. Turn this off to return to the original. The page may reload."
-              : `Run ${name} from a folder you are working in. The original installation stays unchanged and returns when you turn this off.`}
+                ? "Development mode is on. This folder’s copy is used instead of the original. Turn this off to return to the original. The page may reload."
+                : `Run ${name} from a folder you are working in. The original installation stays unchanged and returns when you turn this off.`}
           </p>
           <p className="text-xs text-muted-foreground">
-            Checks look at built files. If the plugin has a build step, rebuild it to see source edits.
+            Checks look at built files. If the plugin has a build step, rebuild it to see source
+            edits.
           </p>
           {blocked && !on && (
             <p className="text-xs text-muted-foreground">
@@ -125,7 +127,13 @@ export function DevelopmentSetting({
               Check for changes
             </Button>
             {origin && (
-              <CustomizeWithAgent id={id} origin={origin} disabled={disabled} setTask={setTask} />
+              <CustomizeWithAgent
+                id={id}
+                name={name}
+                origin={origin}
+                disabled={disabled}
+                setTask={setTask}
+              />
             )}
           </div>
         </>

@@ -10,6 +10,7 @@ import type { Row as PluginRow } from "~/plugins/registry";
 import { pluginViews } from "~/plugins/views";
 import { PluginAppearanceRows } from "../shared/PluginAppearanceRows";
 import { ViewSettings } from "../views/ViewSettings";
+import type { AgentTaskRequest } from "./AgentTask";
 import { CustomizeWithAgent } from "./CustomizeWithAgent";
 import { DevelopmentSetting, type DevelopmentDraft } from "./DevelopmentSetting";
 
@@ -28,7 +29,7 @@ export function PluginSettings({
   disabled: boolean;
   run: Run;
   requestRemoval: (id: string, name: string, savesData?: boolean) => void;
-  setTask: (task: string) => void;
+  setTask: (task: AgentTaskRequest) => void;
   draft: DevelopmentDraft | null;
   onDraft: (draft: DevelopmentDraft | null) => void;
 }) {
@@ -36,9 +37,16 @@ export function PluginSettings({
   const active = runningPlugin(selected, plugins);
   const SettingsPanel = active?.SettingsPanel;
   const prepare = (action: string) =>
-    setTask(
-      `In this T3 frontend checkout, follow AGENTS.md for plugins. ${action} Inspect local changes first. Preserve edits, do not activate code, and report the resulting revision for review.`,
-    );
+    setTask({
+      title: `${action} ${displayName(selected)}`,
+      label:
+        action === "Customize"
+          ? "What would you like to change?"
+          : "Anything the agent should know? (optional)",
+      buildPrompt: (request) =>
+        `In this T3 frontend checkout, follow AGENTS.md for plugins. ${action} the ${selected.id} plugin. Inspect local changes first. Preserve edits, do not activate code, and report the resulting revision for review.` +
+        (request ? `\n\n${request}` : action === "Customize" ? " Ask what changes I want." : ""),
+    });
 
   const origin = clientSnapshot?.origin;
   const development = useDevelopmentControls(selected);
@@ -99,6 +107,7 @@ export function PluginSettings({
       {!developing && origin?.kind === "environment" && (
         <CustomizeWithAgent
           id={selected.id}
+          name={displayName(selected)}
           origin={origin}
           disabled={disabled}
           setTask={setTask}
@@ -114,7 +123,7 @@ export function PluginSettings({
                 variant={action === "Uninstall" ? "destructive-outline" : "outline"}
                 size="sm"
                 disabled={disabled}
-                onClick={() => prepare(action + " the " + selected.id + " plugin.")}
+                onClick={() => prepare(action)}
               >
                 {action}…
               </Button>
