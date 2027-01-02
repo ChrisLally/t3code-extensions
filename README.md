@@ -20,6 +20,10 @@ If you don’t see **Settings → Plugins**, follow the [prebuilt frontend setup
 
 [Decisions](plugins/project-decisions-log/) saves messages, selected text and question card answers to a searchable project log on this device.
 
+## Saved Instructions
+
+[Saved Instructions](plugins/saved-instructions/) keeps instructions you use often and adds one to your message from a menu beside the attachment button.
+
 ## Cache Clock
 
 [Cache Clock](plugins/cache-clock/) shows current context usage in the chat header and counts down when the active provider reports an estimated prompt cache expiry.
@@ -111,7 +115,7 @@ To build only Fide, run `pnpm --dir plugins/fide run build`. It targets the publ
 
 For the first install, build the plugin and select its folder in **Install plugin → Environment** or **Local folder**. After editing, rebuild and [review the update](https://github.com/ChrisLally/t3code-plugins/blob/main/docs/user/plugins-install.md#update-or-remove). Environment installs remember the folder on the connected machine. To work on any installed plugin, including Plugin Manager, run it from your checkout with [development mode](https://github.com/ChrisLally/t3code-plugins/blob/main/docs/user/plugins-development.md#development-mode). For **Update from folder…**, select the local folder again. The development frontend runs the reviewed package. The Fide build uses the public service even when installed in the development frontend.
 
-Run `pnpm check:host /path/to/frontend` with an installed frontend checkout to verify the host types used by Decisions, Cache Clock, Live Activity, Edit Warnings, Settings Surfaces, Source Control and Plugin Manager. This check uses the frontend’s TypeScript configuration and excludes the plugins’ local declarations. The standalone plugin builds and catalog tests do not need a frontend checkout.
+Run `pnpm check:host /path/to/frontend` with an installed frontend checkout to verify the host types used by Decisions, Saved Instructions, Cache Clock, Live Activity, Edit Warnings, Settings Surfaces, Source Control and Plugin Manager. This check uses the frontend’s TypeScript configuration and excludes the plugins’ local declarations. The standalone plugin builds and catalog tests do not need a frontend checkout.
 
 The Fide integration tests use the frontend’s actual modules. With the frontend and catalog installed, run these from the frontend’s `apps/web` directory, replacing the example path.
 

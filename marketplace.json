@@ -21,6 +21,12 @@
       "source": "./plugins/project-decisions-log"
     },
     {
+      "name": "saved-instructions",
+      "keywords": ["prompts", "snippets", "templates", "reuse", "composer"],
+      "description": "Save instructions you use often and add one to your message from a menu.",
+      "source": "./plugins/saved-instructions"
+    },
+    {
       "name": "cache-clock",
       "keywords": ["tokens", "context window", "prompt caching", "claude", "expiry"],
       "description": "See context usage in the chat header and a countdown when Claude reports a prompt cache lifetime.",

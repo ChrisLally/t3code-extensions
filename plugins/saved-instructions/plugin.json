@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "saved-instructions",
+  "keywords": ["prompts", "snippets", "templates", "reuse", "composer"],
+  "displayName": "Saved Instructions",
+  "description": "Save instructions you use often and add one to your message from a menu.",
+  "author": {
+    "name": "Christopher Lally"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.christopherlally.t3code-plugins": {
+      "minFrontendVersion": "0.0.0-20270101.28",
+      "hostModules": true,
+      "icon": {
+        "mask": "com.christopherlally.t3code-plugins/mark.png"
+      },
+      "screenshots": [
+        {
+          "light": "com.christopherlally.t3code-plugins/screenshots/menu-light.png",
+          "dark": "com.christopherlally.t3code-plugins/screenshots/menu-dark.png",
+          "alt": "Illustration of the Saved Instructions menu open above a message, with three sample instructions"
+        }
+      ],
+      "uses": ["reads-chats", "saves-on-device"]
+    }
+  },
+  "version": "0.0.0-20270102.1"
+}

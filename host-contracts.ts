@@ -1,4 +1,6 @@
 import type * as Decisions from "./plugins/project-decisions-log/src/log";
+import type { DraftTarget } from "./plugins/saved-instructions/src/instructions";
+import type { readComposerDraftPrompt } from "~/composerDraftStore";
 import type { PluginMessageContext } from "~/plugins/types";
 import type { readLoadedQuestions } from "~/plugins/loadedQuestions";
 // Resolve the real hooks directly. Including plugin host.d.ts files here would
@@ -21,6 +23,8 @@ export type HostContracts = [
   Fits<Decisions.Message, PluginMessageContext>,
   Fits<readonly Decisions.Question[], ReturnType<typeof readLoadedQuestions>>,
   Fits<readonly Decisions.Shell[], ReturnType<typeof Host.readThreadShells>>,
+  Fits<DraftTarget, Parameters<typeof readComposerDraftPrompt>[0]>,
+  Fits<string | null, ReturnType<typeof readComposerDraftPrompt>>,
   Fits<HeaderProps, PluginChatHeaderProps>,
   Fits<Activity.Row, HostRow>,
   Fits<
