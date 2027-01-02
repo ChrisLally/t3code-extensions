@@ -20,6 +20,7 @@ import {
   MenuSubPopup,
   MenuSubTrigger,
 } from "~/components/ui/menu";
+import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
 import { pluginDisplayName } from "~/plugins/catalog";
 import { usePluginState } from "~/plugins/managerHost";
 import type { ViewPlace } from "~/plugins/types";
@@ -30,6 +31,7 @@ import { destinations } from "./ViewControls";
 import { ViewIcon } from "./ViewIcon";
 
 const placeIcons = { panel: PanelRightIcon, dialog: AppWindowIcon };
+const headingIcon = "size-3.5 shrink-0";
 
 export function ShortcutItems({
   id,
@@ -61,21 +63,27 @@ export function ShortcutItems({
     { label: "Move right", to: index + 1 },
   ];
   return (
-    <>
+    <div className="relative">
       <MenuGroup>
-        <MenuGroupLabel className="flex max-w-64 items-center gap-2 text-sm text-foreground">
-          <InstalledLogo id={pluginId} className="size-4 shrink-0">
-            {row?.icon ? (
-              <PluginLogo row={row} className="size-4" />
-            ) : (
-              <ViewIcon id={id} className="size-4 shrink-0" />
+        <MenuGroupLabel className="flex items-center gap-2 py-2 pe-10">
+          {/* As wide as the item icons below, so the names line up. */}
+          <span className="-mx-0.5 flex w-4 shrink-0 justify-center">
+            <InstalledLogo id={pluginId} className={headingIcon}>
+              {row?.icon ? (
+                <PluginLogo row={row} className={headingIcon} />
+              ) : (
+                <ViewIcon id={id} className={headingIcon} />
+              )}
+            </InstalledLogo>
+          </span>
+          <span className="flex min-w-0 max-w-48 gap-2">
+            <span className="truncate">{name}</span>
+            {severalViews && view.title !== name && (
+              <span className="truncate font-normal">{view.title}</span>
             )}
-          </InstalledLogo>
-          <span className="truncate">{name}</span>
-          {severalViews && view.title !== name && (
-            <span className="truncate font-normal text-muted-foreground">{view.title}</span>
-          )}
+          </span>
         </MenuGroupLabel>
+        <MenuSeparator />
         {places.map(({ value, label }) => {
           const needsChat = !chatOpen && (view.needsChat || value === "panel");
           const Icon = placeIcons[value];
@@ -92,8 +100,8 @@ export function ShortcutItems({
           <MenuSub>
             <MenuSubTrigger>
               <MousePointerClickIcon aria-hidden />
-              <span className="flex-1">Click opens</span>
-              <span className="text-xs text-muted-foreground">
+              <span className="flex-1 whitespace-nowrap">Open by default in</span>
+              <span className="whitespace-nowrap text-xs text-muted-foreground">
                 {places.find(({ value }) => value === sidebarOpens)?.label}
               </span>
             </MenuSubTrigger>
@@ -140,10 +148,6 @@ export function ShortcutItems({
           <EyeOffIcon aria-hidden />
           Hide from sidebar
         </MenuItem>
-        <MenuItem onClick={manage}>
-          <SettingsIcon aria-hidden />
-          Plugin settings
-        </MenuItem>
       </MenuGroup>
       <MenuSeparator />
       <MenuSub>
@@ -153,6 +157,20 @@ export function ShortcutItems({
         </MenuSubTrigger>
         <MenuSubPopup>{checklist}</MenuSubPopup>
       </MenuSub>
-    </>
+      {/* Shown in the heading, but last here so arrow keys start at Open and wrap up to it. */}
+      <SharedTooltipTrigger
+        render={
+          <MenuItem
+            aria-label="Plugin settings"
+            label="Plugin settings"
+            className="absolute end-0 top-0.5"
+            onClick={manage}
+          />
+        }
+        label="Plugin settings"
+      >
+        <SettingsIcon aria-hidden />
+      </SharedTooltipTrigger>
+    </div>
   );
 }

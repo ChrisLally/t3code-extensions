@@ -61,7 +61,7 @@ export function ViewControls({ rows }: { rows: readonly ViewRow[] }) {
             </TableHead>
             {opens && (
               <TableHead scope="col" className="w-36">
-                Sidebar opens
+                Open by default in
               </TableHead>
             )}
             {panel && (
@@ -109,7 +109,7 @@ export function ViewControls({ rows }: { rows: readonly ViewRow[] }) {
                         <SelectTrigger
                           size="xs"
                           className="min-w-0"
-                          aria-label={`Where the ${title} sidebar shortcut opens`}
+                          aria-label={`Open ${title} from the left sidebar by default in`}
                         >
                           <SelectValue />
                         </SelectTrigger>

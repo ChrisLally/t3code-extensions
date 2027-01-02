@@ -4095,7 +4095,7 @@ Changes I want:
 						opens && /* @__PURE__ */ jsx(TableHead, {
 							scope: "col",
 							className: "w-36",
-							children: "Sidebar opens"
+							children: "Open by default in"
 						}),
 						panel && /* @__PURE__ */ jsx(TableHead, {
 							scope: "col",
@@ -4136,7 +4136,7 @@ Changes I want:
 							children: [/* @__PURE__ */ jsx(SelectTrigger, {
 								size: "xs",
 								className: "min-w-0",
-								"aria-label": `Where the ${title} sidebar shortcut opens`,
+								"aria-label": `Open ${title} from the left sidebar by default in`,
 								children: /* @__PURE__ */ jsx(SelectValue, {})
 							}), /* @__PURE__ */ jsx(SelectPopup, { children: destinations.map(({ value, label }) => /* @__PURE__ */ jsx(SelectItem, {
 								value,
@@ -5309,6 +5309,7 @@ Changes I want:
 		panel: PanelRight,
 		dialog: AppWindow
 	};
+	var headingIcon = "size-3.5 shrink-0";
 	function ShortcutItems({ id, chatOpen, open, manage, checklist }) {
 		const { actions, visible, setVisible, move } = useSidebarActions();
 		const { rows } = usePluginState();
@@ -5334,85 +5335,97 @@ Changes I want:
 				to: index + 1
 			}
 		];
-		return /* @__PURE__ */ jsxs(Fragment, { children: [
-			/* @__PURE__ */ jsxs(MenuGroup, { children: [
-				/* @__PURE__ */ jsxs(MenuGroupLabel, {
-					className: "flex max-w-64 items-center gap-2 text-sm text-foreground",
-					children: [
-						/* @__PURE__ */ jsx(InstalledLogo, {
-							id: pluginId,
-							className: "size-4 shrink-0",
-							children: row?.icon ? /* @__PURE__ */ jsx(PluginLogo, {
-								row,
-								className: "size-4"
-							}) : /* @__PURE__ */ jsx(ViewIcon, {
-								id,
-								className: "size-4 shrink-0"
+		return /* @__PURE__ */ jsxs("div", {
+			className: "relative",
+			children: [
+				/* @__PURE__ */ jsxs(MenuGroup, { children: [
+					/* @__PURE__ */ jsxs(MenuGroupLabel, {
+						className: "flex items-center gap-2 py-2 pe-10",
+						children: [/* @__PURE__ */ jsx("span", {
+							className: "-mx-0.5 flex w-4 shrink-0 justify-center",
+							children: /* @__PURE__ */ jsx(InstalledLogo, {
+								id: pluginId,
+								className: headingIcon,
+								children: row?.icon ? /* @__PURE__ */ jsx(PluginLogo, {
+									row,
+									className: headingIcon
+								}) : /* @__PURE__ */ jsx(ViewIcon, {
+									id,
+									className: headingIcon
+								})
 							})
+						}), /* @__PURE__ */ jsxs("span", {
+							className: "flex min-w-0 max-w-48 gap-2",
+							children: [/* @__PURE__ */ jsx("span", {
+								className: "truncate",
+								children: name
+							}), severalViews && view.title !== name && /* @__PURE__ */ jsx("span", {
+								className: "truncate font-normal",
+								children: view.title
+							})]
+						})]
+					}),
+					/* @__PURE__ */ jsx(MenuSeparator, {}),
+					places.map(({ value, label }) => {
+						const needsChat = !chatOpen && (view.needsChat || value === "panel");
+						const Icon = placeIcons[value];
+						const action = places.length > 1 ? `Open in ${label.toLowerCase()}` : "Open";
+						return /* @__PURE__ */ jsxs(MenuItem, {
+							disabled: needsChat,
+							onClick: () => open(value),
+							children: [/* @__PURE__ */ jsx(Icon, { "aria-hidden": true }), needsChat ? `${action} (open a chat first)` : action]
+						}, value);
+					}),
+					/* @__PURE__ */ jsx(MenuSeparator, {}),
+					places.length > 1 && /* @__PURE__ */ jsxs(MenuSub, { children: [/* @__PURE__ */ jsxs(MenuSubTrigger, { children: [
+						/* @__PURE__ */ jsx(MousePointerClick, { "aria-hidden": true }),
+						/* @__PURE__ */ jsx("span", {
+							className: "flex-1 whitespace-nowrap",
+							children: "Open by default in"
 						}),
 						/* @__PURE__ */ jsx("span", {
-							className: "truncate",
-							children: name
-						}),
-						severalViews && view.title !== name && /* @__PURE__ */ jsx("span", {
-							className: "truncate font-normal text-muted-foreground",
-							children: view.title
+							className: "whitespace-nowrap text-xs text-muted-foreground",
+							children: places.find(({ value }) => value === sidebarOpens)?.label
 						})
-					]
-				}),
-				places.map(({ value, label }) => {
-					const needsChat = !chatOpen && (view.needsChat || value === "panel");
-					const Icon = placeIcons[value];
-					const action = places.length > 1 ? `Open in ${label.toLowerCase()}` : "Open";
-					return /* @__PURE__ */ jsxs(MenuItem, {
-						disabled: needsChat,
-						onClick: () => open(value),
-						children: [/* @__PURE__ */ jsx(Icon, { "aria-hidden": true }), needsChat ? `${action} (open a chat first)` : action]
-					}, value);
-				}),
-				/* @__PURE__ */ jsx(MenuSeparator, {}),
-				places.length > 1 && /* @__PURE__ */ jsxs(MenuSub, { children: [/* @__PURE__ */ jsxs(MenuSubTrigger, { children: [
-					/* @__PURE__ */ jsx(MousePointerClick, { "aria-hidden": true }),
-					/* @__PURE__ */ jsx("span", {
-						className: "flex-1",
-						children: "Click opens"
-					}),
-					/* @__PURE__ */ jsx("span", {
-						className: "text-xs text-muted-foreground",
-						children: places.find(({ value }) => value === sidebarOpens)?.label
+					] }), /* @__PURE__ */ jsx(MenuSubPopup, { children: /* @__PURE__ */ jsx(MenuRadioGroup, {
+						value: sidebarOpens,
+						onValueChange: (next) => updateViewChoice(id, { sidebarOpens: next }),
+						children: places.map(({ value, label }) => /* @__PURE__ */ jsx(MenuRadioItem, {
+							value,
+							closeOnClick: true,
+							children: /* @__PURE__ */ jsxs("span", {
+								className: "flex flex-1 items-center justify-between gap-3",
+								children: [label, /* @__PURE__ */ jsx(MenuRadioItemIndicator, {})]
+							})
+						}, value))
+					}) })] }),
+					index >= 0 && visible.length > 1 && /* @__PURE__ */ jsxs(MenuSub, { children: [/* @__PURE__ */ jsxs(MenuSubTrigger, { children: [/* @__PURE__ */ jsx(ArrowLeftRight, { "aria-hidden": true }), "Move"] }), /* @__PURE__ */ jsx(MenuSubPopup, { children: moves.map(({ label, to }) => {
+						const target = visible[to];
+						return /* @__PURE__ */ jsx(MenuItem, {
+							disabled: !target || to === index,
+							onClick: () => target && move(id, target.id),
+							children: label
+						}, label);
+					}) })] }),
+					/* @__PURE__ */ jsxs(MenuItem, {
+						onClick: () => setVisible(id, false),
+						children: [/* @__PURE__ */ jsx(EyeOff, { "aria-hidden": true }), "Hide from sidebar"]
 					})
-				] }), /* @__PURE__ */ jsx(MenuSubPopup, { children: /* @__PURE__ */ jsx(MenuRadioGroup, {
-					value: sidebarOpens,
-					onValueChange: (next) => updateViewChoice(id, { sidebarOpens: next }),
-					children: places.map(({ value, label }) => /* @__PURE__ */ jsx(MenuRadioItem, {
-						value,
-						closeOnClick: true,
-						children: /* @__PURE__ */ jsxs("span", {
-							className: "flex flex-1 items-center justify-between gap-3",
-							children: [label, /* @__PURE__ */ jsx(MenuRadioItemIndicator, {})]
-						})
-					}, value))
-				}) })] }),
-				index >= 0 && visible.length > 1 && /* @__PURE__ */ jsxs(MenuSub, { children: [/* @__PURE__ */ jsxs(MenuSubTrigger, { children: [/* @__PURE__ */ jsx(ArrowLeftRight, { "aria-hidden": true }), "Move"] }), /* @__PURE__ */ jsx(MenuSubPopup, { children: moves.map(({ label, to }) => {
-					const target = visible[to];
-					return /* @__PURE__ */ jsx(MenuItem, {
-						disabled: !target || to === index,
-						onClick: () => target && move(id, target.id),
-						children: label
-					}, label);
-				}) })] }),
-				/* @__PURE__ */ jsxs(MenuItem, {
-					onClick: () => setVisible(id, false),
-					children: [/* @__PURE__ */ jsx(EyeOff, { "aria-hidden": true }), "Hide from sidebar"]
-				}),
-				/* @__PURE__ */ jsxs(MenuItem, {
-					onClick: manage,
-					children: [/* @__PURE__ */ jsx(Settings, { "aria-hidden": true }), "Plugin settings"]
+				] }),
+				/* @__PURE__ */ jsx(MenuSeparator, {}),
+				/* @__PURE__ */ jsxs(MenuSub, { children: [/* @__PURE__ */ jsxs(MenuSubTrigger, { children: [/* @__PURE__ */ jsx(ListChecks, { "aria-hidden": true }), "Sidebar shortcuts"] }), /* @__PURE__ */ jsx(MenuSubPopup, { children: checklist })] }),
+				/* @__PURE__ */ jsx(SharedTooltipTrigger, {
+					render: /* @__PURE__ */ jsx(MenuItem, {
+						"aria-label": "Plugin settings",
+						label: "Plugin settings",
+						className: "absolute end-0 top-0.5",
+						onClick: manage
+					}),
+					label: "Plugin settings",
+					children: /* @__PURE__ */ jsx(Settings, { "aria-hidden": true })
 				})
-			] }),
-			/* @__PURE__ */ jsx(MenuSeparator, {}),
-			/* @__PURE__ */ jsxs(MenuSub, { children: [/* @__PURE__ */ jsxs(MenuSubTrigger, { children: [/* @__PURE__ */ jsx(ListChecks, { "aria-hidden": true }), "Sidebar shortcuts"] }), /* @__PURE__ */ jsx(MenuSubPopup, { children: checklist })] })
-		] });
+			]
+		});
 	}
 	// src/views/SidebarShortcuts.tsx
 	var labelOf = (item) => item.disabled ? `${item.title} (open a chat first)` : item.title;

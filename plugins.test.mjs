@@ -150,8 +150,9 @@ test("Plugin Manager builds on private imports and stays off the website", async
       if (Array.isArray(node)) return node.forEach(walk);
       if (!node?.props) return;
       if (node.type === "MenuItem" || node.type === "MenuRadioGroup")
-        found.push({...node.props, type: node.type, label: [node.props.children].flat().filter(child => typeof child === "string").join("")});
+        found.push({...node.props, type: node.type, label: node.props["aria-label"] ?? [node.props.children].flat().filter(child => typeof child === "string").join("")});
       if (node.type !== "MenuItem") walk(node.props.children);
+      walk(node.props.render);
     };
     walk(menus.ShortcutItems({id, chatOpen, open: place => launched.push(place), manage: () => managed++, checklist: null}));
     return found;
@@ -161,7 +162,7 @@ test("Plugin Manager builds on private imports and stays off the website", async
     assert.equal(group.type, "MenuGroup");
     const [label] = group.props.children;
     assert.equal(label.type, "MenuGroupLabel", "The heading names its group and is not a menu item");
-    return label.props.children.slice(1).filter(Boolean).map(({props}) => props.children);
+    return label.props.children[1].props.children.filter(Boolean).map(({props}) => props.children);
   };
   const labels = (...args) => shortcut(...args).filter(({type}) => type === "MenuItem").map(({label}) => label);
   Object.assign(counter, {pluginId: "counter", sidebarOpens: "panel"});
@@ -187,7 +188,9 @@ test("Plugin Manager builds on private imports and stays off the website", async
   const [only, next] = shortcut(standard.id, false);
   assert.equal(only.label, "Open (open a chat first)");
   assert.equal(next.type, "MenuItem", "One location leaves no default to choose");
-  shortcut(counter.id).at(-1).onClick();
+  const gear = shortcut(counter.id).at(-1);
+  assert.equal(gear.label, "Plugin settings", "Last, so arrow keys start at Open");
+  gear.onClick();
   assert.equal(managed, 2);
   untouched.sidebar = true;
   const moves = id => shortcut(id).filter(({label}) => label.startsWith("Move ")).map(props => ({props}));
