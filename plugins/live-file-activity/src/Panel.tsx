@@ -1,8 +1,10 @@
 import { useMemo, useState, createContext, useContext } from "react";
 import { tree, type FileActivity, type Folder } from "./activity";
 
-const OpenFile = createContext<((path: string) => void) | undefined>(undefined);
-const css = `
+export const OpenFile = createContext<((path: string) => void) | undefined>(undefined);
+/** An extra line under a file's name. */
+export const FileNote = createContext<((file: FileActivity) => string) | undefined>(undefined);
+export const css = `
 .la-panel{container-type:inline-size;font:inherit;font-size:13px;line-height:1.45;padding:10px;overflow-wrap:anywhere}
 .la-panel header,.la-panel .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .la-panel header{margin-bottom:12px;flex-wrap:wrap}
@@ -21,11 +23,21 @@ const css = `
 .la-panel [data-state=active]::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;background:var(--primary);vertical-align:middle}
 @container (max-width:320px){.la-panel .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px}.la-panel .row time{grid-column:2;justify-self:end}.la-panel .path{grid-row:span 2;min-width:0}}
 .la-panel p{margin:8px 6px}
+.la-panel .thread{border-top:1px solid var(--border);padding-top:6px;margin-top:8px}
+.la-panel .name{display:block;max-width:100%;box-sizing:border-box;font-weight:600;padding:5px 6px}
+.la-panel p.shared,.la-panel small.shared{color:var(--warning-foreground,var(--foreground));font-weight:500}
+.la-compact{font-size:12px;padding:0}
+.la-compact .name{padding:2px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.la-compact p{margin:2px 0}
+.la-compact .file{display:flex;gap:8px;line-height:1.75}
+.la-compact .file>:first-child{flex-shrink:0}
+.la-compact .file>:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 `;
 const clock = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" });
-function Line({ file, nested }: { file: FileActivity; nested: boolean }) {
+export function Line({ file, nested }: { file: FileActivity; nested: boolean }) {
   const { kind, state, path, verified, at } = file;
   const open = useContext(OpenFile);
+  const note = useContext(FileNote)?.(file);
   const canOpen = verified && state === "done" && kind !== "Delete" && open;
   const name = verified ? path.split("/").at(-1)! : path;
   const folder = verified && !nested ? path.slice(0, -name.length) : "";
@@ -45,6 +57,7 @@ function Line({ file, nested }: { file: FileActivity; nested: boolean }) {
         {file.edited && (kind === "Read" || kind === "Command" || state !== "done") && (
           <small>Edited in this thread</small>
         )}
+        {note && <small className="shared">{note}</small>}
       </span>
       <span className="label" data-state={state}>
         {label}
@@ -68,7 +81,7 @@ function Line({ file, nested }: { file: FileActivity; nested: boolean }) {
     </div>
   );
 }
-function Branch({ folder }: { folder: Folder }) {
+export function Branch({ folder }: { folder: Folder }) {
   return (
     <>
       {[...folder.children].map(([name, child]) => (

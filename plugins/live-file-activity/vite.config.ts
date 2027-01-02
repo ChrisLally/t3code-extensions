@@ -6,7 +6,7 @@ export default defineConfig({
     t3Plugin({
       entry: "src/entry.tsx",
       preview: { entry: "src/preview.tsx", context: { workspaceRoot: "/preview" } },
-      extraHostModules: ["~/state/entities"],
+      extraHostModules: ["~/state/entities", "~/lib/sideChatPane", "@tanstack/react-router"],
     }),
   ],
 });

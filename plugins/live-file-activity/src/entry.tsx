@@ -1,20 +1,25 @@
 import { useMemo } from "react";
 import type { PluginViewProps, PluginChat } from "t3code-plugins-sdk/types";
 import {
+  useQuietThreadShell,
   useQuietThreadVisibleTurnItems,
   useThreadError,
   useThreadHistory,
   useThreadStatus,
 } from "~/state/entities";
 import { activity } from "./activity";
+import { CaptainActivity } from "./CaptainActivity";
 import { RecentFiles } from "./RecentFiles";
 import { Panel } from "./Panel";
 
-function ThreadDetails({
-  environmentId,
-  threadId,
-  workspaceRoot,
-}: Pick<PluginChat, "environmentId" | "threadId" | "workspaceRoot">) {
+type Details = Pick<PluginChat, "environmentId" | "threadId" | "workspaceRoot">;
+
+function ThreadDetails(props: Details) {
+  const { environmentId, threadId } = props;
+  const captain = useQuietThreadShell({ environmentId, threadId })?.captain;
+  return captain ? <CaptainActivity chat={props} compact /> : <ThreadFiles {...props} />;
+}
+function ThreadFiles({ environmentId, threadId, workspaceRoot }: Details) {
   const ref = { environmentId, threadId };
   const rows = useQuietThreadVisibleTurnItems(ref);
   const error = useThreadError(ref);
@@ -58,18 +63,24 @@ function Connected({ environmentId, threadId, workspaceRoot, openWorkspaceFile }
     />
   );
 }
+function Chat({ chat, onLeave }: { chat: PluginChat; onLeave?: () => void }) {
+  const { environmentId, threadId } = chat;
+  const captain = useQuietThreadShell({ environmentId, threadId })?.captain;
+  return captain ? <CaptainActivity chat={chat} onLeave={onLeave} /> : <Connected {...chat} />;
+}
 function Surface(props: PluginViewProps) {
   const { active, chat } = props;
   if (!active || !chat) return null;
   const open = chat.openWorkspaceFile;
-  if (props.place === "panel" || !open) return <Connected {...chat} />;
+  if (props.place === "panel") return <Chat chat={chat} />;
   const { close } = props;
+  if (!open) return <Chat chat={chat} onLeave={close} />;
   // Files opens in the right panel, which the dialog covers.
   const openAndClose = (path: string) => {
     open(path);
     close();
   };
-  return <Connected {...chat} openWorkspaceFile={openAndClose} />;
+  return <Chat chat={{ ...chat, openWorkspaceFile: openAndClose }} onLeave={close} />;
 }
 export default function activate() {
   return {

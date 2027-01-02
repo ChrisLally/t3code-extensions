@@ -242,7 +242,7 @@
           "workspace"
         ],
         "displayName": "Live Activity",
-        "description": "Follow file reads, edits and commands by path in the current chat.",
+        "description": "Follow file reads, edits and commands by path in the current chat, or in the threads a captain has working.",
         "author": {
           "name": "Christopher Lally"
         },

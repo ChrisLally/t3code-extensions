@@ -30,7 +30,7 @@ If you don’t see **Settings → Plugins**, follow the [prebuilt frontend setup
 
 ## Live Activity
 
-[Live Activity](plugins/live-file-activity/) shows recent file reads, edits and observed commands in a thread. Switch between a list and a folder tree.
+[Live Activity](plugins/live-file-activity/) shows recent file reads, edits and observed commands in a thread. In a captain chat, it shows the files its working threads are changing. Switch between a list and a folder tree.
 
 ## Edit Warnings
 
