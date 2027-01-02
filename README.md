@@ -6,7 +6,7 @@ If you don’t see **Settings → Plugins**, follow the [prebuilt frontend setup
 
 ## Interface Extras
 
-[Interface Extras](plugins/interface-extras/) adds optional tweaks: keep the Settings search field visible while you scroll, and add space between sidebar threads. Turn on the ones you want in **Settings → Plugins → Interface Extras**. They’re off by default.
+[Interface Extras](plugins/interface-extras/) adds optional tweaks: keep the Settings search field visible while you scroll, add space between sidebar threads, and hide the Wrapped button. Turn on the ones you want in **Settings → Plugins → Interface Extras**. They’re off by default.
 
 ## Fide
 

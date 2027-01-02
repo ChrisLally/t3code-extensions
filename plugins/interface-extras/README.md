@@ -12,6 +12,10 @@ Adds a small gap between single-line threads in the main sidebar, so the selecte
 
 Inspired by the thread spacing in [J3 Code](https://github.com/jeremy-prt/j3-code).
 
+## Hide Wrapped in the sidebar
+
+Removes the Wrapped 2026 gift button from the bottom of the sidebar, along with its unread dot. You can still open Wrapped from the command palette or by typing `/wrapped` in a chat.
+
 ## License
 
 [MIT](https://github.com/ChrisLally/t3code-plugin-catalog/blob/main/LICENSE) © Christopher Lally

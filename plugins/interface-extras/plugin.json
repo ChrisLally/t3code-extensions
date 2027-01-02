@@ -8,7 +8,7 @@
     "settings",
     "search"
   ],
-  "description": "Optional tweaks: keep Settings search visible and add space between sidebar threads.",
+  "description": "Optional tweaks: keep Settings search visible, add space between sidebar threads and hide the Wrapped button.",
   "author": {
     "name": "Christopher Lally"
   },

@@ -46,6 +46,18 @@ export default function activate() {
             }
           `,
         },
+        {
+          id: "hide-wrapped",
+          title: "Hide Wrapped in the sidebar",
+          description: "Remove the gift button from the bottom of the sidebar. You can still open Wrapped from the command palette.",
+          searchTerms: ["wrapped", "gift", "2026", "recap", "footer", "remove"],
+          layout: "mainSidebar.wrapped",
+          css: `
+            [data-sidebar-entry="wrapped"] {
+              display: none;
+            }
+          `,
+        },
       ],
     },
   };
