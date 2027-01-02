@@ -309,7 +309,7 @@ test("Plugin Manager builds on private imports and stays off the website", async
   let controls = {state: "off"};
   const plugin = {id: "counter", title: "Counter plugin", enabled: true, revision: "1"};
   Object.assign(modules["~/plugins/managerHost"], {
-    usePluginState: () => ({rows: [plugin]}), pluginCompatibilityError: () => undefined,
+    usePluginState: () => ({rows: [plugin], catalog: {installation: "device"}}), useLocalEnvironmentId: () => null, pluginCompatibilityError: () => undefined,
     pluginManagement: {read: () => readFiles(), installedCopy: () => undefined},
   });
   Object.assign(modules["~/plugins/automaticUpdates"], {useAvailableUpdates: () => ({updates: [], failures: []}), usePluginUpdatesOff: () => false});
@@ -424,6 +424,30 @@ test("Plugin Manager builds on private imports and stays off the website", async
 
   // Development mode shows the folder itself, for Plugin Manager and ordinary plugins alike.
   const origin = {kind: "environment", environmentId: "laptop", label: "Laptop"};
+  manager.development = {state: "disconnected", origin, originalBuiltIn: true, stop: () => assert.fail("Must keep the current folder")};
+  const settings = await openDialog(() => assert.fail("No ordinary plugin reads"), "plugin-manager");
+  settings.select("Settings");
+  const setting = () => find(settings.view().body, node => node.props.onDraft && node.props.development);
+  const card = () => renderPart(setting());
+  const folderButton = label => find(card(), node => node.props.children === label).props;
+  assert.match(text(card()), /Runs from this folder instead of the built-in copy./);
+  assert.match(text(card()), /Laptop · \/work\/manager/);
+  assert.ok(!folderButton("Change folder…").disabled);
+  folderButton("Change folder…").onClick();
+  assert.equal(setting().props.draft.environmentId, "laptop");
+  const setup = find(card(), node => node.props.onEnvironment);
+  assert.equal(setup.props.current, origin);
+  setup.props.onEnvironment("remote");
+  assert.equal(setting().props.draft.environmentId, "remote");
+  folderButton("Cancel folder change").onClick();
+  assert.equal(setting().props.draft, null);
+  assert.equal(manager.development.origin, origin);
+  manager.development = {state: "current", origin};
+  assert.match(text(card()), /Runs from this folder instead of the installed copy./);
+  assert.match(text(card()), /Up to date. If it has a build step, rebuild to see source edits./);
+  manager.development = {state: "off"};
+  assert.match(text(card()), /Run this plugin from a folder you're working in. Your installed copy is kept./);
+
   const refreshed = [];
   const entries = ["src", "src/entry.ts", ".gitignore", "node_modules/react/index.js", "vendor/.git/config", "com.christopherlally.t3code-plugins/index.js"]
     .map(path => ({path, kind: path === "src" ? "directory" : "file"}));

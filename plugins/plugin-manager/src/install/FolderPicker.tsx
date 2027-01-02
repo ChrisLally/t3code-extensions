@@ -159,12 +159,14 @@ export function FolderPicker({
   environmentId,
   disabled,
   folderLabel,
+  initialDirectory = "",
   action = "Inspect folder",
   inspect,
 }: {
   environmentId: EnvironmentId;
   disabled: boolean;
   folderLabel: string;
+  initialDirectory?: string;
   action?: string;
   inspect: (origin: EnvironmentOrigin) => void;
 }) {
@@ -207,7 +209,7 @@ export function FolderPicker({
             <FolderCommands
               environmentId={environmentId}
               initial={startingDirectory(
-                path,
+                path || initialDirectory,
                 environment.serverConfig?.settings.addProjectBaseDirectory,
               )}
               cancel={() => setOpen(false)}

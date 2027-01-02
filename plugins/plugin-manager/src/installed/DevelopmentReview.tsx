@@ -3,6 +3,7 @@ import { Button } from "~/components/ui/button";
 import type { Installed } from "~/plugins/catalog";
 import type { Prepared, Snapshot } from "~/plugins/installSource";
 import { ApproveDevelopment, pluginCompatibilityError, type Run } from "~/plugins/managerHost";
+import { useEnvironmentConnectedWithConfig } from "~/state/environments";
 import { PluginReviewLayout } from "../shared/PluginPackagePreview";
 import { PluginUses } from "../shared/PluginUses";
 import { PackageComparison } from "../updates/PackageComparison";
@@ -26,6 +27,10 @@ export function DevelopmentReview({
 }) {
   const { item, snapshot } = review;
   const incompatible = pluginCompatibilityError(item);
+  const origin = snapshot.origin;
+  const connected = useEnvironmentConnectedWithConfig(
+    origin?.kind === "environment" ? origin.environmentId : null,
+  );
   return (
     <PluginReviewLayout
       preview={
@@ -65,13 +70,22 @@ export function DevelopmentReview({
         <p className="text-xs text-muted-foreground">
           The original installation stays unchanged and returns when you turn development mode off.
         </p>
+        {!connected && (
+          <p role="alert" className="text-sm text-destructive">
+            Reconnect to the selected environment to continue.
+          </p>
+        )}
         {incompatible && (
           <p role="alert" className="text-sm text-destructive">
             {incompatible}
           </p>
         )}
         <div className="flex flex-wrap items-center gap-2">
-          <ApproveDevelopment prepared={review} disabled={disabled || !!incompatible} run={run} />
+          <ApproveDevelopment
+            prepared={review}
+            disabled={disabled || !!incompatible || !connected}
+            run={run}
+          />
           <Button size="sm" variant="ghost" disabled={saving} onClick={onBack}>
             Back
           </Button>

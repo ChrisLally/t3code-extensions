@@ -9,6 +9,7 @@ import {
   type Prepared,
 } from "~/plugins/installSource";
 import type { EnvironmentId } from "~/plugins/managerHost";
+import { samePluginOrigin } from "~/plugins/savedSources";
 import { readProjects } from "~/state/entities";
 import { useConnectedEnvironmentIds, useEnvironmentLabel } from "~/state/environments";
 import { EnvironmentSelect } from "../install/EnvironmentFolder";
@@ -22,7 +23,12 @@ const foundIn: Record<DevelopmentMatch["from"], string> = {
 
 const message = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause));
 
-type Target = { id: string; name: string; installation: string };
+type Target = {
+  id: string;
+  name: string;
+  installation: string;
+  current: EnvironmentOrigin | undefined;
+};
 
 export function DevelopmentSetup({
   environmentId,
@@ -58,6 +64,7 @@ function SourcePicker({
   id,
   name,
   installation,
+  current,
   environmentId,
   disabled,
   onReview,
@@ -91,6 +98,10 @@ function SourcePicker({
   useEffect(() => () => inspection.current?.abort(), []);
 
   async function inspect(origin: EnvironmentOrigin) {
+    if (samePluginOrigin(current, origin)) {
+      setError("Already using this folder.");
+      return;
+    }
     inspection.current?.abort();
     const request = new AbortController();
     inspection.current = request;
@@ -121,7 +132,10 @@ function SourcePicker({
   }
 
   const matches = result?.matches ?? [];
-  const selected = chosen ?? (matches.length === 1 ? matches[0] : undefined);
+  const selected =
+    chosen ??
+    matches.find((match) => samePluginOrigin(current, match.origin)) ??
+    (matches.length === 1 ? matches[0] : undefined);
   const busy = disabled || inspecting;
   return (
     <div className="space-y-4">
@@ -178,7 +192,7 @@ function SourcePicker({
             {matches.length > 0 && (
               <Button
                 size="sm"
-                disabled={busy || !selected}
+                disabled={busy || !selected || samePluginOrigin(current, selected.origin)}
                 onClick={() => selected && void inspect(selected.origin)}
               >
                 Review folder
@@ -200,6 +214,9 @@ function SourcePicker({
         </>
       )}
       <FolderPicker
+        initialDirectory={
+          current?.environmentId === environmentId ? environmentDirectory(current) : ""
+        }
         environmentId={environmentId}
         disabled={busy}
         folderLabel={matches.length ? "Another plugin folder" : "Plugin folder"}

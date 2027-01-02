@@ -1360,7 +1360,7 @@ export default function activate({ modules }) {
 		});
 	}
 	/** Mount once per environment so a choice cannot cross filesystems. */
-	function FolderPicker({ environmentId, disabled, folderLabel, action = "Inspect folder", inspect }) {
+	function FolderPicker({ environmentId, disabled, folderLabel, initialDirectory = "", action = "Inspect folder", inspect }) {
 		const environment = useEnvironment(environmentId);
 		const access = useFilesystemReadAccess(environmentId);
 		const [path, setPath] = useState("");
@@ -1406,7 +1406,7 @@ export default function activate({ modules }) {
 							children: ["Choose a folder on ", label]
 						}), /* @__PURE__ */ jsx(FolderCommands, {
 							environmentId,
-							initial: startingDirectory(path, environment.serverConfig?.settings.addProjectBaseDirectory),
+							initial: startingDirectory(path || initialDirectory, environment.serverConfig?.settings.addProjectBaseDirectory),
 							cancel: () => setOpen(false),
 							choose: (folder) => {
 								setPath(folder);
@@ -3157,6 +3157,8 @@ export default function activate({ modules }) {
 	function DevelopmentReview({ name, review, installed, disabled, saving, run, onBack }) {
 		const { item, snapshot } = review;
 		const incompatible = pluginCompatibilityError(item);
+		const origin = snapshot.origin;
+		const connected = useEnvironmentConnectedWithConfig(origin?.kind === "environment" ? origin.environmentId : null);
 		return /* @__PURE__ */ jsx(PluginReviewLayout, {
 			preview: /* @__PURE__ */ jsx(PackageComparison, {
 				current: installed.snapshot,
@@ -3206,6 +3208,11 @@ export default function activate({ modules }) {
 						className: "text-xs text-muted-foreground",
 						children: "The original installation stays unchanged and returns when you turn development mode off."
 					}),
+					!connected && /* @__PURE__ */ jsx("p", {
+						role: "alert",
+						className: "text-sm text-destructive",
+						children: "Reconnect to the selected environment to continue."
+					}),
 					incompatible && /* @__PURE__ */ jsx("p", {
 						role: "alert",
 						className: "text-sm text-destructive",
@@ -3215,7 +3222,7 @@ export default function activate({ modules }) {
 						className: "flex flex-wrap items-center gap-2",
 						children: [/* @__PURE__ */ jsx(ApproveDevelopment, {
 							prepared: review,
-							disabled: disabled || !!incompatible,
+							disabled: disabled || !!incompatible || !connected,
 							run
 						}), /* @__PURE__ */ jsx(Button, {
 							size: "sm",
@@ -3268,7 +3275,7 @@ Changes I want:
 			}, environmentId)]
 		});
 	}
-	function SourcePicker({ id, name, installation, environmentId, disabled, onReview }) {
+	function SourcePicker({ id, name, installation, current, environmentId, disabled, onReview }) {
 		const label = useEnvironmentLabel(environmentId) ?? environmentId;
 		const [attempt, setAttempt] = useState(0);
 		const [result, setResult] = useState();
@@ -3302,6 +3309,10 @@ Changes I want:
 		]);
 		useEffect(() => () => inspection.current?.abort(), []);
 		async function inspect(origin) {
+			if (samePluginOrigin(current, origin)) {
+				setError("Already using this folder.");
+				return;
+			}
 			inspection.current?.abort();
 			const request = new AbortController();
 			inspection.current = request;
@@ -3323,7 +3334,7 @@ Changes I want:
 			}
 		}
 		const matches = result?.matches ?? [];
-		const selected = chosen ?? (matches.length === 1 ? matches[0] : void 0);
+		const selected = chosen ?? matches.find((match) => samePluginOrigin(current, match.origin)) ?? (matches.length === 1 ? matches[0] : void 0);
 		const busy = disabled || inspecting;
 		return /* @__PURE__ */ jsxs("div", {
 			className: "space-y-4",
@@ -3385,7 +3396,7 @@ Changes I want:
 						className: "flex flex-wrap gap-2",
 						children: [matches.length > 0 && /* @__PURE__ */ jsx(Button, {
 							size: "sm",
-							disabled: busy || !selected,
+							disabled: busy || !selected || samePluginOrigin(current, selected.origin),
 							onClick: () => selected && void inspect(selected.origin),
 							children: "Review folder"
 						}), /* @__PURE__ */ jsx(Button, {
@@ -3402,6 +3413,7 @@ Changes I want:
 					})
 				] }),
 				/* @__PURE__ */ jsx(FolderPicker, {
+					initialDirectory: current?.environmentId === environmentId ? environmentDirectory(current) : "",
 					environmentId,
 					disabled: busy,
 					folderLabel: matches.length ? "Another plugin folder" : "Plugin folder",
@@ -3447,98 +3459,117 @@ Changes I want:
 			case "available": return "Changes available. See the update notification.";
 		}
 	}
-	function DevelopmentSetting({ id, name, development, draft, onDraft, disabled, original = "installed", blocked = false, run, setTask }) {
+	function DevelopmentSetting({ id, name, development, draft, onDraft, disabled, blocked = false, run, setTask }) {
 		const { catalog } = usePluginState();
 		const ids = useConnectedEnvironmentIds();
 		const local = useLocalEnvironmentId();
 		const { origin, state, fallback, check, stop } = development;
 		const on = state !== "off";
+		const original = development.originalBuiltIn ? "built-in" : "installed";
 		const location = origin && `${origin.label} · ${environmentDirectory(origin)}`;
 		const preselected = ids.length === 1 ? ids[0] : ids.find((item) => item === local);
 		return /* @__PURE__ */ jsxs("section", {
 			className: "space-y-3 rounded-lg border p-4",
-			children: [/* @__PURE__ */ jsxs("div", {
-				className: "flex items-start justify-between gap-4",
-				children: [/* @__PURE__ */ jsxs("div", {
-					className: "space-y-1",
-					children: [
-						/* @__PURE__ */ jsx("h3", {
-							className: "font-medium",
-							children: "Development mode"
-						}),
-						/* @__PURE__ */ jsx("p", {
-							className: "text-xs text-muted-foreground",
-							children: fallback ? `The development copy failed, so the ${original} copy is running.` : on ? `Runs from this folder instead of the ${original} copy.` : `Run this plugin from a folder you're working in. Your ${original} copy is kept.`
-						}),
-						blocked && !on && /* @__PURE__ */ jsx("p", {
-							className: "text-xs text-muted-foreground",
-							children: "Unavailable because your organization turned off updates."
-						})
-					]
-				}), /* @__PURE__ */ jsx(Switch, {
-					"aria-label": "Development mode for " + name,
-					checked: on || !!draft,
-					disabled: disabled || blocked && !on,
-					onCheckedChange: (value) => {
-						if (on) {
-							onDraft(null);
-							run(stop);
-						} else onDraft(value ? { environmentId: preselected ?? null } : null);
-					}
-				})]
-			}), on ? /* @__PURE__ */ jsxs(Fragment, { children: [
-				location && /* @__PURE__ */ jsx(SharedTooltipTrigger, {
-					label: location,
-					className: "break-all",
-					selectable: true,
-					render: /* @__PURE__ */ jsx("p", {
-						tabIndex: 0,
-						className: "truncate text-xs"
-					}),
-					children: location
-				}),
-				/* @__PURE__ */ jsx("p", {
-					role: typeof state === "object" ? "alert" : "status",
-					className: typeof state === "object" ? "text-xs text-destructive wrap-anywhere" : "text-xs",
-					children: statusText(development)
-				}),
+			children: [
 				/* @__PURE__ */ jsxs("div", {
-					className: "flex flex-wrap items-start gap-2",
-					children: [
-						state === "reload" && /* @__PURE__ */ jsx(Button, {
-							size: "sm",
-							disabled,
-							onClick: () => window.location.reload(),
-							children: "Reload frontend"
+					className: "flex items-start justify-between gap-4",
+					children: [/* @__PURE__ */ jsxs("div", {
+						className: "space-y-1",
+						children: [
+							/* @__PURE__ */ jsx("h3", {
+								className: "font-medium",
+								children: "Development mode"
+							}),
+							/* @__PURE__ */ jsx("p", {
+								className: "text-xs text-muted-foreground",
+								children: fallback ? `The development copy failed, so the ${original} copy is running.` : on ? `Runs from this folder instead of the ${original} copy.` : `Run this plugin from a folder you're working in. Your ${original} copy is kept.`
+							}),
+							blocked && !on && /* @__PURE__ */ jsx("p", {
+								className: "text-xs text-muted-foreground",
+								children: "Unavailable because your organization turned off updates."
+							})
+						]
+					}), /* @__PURE__ */ jsx(Switch, {
+						"aria-label": "Development mode for " + name,
+						checked: on || !!draft,
+						disabled: disabled || blocked && !on,
+						onCheckedChange: (value) => {
+							if (on) {
+								onDraft(null);
+								run(stop);
+							} else onDraft(value ? { environmentId: preselected ?? null } : null);
+						}
+					})]
+				}),
+				on && /* @__PURE__ */ jsxs(Fragment, { children: [
+					location && /* @__PURE__ */ jsx(SharedTooltipTrigger, {
+						label: location,
+						className: "break-all",
+						selectable: true,
+						render: /* @__PURE__ */ jsx("p", {
+							tabIndex: 0,
+							className: "truncate text-xs"
 						}),
-						/* @__PURE__ */ jsx(Button, {
-							size: "sm",
-							variant: "outline",
-							disabled: disabled || !check,
-							onClick: check,
-							children: "Check for changes"
-						}),
-						origin && /* @__PURE__ */ jsx(CustomizeWithAgent, {
-							id,
-							name,
-							origin,
-							disabled,
-							setTask
-						})
-					]
+						children: location
+					}),
+					/* @__PURE__ */ jsx("p", {
+						role: typeof state === "object" ? "alert" : "status",
+						className: typeof state === "object" ? "text-xs text-destructive wrap-anywhere" : "text-xs",
+						children: statusText(development)
+					}),
+					/* @__PURE__ */ jsxs("div", {
+						className: "flex flex-wrap items-start gap-2",
+						children: [
+							state === "reload" && /* @__PURE__ */ jsx(Button, {
+								size: "sm",
+								disabled,
+								onClick: () => window.location.reload(),
+								children: "Reload frontend"
+							}),
+							/* @__PURE__ */ jsx(Button, {
+								size: "sm",
+								variant: "outline",
+								disabled: disabled || !check,
+								onClick: check,
+								children: "Check for changes"
+							}),
+							/* @__PURE__ */ jsx(Button, {
+								size: "sm",
+								variant: "outline",
+								disabled: disabled || blocked && !draft,
+								onClick: () => onDraft(draft ? null : {
+									environmentId: origin?.environmentId ?? null,
+									changing: true
+								}),
+								children: draft ? "Cancel folder change" : "Change folder…"
+							}),
+							origin && /* @__PURE__ */ jsx(CustomizeWithAgent, {
+								id,
+								name,
+								origin,
+								disabled,
+								setTask
+							})
+						]
+					})
+				] }),
+				draft && catalog && /* @__PURE__ */ jsx(DevelopmentSetup, {
+					id,
+					name,
+					installation: catalog.installation,
+					environmentId: draft.environmentId,
+					disabled: disabled || blocked,
+					current: origin,
+					onEnvironment: (environmentId) => onDraft({
+						...draft,
+						environmentId
+					}),
+					onReview: (review) => onDraft({
+						...draft,
+						review
+					})
 				})
-			] }) : draft && catalog && /* @__PURE__ */ jsx(DevelopmentSetup, {
-				id,
-				name,
-				installation: catalog.installation,
-				environmentId: draft.environmentId,
-				disabled,
-				onEnvironment: (environmentId) => onDraft({ environmentId }),
-				onReview: (review) => onDraft({
-					...draft,
-					review
-				})
-			})]
+			]
 		});
 	}
 	// src/installed/folderFiles.ts
@@ -5288,7 +5319,7 @@ Changes I want:
 		const [task, setTask] = useState(null);
 		const [openDraft, setDraft] = useState(null);
 		const developing = panel === "manager" ? managerDeveloping : Boolean(selected?.development);
-		const draft = developing ? null : openDraft;
+		const draft = developing === !!openDraft?.changing ? openDraft : null;
 		const [saving, setSaving] = useState(false);
 		const inspectable = useInspectablePackage(selected);
 		const clientSnapshot = selected?.clientInstalled ? pluginManagement.installedCopy(selected.id) : void 0;
@@ -5446,7 +5477,10 @@ Changes I want:
 		const managing = !reviewing && (isManager || selected && !confirming);
 		const closeDevelopmentReview = () => {
 			setFailure("");
-			setDraft((current) => current && { environmentId: current.environmentId });
+			setDraft((current) => current && {
+				environmentId: current.environmentId,
+				changing: !!current.changing
+			});
 		};
 		return /* @__PURE__ */ jsxs(Fragment, { children: [
 			/* @__PURE__ */ jsxs(SettingsSection, {
@@ -5571,10 +5605,11 @@ Changes I want:
 						saving,
 						run: (commit) => run(async () => {
 							await commit();
+							if (isManager) return;
 							setDraft(null);
 							toastManager.add({
 								type: "success",
-								title: `Development mode is on for ${name}`
+								title: developing ? `Changed the development folder for ${name}` : `Development mode is on for ${name}`
 							});
 						}),
 						onBack: closeDevelopmentReview
@@ -5587,7 +5622,6 @@ Changes I want:
 							id: "plugin-manager",
 							name,
 							development: manager.development,
-							original: manager.builtIn ? "built-in" : managerDeveloping ? "original" : "installed",
 							draft,
 							onDraft: setDraft,
 							disabled: disabled || !!manager.task,

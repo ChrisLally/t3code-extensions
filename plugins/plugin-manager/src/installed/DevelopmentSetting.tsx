@@ -15,7 +15,11 @@ import { CustomizeWithAgent } from "./CustomizeWithAgent";
 import { DevelopmentSetup } from "./DevelopmentSetup";
 
 /** Setup progress before trust. Nothing is saved or run until the review is approved. */
-export type DevelopmentDraft = { environmentId: EnvironmentId | null; review?: Prepared };
+export type DevelopmentDraft = {
+  environmentId: EnvironmentId | null;
+  changing?: boolean;
+  review?: Prepared;
+};
 
 function statusText({ state, origin }: DevelopmentControls) {
   if (typeof state === "object") return state.error;
@@ -48,7 +52,6 @@ export function DevelopmentSetting({
   draft,
   onDraft,
   disabled,
-  original = "installed",
   blocked = false,
   run,
   setTask,
@@ -61,7 +64,6 @@ export function DevelopmentSetting({
   disabled: boolean;
   /** Updates are turned off, so a new development copy cannot start. */
   blocked?: boolean;
-  original?: "installed" | "built-in" | "original";
   run: Run;
   setTask: (task: AgentTaskRequest) => void;
 }) {
@@ -70,6 +72,7 @@ export function DevelopmentSetting({
   const local = useLocalEnvironmentId();
   const { origin, state, fallback, check, stop } = development;
   const on = state !== "off";
+  const original = development.originalBuiltIn ? "built-in" : "installed";
   const location = origin && `${origin.label} · ${environmentDirectory(origin)}`;
   const preselected = ids.length === 1 ? ids[0] : ids.find((item) => item === local);
   return (
@@ -102,7 +105,7 @@ export function DevelopmentSetting({
           }}
         />
       </div>
-      {on ? (
+      {on && (
         <>
           {location && (
             <SharedTooltipTrigger
@@ -131,6 +134,18 @@ export function DevelopmentSetting({
             <Button size="sm" variant="outline" disabled={disabled || !check} onClick={check}>
               Check for changes
             </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={disabled || (blocked && !draft)}
+              onClick={() =>
+                onDraft(
+                  draft ? null : { environmentId: origin?.environmentId ?? null, changing: true },
+                )
+              }
+            >
+              {draft ? "Cancel folder change" : "Change folder…"}
+            </Button>
             {origin && (
               <CustomizeWithAgent
                 id={id}
@@ -142,19 +157,18 @@ export function DevelopmentSetting({
             )}
           </div>
         </>
-      ) : (
-        draft &&
-        catalog && (
-          <DevelopmentSetup
-            id={id}
-            name={name}
-            installation={catalog.installation}
-            environmentId={draft.environmentId}
-            disabled={disabled}
-            onEnvironment={(environmentId) => onDraft({ environmentId })}
-            onReview={(review) => onDraft({ ...draft, review })}
-          />
-        )
+      )}
+      {draft && catalog && (
+        <DevelopmentSetup
+          id={id}
+          name={name}
+          installation={catalog.installation}
+          environmentId={draft.environmentId}
+          disabled={disabled || blocked}
+          current={origin}
+          onEnvironment={(environmentId) => onDraft({ ...draft, environmentId })}
+          onReview={(review) => onDraft({ ...draft, review })}
+        />
       )}
     </section>
   );

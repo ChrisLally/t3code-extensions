@@ -132,9 +132,9 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
   const [failure, setFailure] = useState("");
   const [task, setTask] = useState<AgentTaskRequest | null>(null);
   const [openDraft, setDraft] = useState<DevelopmentDraft | null>(null);
-  // Setup ends once the copy is saved, even if that build then failed to start.
+  // A setup draft must not become a folder change (or vice versa) after a refresh.
   const developing = panel === "manager" ? managerDeveloping : Boolean(selected?.development);
-  const draft = developing ? null : openDraft;
+  const draft = developing === !!openDraft?.changing ? openDraft : null;
   const [saving, setSaving] = useState(false);
   const inspectable = useInspectablePackage(selected);
   const clientSnapshot = selected?.clientInstalled
@@ -323,7 +323,10 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
   const managing = !reviewing && (isManager || (selected && !confirming));
   const closeDevelopmentReview = () => {
     setFailure("");
-    setDraft((current) => current && { environmentId: current.environmentId });
+    setDraft(
+      (current) =>
+        current && { environmentId: current.environmentId, changing: !!current.changing },
+    );
   };
 
   return (
@@ -491,10 +494,14 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
             run={(commit) =>
               run(async () => {
                 await commit();
+                // Plugin Manager starts after the reload. Only the new session knows the outcome.
+                if (isManager) return;
                 setDraft(null);
                 toastManager.add({
                   type: "success",
-                  title: `Development mode is on for ${name}`,
+                  title: developing
+                    ? `Changed the development folder for ${name}`
+                    : `Development mode is on for ${name}`,
                 });
               })
             }
@@ -514,7 +521,6 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
                   id="plugin-manager"
                   name={name}
                   development={manager.development}
-                  original={manager.builtIn ? "built-in" : managerDeveloping ? "original" : "installed"}
                   draft={draft}
                   onDraft={setDraft}
                   disabled={disabled || !!manager.task}
