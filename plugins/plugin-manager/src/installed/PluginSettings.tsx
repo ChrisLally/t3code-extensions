@@ -39,13 +39,9 @@ export function PluginSettings({
   const prepare = (action: string) =>
     setTask({
       title: `${action} ${displayName(selected)}`,
-      label:
-        action === "Customize"
-          ? "What would you like to change?"
-          : "Anything the agent should know? (optional)",
-      buildPrompt: (request) =>
-        `In this T3 frontend checkout, follow AGENTS.md for plugins. ${action} the ${selected.id} plugin. Inspect local changes first. Preserve edits, do not activate code, and report the resulting revision for review.` +
-        (request ? `\n\n${request}` : action === "Customize" ? " Ask what changes I want." : ""),
+      message:
+        `In this T3 frontend checkout, follow AGENTS.md for plugins. ${action} the ${selected.id} plugin. Inspect local changes first. Preserve edits, do not activate code, and report the resulting revision for review.\n\n` +
+        (action === "Customize" ? "Ask if the changes aren’t clear.\n\nChanges I want:\n" : ""),
     });
 
   const origin = clientSnapshot?.origin;

@@ -5,8 +5,7 @@ import { useLocalEnvironmentId, usePluginState } from "~/plugins/managerHost";
 
 export type AgentTaskRequest = {
   title: string;
-  label: string;
-  buildPrompt: (request: string) => string;
+  message: string;
 };
 
 export function AgentTask({

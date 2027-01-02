@@ -1994,8 +1994,10 @@ export default function activate({ modules }) {
 			disabled,
 			onClick: () => setTask({
 				title: `Customize ${name}`,
-				label: "What would you like to change?",
-				buildPrompt: (request) => `Customize the ${id} plugin in ${JSON.stringify(environmentDirectory(origin))} on ${origin.label}. ` + (request ? "Inspect the existing files first. " : "Inspect the existing files and ask what changes I want. ") + "Preserve local edits, rebuild if needed and leave installation to me." + (request && `\n\n${request}`)
+				message: `Customize the ${id} plugin in ${JSON.stringify(environmentDirectory(origin))} on ${origin.label}. Inspect the existing files first and ask if the changes aren’t clear. Preserve local edits, rebuild if needed and leave installation to me.
+
+Changes I want:
+`
 			}),
 			children: "Customize with agent…"
 		});
@@ -2905,8 +2907,7 @@ export default function activate({ modules }) {
 		const SettingsPanel = active?.SettingsPanel;
 		const prepare = (action) => setTask({
 			title: `${action} ${pluginDisplayName(selected)}`,
-			label: action === "Customize" ? "What would you like to change?" : "Anything the agent should know? (optional)",
-			buildPrompt: (request) => `In this T3 frontend checkout, follow AGENTS.md for plugins. ${action} the ${selected.id} plugin. Inspect local changes first. Preserve edits, do not activate code, and report the resulting revision for review.` + (request ? `\n\n${request}` : action === "Customize" ? " Ask what changes I want." : "")
+			message: `In this T3 frontend checkout, follow AGENTS.md for plugins. ${action} the ${selected.id} plugin. Inspect local changes first. Preserve edits, do not activate code, and report the resulting revision for review.\n\n` + (action === "Customize" ? "Ask if the changes aren’t clear.\n\nChanges I want:\n" : "")
 		});
 		const origin = clientSnapshot?.origin;
 		const development = useDevelopmentControls(selected);

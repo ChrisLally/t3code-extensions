@@ -23,14 +23,11 @@ export function CustomizeWithAgent({
       onClick={() =>
         setTask({
           title: `Customize ${name}`,
-          label: "What would you like to change?",
-          buildPrompt: (request) =>
+          message:
             `Customize the ${id} plugin in ${JSON.stringify(environmentDirectory(origin))} on ${origin.label}. ` +
-            (request
-              ? "Inspect the existing files first. "
-              : "Inspect the existing files and ask what changes I want. ") +
-            "Preserve local edits, rebuild if needed and leave installation to me." +
-            (request && `\n\n${request}`),
+            "Inspect the existing files first and ask if the changes aren’t clear. " +
+            "Preserve local edits, rebuild if needed and leave installation to me.\n\n" +
+            "Changes I want:\n",
         })
       }
     >
