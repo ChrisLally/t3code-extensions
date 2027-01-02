@@ -8,57 +8,71 @@ import {
 import type { ManagerInfo } from "~/plugins/managerSession";
 import type { Row as PluginRow } from "~/plugins/registry";
 import { defaultLibrary, followsLatest, libraryId, type Library } from "~/plugins/savedSources";
-import type { SourceLabel } from "./InstalledList";
+import type { SourceLabel } from "./SourceText";
 
 const latestChanges = "latest changes";
 
 function folder(origin: Extract<InstallOrigin, { kind: "environment" }>): SourceLabel {
   return {
-    label: "Folder · " + origin.label,
-    detail: origin.label + " · " + environmentDirectory(origin),
+    kind: "environment",
+    environmentId: origin.environmentId,
+    label: origin.label,
+    detail: environmentDirectory(origin),
   };
 }
+
+function repository(url: string): SourceLabel {
+  return {
+    kind: URL.parse(url)?.hostname === "github.com" ? "github" : undefined,
+    label: formatSourceUrlLabel(url),
+    detail: url,
+  };
+}
+
+type ListedSource = { source: SourceLabel; note?: SourceLabel | undefined };
 
 /** `note` is set when a plugin doesn't come from our catalog's releases. */
 export function pluginSource(
   row: PluginRow,
   snapshot: Snapshot | undefined,
   libraries: readonly Library[],
-): SourceLabel {
-  const unusual = (source: SourceLabel) => ({ ...source, note: source.label });
+): ListedSource {
+  const unusual = (source: SourceLabel) => ({ source, note: source });
   if (snapshot?.source === clientEditSource) return unusual({ label: "Edited on this device" });
   const origin = snapshot?.origin;
   // The Development badge already marks these.
   if (origin?.kind === "environment")
-    return row.development ? folder(origin) : unusual(folder(origin));
+    return row.development ? { source: folder(origin) } : unusual(folder(origin));
   if (origin?.kind === "github") {
     const latest = followsLatest(libraries, origin);
-    const repository = formatSourceUrlLabel(origin.url);
-    const source = {
-      label: latest ? `${repository} · ${latestChanges}` : repository,
+    const name = formatSourceUrlLabel(origin.url);
+    const source: SourceLabel = {
+      kind: "github",
+      label: latest ? `${name} · ${latestChanges}` : name,
       detail: origin.url,
     };
     if (libraryId({ name: "", origin }) !== libraryId(defaultLibrary)) return unusual(source);
-    return latest ? { ...source, note: latestChanges } : source;
+    return { source, note: latest ? { label: latestChanges } : undefined };
   }
-  if (origin?.kind === "folder") return unusual({ label: "Local folder", detail: origin.name });
+  if (origin?.kind === "folder") return unusual({ kind: "folder", label: origin.name });
   const url = pluginSourceWebUrl(row);
-  return unusual(
-    url ? { label: formatSourceUrlLabel(url), detail: url } : { label: "Local build" },
-  );
+  return unusual(url ? repository(url) : { label: "Local build" });
 }
 
 export function managerSource(
   { development, builtIn, source }: ManagerInfo,
   libraries: readonly Library[],
-): SourceLabel {
-  if (development.origin && !development.fallback) return folder(development.origin);
-  const label = builtIn
-    ? { label: "Built-in", detail: "Included with this frontend" }
-    : { label: formatSourceUrlLabel(source), detail: source };
-  return development.state === "off" && followsLatest(libraries, defaultLibrary.origin)
-    ? { ...label, note: latestChanges }
-    : label;
+): ListedSource {
+  if (development.origin && !development.fallback) return { source: folder(development.origin) };
+  return {
+    source: builtIn
+      ? { label: "Built-in", detail: "Included with this frontend" }
+      : repository(source),
+    note:
+      development.state === "off" && followsLatest(libraries, defaultLibrary.origin)
+        ? { label: latestChanges }
+        : undefined,
+  };
 }
 
 /** The combined check can't read these, so the result must not claim they are up to date. */

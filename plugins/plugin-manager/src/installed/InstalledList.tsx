@@ -14,6 +14,7 @@ import { pluginDisplayName as displayName } from "~/plugins/catalog";
 import type { Row as PluginRow } from "~/plugins/registry";
 import { cn } from "~/lib/utils";
 import type { Column } from "./columns";
+import { SourceText, type SourceLabel } from "./SourceText";
 
 export function status(row: PluginRow) {
   if (row.error) return "Needs attention";
@@ -21,11 +22,10 @@ export function status(row: PluginRow) {
   return row.running ? "Enabled" : "Disabled";
 }
 
-export type SourceLabel = {
-  label: string;
-  detail?: string | undefined;
+type ListedSource = {
+  source: SourceLabel;
   /** Shown under the name while the Source column isn't. */
-  note?: string | undefined;
+  note?: SourceLabel | undefined;
 };
 
 // Hidden by the table's own width, because this page also opens in the narrow right panel.
@@ -50,7 +50,7 @@ function InstalledRow({
   version?: string | undefined;
   description?: string | undefined;
   html?: boolean;
-  source: SourceLabel;
+  source: ListedSource;
   open: () => void;
   logo: ReactNode;
   badges: ReactNode;
@@ -80,14 +80,8 @@ function InstalledRow({
               {badges}
             </span>
             {source.note && (
-              <span
-                className={cn(
-                  "block truncate text-xs text-muted-foreground",
-                  columns.includes("source") && "@3xl:hidden",
-                )}
-                title={source.detail}
-              >
-                {source.note}
+              <span className={cn("block", columns.includes("source") && "@3xl:hidden")}>
+                <SourceText source={source.note} />
               </span>
             )}
             {description && (
@@ -103,11 +97,8 @@ function InstalledRow({
         </TableCell>
       )}
       {columns.includes("source") && (
-        <TableCell
-          className={sourceColumn + " truncate text-muted-foreground"}
-          title={source.detail ?? source.label}
-        >
-          {source.label}
+        <TableCell className={sourceColumn}>
+          <SourceText source={source.source} />
         </TableCell>
       )}
       <TableCell className="cursor-default" onClick={(event) => event.stopPropagation()}>
@@ -141,7 +132,7 @@ export function InstalledList({
     logo: ReactNode;
     version: string;
     description: string;
-    source: SourceLabel;
+    source: ListedSource;
     staged: boolean;
     development: "off" | "running" | "failed";
   };
@@ -150,7 +141,7 @@ export function InstalledList({
   open: (id: string) => void;
   review: (id: string) => void;
   renderLogo: (row: PluginRow) => ReactNode;
-  renderSource: (row: PluginRow) => SourceLabel;
+  renderSource: (row: PluginRow) => ListedSource;
   renderSwitch: (row: PluginRow) => ReactNode;
 }) {
   const updateButton = (id: string, name: string) => {

@@ -5,6 +5,7 @@ import { Switch } from "~/components/ui/switch";
 import type { Row } from "~/plugins/registry";
 import manifest from "../plugin.json";
 import { ColumnsMenu, useColumns } from "./installed/columns";
+import type { SourceLabel } from "./installed/SourceText";
 import { InstalledList } from "./installed/InstalledList";
 import { ViewControls } from "./views/ViewControls";
 import "~/index.css";
@@ -19,6 +20,8 @@ const rows: Row[] = ["Counter", "Live activity", "Project notes"].map((title, in
   revision: "preview",
   enabled: index !== 1,
 }));
+const outside: SourceLabel = { kind: "github", label: "someone/their-plugins" };
+
 function Preview() {
   const optional = useColumns();
   const [scenario, setScenario] = useState("Installed");
@@ -68,7 +71,7 @@ function Preview() {
           logo: <BlocksIcon className="size-5" />,
           version: manifest.version,
           description: manifest.description,
-          source: { label: "Built-in" },
+          source: { source: { label: "Built-in" } },
           staged: false,
           development: "running",
         }}
@@ -78,8 +81,8 @@ function Preview() {
         review={select}
         renderSource={(row) =>
           row.id === "project-notes"
-            ? { label: "someone/their-plugins", note: "someone/their-plugins" }
-            : { label: "ChrisLally/t3code-plugin-catalog" }
+            ? { source: outside, note: outside }
+            : { source: { kind: "github", label: "ChrisLally/t3code-plugin-catalog" } }
         }
         renderLogo={() => <BlocksIcon className="size-5" />}
         renderSwitch={(item) => (
