@@ -199,6 +199,91 @@ test("Plugin Manager builds on private imports and stays off the website", async
   for (const item of moves(standard.id).slice(0, 2)) item.props.onClick();
   assert.deepEqual(moved, [[standard.id, counter.id], [standard.id, untouched.id]]);
 
+  const reactStub = {...modules.react};
+  Object.assign(modules.react, {useEffect: run => void run(), useRef: current => ({current})});
+  for (const [path, name] of [["~/plugins/DialogSidebar", "DialogNavItem"], ["~/components/ui/alert-dialog", "AlertDialog"]]) modules[path][name] = name;
+  modules["~/components/settings/settingsLayout"].SettingsSection = "SettingsSection";
+  let readFiles;
+  const plugin = {id: "counter", title: "Counter plugin", enabled: true, revision: "1"};
+  Object.assign(modules["~/plugins/managerHost"], {
+    usePluginState: () => ({rows: [plugin]}), pluginCompatibilityError: () => undefined,
+    pluginManagement: {read: () => readFiles(), installedCopy: () => undefined},
+  });
+  Object.assign(modules["~/plugins/automaticUpdates"], {useAvailableUpdates: () => ({updates: [], failures: []}), usePluginUpdatesOff: () => false});
+  Object.assign(modules["~/plugins/PluginDevelopment"], {useDevelopmentReview() {}});
+  Object.defineProperty(globalThis, "localStorage", {configurable: true, value: {getItem: () => null}});
+  t.after(() => delete globalThis.localStorage);
+  Object.assign(modules["~/state/environments"], {useConnectedEnvironmentIds: () => []});
+  modules["~/plugins/installSource"].environmentDirectory = () => "/work/manager";
+  modules["~/plugins/catalog"].formatSourceUrlLabel = url => url;
+  Object.assign(modules["~/plugins/savedSources"], {defaultLibrary: {}, followsLatest: () => false});
+  const {Panel} = activate({modules});
+  const manager = {development: {state: "off"}, description: "Manage plugins.", version: "1", source: "https://github.com/example/manager", clearTarget() {}};
+  const openDialog = async (read, panel) => {
+    readFiles = read;
+    const slots = [];
+    const draw = () => {
+      let slot = 0;
+      useState = (initial) => {
+        const at = slot++;
+        if (!(at in slots)) slots[at] = typeof initial === "function" ? initial() : initial;
+        return [slots[at], value => { slots[at] = typeof value === "function" ? value(slots[at]) : value; }];
+      };
+      return Panel({manager});
+    };
+    const find = (node, test) => Array.isArray(node) ? node.map(child => find(child, test)).find(Boolean) : node?.props && (test(node) ? node : find(node.props.children, test));
+    const section = draw().props.children.find(node => node?.type === "SettingsSection");
+    find(section, ({props}) => props.open && props.renderSource).props.open(panel);
+    const dialog = () => find(draw(), ({props}) => props.onTab);
+    dialog();
+    const view = () => {
+      const {type, props} = dialog();
+      const tabs = [];
+      find(type(props), node => { if (node.type === "DialogNavItem") tabs.push(node.props.label); });
+      const body = [props.children].flat().at(-1);
+      return {tabs, tab: props.tab, body: body.type(body.props)};
+    };
+    return {view, select: tab => dialog().props.onTab(tab)};
+  };
+  const text = node => Array.isArray(node) ? node.map(text).join("") : typeof node === "string" ? node : node?.props ? text(node.props.children) : "";
+  const settle = () => new Promise(resolve => setImmediate(resolve));
+  const tabs = ["Overview", "Settings", "Source"];
+  let finish;
+  const slow = new Promise(resolve => { finish = resolve; });
+  const loading = await openDialog(() => slow, "counter");
+  assert.deepEqual(loading.view().tabs, tabs, "Source is there before the files load");
+  assert.equal(loading.view().tab, "Overview");
+  loading.select("Source");
+  assert.equal(loading.view().body.props.role, "status");
+  assert.equal(text(loading.view().body), "Loading plugin files…");
+  finish({files: [{path: "index.js", contents: ""}]});
+  await settle();
+  assert.deepEqual(loading.view().tabs, tabs);
+  assert.deepEqual(loading.view().body.props.files.map(({path}) => path), ["index.js"]);
+  const failed = await openDialog(() => Promise.reject(Error("Could not read index.js")), "counter");
+  await settle();
+  assert.deepEqual(failed.view().tabs, tabs);
+  assert.doesNotMatch(text(failed.view().body), /Could not read/, "Overview points to Source instead of repeating the error");
+  assert.match(text(failed.view().body), /Open Source to see the error/);
+  failed.select("Source");
+  assert.equal(failed.view().body.props.role, "alert");
+  assert.equal(text(failed.view().body), "Could not read index.js");
+  const empty = await openDialog(() => Promise.resolve(null), "counter");
+  await settle();
+  empty.select("Source");
+  assert.match(text(empty.view().body), /No source files/);
+  const own = async (changes) => {
+    Object.assign(manager, changes);
+    return (await openDialog(() => slow, "plugin-manager")).view();
+  };
+  assert.deepEqual((await own()).tabs, ["Overview", "Settings"], "Plugin Manager has no Source tab");
+  assert.match(text((await own()).body), /open the Source link below/);
+  assert.match(text((await own({builtIn: true})).body), /open the Update source link below.*Update source/);
+  const development = {state: "enabled", origin: {kind: "environment", label: "Laptop"}};
+  assert.match(text((await own({development})).body), /open the development folder listed below/);
+  assert.match(text((await own({development: {...development, fallback: true}})).body), /open the Update source link below/);
+  Object.assign(modules.react, reactStub);
+
   const opened = [];
   const items = ["a", "b", "c", "d"].map(id => ({id, title: id, onClick: () => opened.push(id)}));
   for (const place of ["menu", "launcher"]) {

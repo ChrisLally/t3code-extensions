@@ -3863,7 +3863,7 @@ Changes I want:
 				inspectable.error && /* @__PURE__ */ jsx("p", {
 					role: "alert",
 					className: "text-destructive",
-					children: inspectable.error
+					children: "The plugin’s files couldn’t be read. Open Source to see the error."
 				}),
 				selected.failures && /* @__PURE__ */ jsxs("div", {
 					className: "text-sm text-warning",
@@ -4314,12 +4314,29 @@ Changes I want:
 		});
 	}
 	// src/installed/PluginSource.tsx
-	function PluginSource({ selected, clientSnapshot, pkg, editingSource, setEditingSource, checkingUpdate, startUpdateReview }) {
+	function PluginSource({ selected, clientSnapshot, inspectable, editingSource, setEditingSource, checkingUpdate, startUpdateReview }) {
+		if (inspectable.loading) return /* @__PURE__ */ jsxs("div", {
+			role: "status",
+			className: "flex flex-1 items-center justify-center gap-2 text-muted-foreground",
+			children: [/* @__PURE__ */ jsx(Spinner, {
+				"aria-hidden": true,
+				className: "size-4"
+			}), "Loading plugin files…"]
+		});
+		if (inspectable.error) return /* @__PURE__ */ jsx("p", {
+			role: "alert",
+			className: "text-destructive wrap-anywhere",
+			children: inspectable.error
+		});
+		if (!inspectable.pkg?.files.length) return /* @__PURE__ */ jsx("p", {
+			className: "text-muted-foreground",
+			children: "No source files are available for this plugin."
+		});
 		return /* @__PURE__ */ jsx(PluginSourceFiles, {
 			item: selected,
 			snapshot: clientSnapshot,
 			root: selected.id,
-			files: pkg.files,
+			files: inspectable.pkg.files,
 			editing: editingSource,
 			onEditing: setEditingSource,
 			onReview: clientSnapshot && !selected.development && !selected.pending && !checkingUpdate ? async (path, text) => {
@@ -4434,7 +4451,8 @@ Changes I want:
 	}
 	// src/settings/ManagerDetails.tsx
 	function ManagerDetails({ manager }) {
-		const { origin, state } = manager.development;
+		const { origin, state, fallback } = manager.development;
+		const sourceLabel = manager.builtIn ? "Update source" : "Source";
 		return /* @__PURE__ */ jsxs("div", {
 			className: manager.review ? "space-y-4" : "mx-auto w-full max-w-3xl space-y-4",
 			children: [
@@ -4467,6 +4485,10 @@ Changes I want:
 						]
 					}),
 					/* @__PURE__ */ jsxs("p", { children: [manager.description, " Plugin Manager is required and always enabled."] }),
+					/* @__PURE__ */ jsx("p", {
+						className: "text-muted-foreground",
+						children: origin && !fallback ? "To see its source code, open the development folder listed below." : `To see its source code, open the ${sourceLabel} link below.`
+					}),
 					/* @__PURE__ */ jsxs("dl", {
 						className: "grid grid-cols-[auto_1fr] gap-x-4 gap-y-2",
 						children: [
@@ -4477,7 +4499,7 @@ Changes I want:
 							/* @__PURE__ */ jsx("dd", { children: manager.version }),
 							/* @__PURE__ */ jsx("dt", {
 								className: "text-muted-foreground",
-								children: manager.builtIn ? "Update source" : "Source"
+								children: sourceLabel
 							}),
 							/* @__PURE__ */ jsx("dd", {
 								className: "min-w-0",
@@ -5042,8 +5064,6 @@ Changes I want:
 				resetUpdateState();
 			});
 		};
-		const hasSourceFiles = Boolean(inspectable.pkg?.files.length);
-		const activeDetailTab = detailTab === "Source" && !hasSourceFiles ? "Overview" : detailTab;
 		const isManager = panel === "manager";
 		const developmentReview = draft?.review;
 		const developmentBase = isManager ? manager.active : selected && clientSnapshot && {
@@ -5148,9 +5168,9 @@ Changes I want:
 					className: "size-4 shrink-0"
 				}),
 				locked: saving || (isManager ? !!manager.task : editingSource),
-				tab: managing ? activeDetailTab : null,
+				tab: managing ? detailTab : null,
 				onTab: setDetailTab,
-				hasSource: !isManager && hasSourceFiles,
+				hasSource: !isManager,
 				onBack: developmentReview ? closeDevelopmentReview : reviewing ? isManager ? manager.dismiss : resetUpdateState : void 0,
 				step: developmentReview ? "Development mode" : "Update",
 				development: developing,
@@ -5188,7 +5208,7 @@ Changes I want:
 							});
 						}),
 						onBack: closeDevelopmentReview
-					}, developmentReview.item.revision) : isManager ? manager.review || activeDetailTab === "Overview" ? /* @__PURE__ */ jsx(ManagerDetails, { manager }) : catalog && /* @__PURE__ */ jsxs("div", {
+					}, developmentReview.item.revision) : isManager ? manager.review || detailTab === "Overview" ? /* @__PURE__ */ jsx(ManagerDetails, { manager }) : catalog && /* @__PURE__ */ jsxs("div", {
 						className: "mx-auto w-full max-w-3xl space-y-4",
 						children: [/* @__PURE__ */ jsx(DevelopmentSetting, {
 							id: "plugin-manager",
@@ -5220,15 +5240,15 @@ Changes I want:
 						saving,
 						run,
 						onClose: () => show(null)
-					}) : activeDetailTab === "Source" && inspectable.pkg ? /* @__PURE__ */ jsx(PluginSource, {
+					}) : detailTab === "Source" ? /* @__PURE__ */ jsx(PluginSource, {
 						selected,
 						clientSnapshot,
-						pkg: inspectable.pkg,
+						inspectable,
 						editingSource,
 						setEditingSource,
 						checkingUpdate,
 						startUpdateReview
-					}) : activeDetailTab === "Overview" ? /* @__PURE__ */ jsx(PluginDetails, {
+					}) : detailTab === "Overview" ? /* @__PURE__ */ jsx(PluginDetails, {
 						selected,
 						clientSnapshot,
 						inspectable,

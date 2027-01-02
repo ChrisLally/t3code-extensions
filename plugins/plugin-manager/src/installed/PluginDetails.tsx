@@ -65,7 +65,7 @@ export function PluginDetails({
       )}
       {inspectable.error && (
         <p role="alert" className="text-destructive">
-          {inspectable.error}
+          The plugin’s files couldn’t be read. Open Source to see the error.
         </p>
       )}
       {selected.failures && (

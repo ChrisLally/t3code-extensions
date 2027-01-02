@@ -306,9 +306,6 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
     });
   };
 
-  const hasSourceFiles = Boolean(inspectable.pkg?.files.length);
-  const activeDetailTab: DetailTab =
-    detailTab === "Source" && !hasSourceFiles ? "Overview" : detailTab;
   const isManager = panel === "manager";
   const developmentReview = draft?.review;
   const developmentBase = isManager
@@ -443,9 +440,9 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
           )
         }
         locked={saving || (isManager ? !!manager.task : editingSource)}
-        tab={managing ? activeDetailTab : null}
+        tab={managing ? detailTab : null}
         onTab={setDetailTab}
-        hasSource={!isManager && hasSourceFiles}
+        hasSource={!isManager}
         onBack={
           developmentReview
             ? closeDevelopmentReview
@@ -503,7 +500,7 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
             onBack={closeDevelopmentReview}
           />
         ) : isManager ? (
-          manager.review || activeDetailTab === "Overview" ? (
+          manager.review || detailTab === "Overview" ? (
             <ManagerDetails manager={manager} />
           ) : (
             catalog && (
@@ -546,17 +543,17 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
             run={run}
             onClose={() => show(null)}
           />
-        ) : activeDetailTab === "Source" && inspectable.pkg ? (
+        ) : detailTab === "Source" ? (
           <PluginSource
             selected={selected}
             clientSnapshot={clientSnapshot}
-            pkg={inspectable.pkg}
+            inspectable={inspectable}
             editingSource={editingSource}
             setEditingSource={setEditingSource}
             checkingUpdate={checkingUpdate}
             startUpdateReview={startUpdateReview}
           />
-        ) : activeDetailTab === "Overview" ? (
+        ) : detailTab === "Overview" ? (
           <PluginDetails
             selected={selected}
             clientSnapshot={clientSnapshot}
