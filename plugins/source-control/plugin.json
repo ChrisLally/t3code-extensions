@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "source-control",
+  "keywords": [
+    "git",
+    "commit",
+    "diff",
+    "push",
+    "repositories"
+  ],
+  "version": "0.0.0-20270102.1",
+  "displayName": "Source Control",
+  "description": "See every repository in the current project, review uncommitted changes, then commit, pull and push.",
+  "author": {
+    "name": "Christopher Lally"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.christopherlally.t3code-plugins": {
+      "minFrontendVersion": "0.0.0-20270102.31",
+      "hostModules": true,
+      "uses": [
+        "reads-chats",
+        "edits-files",
+        "runs-commands"
+      ],
+      "icon": {
+        "mask": "com.christopherlally.t3code-plugins/mark.png"
+      }
+    }
+  }
+}

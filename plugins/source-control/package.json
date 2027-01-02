@@ -1,0 +1,16 @@
+{
+  "name": "source-control",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vp build",
+    "test": "node --test *.test.mjs"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "t3code-plugins-sdk": "0.0.0-20270101.8",
+    "vite-plus": "1.9.0"
+  }
+}
