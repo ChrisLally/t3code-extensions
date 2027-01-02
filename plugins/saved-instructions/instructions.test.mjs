@@ -14,8 +14,26 @@ function memory(raw) {
 const first = { id: "1", name: "Review", text: "Check the diff.\n\nList risks." };
 const second = { id: "2", name: "Plain", text: "Use plain English." };
 
-test("add, edit in place and delete, leaving no data behind", () => {
+test("first use offers the example until it is edited or deleted", () => {
   const storage = memory();
+  const [example, ...others] = read(storage);
+  assert.equal(example.name, "Plan first");
+  assert.deepEqual(others, []);
+  assert.equal(storage.data.size, 0, "Reading saves nothing");
+  save(storage, second);
+  assert.deepEqual(read(storage), [example, second]);
+  const edited = { ...example, text: "Changed" };
+  save(storage, edited);
+  assert.deepEqual(read(storage), [edited, second]);
+
+  const fresh = memory();
+  remove(fresh, example.id);
+  assert.equal(fresh.data.get(key), "[]");
+  assert.deepEqual(read(fresh), [], "A deleted example stays deleted");
+});
+
+test("an existing list, even an empty one, never gains the example", () => {
+  const storage = memory("[]");
   assert.deepEqual(read(storage), []);
   save(storage, first);
   save(storage, second);
@@ -24,7 +42,7 @@ test("add, edit in place and delete, leaving no data behind", () => {
   assert.deepEqual(read(storage), [edited, second]);
   remove(storage, first.id);
   remove(storage, second.id);
-  assert.equal(storage.data.size, 0);
+  assert.equal(storage.data.get(key), "[]");
 });
 
 test("invalid data is never overwritten", () => {
@@ -109,11 +127,16 @@ test("the built menu inserts from the right draft and reports a refusal", async 
   assert.match(notices[0].title, /Review.*wasn’t added/);
   assert.equal(refused.popup.props.finalFocus(), true);
 
+  storage.data.delete(key);
+  const firstUse = open({ threadId: "chat", draftId: null, insertTextAtEnd });
+  assert.equal(firstUse.message, null);
+  assert.equal(firstUse.items.length, 1);
   storage.data.set(key, "[]");
   const empty = open({ threadId: "chat", draftId: null, insertTextAtEnd });
   assert.match(empty.message.props.children, /Add one in Settings/);
   storage.data.set(key, "{broken");
   const broken = open({ threadId: "chat", draftId: null, insertTextAtEnd });
   assert.match(broken.message.props.children, /can’t be read/);
+  assert.deepEqual(broken.items, [], "Damaged data is not replaced by the example");
   assert.equal(storage.data.get(key), "{broken");
 });

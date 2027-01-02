@@ -45,12 +45,13 @@ export function InstructionsSettings() {
     return (
       <div className="space-y-3 text-sm">
         <p role="alert">
-          Your saved instructions can’t be read. Nothing was changed. To start again, delete the
-          saved data.
+          Your saved instructions can’t be read. Nothing was changed. To start again with
+          just the example, delete the saved data.
         </p>
         <DeleteButton
           label="Delete saved data"
           title="Delete all saved instructions?"
+          description="You’ll start again with just the example. You can’t undo this."
           onConfirm={() =>
             attempt("Couldn’t delete the saved data", () => localStorage.removeItem(key))
           }
@@ -167,11 +168,13 @@ function DeleteButton({
   label,
   ariaLabel,
   title,
+  description = "You can’t undo this.",
   onConfirm,
 }: {
   label: string;
   ariaLabel?: string;
   title: string;
+  description?: string;
   onConfirm: () => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -189,7 +192,7 @@ function DeleteButton({
         <AlertDialogPopup>
           <AlertDialogHeader>
             <AlertDialogTitle>{title}</AlertDialogTitle>
-            <AlertDialogDescription>You can’t undo this.</AlertDialogDescription>
+            <AlertDialogDescription>{description}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogClose render={<Button variant="outline" />}>Cancel</AlertDialogClose>

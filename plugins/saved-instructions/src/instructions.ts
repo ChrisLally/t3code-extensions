@@ -3,9 +3,16 @@ export type DraftTarget = { environmentId: string; threadId: string } | string;
 
 export const key = "saved-instructions";
 
+const example: Instruction = {
+  id: "example",
+  name: "Plan first",
+  text: "Before changing anything, tell me your plan in a few short bullets and wait for my OK.",
+};
+
+/** Starts with the example until something is saved. An empty list means everything was deleted. */
 export function read(storage: Storage): Instruction[] {
   const raw = storage.getItem(key);
-  if (raw === null) return [];
+  if (raw === null) return [example];
   const data: unknown = JSON.parse(raw);
   if (!Array.isArray(data) || !data.every(isInstruction)) throw Error("Invalid saved instructions.");
   if (new Set(data.map(({ id }) => id)).size !== data.length)
@@ -29,8 +36,7 @@ export function save(storage: Storage, instruction: Instruction) {
 
 export function remove(storage: Storage, id: string) {
   const next = read(storage).filter((item) => item.id !== id);
-  if (next.length) storage.setItem(key, JSON.stringify(next));
-  else storage.removeItem(key);
+  storage.setItem(key, JSON.stringify(next));
 }
 
 /** The host appends text exactly as given, so an empty draft must not get leading blank lines. */

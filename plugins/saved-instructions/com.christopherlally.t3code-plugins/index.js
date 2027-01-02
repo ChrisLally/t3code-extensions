@@ -17,16 +17,20 @@ const __t3PluginFactory = (({"useRef":e,"useState":t},{"Button":n},{"Menu":r,"Me
 
 
 // src/instructions.ts
-var C = "saved-instructions";
-function w(e) {
+var C = "saved-instructions", w = {
+	id: "example",
+	name: "Plan first",
+	text: "Before changing anything, tell me your plan in a few short bullets and wait for my OK."
+};
+function T(e) {
 	let t = e.getItem(C);
-	if (t === null) return [];
+	if (t === null) return [w];
 	let n = JSON.parse(t);
-	if (!Array.isArray(n) || !n.every(T)) throw Error("Invalid saved instructions.");
+	if (!Array.isArray(n) || !n.every(E)) throw Error("Invalid saved instructions.");
 	if (new Set(n.map(({ id: e }) => e)).size !== n.length) throw Error("Saved instructions share an ID.");
 	return n;
 }
-function T(e) {
+function E(e) {
 	let { id: t, name: n, text: r } = e ?? {};
 	return [
 		t,
@@ -34,42 +38,42 @@ function T(e) {
 		r
 	].every((e) => typeof e == "string" && e.trim() !== "");
 }
-function E(e, t) {
-	let n = w(e), r = n.some(({ id: e }) => e === t.id) ? n.map((e) => e.id === t.id ? t : e) : [...n, t];
+function D(e, t) {
+	let n = T(e), r = n.some(({ id: e }) => e === t.id) ? n.map((e) => e.id === t.id ? t : e) : [...n, t];
 	e.setItem(C, JSON.stringify(r));
 }
-function D(e, t) {
-	let n = w(e).filter((e) => e.id !== t);
-	n.length ? e.setItem(C, JSON.stringify(n)) : e.removeItem(C);
-}
 function O(e, t) {
+	let n = T(e).filter((e) => e.id !== t);
+	e.setItem(C, JSON.stringify(n));
+}
+function k(e, t) {
 	if (!e?.trim()) return t;
 	let n = /\n*$/.exec(e)[0].length;
 	return "\n".repeat(Math.max(0, 2 - n)) + t;
 }
 // src/InstructionsMenu.tsx
-var k = "Settings → Plugins → Saved Instructions → Settings";
-function A() {
+var A = "Settings → Plugins → Saved Instructions → Settings";
+function j() {
 	try {
-		let e = w(localStorage);
+		let e = T(localStorage);
 		return {
 			items: e,
-			message: e.length ? null : `No saved instructions yet. Add one in ${k}.`
+			message: e.length ? null : `No saved instructions yet. Add one in ${A}.`
 		};
 	} catch {
 		return {
 			items: [],
-			message: `Your saved instructions can’t be read. Nothing was changed. Open ${k} to fix this.`
+			message: `Your saved instructions can’t be read. Nothing was changed. Open ${A} to fix this.`
 		};
 	}
 }
-function j({ environmentId: u, threadId: p, draftId: m, insertTextAtEnd: h }) {
-	let [{ items: g, message: _ }, v] = t(A), y = e(!1), b = ({ name: e, text: t }) => {
+function M({ environmentId: u, threadId: p, draftId: m, insertTextAtEnd: h }) {
+	let [{ items: g, message: _ }, v] = t(j), y = e(!1), b = ({ name: e, text: t }) => {
 		let n = p === null ? m : {
 			environmentId: u,
 			threadId: p
 		};
-		y.current = n !== null && h(O(l(n), t)), y.current || c.add({
+		y.current = n !== null && h(k(l(n), t)), y.current || c.add({
 			type: "error",
 			title: `“${e}” wasn’t added`,
 			description: "Your message can’t be edited right now. Try again in a moment."
@@ -77,7 +81,7 @@ function j({ environmentId: u, threadId: p, draftId: m, insertTextAtEnd: h }) {
 	};
 	return /* @__PURE__ */ f(r, {
 		onOpenChange: (e) => {
-			e && (y.current = !1, v(A()));
+			e && (y.current = !1, v(j()));
 		},
 		children: [/* @__PURE__ */ d(s, {
 			label: "Saved instructions",
@@ -115,15 +119,15 @@ function j({ environmentId: u, threadId: p, draftId: m, insertTextAtEnd: h }) {
 	});
 }
 // src/InstructionsSettings.tsx
-function M() {
+function N() {
 	try {
-		return w(localStorage);
+		return T(localStorage);
 	} catch {
 		return null;
 	}
 }
-function N() {
-	let [e, r] = t(M), [i, a] = t(null), o = (e, t) => {
+function P() {
+	let [e, r] = t(N), [i, a] = t(null), o = (e, t) => {
 		try {
 			t(), a(null);
 		} catch (t) {
@@ -133,12 +137,12 @@ function N() {
 				description: t instanceof Error ? t.message : String(t)
 			});
 		}
-		r(M());
+		r(N());
 	};
-	return e ? i ? /* @__PURE__ */ d(P, {
+	return e ? i ? /* @__PURE__ */ d(F, {
 		instruction: i,
 		onCancel: () => a(null),
-		onSave: (e) => o("Couldn’t save the instruction", () => E(localStorage, e))
+		onSave: (e) => o("Couldn’t save the instruction", () => D(localStorage, e))
 	}) : /* @__PURE__ */ f("div", {
 		className: "space-y-3 text-sm",
 		children: [
@@ -168,11 +172,11 @@ function N() {
 							onClick: () => a(e),
 							children: "Edit"
 						}),
-						/* @__PURE__ */ d(F, {
+						/* @__PURE__ */ d(I, {
 							label: "Delete",
 							ariaLabel: `Delete ${e.name}`,
 							title: `Delete “${e.name}”?`,
-							onConfirm: () => o("Couldn’t delete the instruction", () => D(localStorage, e.id))
+							onConfirm: () => o("Couldn’t delete the instruction", () => O(localStorage, e.id))
 						})
 					]
 				}, e.id))
@@ -192,15 +196,16 @@ function N() {
 		className: "space-y-3 text-sm",
 		children: [/* @__PURE__ */ d("p", {
 			role: "alert",
-			children: "Your saved instructions can’t be read. Nothing was changed. To start again, delete the saved data."
-		}), /* @__PURE__ */ d(F, {
+			children: "Your saved instructions can’t be read. Nothing was changed. To start again with just the example, delete the saved data."
+		}), /* @__PURE__ */ d(I, {
 			label: "Delete saved data",
 			title: "Delete all saved instructions?",
+			description: "You’ll start again with just the example. You can’t undo this.",
 			onConfirm: () => o("Couldn’t delete the saved data", () => localStorage.removeItem(C))
 		})]
 	});
 }
-function P({ instruction: e, onCancel: r, onSave: i }) {
+function F({ instruction: e, onCancel: r, onSave: i }) {
 	let [a, o] = t(e.name), [s, c] = t(e.text);
 	return /* @__PURE__ */ f("form", {
 		className: "space-y-3",
@@ -254,42 +259,42 @@ function P({ instruction: e, onCancel: r, onSave: i }) {
 		]
 	});
 }
-function F({ label: e, ariaLabel: r, title: i, onConfirm: a }) {
-	let [o, s] = t(!1);
+function I({ label: e, ariaLabel: r, title: i, description: a = "You can’t undo this.", onConfirm: o }) {
+	let [s, c] = t(!1);
 	return /* @__PURE__ */ f(u, { children: [/* @__PURE__ */ d(n, {
 		size: "sm",
 		variant: "destructive-outline",
 		"aria-label": r,
-		onClick: () => s(!0),
+		onClick: () => c(!0),
 		children: e
 	}), /* @__PURE__ */ d(p, {
-		open: o,
-		onOpenChange: s,
-		children: /* @__PURE__ */ f(v, { children: [/* @__PURE__ */ f(_, { children: [/* @__PURE__ */ d(y, { children: i }), /* @__PURE__ */ d(h, { children: "You can’t undo this." })] }), /* @__PURE__ */ f(g, { children: [/* @__PURE__ */ d(m, {
+		open: s,
+		onOpenChange: c,
+		children: /* @__PURE__ */ f(v, { children: [/* @__PURE__ */ f(_, { children: [/* @__PURE__ */ d(y, { children: i }), /* @__PURE__ */ d(h, { children: a })] }), /* @__PURE__ */ f(g, { children: [/* @__PURE__ */ d(m, {
 			render: /* @__PURE__ */ d(n, { variant: "outline" }),
 			children: "Cancel"
 		}), /* @__PURE__ */ d(n, {
 			variant: "destructive",
 			onClick: () => {
-				s(!1), a();
+				c(!1), o();
 			},
 			children: "Delete"
 		})] })] })
 	})] });
 }
 // src/entry.tsx
-function I() {
+function L() {
 	return {
 		id: "saved-instructions",
-		SettingsPanel: N,
+		SettingsPanel: P,
 		contribute: { composerActions: [{
 			id: "menu",
-			value: j
+			value: M
 		}] }
 	};
 }
 
 
-return I;
+return L;
 })(__host("react"),__host("~/components/ui/button"),__host("~/components/ui/menu"),__host("~/components/ui/shared-tooltip"),__host("~/components/ui/toast"),__host("~/composerDraftStore"),__host("react/jsx-runtime"),__host("~/components/ui/alert-dialog"),__host("~/components/ui/input"),__host("~/components/ui/label"),__host("~/components/ui/textarea"));
 export default function activate(context) { return __t3PluginFactory(context); }
