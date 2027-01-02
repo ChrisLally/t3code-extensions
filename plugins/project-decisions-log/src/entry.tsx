@@ -3,6 +3,7 @@ import { Log } from "./LogView";
 import { useEffect, useState, type ReactNode } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Popover, PopoverTrigger, PopoverPopup, PopoverTitle } from "~/components/ui/popover";
+import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
 import { toastManager } from "~/components/ui/toast";
 import { readThreadShell, readThreadShells } from "~/state/entities";
 import { readLoadedQuestions } from "~/plugins/loadedQuestions";
@@ -127,9 +128,29 @@ function HeaderButton(ref: Ref) {
   const [open, setOpen] = useState(false);
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger className="rounded-md px-2 py-1 text-xs hover:bg-muted">
-        Decisions
-      </PopoverTrigger>
+      <SharedTooltipTrigger
+        label="Decisions"
+        side="bottom"
+        render={
+          <PopoverTrigger
+            aria-label="Decisions"
+            className="inline-flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+          />
+        }
+      >
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        >
+          <path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5-7 5Z" />
+        </svg>
+      </SharedTooltipTrigger>
       {open && (
         <PopoverPopup align="end" width="lg" className="max-w-[calc(100vw-2rem)]">
           <ProjectLog

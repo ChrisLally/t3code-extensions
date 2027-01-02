@@ -94,6 +94,7 @@ test("packaged actions keep exact text and use the source chat even after a swit
     "react/jsx-runtime": await import("react/jsx-runtime"),
     "@tanstack/react-router": {},
     "~/components/ui/popover": {},
+    "~/components/ui/shared-tooltip": {},
     "~/plugins/loadedQuestions": {},
     "~/components/ui/toast": { toastManager: { add: (notice) => notices.push(notice) } },
     "~/state/entities": {
