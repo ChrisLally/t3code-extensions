@@ -54,7 +54,8 @@ export default defineConfig(({command}) => {
       outDir: "com.christopherlally.t3code-plugins",
       minify: false,
       lib: { entry: "src/entry.ts", formats: ["es"], fileName: () => "index.js" },
-      rolldownOptions: {external: /^[a-z~@]/},
+      // Icons are bundled, so adding one never depends on the frontend.
+      rolldownOptions: {external: (id) => /^[a-z~@]/.test(id) && id !== "lucide-react"},
     },
   };
 });

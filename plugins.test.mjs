@@ -109,7 +109,7 @@ test("Plugin Manager builds on private imports and stays off the website", async
   const element = (type, props, key) => ({type, props, key});
   modules["react/jsx-runtime"] = { jsx: element, jsxs: element };
   let useState = value => [value, () => {}];
-  Object.assign(modules.react, {useState: value => useState(value)});
+  Object.assign(modules.react, {useState: value => useState(value), forwardRef: render => render, createElement: element});
   Object.assign(modules["@dnd-kit/core"], {useSensor: () => ({}), useSensors: () => []});
   globalThis.document = {body: {}};
   t.after(() => delete globalThis.document);

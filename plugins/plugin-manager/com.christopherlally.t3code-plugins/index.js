@@ -1,8 +1,7 @@
-// @t3-plugin-imports {"@dnd-kit/core":["DndContext","PointerSensor","closestCenter","useSensor","useSensors"],"@dnd-kit/modifiers":["restrictToHorizontalAxis"],"@dnd-kit/sortable":["SortableContext","horizontalListSortingStrategy","useSortable"],"@dnd-kit/utilities":["CSS"],"lucide-react":["BlocksIcon","ChevronLeftIcon","ChevronRightIcon","CodeIcon","Columns3Icon","EllipsisIcon","ExpandIcon","ExternalLinkIcon","FolderIcon","FolderOpenIcon","GitBranchIcon","ImageIcon","ImageUpIcon","LayoutGridIcon","MoonIcon","PencilIcon","PlusIcon","RefreshCwIcon","RotateCcwIcon","SearchIcon","ServerIcon","SettingsIcon","SmileIcon","StoreIcon","SunIcon","Trash2Icon","WrapTextIcon"],"react":["Suspense","useEffect","useRef","useState"],"react/jsx-runtime":["Fragment","jsx","jsxs"],"~/components/AppRouteModal":["AppRouteModalClose"],"~/components/EnvironmentMachineIcon":["EnvironmentMachineIcon"],"~/components/Icons":["GitHubIcon"],"~/components/ProjectFavicon":["ProjectIconGlyph"],"~/components/WorkspaceBreadcrumb":["WorkspaceBreadcrumb","WorkspaceBreadcrumbItem","WorkspaceBreadcrumbSeparator","WorkspaceBreadcrumbText"],"~/components/diffs/StyledDiffCodeView":["StyledDiffCodeView"],"~/components/files/fileSurfaceChrome":["FileSurfaceAction"],"~/components/settings/SettingsGroup":["SettingsGroup"],"~/components/settings/settingsLayout":["SettingResetButton","SettingsRow","SettingsSection"],"~/components/ui/alert-dialog":["AlertDialog","AlertDialogClose","AlertDialogDescription","AlertDialogFooter","AlertDialogHeader","AlertDialogPopup","AlertDialogTitle"],"~/components/ui/badge":["Badge"],"~/components/ui/button":["Button","InlineButton"],"~/components/ui/checkbox":["Checkbox"],"~/components/ui/collapsible":["Collapsible","CollapsiblePanel","CollapsibleTrigger"],"~/components/ui/dialog":["Dialog","DialogDescription","DialogHeader","DialogPanel","DialogPopup","DialogTitle","DialogTrigger"],"~/components/ui/input":["Input"],"~/components/ui/input-group":["InputGroup","InputGroupAddon","InputGroupInput"],"~/components/ui/menu":["Menu","MenuCheckboxItem","MenuGroup","MenuGroupLabel","MenuItem","MenuPopup","MenuRadioGroup","MenuRadioItem","MenuRadioItemIndicator","MenuSeparator","MenuSub","MenuSubPopup","MenuSubTrigger","MenuTrigger"],"~/components/ui/select":["Select","SelectItem","SelectPopup","SelectTrigger","SelectValue"],"~/components/ui/shared-tooltip":["SharedTooltipTrigger"],"~/components/ui/sidebar":["SidebarMenuButton","SidebarMenuItem"],"~/components/ui/spinner":["Spinner"],"~/components/ui/switch":["Switch"],"~/components/ui/table":["Table","TableBody","TableCell","TableHead","TableHeader","TableRow"],"~/components/ui/toast":["toastManager"],"~/components/ui/toggle-group":["ToggleGroup","ToggleGroupItem"],"~/components/ui/tooltip":["Tooltip","TooltipPopup","TooltipTrigger"],"~/hooks/useSettings":["useClientSettings"],"~/hooks/useTheme":["useTheme"],"~/lib/diffRendering":["useDiffThemeName"],"~/lib/syntaxHighlighting":["PREFERRED_HIGHLIGHTER"],"~/lib/utils":["cn"],"~/plugins/AgentTaskDialog":["AgentTaskDialog"],"~/plugins/DialogSidebar":["DialogNavItem","DialogSidebar"],"~/plugins/PluginBoundary":["PluginBoundary"],"~/plugins/PluginDevelopment":["useDevelopmentControls","useDevelopmentReview"],"~/plugins/PluginViewIcon":["PluginViewIcon"],"~/plugins/SourceFileBrowser":["SourceFileBrowser","SourceMarkdown","SourcePreview"],"~/plugins/SourceFileHeader":["SourceEditorPicker","useSourceEditorPickerConfig"],"~/plugins/ToolDetailDialog":["ToolDetailPopup"],"~/plugins/appearance":["appearanceToggles","useAppearancePreferences"],"~/plugins/automaticUpdates":["checkInstalledUpdate","checkPluginUpdates","checkedUpdate","recheckPluginUpdates","useAutomaticChecks","useAvailableUpdates","useIncludeManager","usePluginUpdatesOff"],"~/plugins/catalog":["catalogSearchText","describeUses","formatSourceUrlLabel","listUses","pluginDisplayName","pluginSourceWebUrl"],"~/plugins/checkout":["verifyCheckout"],"~/plugins/developmentSources":["findDevelopmentSources"],"~/plugins/environmentSource":["discoverEnvironmentPlugins","environmentSource","pluginHome"],"~/plugins/inspectablePackage":["preparedToPackage"],"~/plugins/installSource":["clientEditSource","discoverCatalog","environmentDirectory","folderSource","githubSource","inspectSource","ownerChange","readCatalogLogo"],"~/plugins/managerDiff":["prepareDiff"],"~/plugins/managerHost":["ApproveDevelopment","ApproveEnable","ApproveInstall","IncludeInUpdates","isAbsolutePath","pluginCompatibilityError","pluginIconUrl","pluginManagement","runningPlugin","useLocalEnvironmentId","usePluginState","usePlugins"],"~/plugins/savedSources":["acceptTransfer","address","changeLibraries","defaultCatalog","defaultLibrary","followsLatest","libraryId","loadLibrary","openGithubLink","readLibraries","resetLibraries","samePluginOrigin","setDefaultCatalog"],"~/plugins/threadDetails":["setThreadDetail","useThreadDetailChoices"],"~/plugins/usePluginSourceLocation":["usePluginFolderLocation","usePluginSourceLocation"],"~/plugins/viewIcons":["IconPickerDialog","readIconImage","saveViewIconChoice","useViewIconChoice"],"~/plugins/views":["pluginViews","surfacePluginId","updateViewChoice","useSidebarActions","useViewChoices","viewOptions"],"~/state/entities":["readProjects"],"~/state/environments":["useConnectedEnvironmentIds","useEnvironmentConnected","useEnvironmentConnectedWithConfig","useEnvironmentLabel","useEnvironmentMachine"],"~/state/filesystem":["filesystemEnvironment","useFilesystemReadAccess"],"~/state/query":["useEnvironmentQuery"]}
+// @t3-plugin-imports {"@dnd-kit/core":["DndContext","PointerSensor","closestCenter","useSensor","useSensors"],"@dnd-kit/modifiers":["restrictToHorizontalAxis"],"@dnd-kit/sortable":["SortableContext","horizontalListSortingStrategy","useSortable"],"@dnd-kit/utilities":["CSS"],"react":["Suspense","createElement","forwardRef","useEffect","useRef","useState"],"react/jsx-runtime":["Fragment","jsx","jsxs"],"~/components/AppRouteModal":["AppRouteModalClose"],"~/components/EnvironmentMachineIcon":["EnvironmentMachineIcon"],"~/components/Icons":["GitHubIcon"],"~/components/ProjectFavicon":["ProjectIconGlyph"],"~/components/WorkspaceBreadcrumb":["WorkspaceBreadcrumb","WorkspaceBreadcrumbItem","WorkspaceBreadcrumbSeparator","WorkspaceBreadcrumbText"],"~/components/diffs/StyledDiffCodeView":["StyledDiffCodeView"],"~/components/files/fileSurfaceChrome":["FileSurfaceAction"],"~/components/settings/SettingsGroup":["SettingsGroup"],"~/components/settings/settingsLayout":["SettingResetButton","SettingsRow","SettingsSection"],"~/components/ui/alert-dialog":["AlertDialog","AlertDialogClose","AlertDialogDescription","AlertDialogFooter","AlertDialogHeader","AlertDialogPopup","AlertDialogTitle"],"~/components/ui/badge":["Badge"],"~/components/ui/button":["Button","InlineButton"],"~/components/ui/checkbox":["Checkbox"],"~/components/ui/collapsible":["Collapsible","CollapsiblePanel","CollapsibleTrigger"],"~/components/ui/dialog":["Dialog","DialogDescription","DialogHeader","DialogPanel","DialogPopup","DialogTitle","DialogTrigger"],"~/components/ui/input":["Input"],"~/components/ui/input-group":["InputGroup","InputGroupAddon","InputGroupInput"],"~/components/ui/menu":["Menu","MenuCheckboxItem","MenuGroup","MenuGroupLabel","MenuItem","MenuPopup","MenuRadioGroup","MenuRadioItem","MenuRadioItemIndicator","MenuSeparator","MenuSub","MenuSubPopup","MenuSubTrigger","MenuTrigger"],"~/components/ui/select":["Select","SelectItem","SelectPopup","SelectTrigger","SelectValue"],"~/components/ui/shared-tooltip":["SharedTooltipTrigger"],"~/components/ui/sidebar":["SidebarMenuButton","SidebarMenuItem"],"~/components/ui/spinner":["Spinner"],"~/components/ui/switch":["Switch"],"~/components/ui/table":["Table","TableBody","TableCell","TableHead","TableHeader","TableRow"],"~/components/ui/toast":["toastManager"],"~/components/ui/toggle-group":["ToggleGroup","ToggleGroupItem"],"~/components/ui/tooltip":["Tooltip","TooltipPopup","TooltipTrigger"],"~/hooks/useSettings":["useClientSettings"],"~/hooks/useTheme":["useTheme"],"~/lib/diffRendering":["useDiffThemeName"],"~/lib/syntaxHighlighting":["PREFERRED_HIGHLIGHTER"],"~/lib/utils":["cn"],"~/plugins/AgentTaskDialog":["AgentTaskDialog"],"~/plugins/DialogSidebar":["DialogNavItem","DialogSidebar"],"~/plugins/PluginBoundary":["PluginBoundary"],"~/plugins/PluginDevelopment":["useDevelopmentControls","useDevelopmentReview"],"~/plugins/PluginViewIcon":["PluginViewIcon"],"~/plugins/SourceFileBrowser":["SourceFileBrowser","SourceMarkdown","SourcePreview"],"~/plugins/SourceFileHeader":["SourceEditorPicker","useSourceEditorPickerConfig"],"~/plugins/ToolDetailDialog":["ToolDetailPopup"],"~/plugins/appearance":["appearanceToggles","useAppearancePreferences"],"~/plugins/automaticUpdates":["checkInstalledUpdate","checkPluginUpdates","checkedUpdate","recheckPluginUpdates","useAutomaticChecks","useAvailableUpdates","useIncludeManager","usePluginUpdatesOff"],"~/plugins/catalog":["catalogSearchText","describeUses","formatSourceUrlLabel","listUses","pluginDisplayName","pluginSourceWebUrl"],"~/plugins/checkout":["verifyCheckout"],"~/plugins/developmentSources":["findDevelopmentSources"],"~/plugins/environmentSource":["discoverEnvironmentPlugins","environmentSource","pluginHome"],"~/plugins/inspectablePackage":["preparedToPackage"],"~/plugins/installSource":["clientEditSource","discoverCatalog","environmentDirectory","folderSource","githubSource","inspectSource","ownerChange","readCatalogLogo"],"~/plugins/managerDiff":["prepareDiff"],"~/plugins/managerHost":["ApproveDevelopment","ApproveEnable","ApproveInstall","IncludeInUpdates","isAbsolutePath","pluginCompatibilityError","pluginIconUrl","pluginManagement","runningPlugin","useLocalEnvironmentId","usePluginState","usePlugins"],"~/plugins/savedSources":["acceptTransfer","address","changeLibraries","defaultCatalog","defaultLibrary","followsLatest","libraryId","loadLibrary","openGithubLink","readLibraries","resetLibraries","samePluginOrigin","setDefaultCatalog"],"~/plugins/threadDetails":["setThreadDetail","useThreadDetailChoices"],"~/plugins/usePluginSourceLocation":["usePluginFolderLocation","usePluginSourceLocation"],"~/plugins/viewIcons":["IconPickerDialog","readIconImage","saveViewIconChoice","useViewIconChoice"],"~/plugins/views":["pluginViews","surfacePluginId","updateViewChoice","useSidebarActions","useViewChoices","viewOptions"],"~/state/entities":["readProjects"],"~/state/environments":["useConnectedEnvironmentIds","useEnvironmentConnected","useEnvironmentConnectedWithConfig","useEnvironmentLabel","useEnvironmentMachine"],"~/state/filesystem":["filesystemEnvironment","useFilesystemReadAccess"],"~/state/query":["useEnvironmentQuery"]}
 export default function activate({ modules }) {
 	const { prepareDiff } = modules["~/plugins/managerDiff"];
-	const { BlocksIcon, ChevronLeftIcon, ChevronRightIcon, CodeIcon, Columns3Icon, EllipsisIcon, ExpandIcon, ExternalLinkIcon, FolderIcon, FolderOpenIcon, GitBranchIcon, ImageIcon, ImageUpIcon, LayoutGridIcon, MoonIcon, PencilIcon, PlusIcon, RefreshCwIcon, RotateCcwIcon, SearchIcon, ServerIcon, SettingsIcon, SmileIcon, StoreIcon, SunIcon, Trash2Icon, WrapTextIcon } = modules["lucide-react"];
-	const { Suspense, useEffect, useRef, useState } = modules["react"];
+	const { Suspense, createElement, forwardRef, useEffect, useRef, useState } = modules["react"];
 	const { StyledDiffCodeView } = modules["~/components/diffs/StyledDiffCodeView"];
 	const { FileSurfaceAction } = modules["~/components/files/fileSurfaceChrome"];
 	const { Badge } = modules["~/components/ui/badge"];
@@ -66,6 +65,697 @@ export default function activate({ modules }) {
 	const { SortableContext, horizontalListSortingStrategy, useSortable } = modules["@dnd-kit/sortable"];
 	const { CSS } = modules["@dnd-kit/utilities"];
 	const { SidebarMenuButton, SidebarMenuItem } = modules["~/components/ui/sidebar"];
+	// ../../node_modules/.pnpm/lucide-react@0.564.0_react@19.3.0/node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.js
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var mergeClasses = (...classes) => classes.filter((className, index, array) => {
+		return Boolean(className) && className.trim() !== "" && array.indexOf(className) === index;
+	}).join(" ").trim();
+	// ../../node_modules/.pnpm/lucide-react@0.564.0_react@19.3.0/node_modules/lucide-react/dist/esm/shared/src/utils/toKebabCase.js
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var toKebabCase = (string) => string.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+	// ../../node_modules/.pnpm/lucide-react@0.564.0_react@19.3.0/node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.js
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var toCamelCase = (string) => string.replace(/^([A-Z])|[\s-_]+(\w)/g, (match, p1, p2) => p2 ? p2.toUpperCase() : p1.toLowerCase());
+	// ../../node_modules/.pnpm/lucide-react@0.564.0_react@19.3.0/node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.js
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var toPascalCase = (string) => {
+		const camelCase = toCamelCase(string);
+		return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
+	};
+	// ../../node_modules/.pnpm/lucide-react@0.564.0_react@19.3.0/node_modules/lucide-react/dist/esm/defaultAttributes.js
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var defaultAttributes = {
+		xmlns: "http://www.w3.org/2000/svg",
+		width: 24,
+		height: 24,
+		viewBox: "0 0 24 24",
+		fill: "none",
+		stroke: "currentColor",
+		strokeWidth: 2,
+		strokeLinecap: "round",
+		strokeLinejoin: "round"
+	};
+	// ../../node_modules/.pnpm/lucide-react@0.564.0_react@19.3.0/node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.js
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var hasA11yProp = (props) => {
+		for (const prop in props) if (prop.startsWith("aria-") || prop === "role" || prop === "title") return true;
+		return false;
+	};
+	// ../../node_modules/.pnpm/lucide-react@0.564.0_react@19.3.0/node_modules/lucide-react/dist/esm/Icon.js
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var Icon = forwardRef(({ color = "currentColor", size = 24, strokeWidth = 2, absoluteStrokeWidth, className = "", children, iconNode, ...rest }, ref) => createElement("svg", {
+		ref,
+		...defaultAttributes,
+		width: size,
+		height: size,
+		stroke: color,
+		strokeWidth: absoluteStrokeWidth ? Number(strokeWidth) * 24 / Number(size) : strokeWidth,
+		className: mergeClasses("lucide", className),
+		...!children && !hasA11yProp(rest) && { "aria-hidden": "true" },
+		...rest
+	}, [...iconNode.map(([tag, attrs]) => createElement(tag, attrs)), ...Array.isArray(children) ? children : [children]]));
+	// ../../node_modules/.pnpm/lucide-react@0.564.0_react@19.3.0/node_modules/lucide-react/dist/esm/createLucideIcon.js
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var createLucideIcon = (iconName, iconNode) => {
+		const Component = forwardRef(({ className, ...props }, ref) => createElement(Icon, {
+			ref,
+			iconNode,
+			className: mergeClasses(`lucide-${toKebabCase(toPascalCase(iconName))}`, `lucide-${iconName}`, className),
+			...props
+		}));
+		Component.displayName = toPascalCase(iconName);
+		return Component;
+	};
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var Blocks = createLucideIcon("blocks", [["path", {
+		d: "M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2",
+		key: "1ah6g2"
+	}], ["rect", {
+		x: "14",
+		y: "2",
+		width: "8",
+		height: "8",
+		rx: "1",
+		key: "88lufb"
+	}]]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var ChevronLeft = createLucideIcon("chevron-left", [["path", {
+		d: "m15 18-6-6 6-6",
+		key: "1wnfg3"
+	}]]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var ChevronRight = createLucideIcon("chevron-right", [["path", {
+		d: "m9 18 6-6-6-6",
+		key: "mthhwq"
+	}]]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var Code = createLucideIcon("code", [["path", {
+		d: "m16 18 6-6-6-6",
+		key: "eg8j8"
+	}], ["path", {
+		d: "m8 6-6 6 6 6",
+		key: "ppft3o"
+	}]]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var Columns3 = createLucideIcon("columns-3", [
+		["rect", {
+			width: "18",
+			height: "18",
+			x: "3",
+			y: "3",
+			rx: "2",
+			key: "afitv7"
+		}],
+		["path", {
+			d: "M9 3v18",
+			key: "fh3hqa"
+		}],
+		["path", {
+			d: "M15 3v18",
+			key: "14nvp0"
+		}]
+	]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var Ellipsis = createLucideIcon("ellipsis", [
+		["circle", {
+			cx: "12",
+			cy: "12",
+			r: "1",
+			key: "41hilf"
+		}],
+		["circle", {
+			cx: "19",
+			cy: "12",
+			r: "1",
+			key: "1wjl8i"
+		}],
+		["circle", {
+			cx: "5",
+			cy: "12",
+			r: "1",
+			key: "1pcz8c"
+		}]
+	]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var ExternalLink = createLucideIcon("external-link", [
+		["path", {
+			d: "M15 3h6v6",
+			key: "1q9fwt"
+		}],
+		["path", {
+			d: "M10 14 21 3",
+			key: "gplh6r"
+		}],
+		["path", {
+			d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6",
+			key: "a6xqqp"
+		}]
+	]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var Expand = createLucideIcon("expand", [
+		["path", {
+			d: "m15 15 6 6",
+			key: "1s409w"
+		}],
+		["path", {
+			d: "m15 9 6-6",
+			key: "ko1vev"
+		}],
+		["path", {
+			d: "M21 16v5h-5",
+			key: "1ck2sf"
+		}],
+		["path", {
+			d: "M21 8V3h-5",
+			key: "1qoq8a"
+		}],
+		["path", {
+			d: "M3 16v5h5",
+			key: "1t08am"
+		}],
+		["path", {
+			d: "m3 21 6-6",
+			key: "wwnumi"
+		}],
+		["path", {
+			d: "M3 8V3h5",
+			key: "1ln10m"
+		}],
+		["path", {
+			d: "M9 9 3 3",
+			key: "v551iv"
+		}]
+	]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var FolderOpen = createLucideIcon("folder-open", [["path", {
+		d: "m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2",
+		key: "usdka0"
+	}]]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var Folder = createLucideIcon("folder", [["path", {
+		d: "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
+		key: "1kt360"
+	}]]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var GitBranch = createLucideIcon("git-branch", [
+		["path", {
+			d: "M15 6a9 9 0 0 0-9 9V3",
+			key: "1cii5b"
+		}],
+		["circle", {
+			cx: "18",
+			cy: "6",
+			r: "3",
+			key: "1h7g24"
+		}],
+		["circle", {
+			cx: "6",
+			cy: "18",
+			r: "3",
+			key: "fqmcym"
+		}]
+	]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var ImageUp = createLucideIcon("image-up", [
+		["path", {
+			d: "M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21",
+			key: "9csbqa"
+		}],
+		["path", {
+			d: "m14 19.5 3-3 3 3",
+			key: "9vmjn0"
+		}],
+		["path", {
+			d: "M17 22v-5.5",
+			key: "1aa6fl"
+		}],
+		["circle", {
+			cx: "9",
+			cy: "9",
+			r: "2",
+			key: "af1f0g"
+		}]
+	]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var Image = createLucideIcon("image", [
+		["rect", {
+			width: "18",
+			height: "18",
+			x: "3",
+			y: "3",
+			rx: "2",
+			ry: "2",
+			key: "1m3agn"
+		}],
+		["circle", {
+			cx: "9",
+			cy: "9",
+			r: "2",
+			key: "af1f0g"
+		}],
+		["path", {
+			d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21",
+			key: "1xmnt7"
+		}]
+	]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var LayoutGrid = createLucideIcon("layout-grid", [
+		["rect", {
+			width: "7",
+			height: "7",
+			x: "3",
+			y: "3",
+			rx: "1",
+			key: "1g98yp"
+		}],
+		["rect", {
+			width: "7",
+			height: "7",
+			x: "14",
+			y: "3",
+			rx: "1",
+			key: "6d4xhi"
+		}],
+		["rect", {
+			width: "7",
+			height: "7",
+			x: "14",
+			y: "14",
+			rx: "1",
+			key: "nxv5o0"
+		}],
+		["rect", {
+			width: "7",
+			height: "7",
+			x: "3",
+			y: "14",
+			rx: "1",
+			key: "1bb6yr"
+		}]
+	]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var Moon = createLucideIcon("moon", [["path", {
+		d: "M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401",
+		key: "kfwtm"
+	}]]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var Pencil = createLucideIcon("pencil", [["path", {
+		d: "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z",
+		key: "1a8usu"
+	}], ["path", {
+		d: "m15 5 4 4",
+		key: "1mk7zo"
+	}]]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var Plus = createLucideIcon("plus", [["path", {
+		d: "M5 12h14",
+		key: "1ays0h"
+	}], ["path", {
+		d: "M12 5v14",
+		key: "s699le"
+	}]]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var RefreshCw = createLucideIcon("refresh-cw", [
+		["path", {
+			d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8",
+			key: "v9h5vc"
+		}],
+		["path", {
+			d: "M21 3v5h-5",
+			key: "1q7to0"
+		}],
+		["path", {
+			d: "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16",
+			key: "3uifl3"
+		}],
+		["path", {
+			d: "M8 16H3v5",
+			key: "1cv678"
+		}]
+	]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var RotateCcw = createLucideIcon("rotate-ccw", [["path", {
+		d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8",
+		key: "1357e3"
+	}], ["path", {
+		d: "M3 3v5h5",
+		key: "1xhq8a"
+	}]]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var Search = createLucideIcon("search", [["path", {
+		d: "m21 21-4.34-4.34",
+		key: "14j7rj"
+	}], ["circle", {
+		cx: "11",
+		cy: "11",
+		r: "8",
+		key: "4ej97u"
+	}]]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var Server = createLucideIcon("server", [
+		["rect", {
+			width: "20",
+			height: "8",
+			x: "2",
+			y: "2",
+			rx: "2",
+			ry: "2",
+			key: "ngkwjq"
+		}],
+		["rect", {
+			width: "20",
+			height: "8",
+			x: "2",
+			y: "14",
+			rx: "2",
+			ry: "2",
+			key: "iecqi9"
+		}],
+		["line", {
+			x1: "6",
+			x2: "6.01",
+			y1: "6",
+			y2: "6",
+			key: "16zg32"
+		}],
+		["line", {
+			x1: "6",
+			x2: "6.01",
+			y1: "18",
+			y2: "18",
+			key: "nzw8ys"
+		}]
+	]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var Settings = createLucideIcon("settings", [["path", {
+		d: "M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915",
+		key: "1i5ecw"
+	}], ["circle", {
+		cx: "12",
+		cy: "12",
+		r: "3",
+		key: "1v7zrd"
+	}]]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var Smile = createLucideIcon("smile", [
+		["circle", {
+			cx: "12",
+			cy: "12",
+			r: "10",
+			key: "1mglay"
+		}],
+		["path", {
+			d: "M8 14s1.5 2 4 2 4-2 4-2",
+			key: "1y1vjs"
+		}],
+		["line", {
+			x1: "9",
+			x2: "9.01",
+			y1: "9",
+			y2: "9",
+			key: "yxxnd0"
+		}],
+		["line", {
+			x1: "15",
+			x2: "15.01",
+			y1: "9",
+			y2: "9",
+			key: "1p4y9e"
+		}]
+	]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var Store = createLucideIcon("store", [
+		["path", {
+			d: "M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5",
+			key: "slp6dd"
+		}],
+		["path", {
+			d: "M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244",
+			key: "o0xfot"
+		}],
+		["path", {
+			d: "M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05",
+			key: "wn3emo"
+		}]
+	]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var Sun = createLucideIcon("sun", [
+		["circle", {
+			cx: "12",
+			cy: "12",
+			r: "4",
+			key: "4exip2"
+		}],
+		["path", {
+			d: "M12 2v2",
+			key: "tus03m"
+		}],
+		["path", {
+			d: "M12 20v2",
+			key: "1lh1kg"
+		}],
+		["path", {
+			d: "m4.93 4.93 1.41 1.41",
+			key: "149t6j"
+		}],
+		["path", {
+			d: "m17.66 17.66 1.41 1.41",
+			key: "ptbguv"
+		}],
+		["path", {
+			d: "M2 12h2",
+			key: "1t8f8n"
+		}],
+		["path", {
+			d: "M20 12h2",
+			key: "1q8mjw"
+		}],
+		["path", {
+			d: "m6.34 17.66-1.41 1.41",
+			key: "1m8zz5"
+		}],
+		["path", {
+			d: "m19.07 4.93-1.41 1.41",
+			key: "1shlcs"
+		}]
+	]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var TextWrap = createLucideIcon("text-wrap", [
+		["path", {
+			d: "m16 16-3 3 3 3",
+			key: "117b85"
+		}],
+		["path", {
+			d: "M3 12h14.5a1 1 0 0 1 0 7H13",
+			key: "18xa6z"
+		}],
+		["path", {
+			d: "M3 19h6",
+			key: "1ygdsz"
+		}],
+		["path", {
+			d: "M3 5h18",
+			key: "1u36vt"
+		}]
+	]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var Trash2 = createLucideIcon("trash-2", [
+		["path", {
+			d: "M10 11v6",
+			key: "nco0om"
+		}],
+		["path", {
+			d: "M14 11v6",
+			key: "outv1u"
+		}],
+		["path", {
+			d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6",
+			key: "miytrc"
+		}],
+		["path", {
+			d: "M3 6h18",
+			key: "d0wm0j"
+		}],
+		["path", {
+			d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2",
+			key: "e791ji"
+		}]
+	]);
 	// src/updates/PluginDiffView.tsx
 	function PluginDiffView({ current, currentFormat, next }) {
 		const { resolvedTheme } = useTheme();
@@ -83,7 +773,7 @@ export default function activate({ modules }) {
 					children: [/* @__PURE__ */ jsx("span", { children: changed.length === 1 ? "1 file changed" : `${changed.length} files changed` }), imagesChanged && /* @__PURE__ */ jsxs(Badge, {
 						size: "sm",
 						variant: "outline",
-						children: [/* @__PURE__ */ jsx(ImageIcon, {
+						children: [/* @__PURE__ */ jsx(Image, {
 							className: "size-3",
 							"aria-hidden": true
 						}), "Images updated"]
@@ -108,7 +798,7 @@ export default function activate({ modules }) {
 						label: wordWrap ? "Disable word wrap" : "Enable word wrap",
 						pressed: wordWrap,
 						onPress: () => setWordWrap((value) => !value),
-						children: /* @__PURE__ */ jsx(WrapTextIcon, { className: "size-3.5" })
+						children: /* @__PURE__ */ jsx(TextWrap, { className: "size-3.5" })
 					})]
 				})]
 			}), changed.length === 0 ? /* @__PURE__ */ jsx("p", {
@@ -206,7 +896,7 @@ export default function activate({ modules }) {
 					src,
 					onError: () => setFailed(src)
 				})
-			}) : /* @__PURE__ */ jsx(BlocksIcon, { className: cn("text-muted-foreground", large ? "size-6" : "row" in props && props.className ? "size-full" : "size-4") })
+			}) : /* @__PURE__ */ jsx(Blocks, { className: cn("text-muted-foreground", large ? "size-6" : "row" in props && props.className ? "size-full" : "size-4") })
 		});
 	}
 	// src/views/ViewIcon.tsx
@@ -227,7 +917,7 @@ export default function activate({ modules }) {
 			children: row ? /* @__PURE__ */ jsx(PluginLogo, {
 				row,
 				className
-			}) : /* @__PURE__ */ jsx(BlocksIcon, { className })
+			}) : /* @__PURE__ */ jsx(Blocks, { className })
 		});
 		if (choice?.kind === "logo") return logo;
 		const shared = {
@@ -410,7 +1100,7 @@ export default function activate({ modules }) {
 					size: "sm",
 					className: "w-full justify-start",
 					onClick: () => choose(entry.fullPath),
-					children: [/* @__PURE__ */ jsx(FolderOpenIcon, {}), entry.name]
+					children: [/* @__PURE__ */ jsx(FolderOpen, {}), entry.name]
 				}, entry.fullPath))]
 			}))
 		] });
@@ -554,7 +1244,7 @@ export default function activate({ modules }) {
 				variant: "ghost-destructive",
 				"aria-label": `Remove ${library.name}`,
 				onClick: () => setConfirm(true),
-				children: /* @__PURE__ */ jsx(Trash2Icon, {})
+				children: /* @__PURE__ */ jsx(Trash2, {})
 			}) })
 		] })] });
 	}
@@ -618,7 +1308,7 @@ export default function activate({ modules }) {
 				size: "sm",
 				variant: "outline",
 				onClick: () => setMode("Environment"),
-				children: [/* @__PURE__ */ jsx(PlusIcon, {}), "Add catalog"]
+				children: [/* @__PURE__ */ jsx(Plus, {}), "Add catalog"]
 			}),
 			children: [
 				(error || readError) && /* @__PURE__ */ jsx("p", {
@@ -803,7 +1493,7 @@ export default function activate({ modules }) {
 		const matches = entries.filter((entry) => catalogSearchText(entry.name, entryLabel(entry), entry.description, entry.keywords).includes(needle));
 		return /* @__PURE__ */ jsxs("div", {
 			className: "space-y-4",
-			children: [(entries.length > 3 || entries.some((entry) => entry.keywords?.length) || !!filter) && /* @__PURE__ */ jsxs(InputGroup, { children: [/* @__PURE__ */ jsx(InputGroupAddon, { children: /* @__PURE__ */ jsx(SearchIcon, { "aria-hidden": true }) }), /* @__PURE__ */ jsx(InputGroupInput, {
+			children: [(entries.length > 3 || entries.some((entry) => entry.keywords?.length) || !!filter) && /* @__PURE__ */ jsxs(InputGroup, { children: [/* @__PURE__ */ jsx(InputGroupAddon, { children: /* @__PURE__ */ jsx(Search, { "aria-hidden": true }) }), /* @__PURE__ */ jsx(InputGroupInput, {
 				type: "search",
 				"aria-label": "Filter plugins",
 				placeholder: "Filter plugins…",
@@ -964,7 +1654,7 @@ export default function activate({ modules }) {
 						target: "_blank",
 						rel: "noreferrer noopener"
 					}) }),
-					children: [formatSourceUrlLabel(webUrl), /* @__PURE__ */ jsx(ExternalLinkIcon, {
+					children: [formatSourceUrlLabel(webUrl), /* @__PURE__ */ jsx(ExternalLink, {
 						"aria-hidden": true,
 						className: "size-3"
 					})]
@@ -1104,14 +1794,14 @@ export default function activate({ modules }) {
 			children: [/* @__PURE__ */ jsxs(ToggleGroupItem, {
 				value: "light",
 				"aria-label": "Light mode screenshot",
-				children: [/* @__PURE__ */ jsx(SunIcon, {
+				children: [/* @__PURE__ */ jsx(Sun, {
 					className: "size-3.5",
 					"aria-hidden": true
 				}), "Light"]
 			}), /* @__PURE__ */ jsxs(ToggleGroupItem, {
 				value: "dark",
 				"aria-label": "Dark mode screenshot",
-				children: [/* @__PURE__ */ jsx(MoonIcon, {
+				children: [/* @__PURE__ */ jsx(Moon, {
 					className: "size-3.5",
 					"aria-hidden": true
 				}), "Dark"]
@@ -1138,7 +1828,7 @@ export default function activate({ modules }) {
 							"aria-label": "Expand screenshot",
 							className: "absolute top-2.5 right-2.5",
 							onClick: () => setExpanded(true),
-							children: /* @__PURE__ */ jsx(ExpandIcon, {
+							children: /* @__PURE__ */ jsx(Expand, {
 								className: "size-3.5",
 								"aria-hidden": true
 							})
@@ -1150,7 +1840,7 @@ export default function activate({ modules }) {
 							"aria-label": "Previous screenshot",
 							className: "absolute top-1/2 left-2.5 -translate-y-1/2",
 							onClick: prev,
-							children: /* @__PURE__ */ jsx(ChevronLeftIcon, {
+							children: /* @__PURE__ */ jsx(ChevronLeft, {
 								className: "size-3.5",
 								"aria-hidden": true
 							})
@@ -1161,7 +1851,7 @@ export default function activate({ modules }) {
 							"aria-label": "Next screenshot",
 							className: "absolute top-1/2 right-2.5 -translate-y-1/2",
 							onClick: next,
-							children: /* @__PURE__ */ jsx(ChevronRightIcon, {
+							children: /* @__PURE__ */ jsx(ChevronRight, {
 								className: "size-3.5",
 								"aria-hidden": true
 							})
@@ -1172,7 +1862,7 @@ export default function activate({ modules }) {
 					className: "flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground",
 					children: [/* @__PURE__ */ jsxs("span", {
 						className: "flex min-w-0 flex-1 items-center gap-1.5 truncate",
-						children: [/* @__PURE__ */ jsx(ImageIcon, {
+						children: [/* @__PURE__ */ jsx(Image, {
 							className: "size-3.5 shrink-0",
 							"aria-hidden": true
 						}), /* @__PURE__ */ jsx("span", {
@@ -1453,19 +2143,19 @@ export default function activate({ modules }) {
 	// src/install/InstallPluginDialog.tsx
 	var sourceTabs = {
 		Browse: {
-			icon: StoreIcon,
+			icon: Store,
 			description: "Browse plugins from your saved catalogs."
 		},
 		GitHub: {
-			icon: GitBranchIcon,
+			icon: GitBranch,
 			description: "Install from a public GitHub repository, subfolder, or catalog. Requests are pinned to the reviewed commit."
 		},
 		Environment: {
-			icon: ServerIcon,
+			icon: Server,
 			description: `Choose an environment to discover plugins in ${pluginHome} or inspect another folder. Review each plugin before installing.`
 		},
 		"Local folder": {
-			icon: FolderOpenIcon,
+			icon: FolderOpen,
 			description: "Inspect and install a plugin or catalog directory from this device. Original files stay where they are."
 		}
 	};
@@ -1588,7 +2278,7 @@ export default function activate({ modules }) {
 				className: "flex min-h-0 flex-1 flex-col bg-background text-sm md:flex-row",
 				children: [/* @__PURE__ */ jsx(DialogSidebar, {
 					title: "Install plugin",
-					icon: /* @__PURE__ */ jsx(BlocksIcon, {
+					icon: /* @__PURE__ */ jsx(Blocks, {
 						"aria-hidden": true,
 						className: "size-5 shrink-0"
 					}),
@@ -1855,7 +2545,7 @@ export default function activate({ modules }) {
 									children: /* @__PURE__ */ jsxs("div", {
 										className: "flex flex-col items-start gap-3",
 										children: [
-											/* @__PURE__ */ jsx(FolderOpenIcon, {
+											/* @__PURE__ */ jsx(FolderOpen, {
 												className: "size-6 text-muted-foreground",
 												"aria-hidden": true
 											}),
@@ -1880,7 +2570,7 @@ export default function activate({ modules }) {
 												size: "sm",
 												disabled,
 												onClick: () => folder.current?.click(),
-												children: [/* @__PURE__ */ jsx(FolderOpenIcon, { "aria-hidden": true }), "Choose folder…"]
+												children: [/* @__PURE__ */ jsx(FolderOpen, { "aria-hidden": true }), "Choose folder…"]
 											}),
 											/* @__PURE__ */ jsx("input", {
 												type: "file",
@@ -2485,7 +3175,7 @@ Changes I want:
 				"aria-label": "Choose columns"
 			}) }),
 			label: "Choose columns",
-			children: /* @__PURE__ */ jsx(Columns3Icon, {})
+			children: /* @__PURE__ */ jsx(Columns3, {})
 		}), /* @__PURE__ */ jsx(MenuPopup, {
 			align: "end",
 			children: optionalColumns.map(([id, label]) => /* @__PURE__ */ jsx(MenuCheckboxItem, {
@@ -2525,7 +3215,7 @@ Changes I want:
 		if (source.kind === "environment") return /* @__PURE__ */ jsx(EnvironmentText, { source });
 		const Icon = source.kind && {
 			github: GitHubIcon,
-			folder: FolderIcon
+			folder: Folder
 		}[source.kind];
 		return /* @__PURE__ */ jsx(Text, {
 			icon: Icon && /* @__PURE__ */ jsx(Icon, {
@@ -2605,7 +3295,7 @@ Changes I want:
 				/* @__PURE__ */ jsx(TableCell, {
 					"aria-hidden": true,
 					className: "pr-4 pl-0",
-					children: /* @__PURE__ */ jsx(ChevronRightIcon, { className: "ml-auto size-4 text-muted-foreground" })
+					children: /* @__PURE__ */ jsx(ChevronRight, { className: "ml-auto size-4 text-muted-foreground" })
 				})
 			]
 		});
@@ -2745,11 +3435,11 @@ Changes I want:
 				children: [
 					/* @__PURE__ */ jsxs(MenuItem, {
 						onClick: () => setChoosing(true),
-						children: [/* @__PURE__ */ jsx(SmileIcon, { "aria-hidden": true }), "Choose icon…"]
+						children: [/* @__PURE__ */ jsx(Smile, { "aria-hidden": true }), "Choose icon…"]
 					}),
 					/* @__PURE__ */ jsxs(MenuItem, {
 						onClick: () => upload.current?.click(),
-						children: [/* @__PURE__ */ jsx(ImageUpIcon, { "aria-hidden": true }), "Upload image…"]
+						children: [/* @__PURE__ */ jsx(ImageUp, { "aria-hidden": true }), "Upload image…"]
 					}),
 					pluginIcons.length > 0 && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(MenuSeparator, {}), /* @__PURE__ */ jsxs(MenuGroup, { children: [/* @__PURE__ */ jsx(MenuGroupLabel, { children: "From this plugin" }), pluginIcons.map((item) => /* @__PURE__ */ jsxs(MenuItem, {
 						onClick: () => save(item.choice),
@@ -2757,7 +3447,7 @@ Changes I want:
 					}, item.label))] })] }),
 					choice && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(MenuSeparator, {}), /* @__PURE__ */ jsxs(MenuItem, {
 						onClick: () => save(null),
-						children: [/* @__PURE__ */ jsx(RotateCcwIcon, { "aria-hidden": true }), "Reset to default"]
+						children: [/* @__PURE__ */ jsx(RotateCcw, { "aria-hidden": true }), "Reset to default"]
 					})] })
 				]
 			})] }),
@@ -2833,7 +3523,7 @@ Changes I want:
 			}), /* @__PURE__ */ jsx("span", {
 				"aria-hidden": true,
 				className: "absolute -right-1 -bottom-1 flex size-5 items-center justify-center rounded-full border bg-background text-muted-foreground",
-				children: /* @__PURE__ */ jsx(PencilIcon, { className: "size-3" })
+				children: /* @__PURE__ */ jsx(Pencil, { className: "size-3" })
 			})]
 		});
 	}
@@ -2938,7 +3628,7 @@ Changes I want:
 					}),
 					children: [/* @__PURE__ */ jsxs(CollapsibleTrigger, {
 						className: "group/details flex min-h-11 w-full items-center gap-2 px-4 py-3 text-left text-sm font-medium outline-none transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none",
-						children: [/* @__PURE__ */ jsx(ChevronRightIcon, {
+						children: [/* @__PURE__ */ jsx(ChevronRight, {
 							"aria-hidden": true,
 							className: "size-4 shrink-0 text-muted-foreground transition-transform duration-150 group-aria-expanded/details:rotate-90 motion-reduce:transition-none"
 						}), "Installation details"]
@@ -3467,7 +4157,7 @@ Changes I want:
 							/* @__PURE__ */ jsx(LogoPicker, {
 								id: "plugin-manager",
 								title: "Plugin Manager",
-								children: /* @__PURE__ */ jsx(SettingsIcon, {
+								children: /* @__PURE__ */ jsx(Settings, {
 									"aria-hidden": true,
 									className: "size-10 text-muted-foreground"
 								})
@@ -3605,9 +4295,9 @@ Changes I want:
 	}
 	// src/shared/PluginDialog.tsx
 	var sections = [
-		["Overview", LayoutGridIcon],
-		["Settings", SettingsIcon],
-		["Source", CodeIcon]
+		["Overview", LayoutGrid],
+		["Settings", Settings],
+		["Source", Code]
 	];
 	function PluginDialog({ open, name, description, icon, locked, tab, onTab, hasSource, onBack, step, development, confirming, actions, onClose, children }) {
 		const title = confirming ? `Enable ${name}?` : name;
@@ -3692,7 +4382,7 @@ Changes I want:
 		});
 	}
 	// src/updates/UpdateButton.tsx
-	function UpdateButton({ name, disabled, checking, label, hint = label, Icon = RefreshCwIcon, onClick }) {
+	function UpdateButton({ name, disabled, checking, label, hint = label, Icon = RefreshCw, onClick }) {
 		return /* @__PURE__ */ jsxs(Tooltip, { children: [/* @__PURE__ */ jsx(TooltipTrigger, {
 			render: /* @__PURE__ */ jsx("span", { className: "inline-flex" }),
 			children: /* @__PURE__ */ jsxs(Button, {
@@ -3724,7 +4414,7 @@ Changes I want:
 		const label = checking ? "Checking…" : folder ? "Update from folder…" : "Check for updates";
 		const offline = remote && !connected;
 		const hint = offline ? `Reconnect to ${remote.label} to check for updates` : label;
-		const Icon = folder && !checking ? FolderOpenIcon : RefreshCwIcon;
+		const Icon = folder && !checking ? FolderOpen : RefreshCw;
 		return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(UpdateButton, {
 			name: pluginDisplayName(row),
 			disabled: disabled || !!offline,
@@ -3859,7 +4549,7 @@ Changes I want:
 	// src/PluginsPanel.tsx
 	var managerLogo = /* @__PURE__ */ jsx(InstalledLogo, {
 		id: "plugin-manager",
-		children: /* @__PURE__ */ jsx(SettingsIcon, {
+		children: /* @__PURE__ */ jsx(Settings, {
 			"aria-hidden": true,
 			className: "size-5 shrink-0 text-muted-foreground"
 		})
@@ -4092,7 +4782,7 @@ Changes I want:
 							variant: "outline",
 							disabled: disabled || checkingAll,
 							onClick: () => void checkAll(),
-							children: [/* @__PURE__ */ jsx(RefreshCwIcon, {
+							children: [/* @__PURE__ */ jsx(RefreshCw, {
 								"aria-hidden": true,
 								className: busy || checkingAll ? "motion-safe:animate-spin" : void 0
 							}), updatesOff ? "Refresh plugins" : checkingAll ? "Checking…" : "Check for updates"]
@@ -4100,7 +4790,7 @@ Changes I want:
 						/* @__PURE__ */ jsxs(Button, {
 							size: "sm",
 							onClick: () => show("install"),
-							children: [/* @__PURE__ */ jsx(PlusIcon, { "aria-hidden": true }), "Install plugin"]
+							children: [/* @__PURE__ */ jsx(Plus, { "aria-hidden": true }), "Install plugin"]
 						})
 					]
 				}),
@@ -4165,7 +4855,7 @@ Changes I want:
 				open: isManager || Boolean(panel && typeof panel === "object"),
 				name,
 				description: isManager ? manager.description : selected?.description ?? "Inspect and configure this frontend plugin.",
-				icon: isManager ? managerLogo : selected ? installedLogo(selected) : /* @__PURE__ */ jsx(BlocksIcon, {
+				icon: isManager ? managerLogo : selected ? installedLogo(selected) : /* @__PURE__ */ jsx(Blocks, {
 					"aria-hidden": true,
 					className: "size-4 shrink-0"
 				}),
@@ -4489,7 +5179,7 @@ Changes I want:
 					children: [/* @__PURE__ */ jsx(MenuTrigger, { render: /* @__PURE__ */ jsx(SidebarMenuButton, {
 						"aria-label": "More plugin actions",
 						size: "icon",
-						children: /* @__PURE__ */ jsx(EllipsisIcon, {})
+						children: /* @__PURE__ */ jsx(Ellipsis, {})
 					}) }), /* @__PURE__ */ jsx(MenuPopup, {
 						align: "start",
 						side: "top",
