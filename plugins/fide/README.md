@@ -23,4 +23,4 @@ Fide remembers your last workspace and sidebar choices in this client’s local 
 
 ## License
 
-[MIT](https://github.com/ChrisLally/t3code-plugin-catalog/blob/main/LICENSE-fide) © T3 Tools Inc. and Fide Holdings, Inc.
+[MIT](https://github.com/ChrisLally/t3code-plugin-catalog/blob/main/plugins/fide/LICENSE) © T3 Tools Inc. and Fide Holdings, Inc.

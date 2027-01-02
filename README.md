@@ -132,7 +132,7 @@ Run `pnpm run index` after changing `marketplace.json` or any `plugin.json`, the
 
 ## License
 
-[MIT](LICENSE) © Christopher Lally. The Fide plugin includes code from T3 Tools Inc. and Fide Holdings, Inc. under [their MIT license](LICENSE-fide).
+[MIT](LICENSE) © Christopher Lally. The Fide plugin includes code from T3 Tools Inc. and Fide Holdings, Inc. under [their MIT license](plugins/fide/LICENSE).
 
 ## Plugin packs
 
