@@ -8,6 +8,6 @@
     "index": "node build-index.mjs",
     "themes": "node themes/build.mjs",
     "check:host": "node check-host.mjs",
-    "test": "node --test plugins.test.mjs themes/build.test.mjs"
+    "test": "node --test plugins.test.mjs plugins/plugin-manager/viewIcons.test.mjs themes/build.test.mjs"
   }
 }
