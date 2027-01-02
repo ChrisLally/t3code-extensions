@@ -61,9 +61,9 @@ export default function activate({ modules }) {
 	const { Checkbox } = modules["~/components/ui/checkbox"];
 	const { Tooltip, TooltipPopup, TooltipTrigger } = modules["~/components/ui/tooltip"];
 	const { DndContext, PointerSensor, closestCenter, useSensor, useSensors } = modules["@dnd-kit/core"];
-	const { restrictToHorizontalAxis } = modules["@dnd-kit/modifiers"];
 	const { SortableContext, horizontalListSortingStrategy, useSortable } = modules["@dnd-kit/sortable"];
 	const { CSS } = modules["@dnd-kit/utilities"];
+	const { restrictToHorizontalAxis } = modules["@dnd-kit/modifiers"];
 	const { SidebarMenuButton, SidebarMenuItem } = modules["~/components/ui/sidebar"];
 	// ../../node_modules/.pnpm/lucide-react@0.564.0_react@19.3.0/node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.js
 	/**
@@ -444,6 +444,50 @@ export default function activate({ modules }) {
 			cy: "18",
 			r: "3",
 			key: "fqmcym"
+		}]
+	]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var GripVertical = createLucideIcon("grip-vertical", [
+		["circle", {
+			cx: "9",
+			cy: "12",
+			r: "1",
+			key: "1vctgf"
+		}],
+		["circle", {
+			cx: "9",
+			cy: "5",
+			r: "1",
+			key: "hp0tcf"
+		}],
+		["circle", {
+			cx: "9",
+			cy: "19",
+			r: "1",
+			key: "fkjjf6"
+		}],
+		["circle", {
+			cx: "15",
+			cy: "12",
+			r: "1",
+			key: "1tmaij"
+		}],
+		["circle", {
+			cx: "15",
+			cy: "5",
+			r: "1",
+			key: "19l28e"
+		}],
+		["circle", {
+			cx: "15",
+			cy: "19",
+			r: "1",
+			key: "f4zoj3"
 		}]
 	]);
 	/**
@@ -5306,20 +5350,93 @@ Changes I want:
 		] });
 	}
 	// src/views/SidebarItems.tsx
-	function SidebarItems({ manage }) {
-		const { actions, setVisible } = useSidebarActions();
-		return /* @__PURE__ */ jsxs(Fragment, { children: [actions.filter((item) => item.defaultSidebar || item.sidebarConfigured).map((item) => /* @__PURE__ */ jsx(MenuCheckboxItem, {
+	/** Moves rows only up and down, within the list. */
+	var withinList = ({ transform, draggingNodeRect: row, containerNodeRect: list }) => ({
+		...transform,
+		x: 0,
+		y: row && list ? Math.min(Math.max(transform.y, list.top - row.top), list.bottom - row.bottom) : transform.y
+	});
+	/**
+	* Keeps a drag from reaching the menu: the release would toggle a row, and Escape would close the
+	* menu. Lasts until the pointer is up, because Escape ends the drag while it is still down.
+	*/
+	function shieldMenu({ activatorEvent }) {
+		const { pointerId } = activatorEvent;
+		const shield = new AbortController();
+		const options = {
+			capture: true,
+			signal: shield.signal
+		};
+		const stop = (event) => event.stopPropagation();
+		window.addEventListener("mouseup", stop, options);
+		window.addEventListener("click", stop, options);
+		window.addEventListener("keydown", (event) => {
+			if (event.key !== "Escape") return;
+			event.stopPropagation();
+			event.preventDefault();
+			document.dispatchEvent(new PointerEvent("pointercancel"));
+		}, options);
+		const released = (event) => {
+			if (event.pointerId === pointerId) setTimeout(() => shield.abort(), 50);
+		};
+		window.addEventListener("pointerup", released, options);
+		window.addEventListener("pointercancel", released, options);
+	}
+	function ShortcutRow({ item, movable, onVisible }) {
+		const { listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({
+			id: item.id,
+			disabled: !movable
+		});
+		return /* @__PURE__ */ jsxs(MenuCheckboxItem, {
+			ref: setNodeRef,
+			style: {
+				transform: CSS.Translate.toString(transform),
+				transition
+			},
+			className: isDragging ? "relative z-10 bg-popover shadow-sm" : "relative",
 			indicatorPlacement: "end",
 			checked: item.sidebar,
-			onCheckedChange: (checked) => setVisible(item.id, checked),
-			children: /* @__PURE__ */ jsxs("span", {
+			onCheckedChange: onVisible,
+			children: [movable && /* @__PURE__ */ jsx("span", {
+				ref: setActivatorNodeRef,
+				...listeners,
+				onPointerDownCapture: (event) => event.currentTarget.setPointerCapture(event.pointerId),
+				"aria-hidden": true,
+				className: "absolute inset-y-0 start-0 flex w-7 cursor-grab touch-none items-center text-muted-foreground/60 hover:text-foreground active:cursor-grabbing",
+				children: /* @__PURE__ */ jsx(GripVertical, { className: "-ms-0.5 size-3" })
+			}), /* @__PURE__ */ jsxs("span", {
 				className: "flex items-center gap-2 text-muted-foreground [&_svg]:size-3.5",
 				children: [/* @__PURE__ */ jsx(ViewIcon, { id: item.id }), /* @__PURE__ */ jsx("span", {
 					className: "text-foreground",
 					children: item.view.title
 				})]
+			})]
+		});
+	}
+	/** Plugin shortcuts share one saved order. T3's own entries have a fixed order and stay above. */
+	function SidebarItems({ manage }) {
+		const { actions, setVisible, move } = useSidebarActions();
+		const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
+		const items = actions.filter((item) => item.defaultSidebar || item.sidebarConfigured);
+		const handleDragEnd = ({ active, over }) => {
+			if (over && active.id !== over.id) move(String(active.id), String(over.id));
+		};
+		return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(DndContext, {
+			accessibility: { container: document.body },
+			sensors,
+			collisionDetection: closestCenter,
+			modifiers: [withinList],
+			onDragStart: shieldMenu,
+			onDragEnd: handleDragEnd,
+			children: /* @__PURE__ */ jsx(SortableContext, {
+				items: items.map((item) => item.id),
+				children: /* @__PURE__ */ jsx("div", { children: items.map((item) => /* @__PURE__ */ jsx(ShortcutRow, {
+					item,
+					movable: items.length > 1,
+					onVisible: (visible) => setVisible(item.id, visible)
+				}, item.id)) })
 			})
-		}, item.id)), /* @__PURE__ */ jsx(MenuItem, {
+		}), /* @__PURE__ */ jsx(MenuItem, {
 			onClick: manage,
 			children: "Manage plugin views…"
 		})] });

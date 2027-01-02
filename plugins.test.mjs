@@ -110,7 +110,9 @@ test("Plugin Manager builds on private imports and stays off the website", async
   modules["react/jsx-runtime"] = { jsx: element, jsxs: element };
   let useState = value => [value, () => {}];
   Object.assign(modules.react, {useState: value => useState(value), forwardRef: render => render, createElement: element});
-  Object.assign(modules["@dnd-kit/core"], {useSensor: () => ({}), useSensors: () => []});
+  Object.assign(modules["@dnd-kit/core"], {useSensor: (_, options) => options, useSensors: (...sensors) => sensors});
+  Object.assign(modules["@dnd-kit/sortable"], {useSortable: ({disabled}) => ({listeners: {onPointerDown() {}}, disabled})});
+  Object.assign(modules["@dnd-kit/utilities"], {CSS: {Translate: {toString: () => undefined}}});
   globalThis.document = {body: {}};
   t.after(() => delete globalThis.document);
   const ui = activate({modules});
@@ -119,7 +121,8 @@ test("Plugin Manager builds on private imports and stays off the website", async
   }
   let managed = 0;
   const checklist = () => ui.SidebarItems({manage: () => managed++}).props.children;
-  const SidebarItems = () => checklist()[0];
+  const dragArea = () => checklist()[0].props;
+  const SidebarItems = () => dragArea().children.props.children.props.children;
   checklist()[1].props.onClick();
   assert.equal(managed, 1);
   let closed = 0;
@@ -130,12 +133,58 @@ test("Plugin Manager builds on private imports and stays off the website", async
   assert.equal(closed,1);
   const initial = SidebarItems();
   assert.deepEqual(initial.map(item => item.key), [counter.id, standard.id]);
-  initial[0].props.onCheckedChange(false);
+  initial[0].props.onVisible(false);
   const unchecked = SidebarItems();
   assert.equal(unchecked[0].key, counter.id);
-  assert.equal(unchecked[0].props.checked, false);
-  unchecked[0].props.onCheckedChange(true);
-  assert.equal(SidebarItems()[0].props.checked, true);
+  assert.equal(unchecked[0].type(unchecked[0].props).props.checked, false);
+  unchecked[0].type(unchecked[0].props).props.onCheckedChange(true);
+  const [shown] = SidebarItems();
+  assert.equal(shown.type(shown.props).props.checked, true);
+  const grip = ({type, props}) => type(props).props.children[0];
+  assert.ok(grip(shown).props.onPointerDown, "The grip starts the drag");
+  assert.ok(!grip({...shown, props: {...shown.props, movable: false}}));
+
+  // A drag saves the same order the sidebar uses, including for hidden shortcuts.
+  counter.sidebar = false;
+  const {sensors, modifiers: [clamp], onDragStart, onDragEnd} = dragArea();
+  const rows = {draggingNodeRect: {top: 28, bottom: 56}, containerNodeRect: {top: 0, bottom: 84}};
+  assert.deepEqual([-99, 10, 99].map(y => clamp({...rows, transform: {x: 5, y}})), [-28, 10, 28].map(y => ({x: 0, y})), "Rows stay in the list");
+  assert.equal(sensors[0].activationConstraint.distance, 6, "A click that barely moves is not a drag");
+  onDragEnd({active: {id: counter.id}, over: null});
+  onDragEnd({active: {id: counter.id}, over: {id: counter.id}});
+  assert.deepEqual(moved, []);
+  onDragEnd({active: {id: standard.id}, over: {id: counter.id}});
+  assert.deepEqual(moved.splice(0), [[standard.id, counter.id]]);
+  assert.equal(counter.sidebar, false, "Dragging never shows or hides a shortcut");
+  counter.sidebar = true;
+
+  // The menu must not see the click or Escape that ends a drag.
+  t.mock.timers.enable({apis: ["setTimeout"]});
+  globalThis.window = new EventTarget();
+  globalThis.PointerEvent = class extends Event {};
+  t.after(() => ["window", "PointerEvent"].forEach(name => delete globalThis[name]));
+  const cancelled = [];
+  document.dispatchEvent = event => cancelled.push(event.type);
+  const reachesMenu = (type, fields) => {
+    let reached = true;
+    const event = Object.assign(new Event(type), fields);
+    event.stopPropagation = () => { reached = false; };
+    window.dispatchEvent(event);
+    return reached;
+  };
+  assert.ok(reachesMenu("click"), "A plain click toggles the row");
+  onDragStart({activatorEvent: {pointerId: 1}});
+  assert.ok(reachesMenu("keydown", {key: "ArrowDown"}));
+  assert.ok(!reachesMenu("keydown", {key: "Escape"}));
+  assert.deepEqual(cancelled, ["pointercancel"]);
+  reachesMenu("pointercancel", {pointerId: 0});
+  t.mock.timers.tick(1000);
+  assert.ok(!reachesMenu("mouseup") && !reachesMenu("click"), "Still held after Escape");
+  reachesMenu("pointerup", {pointerId: 1});
+  assert.ok(!reachesMenu("click"), "The click follows the release");
+  t.mock.timers.tick(50);
+  assert.ok(reachesMenu("click") && reachesMenu("keydown", {key: "Escape"}));
+  t.mock.timers.reset();
 
   const choices = [];
   modules["~/plugins/managerHost"].usePluginState = () => ({rows: [{id: "counter", title: "Counter plugin"}]});
