@@ -17,6 +17,7 @@ const paths = {
   ),
   "@effect/atom-react": [join(web, "node_modules/@effect/atom-react/dist/index.d.ts")],
   "effect/*": [join(web, "node_modules/effect/dist/*")],
+  "@tanstack/react-router": [join(web, "node_modules/@tanstack/react-router/dist/esm/index.d.ts")],
   "@dnd-kit/*": [join(web, "node_modules/@dnd-kit/*")],
 };
 const dir = mkdtempSync(join(tmpdir(), "t3-plugin-contracts-"));

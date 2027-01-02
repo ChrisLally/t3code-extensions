@@ -589,7 +589,6 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
           />
         ) : (
           <PluginSettings
-            composer={manager.composer}
             selected={selected}
             clientSnapshot={clientSnapshot}
             disabled={disabled}

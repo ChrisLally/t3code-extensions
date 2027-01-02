@@ -1,5 +1,6 @@
 import { Suspense } from "react";
-import type { ManagerInfo } from "~/plugins/managerSession";
+import { placements, useButtonLayout, type Placement } from "../views/buttonLayout";
+import type { FrontendPlugin } from "~/plugins/types";
 import { Checkbox } from "~/components/ui/checkbox";
 import { Button } from "~/components/ui/button";
 import { pluginDisplayName as displayName, listUses } from "~/plugins/catalog";
@@ -17,7 +18,6 @@ import { CustomizeWithAgent } from "./CustomizeWithAgent";
 import { DevelopmentSetting, type DevelopmentDraft } from "./DevelopmentSetting";
 
 export function PluginSettings({
-  composer,
   selected,
   clientSnapshot,
   disabled,
@@ -27,7 +27,6 @@ export function PluginSettings({
   draft,
   onDraft,
 }: {
-  composer: ManagerInfo["composer"];
   selected: PluginRow;
   clientSnapshot: Snapshot | undefined;
   disabled: boolean;
@@ -40,7 +39,6 @@ export function PluginSettings({
   const plugins = usePlugins();
   const active = runningPlugin(selected, plugins);
   const SettingsPanel = active?.SettingsPanel;
-  const actions = composer?.actions.filter((item) => item.pluginId === selected.id);
   const prepare = (action: string) =>
     setTask({
       title: `${action} ${displayName(selected)}`,
@@ -75,22 +73,9 @@ export function PluginSettings({
                 <ViewSettings plugin={active} />
               </section>
             )}
-            {composer && actions && actions.length > 0 && (
-              <section className="space-y-3 rounded-lg border p-4">
-                <h3 className="text-sm font-medium">Message box</h3>
-                {actions.map(({ id, action, visible }) => (
-                  <label key={id} className="flex items-center gap-2 text-sm">
-                    <Checkbox
-                      checked={visible}
-                      onCheckedChange={(checked) => composer.setVisible(id, checked)}
-                    />
-                    {actions.length === 1
-                      ? "Show button in message box"
-                      : `Show ${action} in message box`}
-                  </label>
-                ))}
-              </section>
-            )}
+            {Object.keys(placements).map((spot) => (
+              <ButtonSettings key={spot} spot={spot as Placement} plugin={active} />
+            ))}
             {Boolean(active.contribute?.appearanceToggles?.length) && (
               <section className="space-y-3 rounded-lg border p-4">
                 <h3 className="text-sm font-medium">Appearance</h3>
@@ -173,5 +158,29 @@ export function PluginSettings({
         </div>
       )}
     </div>
+  );
+}
+
+function ButtonSettings({ spot, plugin }: { spot: Placement; plugin: FrontendPlugin }) {
+  const layout = useButtonLayout(spot);
+  const actions = plugin.contribute?.[spot];
+  if (!actions?.length) return null;
+  const { title, location } = placements[spot];
+  return (
+    <section className="space-y-3 rounded-lg border p-4">
+      <h3 className="text-sm font-medium">{title}</h3>
+      {actions.map(({ id }) => {
+        const key = `${plugin.id}.${id}`;
+        return (
+          <label key={key} className="flex items-center gap-2 text-sm">
+            <Checkbox
+              checked={layout.visible(key)}
+              onCheckedChange={(checked) => layout.setVisible(key, checked)}
+            />
+            {actions.length === 1 ? `Show button in ${location}` : `Show ${id} in ${location}`}
+          </label>
+        );
+      })}
+    </section>
   );
 }

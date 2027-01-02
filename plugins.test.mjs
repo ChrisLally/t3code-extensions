@@ -162,6 +162,14 @@ test("Plugin Manager builds on private imports and stays off the website", async
   Object.assign(modules["@dnd-kit/utilities"], {CSS: {Translate: {toString: () => undefined}}});
   globalThis.document = {body: {}};
   t.after(() => delete globalThis.document);
+  const layouts = new Map();
+  const routes = [];
+  modules["@tanstack/react-router"].useNavigate = () => route => routes.push(route);
+  modules["~/components/ui/portal-container"].usePortalContainer = () => undefined;
+  Object.assign(modules["effect/Schema"], {Array: value => [value], Struct: fields => fields});
+  modules["~/hooks/useLocalStorage"].useLocalStorage = (key, initial) => [
+    layouts.get(key) ?? initial, update => layouts.set(key, update(layouts.get(key) ?? initial)),
+  ];
   const ui = activate({modules});
   for (const name of ["Panel", "SidebarItems", "ShortcutItems", "SidebarShortcuts", "PanelItems", "Appearance", "Notification", "ViewIcon", "ViewDialog", "DiffView"]) {
     assert.equal(typeof ui[name], "function", name);
@@ -208,19 +216,20 @@ test("Plugin Manager builds on private imports and stays off the website", async
   // The menu must not see the click or Escape that ends a drag.
   t.mock.timers.enable({apis: ["setTimeout"]});
   globalThis.window = new EventTarget();
-  globalThis.PointerEvent = class extends Event {};
-  t.after(() => ["window", "PointerEvent"].forEach(name => delete globalThis[name]));
+  window.PointerEvent = class extends Event {};
+  document.defaultView = window;
+  t.after(() => delete globalThis.window);
   const cancelled = [];
   document.dispatchEvent = event => cancelled.push(event.type);
-  const reachesMenu = (type, fields) => {
+  const reachesMenu = (type, fields, view = window) => {
     let reached = true;
     const event = Object.assign(new Event(type), fields);
     event.stopPropagation = () => { reached = false; };
-    window.dispatchEvent(event);
+    view.dispatchEvent(event);
     return reached;
   };
   assert.ok(reachesMenu("click"), "A plain click toggles the row");
-  onDragStart({activatorEvent: {pointerId: 1}});
+  onDragStart({activatorEvent: {pointerId: 1, target: {ownerDocument: document}}});
   assert.ok(reachesMenu("keydown", {key: "ArrowDown"}));
   assert.ok(!reachesMenu("keydown", {key: "Escape"}));
   assert.deepEqual(cancelled, ["pointercancel"]);
@@ -234,7 +243,7 @@ test("Plugin Manager builds on private imports and stays off the website", async
   t.mock.timers.reset();
 
   const choices = [];
-  modules["~/plugins/managerHost"].usePluginState = () => ({rows: [{id: "counter", title: "Counter plugin"}]});
+  modules["~/plugins/managerHost"].usePluginState = () => ({rows: [{id: "counter", title: "Counter plugin"}], catalog: {installation: "device"}});
   modules["~/plugins/catalog"].pluginDisplayName = row => row.title;
   modules["~/plugins/views"].updateViewChoice = (...args) => choices.push(args);
   for (const name of ["MenuItem", "MenuRadioGroup", "MenuGroup", "MenuGroupLabel"]) modules["~/components/ui/menu"][name] = name;
@@ -333,6 +342,9 @@ test("Plugin Manager builds on private imports and stays off the website", async
   modules["effect/Cause"].squash = cause => cause;
   modules["~/components/ui/toggle-group"].ToggleGroup = "ToggleGroup";
   query = {data: null, error: null, isPending: true};
+  const active = {id: "counter", contribute: {composerActions: [{id: "a"}], chatHeader: [{id: "a"}]}};
+  Object.assign(modules["~/plugins/managerHost"], {usePlugins: () => [active], runningPlugin: () => active});
+  modules["~/plugins/views"].pluginViews = () => [];
   const {Panel} = activate({modules});
   const manager = {development: {state: "off"}, description: "Manage plugins.", version: "1", source: "https://github.com/example/manager", clearTarget() {}};
   const find = (node, test) => Array.isArray(node) ? node.map(child => find(child, test)).find(Boolean) : node?.props && (test(node) ? node : find(node.props.children, test));
@@ -496,6 +508,13 @@ test("Plugin Manager builds on private imports and stays off the website", async
     assert.ok(!find(away, node => node.props.files));
     online = true;
   }
+  controls = {state: "off"};
+  const preferences = await openDialog(() => new Promise(() => {}), "counter");
+  preferences.select("Settings");
+  const check = spot => {
+    const section = find(preferences.view().body, node => node.props.spot === spot);
+    return find(renderPart(section), node => node.props.onCheckedChange).props;
+  };
   Object.assign(modules.react, reactStub);
 
   const opened = [];
@@ -557,53 +576,74 @@ test("Plugin Manager builds on private imports and stays off the website", async
 
   // A plugin may render nothing, a compound control, or a menu trigger inside a wrapper.
   const delivered = [];
+  const popout = new EventTarget();
+  const ownerDocument = {defaultView: popout};
   class Button {
+    ownerDocument = ownerDocument;
     dispatchEvent(event) { delivered.push(event.type); }
     hasAttribute() { return false; }
     contains(target) { return target === this; }
     getBoundingClientRect() { return {}; }
   }
-  Object.assign(globalThis, {Node: Button, HTMLButtonElement: Button, MouseEvent: class extends Event {}});
-
-  t.after(() => ["Node", "HTMLButtonElement", "MouseEvent"].forEach(name => delete globalThis[name]));
+  Object.assign(popout, {HTMLButtonElement: Button, MouseEvent: class extends Event {}, PointerEvent: class extends Event {}});
   const buttons = [new Button(), new Button()];
-  const cell = (id, ...children) => ({children, childElementCount: children.length, getAttribute: () => id});
+  const cell = (id, ...children) => ({children, childElementCount: children.length, getAttribute: () => "counter." + id});
   const cells = [cell("a", buttons[0]), cell("b", buttons[1]), cell("c"), cell("d", ...buttons)];
-  const calls = [];
+  let spot = "composerActions";
+  const composerKey = "frontend.plugins.composer.device";
+  const headerKey = "frontend.plugins.chatHeader.device";
+  const registered = items.map(item => ({id: "counter." + item.id, pluginId: "counter", content: item}));
+  for (const spot of ["messageActions", "selectionMenu"])
+    assert.deepEqual(menus.Buttons({spot, items: registered}), items);
   state.length = 0;
-  const composer = () => {
+  const buttonStrip = () => {
     let slot = 0;
     useState = initial => {
       const at = slot++;
       if (!(at in state)) state[at] = typeof initial === "function" ? initial() : initial;
       return [state[at], value => { state[at] = typeof value === "function" ? value(state[at]) : value; }];
     };
-    return menus.ComposerActions({
-      items: items.map(item => ({...item, pluginId: "counter", content: item})),
-      move: (...args) => calls.push(args), hide: id => calls.push(id), manage: id => calls.push(id),
-    }).props.children;
+    return renderPart(menus.Buttons({spot, items: registered})).props.children;
   };
-  const composerRow = () => composer()[0].props.children.props;
-  composerRow().ref({children: cells});
-  assert.equal(composer()[0].type, drag.type, "Both rows use the same drag component");
-  assert.deepEqual(composer()[0].props.items.map(item => item.id), ["a", "b"]);
-  const action = () => renderPart(composerRow().children[0]).props;
+  const buttonRow = () => buttonStrip()[0].props.children.props;
+  layouts.set(composerKey, {order: ["counter.b", "counter.a"], hidden: ["counter.a"]});
+  const order = () => buttonRow().children.map(child => child.key);
+  assert.deepEqual(order(), ["counter.b", "counter.c", "counter.d"], "Keep saved choices and append new plugins");
+  assert.equal(check("composerActions").checked, false);
+  check("composerActions").onCheckedChange(true);
+  assert.deepEqual(order(), ["counter.b", "counter.a", "counter.c", "counter.d"]);
+  layouts.clear();
+  buttonRow().ref({children: cells});
+  assert.equal(buttonStrip()[0].type, drag.type, "Both rows use the same drag component");
+  assert.deepEqual(buttonStrip()[0].props.items.map(item => item.id), ["counter.a", "counter.b"]);
+  const action = () => renderPart(buttonRow().children[0]).props;
   const event = {isTrusted: true, nativeEvent: {target: buttons[0]}, currentTarget: cells[0], target: buttons[0], button: 0, isPrimary: true,
     stopPropagation() { this.stopped = true; }, preventDefault() { this.defaultPrevented = true; }};
   action().onContextMenu({...event, defaultPrevented: true});
   action().onContextMenu({...event, target: new Button()});
-  assert.equal(composer()[1].props.open, false, "Plugin menus and portal events stay with the plugin");
+  assert.equal(buttonStrip()[1].props.open, false, "Plugin menus and portal events stay with the plugin");
   action().onKeyDown({...event, key: "F10", shiftKey: true});
   assert.deepEqual(delivered.splice(0), ["contextmenu"], "Shift+F10 follows the same context menu path");
   action().onContextMenu({...event});
-  const context = () => composer()[1].props.children.props.children;
+  const context = () => buttonStrip()[1].props.children.props.children;
   assert.equal(context().type, menus.ShortcutItems({id: counter.id}).type);
   const commands = menuItems(context());
   assert.deepEqual(commands.map(x => x.label), ["Move to start", "Move left", "Move right", "Hide from message box", "Plugin settings"]);
   commands.slice(2).forEach(x => x.onClick());
-  assert.deepEqual(calls.splice(0), [["a", "b"], "a", "counter"]);
+  assert.deepEqual(routes, [{to: "/settings/plugins", search: {plugin: "counter"}}]);
+  assert.deepEqual(layouts.get(composerKey), {order: ["counter.b", "counter.a", "counter.c", "counter.d"], hidden: ["counter.a"]});
+  spot = "chatHeader";
+  state.length = 0;
+  buttonRow().ref({children: cells});
+  action().onContextMenu({...event});
+  assert.deepEqual(menuItems(context()).map(x => x.label), ["Move to start", "Move left", "Move right", "Hide from chat header", "Plugin settings"]);
+  menuItems(context())[3].onClick();
+  assert.equal(check("chatHeader").checked, false);
+  check("chatHeader").onCheckedChange(true);
+  assert.equal(check("chatHeader").checked, true);
+  assert.equal(check("composerActions").checked, false, "Restoring the header leaves the message box alone");
 
-  const strip = renderPart(composer()[0]).props;
+  const strip = renderPart(buttonStrip()[0]).props;
   assert.equal(strip.sensors[0].activationConstraint.distance, 6);
   t.mock.timers.enable({apis: ["setTimeout"]});
   const handlers = action();
@@ -615,9 +655,9 @@ test("Plugin Manager builds on private imports and stays off the website", async
     assert.ok(pointer.stopped && mouse.stopped, "Pressing does not open the menu before a drag");
   };
   const release = () => {
-    reachesMenu("pointerup", {pointerId: 7});
-    if (reachesMenu("mouseup")) handlers.onMouseUpCapture(event);
-    if (reachesMenu("click")) handlers.children.onClick();
+    reachesMenu("pointerup", {pointerId: 7}, popout);
+    if (reachesMenu("mouseup", {}, popout)) handlers.onMouseUpCapture(event);
+    if (reachesMenu("click", {}, popout)) handlers.children.onClick();
     t.mock.timers.tick(50);
   };
   press();
@@ -625,16 +665,17 @@ test("Plugin Manager builds on private imports and stays off the website", async
   assert.equal(opened.at(-1), "a");
   assert.deepEqual(delivered.splice(0), ["pointerdown", "mousedown"]);
   press();
-  strip.onDragStart({activatorEvent: {pointerId: 7}});
-  strip.onDragEnd({active: {id: "a"}, over: {id: "b"}});
+  strip.onDragStart({activatorEvent: {pointerId: 7, target: buttons[0]}});
+  assert.ok(reachesMenu("click"), "The main window is unaffected by a pop-out drag");
+  strip.onDragEnd({active: {id: "counter.a"}, over: {id: "counter.b"}});
   release();
-  assert.deepEqual(calls, [["a", "b"]]);
+  assert.deepEqual(layouts.get(headerKey).order, ["counter.b", "counter.a", "counter.c", "counter.d"]);
   assert.deepEqual(delivered, [], "A drag never opens a press-triggered menu");
   assert.deepEqual(opened, ["b", "b", "a"], "A drag never clicks the button");
   cells[1] = cell("b");
   observers.at(-1)();
-  assert.deepEqual(menuItems(context()).map(x => x.label), ["Hide from message box", "Plugin settings"]);
-  assert.equal(composerRow().children[0].props.movable, false);
+  assert.deepEqual(menuItems(context()).map(x => x.label), ["Hide from chat header", "Plugin settings"]);
+  assert.equal(buttonRow().children[1].props.movable, false);
 });
 
 test("index.json matches the catalog and manifests", async () => {

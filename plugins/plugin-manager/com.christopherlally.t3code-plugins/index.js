@@ -1,4 +1,4 @@
-// @t3-plugin-imports {"@dnd-kit/core":["DndContext","PointerSensor","closestCenter","useSensor","useSensors"],"@dnd-kit/modifiers":["restrictToHorizontalAxis"],"@dnd-kit/sortable":["SortableContext","horizontalListSortingStrategy","useSortable"],"@dnd-kit/utilities":["CSS"],"effect/Cause":["squash"],"effect/Effect":["runPromiseExit","timeout"],"effect/reactivity/AtomRegistry":["getResult"],"react":["Suspense","createElement","forwardRef","useEffect","useMemo","useRef","useState"],"react/jsx-runtime":["Fragment","jsx","jsxs"],"~/components/AppRouteModal":["AppRouteModalClose"],"~/components/EnvironmentMachineIcon":["EnvironmentMachineIcon"],"~/components/Icons":["GitHubIcon"],"~/components/ProjectFavicon":["ProjectIconGlyph"],"~/components/WorkspaceBreadcrumb":["WorkspaceBreadcrumb","WorkspaceBreadcrumbItem","WorkspaceBreadcrumbSeparator","WorkspaceBreadcrumbText"],"~/components/diffs/StyledDiffCodeView":["StyledDiffCodeView"],"~/components/files/fileSurfaceChrome":["FileSurfaceAction"],"~/components/files/projectFilesQueryState":["getProjectFileQueryAtom","useProjectEntriesQuery"],"~/components/settings/SettingsGroup":["SettingsGroup"],"~/components/settings/settingsLayout":["SettingResetButton","SettingsRow","SettingsSection"],"~/components/ui/alert-dialog":["AlertDialog","AlertDialogClose","AlertDialogDescription","AlertDialogFooter","AlertDialogHeader","AlertDialogPopup","AlertDialogTitle"],"~/components/ui/badge":["Badge"],"~/components/ui/button":["Button","InlineButton"],"~/components/ui/checkbox":["Checkbox"],"~/components/ui/collapsible":["Collapsible","CollapsiblePanel","CollapsibleTrigger"],"~/components/ui/command":["Command","CommandDialog","CommandDialogPopup","CommandDialogTrigger","CommandFooter","CommandInput","CommandItem","CommandList","CommandListHeading","CommandPanel"],"~/components/ui/dialog":["Dialog","DialogDescription","DialogHeader","DialogPanel","DialogPopup","DialogTitle","DialogTrigger"],"~/components/ui/input":["Input"],"~/components/ui/input-group":["InputGroup","InputGroupAddon","InputGroupInput"],"~/components/ui/menu":["Menu","MenuCheckboxItem","MenuGroup","MenuGroupLabel","MenuItem","MenuPopup","MenuRadioGroup","MenuRadioItem","MenuRadioItemIndicator","MenuSeparator","MenuSub","MenuSubPopup","MenuSubTrigger","MenuTrigger"],"~/components/ui/select":["Select","SelectItem","SelectPopup","SelectTrigger","SelectValue"],"~/components/ui/shared-tooltip":["SharedTooltipTrigger"],"~/components/ui/sidebar":["SidebarMenuButton","SidebarMenuItem"],"~/components/ui/spinner":["Spinner"],"~/components/ui/switch":["Switch"],"~/components/ui/table":["Table","TableBody","TableCell","TableHead","TableHeader","TableRow"],"~/components/ui/toast":["toastManager"],"~/components/ui/toggle-group":["ToggleGroup","ToggleGroupItem"],"~/components/ui/tooltip":["Tooltip","TooltipPopup","TooltipTrigger"],"~/hooks/useSettings":["useClientSettings"],"~/hooks/useTheme":["useTheme"],"~/lib/diffRendering":["useDiffThemeName"],"~/lib/syntaxHighlighting":["PREFERRED_HIGHLIGHTER"],"~/lib/utils":["cn"],"~/plugins/AgentTaskDialog":["AgentTaskDialog"],"~/plugins/DialogSidebar":["DialogNavItem","DialogSidebar"],"~/plugins/PluginBoundary":["PluginBoundary"],"~/plugins/PluginDevelopment":["useDevelopmentControls","useDevelopmentReview"],"~/plugins/PluginViewIcon":["PluginViewIcon"],"~/plugins/SourceFileBrowser":["SourceFileBrowser","SourceMarkdown","SourcePreview"],"~/plugins/SourceFileHeader":["SourceEditorPicker","useSourceEditorPickerConfig"],"~/plugins/ToolDetailDialog":["ToolDetailPopup"],"~/plugins/appearance":["appearanceToggles","useAppearancePreferences"],"~/plugins/automaticUpdates":["checkInstalledUpdate","checkPluginUpdates","checkedUpdate","recheckPluginUpdates","useAutomaticChecks","useAvailableUpdates","useIncludeManager","usePluginUpdatesOff"],"~/plugins/catalog":["catalogSearchText","describeUses","formatSourceUrlLabel","listUses","pluginDisplayName","pluginSourceWebUrl"],"~/plugins/checkout":["verifyCheckout"],"~/plugins/developmentSources":["findDevelopmentSources"],"~/plugins/environmentSource":["discoverEnvironmentPlugins","environmentSource","pluginHome"],"~/plugins/inspectablePackage":["preparedToPackage"],"~/plugins/installSource":["clientEditSource","discoverCatalog","environmentDirectory","folderSource","githubSource","inspectSource","ownerChange","readCatalogLogo"],"~/plugins/managerDiff":["prepareDiff"],"~/plugins/managerHost":["ApproveDevelopment","ApproveEnable","ApproveInstall","IncludeInUpdates","isAbsolutePath","pluginCompatibilityError","pluginIconUrl","pluginManagement","runningPlugin","useLocalEnvironmentId","usePluginState","usePlugins"],"~/plugins/savedSources":["acceptTransfer","address","changeLibraries","defaultCatalog","defaultLibrary","followsLatest","libraryId","loadLibrary","openGithubLink","readLibraries","resetLibraries","samePluginOrigin","setDefaultCatalog"],"~/plugins/threadDetails":["setThreadDetail","useThreadDetailChoices"],"~/plugins/usePluginSourceLocation":["usePluginFolderLocation","usePluginSourceLocation"],"~/plugins/viewIcons":["IconPickerDialog","readIconImage","saveViewIconChoice","useViewIconChoice"],"~/plugins/views":["pluginViews","surfacePluginId","updateViewChoice","useSidebarActions","useViewChoices","viewOptions"],"~/rpc/atomRegistry":["appAtomRegistry"],"~/state/entities":["readProjects"],"~/state/environments":["useConnectedEnvironmentIds","useEnvironment","useEnvironmentConnected","useEnvironmentConnectedWithConfig","useEnvironmentLabel","useEnvironmentMachine"],"~/state/filesystem":["filesystemEnvironment","useFilesystemReadAccess"],"~/state/query":["useEnvironmentQuery"]}
+// @t3-plugin-imports {"@dnd-kit/core":["DndContext","PointerSensor","closestCenter","useSensor","useSensors"],"@dnd-kit/modifiers":["restrictToHorizontalAxis"],"@dnd-kit/sortable":["SortableContext","horizontalListSortingStrategy","useSortable"],"@dnd-kit/utilities":["CSS"],"@tanstack/react-router":["useNavigate"],"effect/Cause":["squash"],"effect/Effect":["runPromiseExit","timeout"],"effect/Schema":["Array","String","Struct"],"effect/reactivity/AtomRegistry":["getResult"],"react":["Suspense","createElement","forwardRef","useEffect","useMemo","useRef","useState"],"react/jsx-runtime":["Fragment","jsx","jsxs"],"~/components/AppRouteModal":["AppRouteModalClose"],"~/components/EnvironmentMachineIcon":["EnvironmentMachineIcon"],"~/components/Icons":["GitHubIcon"],"~/components/ProjectFavicon":["ProjectIconGlyph"],"~/components/WorkspaceBreadcrumb":["WorkspaceBreadcrumb","WorkspaceBreadcrumbItem","WorkspaceBreadcrumbSeparator","WorkspaceBreadcrumbText"],"~/components/diffs/StyledDiffCodeView":["StyledDiffCodeView"],"~/components/files/fileSurfaceChrome":["FileSurfaceAction"],"~/components/files/projectFilesQueryState":["getProjectFileQueryAtom","useProjectEntriesQuery"],"~/components/settings/SettingsGroup":["SettingsGroup"],"~/components/settings/settingsLayout":["SettingResetButton","SettingsRow","SettingsSection"],"~/components/ui/alert-dialog":["AlertDialog","AlertDialogClose","AlertDialogDescription","AlertDialogFooter","AlertDialogHeader","AlertDialogPopup","AlertDialogTitle"],"~/components/ui/badge":["Badge"],"~/components/ui/button":["Button","InlineButton"],"~/components/ui/checkbox":["Checkbox"],"~/components/ui/collapsible":["Collapsible","CollapsiblePanel","CollapsibleTrigger"],"~/components/ui/command":["Command","CommandDialog","CommandDialogPopup","CommandDialogTrigger","CommandFooter","CommandInput","CommandItem","CommandList","CommandListHeading","CommandPanel"],"~/components/ui/dialog":["Dialog","DialogDescription","DialogHeader","DialogPanel","DialogPopup","DialogTitle","DialogTrigger"],"~/components/ui/input":["Input"],"~/components/ui/input-group":["InputGroup","InputGroupAddon","InputGroupInput"],"~/components/ui/menu":["Menu","MenuCheckboxItem","MenuGroup","MenuGroupLabel","MenuItem","MenuPopup","MenuRadioGroup","MenuRadioItem","MenuRadioItemIndicator","MenuSeparator","MenuSub","MenuSubPopup","MenuSubTrigger","MenuTrigger"],"~/components/ui/portal-container":["usePortalContainer"],"~/components/ui/select":["Select","SelectItem","SelectPopup","SelectTrigger","SelectValue"],"~/components/ui/shared-tooltip":["SharedTooltipTrigger"],"~/components/ui/sidebar":["SidebarMenuButton","SidebarMenuItem"],"~/components/ui/spinner":["Spinner"],"~/components/ui/switch":["Switch"],"~/components/ui/table":["Table","TableBody","TableCell","TableHead","TableHeader","TableRow"],"~/components/ui/toast":["toastManager"],"~/components/ui/toggle-group":["ToggleGroup","ToggleGroupItem"],"~/components/ui/tooltip":["Tooltip","TooltipPopup","TooltipTrigger"],"~/hooks/useLocalStorage":["useLocalStorage"],"~/hooks/useSettings":["useClientSettings"],"~/hooks/useTheme":["useTheme"],"~/lib/diffRendering":["useDiffThemeName"],"~/lib/syntaxHighlighting":["PREFERRED_HIGHLIGHTER"],"~/lib/utils":["cn"],"~/plugins/AgentTaskDialog":["AgentTaskDialog"],"~/plugins/DialogSidebar":["DialogNavItem","DialogSidebar"],"~/plugins/PluginBoundary":["PluginBoundary"],"~/plugins/PluginDevelopment":["useDevelopmentControls","useDevelopmentReview"],"~/plugins/PluginViewIcon":["PluginViewIcon"],"~/plugins/SourceFileBrowser":["SourceFileBrowser","SourceMarkdown","SourcePreview"],"~/plugins/SourceFileHeader":["SourceEditorPicker","useSourceEditorPickerConfig"],"~/plugins/ToolDetailDialog":["ToolDetailPopup"],"~/plugins/appearance":["appearanceToggles","useAppearancePreferences"],"~/plugins/automaticUpdates":["checkInstalledUpdate","checkPluginUpdates","checkedUpdate","recheckPluginUpdates","useAutomaticChecks","useAvailableUpdates","useIncludeManager","usePluginUpdatesOff"],"~/plugins/catalog":["catalogSearchText","describeUses","formatSourceUrlLabel","listUses","pluginDisplayName","pluginSourceWebUrl"],"~/plugins/checkout":["verifyCheckout"],"~/plugins/developmentSources":["findDevelopmentSources"],"~/plugins/environmentSource":["discoverEnvironmentPlugins","environmentSource","pluginHome"],"~/plugins/inspectablePackage":["preparedToPackage"],"~/plugins/installSource":["clientEditSource","discoverCatalog","environmentDirectory","folderSource","githubSource","inspectSource","ownerChange","readCatalogLogo"],"~/plugins/managerDiff":["prepareDiff"],"~/plugins/managerHost":["ApproveDevelopment","ApproveEnable","ApproveInstall","IncludeInUpdates","isAbsolutePath","pluginCompatibilityError","pluginIconUrl","pluginManagement","runningPlugin","useLocalEnvironmentId","usePluginState","usePlugins"],"~/plugins/savedSources":["acceptTransfer","address","changeLibraries","defaultCatalog","defaultLibrary","followsLatest","libraryId","loadLibrary","openGithubLink","readLibraries","resetLibraries","samePluginOrigin","setDefaultCatalog"],"~/plugins/threadDetails":["setThreadDetail","useThreadDetailChoices"],"~/plugins/usePluginSourceLocation":["usePluginFolderLocation","usePluginSourceLocation"],"~/plugins/viewIcons":["IconPickerDialog","readIconImage","saveViewIconChoice","useViewIconChoice"],"~/plugins/views":["pluginViews","surfacePluginId","updateViewChoice","useSidebarActions","useViewChoices","viewOptions"],"~/rpc/atomRegistry":["appAtomRegistry"],"~/state/entities":["readProjects"],"~/state/environments":["useConnectedEnvironmentIds","useEnvironment","useEnvironmentConnected","useEnvironmentConnectedWithConfig","useEnvironmentLabel","useEnvironmentMachine"],"~/state/filesystem":["filesystemEnvironment","useFilesystemReadAccess"],"~/state/query":["useEnvironmentQuery"]}
 export default function activate({ modules }) {
 	const { prepareDiff } = modules["~/plugins/managerDiff"];
 	const { Suspense, createElement, forwardRef, useEffect, useMemo, useRef, useState } = modules["react"];
@@ -63,13 +63,17 @@ export default function activate({ modules }) {
 	const { GitHubIcon } = modules["~/components/Icons"];
 	const { SettingsGroup } = modules["~/components/settings/SettingsGroup"];
 	const { Collapsible, CollapsiblePanel, CollapsibleTrigger } = modules["~/components/ui/collapsible"];
+	const { Array: Array$1, String: String$1, Struct } = modules["effect/Schema"];
+	const { useLocalStorage } = modules["~/hooks/useLocalStorage"];
 	const { appearanceToggles, useAppearancePreferences } = modules["~/plugins/appearance"];
 	const { setThreadDetail, useThreadDetailChoices } = modules["~/plugins/threadDetails"];
 	const { Tooltip, TooltipPopup, TooltipTrigger } = modules["~/components/ui/tooltip"];
+	const { useNavigate } = modules["@tanstack/react-router"];
 	const { DndContext, PointerSensor, closestCenter, useSensor, useSensors } = modules["@dnd-kit/core"];
 	const { restrictToHorizontalAxis } = modules["@dnd-kit/modifiers"];
 	const { SortableContext, horizontalListSortingStrategy, useSortable } = modules["@dnd-kit/sortable"];
 	const { CSS } = modules["@dnd-kit/utilities"];
+	const { usePortalContainer } = modules["~/components/ui/portal-container"];
 	const { SidebarMenuButton, SidebarMenuItem } = modules["~/components/ui/sidebar"];
 	// ../../node_modules/.pnpm/lucide-react@0.564.0_react@19.3.0/node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.js
 	/**
@@ -4333,6 +4337,55 @@ Changes I want:
 			]
 		});
 	}
+	// src/views/buttonLayout.ts
+	var placements = {
+		composerActions: {
+			key: "composer",
+			title: "Message box",
+			location: "message box"
+		},
+		chatHeader: {
+			key: "chatHeader",
+			title: "Chat header",
+			location: "chat header"
+		}
+	};
+	var ids = Array$1(String$1);
+	var schema = Struct({
+		order: ids,
+		hidden: ids
+	});
+	var initial = {
+		order: [],
+		hidden: []
+	};
+	function useButtonLayout(spot) {
+		const { catalog } = usePluginState();
+		const [layout, save] = useLocalStorage(`frontend.plugins.${placements[spot].key}.${catalog.installation}`, initial, schema);
+		return {
+			visible: (id) => !layout.hidden.includes(id),
+			order: layout.order,
+			setVisible: (id, show) => save((current) => {
+				const hidden = current.hidden.filter((item) => item !== id);
+				return {
+					...current,
+					hidden: show ? hidden : [...hidden, id]
+				};
+			}),
+			move: (items, id, target) => save((current) => {
+				const order = [.../* @__PURE__ */ new Set([...current.order, ...items.map((item) => item.id)])];
+				const to = order.indexOf(target);
+				const from = order.indexOf(id);
+				if (to < 0 || from < 0 || from === to) return current;
+				order.splice(from, 1);
+				order.splice(to, 0, id);
+				return {
+					...current,
+					order
+				};
+			})
+		};
+	}
 	// src/shared/PluginAppearanceRows.tsx
 	function PluginAppearanceRows({ plugin }) {
 		const plugins = usePlugins();
@@ -4566,11 +4619,10 @@ Changes I want:
 		return /* @__PURE__ */ jsx(ViewControls, { rows });
 	}
 	// src/installed/PluginSettings.tsx
-	function PluginSettings({ composer, selected, clientSnapshot, disabled, run, requestRemoval, setTask, draft, onDraft }) {
+	function PluginSettings({ selected, clientSnapshot, disabled, run, requestRemoval, setTask, draft, onDraft }) {
 		const plugins = usePlugins();
 		const active = runningPlugin(selected, plugins);
 		const SettingsPanel = active?.SettingsPanel;
-		const actions = composer?.actions.filter((item) => item.pluginId === selected.id);
 		const prepare = (action) => setTask({
 			title: `${action} ${pluginDisplayName(selected)}`,
 			message: `In this T3 frontend checkout, follow AGENTS.md for plugins. ${action} the ${selected.id} plugin. Inspect local changes first. Preserve edits, do not activate code, and report the resulting revision for review.\n\n` + (action === "Customize" ? "Ask if the changes aren’t clear.\n\nChanges I want:\n" : "")
@@ -4615,19 +4667,10 @@ Changes I want:
 									/* @__PURE__ */ jsx(ViewSettings, { plugin: active })
 								]
 							}),
-							composer && actions && actions.length > 0 && /* @__PURE__ */ jsxs("section", {
-								className: "space-y-3 rounded-lg border p-4",
-								children: [/* @__PURE__ */ jsx("h3", {
-									className: "text-sm font-medium",
-									children: "Message box"
-								}), actions.map(({ id, action, visible }) => /* @__PURE__ */ jsxs("label", {
-									className: "flex items-center gap-2 text-sm",
-									children: [/* @__PURE__ */ jsx(Checkbox, {
-										checked: visible,
-										onCheckedChange: (checked) => composer.setVisible(id, checked)
-									}), actions.length === 1 ? "Show button in message box" : `Show ${action} in message box`]
-								}, id))]
-							}),
+							Object.keys(placements).map((spot) => /* @__PURE__ */ jsx(ButtonSettings, {
+								spot,
+								plugin: active
+							}, spot)),
 							Boolean(active.contribute?.appearanceToggles?.length) && /* @__PURE__ */ jsxs("section", {
 								className: "space-y-3 rounded-lg border p-4",
 								children: [/* @__PURE__ */ jsx("h3", {
@@ -4694,6 +4737,28 @@ Changes I want:
 					})]
 				})
 			]
+		});
+	}
+	function ButtonSettings({ spot, plugin }) {
+		const layout = useButtonLayout(spot);
+		const actions = plugin.contribute?.[spot];
+		if (!actions?.length) return null;
+		const { title, location } = placements[spot];
+		return /* @__PURE__ */ jsxs("section", {
+			className: "space-y-3 rounded-lg border p-4",
+			children: [/* @__PURE__ */ jsx("h3", {
+				className: "text-sm font-medium",
+				children: title
+			}), actions.map(({ id }) => {
+				const key = `${plugin.id}.${id}`;
+				return /* @__PURE__ */ jsxs("label", {
+					className: "flex items-center gap-2 text-sm",
+					children: [/* @__PURE__ */ jsx(Checkbox, {
+						checked: layout.visible(key),
+						onCheckedChange: (checked) => layout.setVisible(key, checked)
+					}), actions.length === 1 ? `Show button in ${location}` : `Show ${id} in ${location}`]
+				}, key);
+			})]
 		});
 	}
 	// src/installed/PluginSource.tsx
@@ -5666,7 +5731,6 @@ Changes I want:
 						inspectable,
 						disabled
 					}) : /* @__PURE__ */ jsx(PluginSettings, {
-						composer: manager.composer,
 						selected,
 						clientSnapshot,
 						disabled,
@@ -5743,6 +5807,7 @@ Changes I want:
 			visible,
 			move,
 			hide: () => setVisible(id, false),
+			hideLabel: "Hide from sidebar",
 			checklist,
 			children: [
 				places.map(({ value, label }) => {
@@ -5781,7 +5846,7 @@ Changes I want:
 			]
 		});
 	}
-	function ShortcutMenuItems({ id, pluginId, view, manage, visible, move, hide, children, checklist }) {
+	function ShortcutMenuItems({ id, pluginId, view, manage, visible, move, hide, hideLabel, children, checklist }) {
 		const { rows } = usePluginState();
 		const row = rows.find((candidate) => candidate.id === pluginId);
 		const name = row ? pluginDisplayName(row) : view?.title ?? pluginId;
@@ -5842,7 +5907,7 @@ Changes I want:
 					}) })] }),
 					/* @__PURE__ */ jsxs(MenuItem, {
 						onClick: hide,
-						children: [/* @__PURE__ */ jsx(EyeOff, { "aria-hidden": true }), view ? "Hide from sidebar" : "Hide from message box"]
+						children: [/* @__PURE__ */ jsx(EyeOff, { "aria-hidden": true }), hideLabel]
 					})
 				] }),
 				checklist && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(MenuSeparator, {}), /* @__PURE__ */ jsxs(MenuSub, { children: [/* @__PURE__ */ jsxs(MenuSubTrigger, { children: [/* @__PURE__ */ jsx(ListChecks, { "aria-hidden": true }), "Sidebar shortcuts"] }), /* @__PURE__ */ jsx(MenuSubPopup, { children: checklist })] })] }),
@@ -5865,7 +5930,9 @@ Changes I want:
 	* Escape ends the drag while the pointer is still down, so wait for the release.
 	*/
 	function shieldDrag({ activatorEvent }) {
-		const { pointerId } = activatorEvent;
+		const { pointerId, target } = activatorEvent;
+		const doc = target.ownerDocument;
+		const view = doc.defaultView;
 		const shield = new AbortController();
 		const options = {
 			capture: true,
@@ -5875,25 +5942,25 @@ Changes I want:
 			event.stopPropagation();
 			if (event.type === "click") event.preventDefault();
 		};
-		window.addEventListener("blur", () => shield.abort(), { signal: shield.signal });
-		window.addEventListener("mouseup", stop, options);
-		window.addEventListener("click", stop, options);
-		window.addEventListener("keydown", (event) => {
+		view.addEventListener("blur", () => shield.abort(), { signal: shield.signal });
+		view.addEventListener("mouseup", stop, options);
+		view.addEventListener("click", stop, options);
+		view.addEventListener("keydown", (event) => {
 			if (event.key !== "Escape") return;
 			event.stopPropagation();
 			event.preventDefault();
-			document.dispatchEvent(new PointerEvent("pointercancel"));
+			doc.dispatchEvent(new view.PointerEvent("pointercancel"));
 		}, options);
 		const released = (event) => {
 			if (event.pointerId === pointerId) setTimeout(() => shield.abort(), 50);
 		};
-		window.addEventListener("pointerup", released, options);
-		window.addEventListener("pointercancel", released, options);
+		view.addEventListener("pointerup", released, options);
+		view.addEventListener("pointercancel", released, options);
 	}
 	function useShortcutDrag(move) {
 		const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
 		return {
-			accessibility: { container: document.body },
+			accessibility: { container: usePortalContainer() ?? document.body },
 			sensors,
 			collisionDetection: closestCenter,
 			onDragEnd: ({ active, over }) => {
@@ -5932,26 +5999,26 @@ Changes I want:
 			isDragging
 		};
 	}
-	// src/views/ComposerActions.tsx
+	// src/views/Buttons.tsx
 	function singleButton(node) {
 		let current = node;
 		while (current.childElementCount === 1) {
 			current = current.children[0];
 			if (current.hasAttribute("hidden")) return;
-			if (current instanceof HTMLButtonElement) return current;
+			if (current instanceof current.ownerDocument.defaultView.HTMLButtonElement) return current;
 		}
 	}
 	function targetButton(event) {
 		const button = singleButton(event.currentTarget);
-		if (event.target instanceof Node && button?.contains(event.target)) return button;
+		if (button?.contains(event.target)) return button;
 	}
-	function ComposerShortcut({ item, press, movable, open }) {
+	function ButtonShortcut({ item, press, movable, open }) {
 		const { listeners, ref, style, isDragging } = useSortableShortcut(item.id, !movable);
 		return /* @__PURE__ */ jsx("div", {
 			ref,
 			style,
 			"data-plugin-action": item.id,
-			className: isDragging ? "relative z-10 shrink-0" : "shrink-0 not-has-[>:not(:empty)]:hidden",
+			className: isDragging ? "relative z-10 shrink-0" : "shrink-0 empty:hidden",
 			onPointerDownCapture: (event) => {
 				if (!movable || !event.isTrusted || !event.isPrimary || event.button !== 0 || !targetButton(event)) return;
 				press.current = event.nativeEvent;
@@ -5968,9 +6035,10 @@ Changes I want:
 				const down = press.current;
 				press.current = null;
 				const button = targetButton(event);
-				if (!down || !button || event.button !== 0 || !(down.target instanceof Node) || !button.contains(down.target)) return;
-				button.dispatchEvent(new PointerEvent("pointerdown", down));
-				button.dispatchEvent(new MouseEvent("mousedown", down));
+				if (!down || !button || event.button !== 0 || !button.contains(down.target)) return;
+				const view = button.ownerDocument.defaultView;
+				button.dispatchEvent(new view.PointerEvent("pointerdown", down));
+				button.dispatchEvent(new view.MouseEvent("mousedown", down));
 			},
 			onContextMenu: (event) => {
 				if (event.defaultPrevented) return;
@@ -5985,7 +6053,7 @@ Changes I want:
 				const button = singleButton(event.currentTarget);
 				if (!button || event.target !== button) return;
 				event.preventDefault();
-				button.dispatchEvent(new MouseEvent("contextmenu", {
+				button.dispatchEvent(new button.ownerDocument.defaultView.MouseEvent("contextmenu", {
 					bubbles: true,
 					cancelable: true
 				}));
@@ -5993,7 +6061,23 @@ Changes I want:
 			children: item.content
 		});
 	}
-	function ComposerActions({ items, move, hide, manage }) {
+	function Buttons({ spot, items }) {
+		if (spot === "messageActions" || spot === "selectionMenu") return items.map((item) => item.content);
+		return /* @__PURE__ */ jsx(ButtonRow, {
+			spot,
+			items
+		});
+	}
+	function ButtonRow({ spot, items: registered }) {
+		const navigate = useNavigate();
+		const layout = useButtonLayout(spot);
+		const placement = placements[spot];
+		const rank = (id) => {
+			const index = layout.order.indexOf(id);
+			return index < 0 ? layout.order.length : index;
+		};
+		const items = registered.filter((item) => layout.visible(item.id)).sort((a, b) => rank(a.id) - rank(b.id));
+		const move = (id, target) => layout.move(registered, id, target);
 		const press = useRef(null);
 		const [buttons, setButtons] = useState([]);
 		const [observe] = useState(() => (row) => {
@@ -6014,6 +6098,7 @@ Changes I want:
 		const visible = items.filter((item) => buttons.includes(item.id));
 		const [menu, setMenu] = useState();
 		const selected = visible.find((item) => item.id === menu?.id);
+		if (!items.length) return null;
 		return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(ShortcutStrip, {
 			items: visible,
 			move,
@@ -6024,7 +6109,7 @@ Changes I want:
 			children: /* @__PURE__ */ jsx("div", {
 				className: "contents",
 				ref: observe,
-				children: items.map((item) => /* @__PURE__ */ jsx(ComposerShortcut, {
+				children: items.map((item) => /* @__PURE__ */ jsx(ButtonShortcut, {
 					item,
 					press,
 					movable: visible.length > 1 && buttons.includes(item.id),
@@ -6042,17 +6127,21 @@ Changes I want:
 			},
 			children: menu && selected && /* @__PURE__ */ jsx(MenuPopup, {
 				align: "start",
-				side: "top",
+				side: spot === "chatHeader" ? "bottom" : "top",
 				anchor: { getBoundingClientRect: () => menu.rect },
 				finalFocus: () => menu.button,
-				"aria-label": "Message box button",
+				"aria-label": `${placement.title} button`,
 				children: /* @__PURE__ */ jsx(ShortcutMenuItems, {
 					id: selected.id,
 					pluginId: selected.pluginId,
-					manage: () => manage(selected.pluginId),
+					manage: () => void navigate({
+						to: "/settings/plugins",
+						search: { plugin: selected.pluginId }
+					}),
 					visible,
 					move,
-					hide: () => hide(selected.id)
+					hide: () => layout.setVisible(selected.id, false),
+					hideLabel: `Hide from ${placement.location}`
 				})
 			})
 		})] });
@@ -6304,7 +6393,7 @@ Changes I want:
 		DiffView: PluginDiffView,
 		ViewIcon,
 		ViewDialog,
-		ComposerActions,
+		Buttons,
 		SidebarItems,
 		ShortcutItems,
 		SidebarShortcuts,

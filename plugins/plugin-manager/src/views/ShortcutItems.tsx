@@ -61,6 +61,7 @@ export function ShortcutItems({
       visible={visible}
       move={move}
       hide={() => setVisible(id, false)}
+      hideLabel="Hide from sidebar"
       checklist={checklist}
     >
       {places.map(({ value, label }) => {
@@ -113,6 +114,7 @@ export function ShortcutMenuItems({
   visible,
   move,
   hide,
+  hideLabel,
   children,
   checklist,
 }: {
@@ -123,6 +125,7 @@ export function ShortcutMenuItems({
   visible: readonly { id: string }[];
   move: (id: string, target: string) => void;
   hide: () => void;
+  hideLabel: string;
   children?: ReactNode;
   checklist?: ReactNode;
 }) {
@@ -183,7 +186,7 @@ export function ShortcutMenuItems({
         )}
         <MenuItem onClick={hide}>
           <EyeOffIcon aria-hidden />
-          {view ? "Hide from sidebar" : "Hide from message box"}
+          {hideLabel}
         </MenuItem>
       </MenuGroup>
       {checklist && (
