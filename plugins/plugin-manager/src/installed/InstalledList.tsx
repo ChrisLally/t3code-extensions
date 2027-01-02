@@ -1,3 +1,4 @@
+import { ChevronRightIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
@@ -11,6 +12,7 @@ import {
 } from "~/components/ui/table";
 import { pluginDisplayName as displayName } from "~/plugins/catalog";
 import type { Row as PluginRow } from "~/plugins/registry";
+import { cn } from "~/lib/utils";
 
 export function status(row: PluginRow) {
   if (row.error) return "Needs attention";
@@ -18,10 +20,9 @@ export function status(row: PluginRow) {
   return row.running ? "Enabled" : "Disabled";
 }
 
-export type SourceLabel = { label: string; detail?: string | undefined };
+export type SourceNote = { label: string; detail?: string | undefined };
 
 // Hidden by the table's own width, because this page also opens in the narrow right panel.
-const sourceColumn = "hidden @3xl:table-cell";
 const versionColumn = "hidden @xl:table-cell";
 
 function InstalledRow({
@@ -39,12 +40,21 @@ function InstalledRow({
   version?: string | undefined;
   description?: string | undefined;
   html?: boolean;
-  source: SourceLabel;
+  source: SourceNote | undefined;
   open: () => void;
   logo: ReactNode;
   status: ReactNode;
   control: ReactNode;
 }) {
+  const note = (className: string) =>
+    source && (
+      <span
+        className={cn("block truncate text-xs text-muted-foreground", className)}
+        title={source.detail ?? source.label}
+      >
+        {source.label}
+      </span>
+    );
   return (
     // The name's button is what keyboards and screen readers use; its click lands here.
     <TableRow className="cursor-pointer" onClick={open}>
@@ -66,27 +76,26 @@ function InstalledRow({
                 </Badge>
               )}
             </span>
+            {note("@xl:hidden")}
             {description && (
               <span className="block truncate text-muted-foreground">{description}</span>
             )}
           </span>
         </span>
       </TableCell>
-      <TableCell className={versionColumn + " text-muted-foreground"} title={version}>
+      <TableCell className={versionColumn + " text-muted-foreground"}>
         {/* Every catalog version starts with 0.0.0-. The details show it in full. */}
-        {version?.replace(/^0\.0\.0-/, "")}
-      </TableCell>
-      <TableCell
-        className={sourceColumn + " truncate text-muted-foreground"}
-        title={source.detail ?? source.label}
-      >
-        {source.label}
+        <span title={version}>{version?.replace(/^0\.0\.0-/, "")}</span>
+        {note("")}
       </TableCell>
       <TableCell className="whitespace-normal">
         <span className="flex flex-wrap items-center gap-1.5">{status}</span>
       </TableCell>
-      <TableCell className="cursor-default pr-4" onClick={(event) => event.stopPropagation()}>
+      <TableCell className="cursor-default" onClick={(event) => event.stopPropagation()}>
         <span className="flex justify-end">{control}</span>
+      </TableCell>
+      <TableCell aria-hidden className="pr-4 pl-0">
+        <ChevronRightIcon className="ml-auto size-4 text-muted-foreground" />
       </TableCell>
     </TableRow>
   );
@@ -108,7 +117,7 @@ export function InstalledList({
     logo: ReactNode;
     version: string;
     description: string;
-    source: SourceLabel;
+    source: SourceNote | undefined;
     staged: boolean;
     development: "off" | "running" | "failed";
   };
@@ -117,7 +126,7 @@ export function InstalledList({
   open: (id: string) => void;
   review: (id: string) => void;
   renderLogo: (row: PluginRow) => ReactNode;
-  renderSource: (row: PluginRow) => SourceLabel;
+  renderSource: (row: PluginRow) => SourceNote | undefined;
   renderSwitch: (row: PluginRow) => ReactNode;
 }) {
   const updateButton = (id: string, name: string) => {
@@ -147,18 +156,16 @@ export function InstalledList({
             <TableHead scope="col" className="pl-4">
               Plugin
             </TableHead>
-            <TableHead scope="col" className={versionColumn + " w-28"}>
+            <TableHead scope="col" className={versionColumn + " w-40"}>
               Version
-            </TableHead>
-            <TableHead scope="col" className={sourceColumn + " w-52"}>
-              Source
             </TableHead>
             <TableHead scope="col" className="w-34">
               Status
             </TableHead>
-            <TableHead scope="col" className="w-16 pr-4 text-right">
+            <TableHead scope="col" className="w-16 text-right">
               On
             </TableHead>
+            <TableHead aria-hidden className="w-9 pr-4 pl-0" />
           </TableRow>
         </TableHeader>
         <TableBody>

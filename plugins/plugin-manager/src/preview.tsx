@@ -64,7 +64,7 @@ function Preview() {
           logo: <BlocksIcon className="size-5" />,
           version: manifest.version,
           description: manifest.description,
-          source: { label: "Folder · workstation" },
+          source: undefined,
           staged: false,
           development: "running",
         }}
@@ -72,7 +72,9 @@ function Preview() {
         updates={[{ id: "project-notes", included: false }]}
         open={select}
         review={select}
-        renderSource={() => ({ label: "ChrisLally/t3code-plugin-catalog" })}
+        renderSource={(row) =>
+          row.id === "project-notes" ? { label: "someone/their-plugins" } : undefined
+        }
         renderLogo={() => <BlocksIcon className="size-5" />}
         renderSwitch={(item) => (
           <Switch

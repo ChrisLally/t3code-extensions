@@ -390,7 +390,7 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
             logo: managerLogo,
             version: manager.version,
             description: manager.description,
-            source: managerSource(manager),
+            source: managerSource(manager, libraries),
             staged: manager.staged,
             development: !managerDeveloping
               ? "off"
