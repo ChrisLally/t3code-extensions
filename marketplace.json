@@ -9,6 +9,12 @@
   ],
   "plugins": [
     {
+      "name": "themes",
+      "keywords": ["appearance", "colors", "dark mode", "light mode", "gallery"],
+      "description": "Browse community themes, try one on your app, then keep it or undo it.",
+      "source": "./plugins/themes"
+    },
+    {
       "name": "project-decisions-log",
       "keywords": ["bookmarks", "questions", "answers", "notes", "project"],
       "description": "Save messages, selections and answers in a searchable project log on this device.",

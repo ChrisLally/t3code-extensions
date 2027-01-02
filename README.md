@@ -36,6 +36,10 @@ If you don’t see **Settings → Plugins**, follow the [prebuilt frontend setup
 
 [Settings Surfaces](plugins/settings-surfaces/) opens the Settings pages you choose, such as Plugins or Archived threads, as right-panel surfaces beside your chat.
 
+## Themes
+
+[Themes](plugins/themes/) lets you browse community themes, try one on your app, then keep it or undo it.
+
 ## Sample plugins
 
 - [Counter](plugins/counter/) demonstrates a local HTML surface, theme changes and frame checks.
@@ -69,7 +73,7 @@ Every JavaScript plugin lists what it touches in `uses` in its `plugin.json`. Fo
 
 ### Theme list
 
-[themes/themes.json](themes/themes.json) lists the community themes from [T3 Themes](https://t3themes.com), for a Themes plugin that isn’t published yet. [A GitHub Action](.github/workflows/refresh-themes.yml) rebuilds it daily and commits only when a theme changes. It fails without changing the list if T3’s parser rejects a theme. Themes with a background image are left out, because T3 doesn’t load that image for a theme saved in the app.
+[themes/themes.json](themes/themes.json) lists the community themes from [T3 Themes](https://t3themes.com), for the [Themes](plugins/themes/) plugin. [A GitHub Action](.github/workflows/refresh-themes.yml) rebuilds it daily and commits only when a theme changes. It fails without changing the list if T3’s parser rejects a theme. Themes with a background image are left out, because T3 doesn’t load that image for a theme saved in the app.
 
 The list stays outside `plugins/`, because T3 Code treats any change to a plugin’s folder as an update. To rebuild it locally, use an installed frontend checkout and a T3 Themes clone with its full history:
 

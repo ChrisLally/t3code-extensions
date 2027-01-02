@@ -14,6 +14,52 @@
   ],
   "plugins": [
     {
+      "source": "./plugins/themes",
+      "manifest": {
+        "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+        "name": "themes",
+        "keywords": [
+          "appearance",
+          "colors",
+          "dark mode",
+          "light mode",
+          "gallery"
+        ],
+        "displayName": "Themes",
+        "description": "Browse community themes, try one on your app, then keep it or undo it.",
+        "author": {
+          "name": "Christopher Lally"
+        },
+        "license": "MIT",
+        "extensions": {
+          "com.christopherlally.t3code-plugins": {
+            "minFrontendVersion": "0.0.0-20270101.28",
+            "hostModules": true,
+            "icon": {
+              "mask": "com.christopherlally.t3code-plugins/mark.png"
+            },
+            "screenshots": [
+              {
+                "light": "com.christopherlally.t3code-plugins/screenshots/gallery-light.png",
+                "dark": "com.christopherlally.t3code-plugins/screenshots/gallery-dark.png",
+                "alt": "Themes gallery with a search box, filters, and screenshot cards for the Slack Slate and Commit Evening Rain themes"
+              },
+              {
+                "light": "com.christopherlally.t3code-plugins/screenshots/trial-light.png",
+                "dark": "com.christopherlally.t3code-plugins/screenshots/trial-dark.png",
+                "alt": "Sample of trying the Farmlands theme, with a bar offering Keep, Undo and Back to themes above a picture of the themed app"
+              }
+            ],
+            "uses": [
+              "network",
+              "changes-settings"
+            ]
+          }
+        },
+        "version": "0.0.0-20270101.1"
+      }
+    },
+    {
       "source": "./plugins/project-decisions-log",
       "manifest": {
         "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
