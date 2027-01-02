@@ -13,10 +13,10 @@ import {
 import { Button } from "~/components/ui/button";
 import { Switch } from "~/components/ui/switch";
 import { toastManager } from "~/components/ui/toast";
-import { Tooltip, TooltipPopup, TooltipTrigger } from "~/components/ui/tooltip";
 import {
   checkedUpdate,
   checkInstalledUpdate,
+  checkPluginUpdates,
   useAvailableUpdates,
   usePluginUpdatesOff,
 } from "~/plugins/automaticUpdates";
@@ -26,6 +26,7 @@ import { pluginCompatibilityError, pluginManagement, usePluginState } from "~/pl
 import type { ManagerInfo } from "~/plugins/managerSession";
 import { useDevelopmentReview } from "~/plugins/PluginDevelopment";
 import type { Row as PluginRow } from "~/plugins/registry";
+import { useConnectedEnvironmentIds } from "~/state/environments";
 import { InstallPluginDialog } from "./install/InstallPluginDialog";
 import { AgentTask, type AgentTaskRequest } from "./installed/AgentTask";
 import { DevelopmentReview } from "./installed/DevelopmentReview";
@@ -35,6 +36,7 @@ import { InstalledList } from "./installed/InstalledList";
 import { PluginDetails } from "./installed/PluginDetails";
 import { PluginSettings } from "./installed/PluginSettings";
 import { PluginSource } from "./installed/PluginSource";
+import { managerSource, pluginSource, skipsUpdateCheck } from "./installed/pluginSource";
 import { useInspectablePackage } from "./installed/useInspectablePackage";
 import { ManagerDetails } from "./settings/ManagerDetails";
 import { ManagerSettings } from "./settings/ManagerSettings";
@@ -54,11 +56,13 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
   const updatesOff = usePluginUpdatesOff();
   const { rows, busy, catalog, error, rejected } = usePluginState();
   const managerDeveloping = manager.development.state !== "off";
-  const updates = offers.filter(({ id }) =>
+  const connected = useConnectedEnvironmentIds();
+  // Development copies have their own checks.
+  const canOffer = ({ id }: { id: string }) =>
     id === "plugin-manager"
       ? !managerDeveloping
-      : !rows.some((row) => row.id === id && row.development),
-  );
+      : !rows.some((row) => row.id === id && row.development);
+  const updates = offers.filter(canOffer);
   const [removal, setRemoval] = useState<{
     id: string;
     name: string;
@@ -79,6 +83,7 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
     null,
   );
   const [checkingUpdate, setCheckingUpdate] = useState<string | null>(null);
+  const [checkingAll, setCheckingAll] = useState(false);
   const updateController = useRef<AbortController | null>(null);
 
   const resetUpdateState = () => {
@@ -205,11 +210,42 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
     }
   };
 
-  const renderActions = (row: PluginRow, compact: boolean) => (
+  const checkAll = async () => {
+    setFailure("");
+    setCheckingAll(true);
+    try {
+      await pluginManagement.refresh();
+      if (updatesOff) return;
+      const report = await checkPluginUpdates();
+      // Failures appear above the list.
+      if (report.checkError || report.failures.length) return;
+      const skipped = rows.filter((row) =>
+        skipsUpdateCheck(row, pluginManagement.installedCopy(row.id), connected),
+      );
+      toastManager.add({
+        type: "success",
+        title: report.offers.some(canOffer) ? "Plugin updates found" : "No plugin updates found",
+        ...(skipped.length && { description: `Not checked: ${skipped.map(displayName).join(", ")}` }),
+      });
+    } catch (cause) {
+      setFailure(cause instanceof Error ? cause.message : String(cause));
+    } finally {
+      setCheckingAll(false);
+    }
+  };
+  const openPlugin = (id: string) => show(id === "plugin-manager" ? "manager" : { id });
+  const reviewOffer = (id: string) => {
+    openPlugin(id);
+    if (id === "plugin-manager") return manager.reviewChecked();
+    const row = rows.find((r) => r.id === id);
+    const next = row && checkedUpdate(id, row.revision);
+    if (next) startUpdateReview(row, next);
+  };
+
+  const renderActions = (row: PluginRow) => (
     <div className="flex shrink-0 items-center gap-2">
       <PluginUpdateButton
         row={row}
-        compact={compact}
         disabled={disabled || editingSource || updatesOff}
         checking={checkingUpdate === row.id}
         onCheck={(files) => void checkForUpdates(row, files)}
@@ -218,19 +254,17 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
     </div>
   );
 
-  const managerUpdate = (compact: boolean) =>
+  const managerUpdate =
     !manager.staged &&
     !manager.review &&
     !managerDeveloping && (
       <UpdateButton
         name="Plugin Manager"
-        compact={compact}
         disabled={!!manager.task || disabled || updatesOff}
         checking={manager.task === "checking"}
         label={manager.task === "checking" ? "Checking…" : "Check for updates"}
         onClick={() => {
-          if (compact) show("manager");
-          else setDetailTab("Overview");
+          setDetailTab("Overview");
           manager.check();
         }}
       />
@@ -273,25 +307,18 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
         title="Installed plugins"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <Button
-                    size="icon-sm"
-                    variant="outline"
-                    aria-label="Refresh plugins"
-                    disabled={disabled}
-                    onClick={() => void run(() => pluginManagement.refresh())}
-                  />
-                }
-              >
-                <RefreshCwIcon
-                  aria-hidden
-                  className={busy ? "motion-safe:animate-spin" : undefined}
-                />
-              </TooltipTrigger>
-              <TooltipPopup side="top">Refresh plugins</TooltipPopup>
-            </Tooltip>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={disabled || checkingAll}
+              onClick={() => void checkAll()}
+            >
+              <RefreshCwIcon
+                aria-hidden
+                className={busy || checkingAll ? "motion-safe:animate-spin" : undefined}
+              />
+              {updatesOff ? "Refresh plugins" : checkingAll ? "Checking…" : "Check for updates"}
+            </Button>
             <Button size="sm" onClick={() => show("install")}>
               <PlusIcon aria-hidden />
               Install plugin
@@ -337,30 +364,21 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
           manager={{
             version: manager.version,
             description: manager.description,
-            builtIn: manager.builtIn,
+            source: managerSource(manager),
             staged: manager.staged,
-            development: managerDeveloping,
-            open: () => {
-              show("manager");
-              if (
-                !manager.staged &&
-                !manager.task &&
-                updates.some((o) => o.id === "plugin-manager")
-              )
-                manager.reviewChecked();
-            },
-            actions: managerUpdate(true),
+            development: !managerDeveloping
+              ? "off"
+              : manager.development.fallback
+                ? "failed"
+                : "running",
           }}
           rows={rows}
-          open={(id) => {
-            show({ id });
-            const row = rows.find((r) => r.id === id);
-            if (!row || !updates.some((o) => o.id === id)) return;
-            const next = checkedUpdate(id, row.revision);
-            if (next) startUpdateReview(row, next);
-          }}
+          disabled={disabled || !!manager.task}
+          open={openPlugin}
+          review={reviewOffer}
           renderLogo={(row) => <PluginLogo row={row} />}
-          renderActions={(row) => renderActions(row, true)}
+          renderSource={(row) => pluginSource(row, pluginManagement.installedCopy(row.id))}
+          renderSwitch={renderSwitch}
         />
       </SettingsSection>
       {rows.some((r) => r.pending) && (
@@ -406,7 +424,7 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
         confirming={!!confirming}
         actions={
           managing &&
-          (isManager ? managerUpdate(false) : selected && renderActions(selected, false))
+          (isManager ? managerUpdate : selected && renderActions(selected))
         }
         onClose={() => {
           if (isManager) manager.dismiss();

@@ -10,7 +10,6 @@ import { useEnvironmentConnectedWithConfig } from "~/state/environments";
 export function UpdateButton({
   name,
   disabled,
-  compact,
   checking,
   label,
   hint = label,
@@ -19,7 +18,6 @@ export function UpdateButton({
 }: {
   name: string;
   disabled: boolean;
-  compact: boolean;
   checking: boolean;
   label: string;
   hint?: string;
@@ -30,14 +28,14 @@ export function UpdateButton({
     <Tooltip>
       <TooltipTrigger render={<span className="inline-flex" />}>
         <Button
-          size={compact ? "icon-sm" : "sm"}
-          variant={compact ? "ghost" : "outline"}
+          size="sm"
+          variant="outline"
           aria-label={hint + " · " + name}
           disabled={disabled}
           onClick={onClick}
         >
           <Icon aria-hidden className={checking ? "motion-safe:animate-spin" : undefined} />
-          {!compact && <span className="hidden sm:inline">{label}</span>}
+          <span className="hidden sm:inline">{label}</span>
         </Button>
       </TooltipTrigger>
       <TooltipPopup side="top">{hint}</TooltipPopup>
@@ -49,13 +47,11 @@ export function PluginUpdateButton({
   row,
   disabled,
   checking,
-  compact,
   onCheck,
 }: {
   row: PluginRow;
   disabled: boolean;
   checking: boolean;
-  compact: boolean;
   onCheck: (files?: File[]) => void;
 }) {
   const input = useRef<HTMLInputElement>(null);
@@ -73,7 +69,6 @@ export function PluginUpdateButton({
       <UpdateButton
         name={displayName(row)}
         disabled={disabled || !!offline}
-        compact={compact}
         checking={checking}
         label={label}
         hint={hint}

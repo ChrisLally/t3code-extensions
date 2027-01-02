@@ -55,7 +55,7 @@ Use a frontend that supports the [Agent Plugins 1.1.0 manifest with the T3 UI ex
 3. Choose a plugin and review its files and revision. JavaScript plugins can read conversations and run commands in connected environments. Choose **Install plugin** only if you trust the code.
 4. Choose **Reload frontend** if prompted.
 
-In **Settings → Plugins**, choose **Check for updates** beside the plugin’s switch or in its detail header. On older releases, open the plugin’s **Settings** to find this action. Review the changes before choosing **Apply update**.
+In **Settings → Plugins**, choose **Check for updates** above the list, or open a plugin to check only that one. On older releases, open the plugin’s **Settings** to find this action. Review the changes before choosing **Apply update**.
 
 ## Versioning
 

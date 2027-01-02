@@ -1,7 +1,7 @@
-// @t3-plugin-imports {"lucide-react":["BlocksIcon","ChevronLeftIcon","ChevronRightIcon","CodeIcon","EllipsisIcon","ExpandIcon","ExternalLinkIcon","FolderOpenIcon","GitBranchIcon","ImageIcon","LayoutGridIcon","MoonIcon","PlusIcon","RefreshCwIcon","SearchIcon","ServerIcon","SettingsIcon","StoreIcon","SunIcon","Trash2Icon","TriangleAlertIcon","WrapTextIcon"],"react":["Suspense","useEffect","useRef","useState"],"react/jsx-runtime":["Fragment","jsx","jsxs"],"~/components/AppRouteModal":["AppRouteModalClose"],"~/components/RenderErrorBoundary":["RenderErrorBoundary"],"~/components/WorkspaceBreadcrumb":["WorkspaceBreadcrumb","WorkspaceBreadcrumbItem","WorkspaceBreadcrumbSeparator","WorkspaceBreadcrumbText"],"~/components/diffs/StyledDiffCodeView":["StyledDiffCodeView"],"~/components/files/fileSurfaceChrome":["FileSurfaceAction"],"~/components/settings/SettingsGroup":["SettingsGroup"],"~/components/settings/settingsLayout":["SettingResetButton","SettingsRow","SettingsSection"],"~/components/ui/alert-dialog":["AlertDialog","AlertDialogClose","AlertDialogDescription","AlertDialogFooter","AlertDialogHeader","AlertDialogPopup","AlertDialogTitle"],"~/components/ui/badge":["Badge"],"~/components/ui/button":["Button","InlineButton"],"~/components/ui/checkbox":["Checkbox"],"~/components/ui/collapsible":["Collapsible","CollapsiblePanel","CollapsibleTrigger"],"~/components/ui/dialog":["Dialog","DialogDescription","DialogHeader","DialogPanel","DialogPopup","DialogTitle","DialogTrigger"],"~/components/ui/input":["Input"],"~/components/ui/input-group":["InputGroup","InputGroupAddon","InputGroupInput"],"~/components/ui/menu":["Menu","MenuCheckboxItem","MenuGroup","MenuGroupLabel","MenuItem","MenuPopup","MenuTrigger"],"~/components/ui/select":["Select","SelectItem","SelectPopup","SelectTrigger","SelectValue"],"~/components/ui/shared-tooltip":["SharedTooltipTrigger"],"~/components/ui/sidebar":["SidebarMenuButton","SidebarMenuItem"],"~/components/ui/spinner":["Spinner"],"~/components/ui/switch":["Switch"],"~/components/ui/table":["Table","TableBody","TableCell","TableHead","TableHeader","TableRow"],"~/components/ui/toast":["toastManager"],"~/components/ui/toggle-group":["ToggleGroup","ToggleGroupItem"],"~/components/ui/tooltip":["Tooltip","TooltipPopup","TooltipTrigger"],"~/hooks/useSettings":["useClientSettings"],"~/hooks/useTheme":["useTheme"],"~/lib/diffRendering":["useDiffThemeName"],"~/lib/syntaxHighlighting":["PREFERRED_HIGHLIGHTER"],"~/lib/utils":["cn"],"~/plugins/AgentTaskDialog":["AgentTaskDialog"],"~/plugins/DialogSidebar":["DialogNavItem","DialogSidebar"],"~/plugins/PluginBoundary":["PluginBoundary"],"~/plugins/PluginDevelopment":["useDevelopmentControls","useDevelopmentReview"],"~/plugins/PluginViewIcon":["LucideIcon","PluginViewIcon","loadLucideIconNames"],"~/plugins/SourceFileBrowser":["SourceFileBrowser","SourceMarkdown","SourcePreview"],"~/plugins/SourceFileHeader":["SourceEditorPicker","useSourceEditorPickerConfig"],"~/plugins/ToolDetailDialog":["ToolDetailPopup"],"~/plugins/appearance":["appearanceToggles","useAppearancePreferences"],"~/plugins/automaticUpdates":["checkInstalledUpdate","checkedUpdate","useAutomaticChecks","useAvailableUpdates","usePluginUpdatesOff"],"~/plugins/catalog":["catalogSearchText","describeUses","formatSourceUrlLabel","listUses","pluginDisplayName","pluginSourceWebUrl"],"~/plugins/checkout":["verifyCheckout"],"~/plugins/developmentSources":["findDevelopmentSources"],"~/plugins/environmentSource":["discoverEnvironmentPlugins","environmentSource","pluginHome"],"~/plugins/inspectablePackage":["preparedToPackage"],"~/plugins/installSource":["clientEditSource","discoverCatalog","environmentDirectory","folderSource","githubSource","inspectSource","ownerChange","readCatalogLogo"],"~/plugins/managerDiff":["prepareDiff"],"~/plugins/managerHost":["ApproveDevelopment","ApproveEnable","ApproveInstall","IncludeInUpdates","isAbsolutePath","pluginCompatibilityError","pluginIconUrl","pluginManagement","runningPlugin","useLocalEnvironmentId","usePluginState","usePlugins"],"~/plugins/savedSources":["acceptTransfer","address","changeLibraries","defaultCatalog","defaultLibrary","libraryId","loadLibrary","readLibraries","resetLibraries","samePluginOrigin","setDefaultCatalog"],"~/plugins/threadDetails":["setThreadDetail","useThreadDetailChoices"],"~/plugins/usePluginSourceLocation":["usePluginFolderLocation","usePluginSourceLocation"],"~/plugins/views":["pluginViews","surfacePluginId","useSidebarActions","useViewChoices","viewOptions"],"~/state/entities":["readProjects"],"~/state/environments":["useConnectedEnvironmentIds","useEnvironmentConnected","useEnvironmentConnectedWithConfig","useEnvironmentLabel"],"~/state/filesystem":["filesystemEnvironment","useFilesystemReadAccess"],"~/state/query":["useEnvironmentQuery"]}
+// @t3-plugin-imports {"lucide-react":["BlocksIcon","ChevronLeftIcon","ChevronRightIcon","CodeIcon","EllipsisIcon","ExpandIcon","ExternalLinkIcon","FolderOpenIcon","GitBranchIcon","ImageIcon","LayoutGridIcon","MoonIcon","PlusIcon","RefreshCwIcon","SearchIcon","ServerIcon","SettingsIcon","StoreIcon","SunIcon","Trash2Icon","WrapTextIcon"],"react":["Suspense","useEffect","useRef","useState"],"react/jsx-runtime":["Fragment","jsx","jsxs"],"~/components/AppRouteModal":["AppRouteModalClose"],"~/components/RenderErrorBoundary":["RenderErrorBoundary"],"~/components/WorkspaceBreadcrumb":["WorkspaceBreadcrumb","WorkspaceBreadcrumbItem","WorkspaceBreadcrumbSeparator","WorkspaceBreadcrumbText"],"~/components/diffs/StyledDiffCodeView":["StyledDiffCodeView"],"~/components/files/fileSurfaceChrome":["FileSurfaceAction"],"~/components/settings/SettingsGroup":["SettingsGroup"],"~/components/settings/settingsLayout":["SettingResetButton","SettingsRow","SettingsSection"],"~/components/ui/alert-dialog":["AlertDialog","AlertDialogClose","AlertDialogDescription","AlertDialogFooter","AlertDialogHeader","AlertDialogPopup","AlertDialogTitle"],"~/components/ui/badge":["Badge"],"~/components/ui/button":["Button","InlineButton"],"~/components/ui/checkbox":["Checkbox"],"~/components/ui/collapsible":["Collapsible","CollapsiblePanel","CollapsibleTrigger"],"~/components/ui/dialog":["Dialog","DialogDescription","DialogHeader","DialogPanel","DialogPopup","DialogTitle","DialogTrigger"],"~/components/ui/input":["Input"],"~/components/ui/input-group":["InputGroup","InputGroupAddon","InputGroupInput"],"~/components/ui/menu":["Menu","MenuCheckboxItem","MenuGroup","MenuGroupLabel","MenuItem","MenuPopup","MenuTrigger"],"~/components/ui/select":["Select","SelectItem","SelectPopup","SelectTrigger","SelectValue"],"~/components/ui/shared-tooltip":["SharedTooltipTrigger"],"~/components/ui/sidebar":["SidebarMenuButton","SidebarMenuItem"],"~/components/ui/spinner":["Spinner"],"~/components/ui/switch":["Switch"],"~/components/ui/table":["Table","TableBody","TableCell","TableHead","TableHeader","TableRow"],"~/components/ui/toast":["toastManager"],"~/components/ui/toggle-group":["ToggleGroup","ToggleGroupItem"],"~/components/ui/tooltip":["Tooltip","TooltipPopup","TooltipTrigger"],"~/hooks/useSettings":["useClientSettings"],"~/hooks/useTheme":["useTheme"],"~/lib/diffRendering":["useDiffThemeName"],"~/lib/syntaxHighlighting":["PREFERRED_HIGHLIGHTER"],"~/lib/utils":["cn"],"~/plugins/AgentTaskDialog":["AgentTaskDialog"],"~/plugins/DialogSidebar":["DialogNavItem","DialogSidebar"],"~/plugins/PluginBoundary":["PluginBoundary"],"~/plugins/PluginDevelopment":["useDevelopmentControls","useDevelopmentReview"],"~/plugins/PluginViewIcon":["LucideIcon","PluginViewIcon","loadLucideIconNames"],"~/plugins/SourceFileBrowser":["SourceFileBrowser","SourceMarkdown","SourcePreview"],"~/plugins/SourceFileHeader":["SourceEditorPicker","useSourceEditorPickerConfig"],"~/plugins/ToolDetailDialog":["ToolDetailPopup"],"~/plugins/appearance":["appearanceToggles","useAppearancePreferences"],"~/plugins/automaticUpdates":["checkInstalledUpdate","checkPluginUpdates","checkedUpdate","useAutomaticChecks","useAvailableUpdates","usePluginUpdatesOff"],"~/plugins/catalog":["catalogSearchText","describeUses","formatSourceUrlLabel","listUses","pluginDisplayName","pluginSourceWebUrl"],"~/plugins/checkout":["verifyCheckout"],"~/plugins/developmentSources":["findDevelopmentSources"],"~/plugins/environmentSource":["discoverEnvironmentPlugins","environmentSource","pluginHome"],"~/plugins/inspectablePackage":["preparedToPackage"],"~/plugins/installSource":["clientEditSource","discoverCatalog","environmentDirectory","folderSource","githubSource","inspectSource","ownerChange","readCatalogLogo"],"~/plugins/managerDiff":["prepareDiff"],"~/plugins/managerHost":["ApproveDevelopment","ApproveEnable","ApproveInstall","IncludeInUpdates","isAbsolutePath","pluginCompatibilityError","pluginIconUrl","pluginManagement","runningPlugin","useLocalEnvironmentId","usePluginState","usePlugins"],"~/plugins/savedSources":["acceptTransfer","address","changeLibraries","defaultCatalog","defaultLibrary","libraryId","loadLibrary","readLibraries","resetLibraries","samePluginOrigin","setDefaultCatalog"],"~/plugins/threadDetails":["setThreadDetail","useThreadDetailChoices"],"~/plugins/usePluginSourceLocation":["usePluginFolderLocation","usePluginSourceLocation"],"~/plugins/views":["pluginViews","surfacePluginId","useSidebarActions","useViewChoices","viewOptions"],"~/state/entities":["readProjects"],"~/state/environments":["useConnectedEnvironmentIds","useEnvironmentConnected","useEnvironmentConnectedWithConfig","useEnvironmentLabel"],"~/state/filesystem":["filesystemEnvironment","useFilesystemReadAccess"],"~/state/query":["useEnvironmentQuery"]}
 export default function activate({ modules }) {
 	const { prepareDiff } = modules["~/plugins/managerDiff"];
-	const { BlocksIcon, ChevronLeftIcon, ChevronRightIcon, CodeIcon, EllipsisIcon, ExpandIcon, ExternalLinkIcon, FolderOpenIcon, GitBranchIcon, ImageIcon, LayoutGridIcon, MoonIcon, PlusIcon, RefreshCwIcon, SearchIcon, ServerIcon, SettingsIcon, StoreIcon, SunIcon, Trash2Icon, TriangleAlertIcon, WrapTextIcon } = modules["lucide-react"];
+	const { BlocksIcon, ChevronLeftIcon, ChevronRightIcon, CodeIcon, EllipsisIcon, ExpandIcon, ExternalLinkIcon, FolderOpenIcon, GitBranchIcon, ImageIcon, LayoutGridIcon, MoonIcon, PlusIcon, RefreshCwIcon, SearchIcon, ServerIcon, SettingsIcon, StoreIcon, SunIcon, Trash2Icon, WrapTextIcon } = modules["lucide-react"];
 	const { Suspense, useEffect, useRef, useState } = modules["react"];
 	const { StyledDiffCodeView } = modules["~/components/diffs/StyledDiffCodeView"];
 	const { FileSurfaceAction } = modules["~/components/files/fileSurfaceChrome"];
@@ -24,10 +24,10 @@ export default function activate({ modules }) {
 	const { Button, InlineButton } = modules["~/components/ui/button"];
 	const { Switch } = modules["~/components/ui/switch"];
 	const { toastManager } = modules["~/components/ui/toast"];
-	const { Tooltip, TooltipPopup, TooltipTrigger } = modules["~/components/ui/tooltip"];
-	const { checkInstalledUpdate, checkedUpdate, useAutomaticChecks, useAvailableUpdates, usePluginUpdatesOff } = modules["~/plugins/automaticUpdates"];
+	const { checkInstalledUpdate, checkPluginUpdates, checkedUpdate, useAutomaticChecks, useAvailableUpdates, usePluginUpdatesOff } = modules["~/plugins/automaticUpdates"];
 	const { catalogSearchText, describeUses, formatSourceUrlLabel, listUses, pluginDisplayName, pluginSourceWebUrl } = modules["~/plugins/catalog"];
 	const { useDevelopmentControls, useDevelopmentReview } = modules["~/plugins/PluginDevelopment"];
+	const { useConnectedEnvironmentIds, useEnvironmentConnected, useEnvironmentConnectedWithConfig, useEnvironmentLabel } = modules["~/state/environments"];
 	const { AppRouteModalClose } = modules["~/components/AppRouteModal"];
 	const { Input } = modules["~/components/ui/input"];
 	const { Spinner } = modules["~/components/ui/spinner"];
@@ -39,7 +39,6 @@ export default function activate({ modules }) {
 	const { ToolDetailPopup } = modules["~/plugins/ToolDetailDialog"];
 	const { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } = modules["~/components/ui/select"];
 	const { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } = modules["~/components/ui/table"];
-	const { useConnectedEnvironmentIds, useEnvironmentConnected, useEnvironmentConnectedWithConfig, useEnvironmentLabel } = modules["~/state/environments"];
 	const { filesystemEnvironment, useFilesystemReadAccess } = modules["~/state/filesystem"];
 	const { useEnvironmentQuery } = modules["~/state/query"];
 	const { InputGroup, InputGroupAddon, InputGroupInput } = modules["~/components/ui/input-group"];
@@ -57,6 +56,7 @@ export default function activate({ modules }) {
 	const { appearanceToggles, useAppearancePreferences } = modules["~/plugins/appearance"];
 	const { setThreadDetail, useThreadDetailChoices } = modules["~/plugins/threadDetails"];
 	const { Checkbox } = modules["~/components/ui/checkbox"];
+	const { Tooltip, TooltipPopup, TooltipTrigger } = modules["~/components/ui/tooltip"];
 	const { Menu, MenuCheckboxItem, MenuGroup, MenuGroupLabel, MenuItem, MenuPopup, MenuTrigger } = modules["~/components/ui/menu"];
 	const { SidebarMenuButton, SidebarMenuItem } = modules["~/components/ui/sidebar"];
 	// src/updates/PluginDiffView.tsx
@@ -2404,104 +2404,172 @@ Changes I want:
 		if (row.pending) return "Reload required";
 		return row.running ? "Enabled" : "Disabled";
 	}
-	function InstalledRow({ name, version, description, badge, development, open, logo, actions, children }) {
-		return /* @__PURE__ */ jsxs("div", {
-			className: "relative flex items-center transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-muted/25",
-			children: [/* @__PURE__ */ jsxs("button", {
-				type: "button",
-				"aria-haspopup": "dialog",
-				className: "flex min-h-12 min-w-0 flex-1 cursor-pointer items-center gap-3 py-2.5 pl-4 pr-2 text-left focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-				onClick: open,
-				children: [
-					logo,
-					/* @__PURE__ */ jsxs("span", {
-						className: "min-w-0 flex-1",
-						children: [/* @__PURE__ */ jsxs("span", {
-							className: "flex items-center gap-2",
-							children: [
-								/* @__PURE__ */ jsx("span", {
-									className: "truncate text-sm font-medium",
+	var sourceColumn = "hidden @3xl:table-cell";
+	var versionColumn = "hidden @xl:table-cell";
+	function InstalledRow({ name, version, description, html = false, source, open, logo, status, control }) {
+		return /* @__PURE__ */ jsxs(TableRow, {
+			className: "cursor-pointer",
+			onClick: open,
+			children: [
+				/* @__PURE__ */ jsx(TableCell, {
+					className: "py-2.5 pl-4",
+					children: /* @__PURE__ */ jsxs("span", {
+						className: "flex min-w-0 items-center gap-3",
+						children: [logo, /* @__PURE__ */ jsxs("span", {
+							className: "min-w-0 flex-1",
+							children: [/* @__PURE__ */ jsxs("span", {
+								className: "flex items-center gap-2",
+								children: [/* @__PURE__ */ jsx("button", {
+									type: "button",
+									"aria-haspopup": "dialog",
+									className: "-mx-1 min-w-0 cursor-pointer truncate rounded-sm px-1 text-left text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
 									children: name
-								}),
-								version && /* @__PURE__ */ jsx("span", {
-									className: "shrink-0 text-xs font-normal text-muted-foreground",
-									children: version
-								}),
-								badge && /* @__PURE__ */ jsx(Badge, {
+								}), html && /* @__PURE__ */ jsx(Badge, {
 									size: "sm",
 									variant: "outline",
-									children: badge
-								}),
-								development && /* @__PURE__ */ jsx(Badge, {
-									size: "sm",
-									variant: "secondary",
-									children: "Development"
-								})
-							]
-						}), description && /* @__PURE__ */ jsx("span", {
-							className: "block truncate text-xs text-muted-foreground",
-							children: description
+									children: "HTML"
+								})]
+							}), description && /* @__PURE__ */ jsx("span", {
+								className: "block truncate text-muted-foreground",
+								children: description
+							})]
 						})]
-					}),
-					children,
-					/* @__PURE__ */ jsx(ChevronRightIcon, {
-						className: "absolute right-4 size-4 shrink-0 text-muted-foreground",
-						"aria-hidden": true
 					})
-				]
-			}), /* @__PURE__ */ jsx("div", {
-				className: "mr-11",
-				children: actions
-			})]
-		});
-	}
-	function InstalledList({ updates = [], manager, rows, open, renderLogo, renderActions }) {
-		const updateLabel = (id) => {
-			const offer = updates.find((item) => item.id === id);
-			return offer && /* @__PURE__ */ jsx(Badge, {
-				size: "sm",
-				variant: "outline",
-				children: offer.included ? "Update available" : "Review update"
-			});
-		};
-		return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsxs(InstalledRow, {
-			name: "Plugin Manager",
-			version: manager.version,
-			description: manager.description,
-			badge: manager.builtIn ? "Built-in" : void 0,
-			development: manager.development,
-			open: manager.open,
-			logo: /* @__PURE__ */ jsx(SettingsIcon, {
-				"aria-hidden": true,
-				className: "size-5 shrink-0 text-muted-foreground"
-			}),
-			actions: manager.actions,
-			children: [!manager.staged && updateLabel("plugin-manager"), manager.staged && /* @__PURE__ */ jsx("span", {
-				className: "text-xs text-muted-foreground",
-				children: "Reload required"
-			})]
-		}), rows.map((row) => /* @__PURE__ */ jsxs(InstalledRow, {
-			name: pluginDisplayName(row),
-			version: row.version,
-			description: row.description,
-			badge: row.format === "html" ? "HTML" : void 0,
-			development: !!row.development,
-			open: () => open(row.id),
-			logo: renderLogo(row),
-			actions: renderActions(row),
-			children: [
-				updateLabel(row.id),
-				row.failures && /* @__PURE__ */ jsx(TriangleAlertIcon, {
-					className: "size-4 shrink-0 text-warning",
-					role: "img",
-					"aria-label": "Plugin failed during this session"
 				}),
-				(row.error || row.pending) && /* @__PURE__ */ jsx("span", {
-					className: row.error ? "shrink-0 text-xs text-destructive" : "shrink-0 text-xs text-muted-foreground",
-					children: status(row)
+				/* @__PURE__ */ jsx(TableCell, {
+					className: versionColumn + " text-muted-foreground",
+					title: version,
+					children: version?.replace(/^0\.0\.0-/, "")
+				}),
+				/* @__PURE__ */ jsx(TableCell, {
+					className: sourceColumn + " truncate text-muted-foreground",
+					title: source.detail ?? source.label,
+					children: source.label
+				}),
+				/* @__PURE__ */ jsx(TableCell, {
+					className: "whitespace-normal",
+					children: /* @__PURE__ */ jsx("span", {
+						className: "flex flex-wrap items-center gap-1.5",
+						children: status
+					})
+				}),
+				/* @__PURE__ */ jsx(TableCell, {
+					className: "cursor-default pr-4",
+					onClick: (event) => event.stopPropagation(),
+					children: /* @__PURE__ */ jsx("span", {
+						className: "flex justify-end",
+						children: control
+					})
 				})
 			]
-		}, row.id))] });
+		});
+	}
+	function InstalledList({ updates = [], manager, rows, disabled = false, open, review, renderLogo, renderSource, renderSwitch }) {
+		const updateButton = (id, name) => {
+			const offer = updates.find((item) => item.id === id);
+			if (!offer) return null;
+			const label = offer.included ? "Update available" : "Review update";
+			return /* @__PURE__ */ jsx(Button, {
+				size: "xs",
+				variant: "outline",
+				"aria-label": label + " · " + name,
+				disabled,
+				onClick: (event) => {
+					event.stopPropagation();
+					review(id);
+				},
+				children: label
+			});
+		};
+		return /* @__PURE__ */ jsx("div", {
+			className: "@container overflow-hidden rounded-[inherit]",
+			children: /* @__PURE__ */ jsxs(Table, {
+				layout: "fixed",
+				"aria-label": "Installed plugins",
+				children: [/* @__PURE__ */ jsx(TableHeader, { children: /* @__PURE__ */ jsxs(TableRow, {
+					className: "hover:bg-transparent",
+					children: [
+						/* @__PURE__ */ jsx(TableHead, {
+							scope: "col",
+							className: "pl-4",
+							children: "Plugin"
+						}),
+						/* @__PURE__ */ jsx(TableHead, {
+							scope: "col",
+							className: versionColumn + " w-28",
+							children: "Version"
+						}),
+						/* @__PURE__ */ jsx(TableHead, {
+							scope: "col",
+							className: sourceColumn + " w-52",
+							children: "Source"
+						}),
+						/* @__PURE__ */ jsx(TableHead, {
+							scope: "col",
+							className: "w-34",
+							children: "Status"
+						}),
+						/* @__PURE__ */ jsx(TableHead, {
+							scope: "col",
+							className: "w-16 pr-4 text-right",
+							children: "On"
+						})
+					]
+				}) }), /* @__PURE__ */ jsxs(TableBody, { children: [/* @__PURE__ */ jsx(InstalledRow, {
+					name: "Plugin Manager",
+					version: manager.version,
+					description: manager.description,
+					source: manager.source,
+					open: () => open("plugin-manager"),
+					logo: /* @__PURE__ */ jsx(SettingsIcon, {
+						"aria-hidden": true,
+						className: "size-5 shrink-0 text-muted-foreground"
+					}),
+					status: /* @__PURE__ */ jsxs(Fragment, { children: [
+						manager.development === "running" && /* @__PURE__ */ jsx(Badge, {
+							variant: "info",
+							children: "Development"
+						}),
+						manager.development === "failed" && /* @__PURE__ */ jsx(Badge, {
+							variant: "error",
+							children: "Development failed"
+						}),
+						manager.staged ? /* @__PURE__ */ jsx(Badge, {
+							variant: "warning",
+							children: "Reload required"
+						}) : updateButton("plugin-manager", "Plugin Manager")
+					] }),
+					control: /* @__PURE__ */ jsx("span", {
+						className: "sr-only",
+						children: "Always on"
+					})
+				}), rows.map((row) => /* @__PURE__ */ jsx(InstalledRow, {
+					name: pluginDisplayName(row),
+					version: row.version,
+					description: row.description,
+					html: row.format === "html",
+					source: renderSource(row),
+					open: () => open(row.id),
+					logo: renderLogo(row),
+					status: /* @__PURE__ */ jsxs(Fragment, { children: [
+						row.development && /* @__PURE__ */ jsx(Badge, {
+							variant: "info",
+							children: "Development"
+						}),
+						row.error || row.pending ? /* @__PURE__ */ jsx(Badge, {
+							variant: row.error ? "error" : "warning",
+							children: status(row)
+						}) : row.failures && /* @__PURE__ */ jsx(Badge, {
+							variant: "warning",
+							title: "Failed during this session",
+							children: "Failed"
+						}),
+						updateButton(row.id, pluginDisplayName(row))
+					] }),
+					control: renderSwitch(row)
+				}, row.id))] })]
+			})
+		});
 	}
 	// src/installed/PluginDetails.tsx
 	function formatOrigin(snapshot) {
@@ -3031,6 +3099,47 @@ Changes I want:
 			} : void 0
 		});
 	}
+	// src/installed/pluginSource.ts
+	function folder(origin) {
+		return {
+			label: "Folder · " + origin.label,
+			detail: origin.label + " · " + environmentDirectory(origin)
+		};
+	}
+	function pluginSource(row, snapshot) {
+		if (snapshot?.source === clientEditSource) return { label: "Edited on this device" };
+		const origin = snapshot?.origin;
+		if (origin?.kind === "environment") return folder(origin);
+		if (origin?.kind === "github") return {
+			label: formatSourceUrlLabel(origin.url),
+			detail: origin.url
+		};
+		if (origin?.kind === "folder") return {
+			label: "Local folder",
+			detail: origin.name
+		};
+		const url = pluginSourceWebUrl(row);
+		return url ? {
+			label: formatSourceUrlLabel(url),
+			detail: url
+		} : { label: "Local build" };
+	}
+	function managerSource({ development, builtIn, source }) {
+		if (development.origin && !development.fallback) return folder(development.origin);
+		return builtIn ? {
+			label: "Built-in",
+			detail: "Included with this frontend"
+		} : {
+			label: formatSourceUrlLabel(source),
+			detail: source
+		};
+	}
+	/** The combined check can't read these, so the result must not claim they are up to date. */
+	function skipsUpdateCheck(row, snapshot, connected) {
+		if (!row.clientInstalled || row.development) return false;
+		const origin = snapshot?.origin;
+		return !!row.pending || !origin || origin.kind === "folder" || snapshot.source === clientEditSource || origin.kind === "environment" && !connected.includes(origin.environmentId);
+	}
 	// src/installed/useInspectablePackage.ts
 	function useInspectablePackage(row) {
 		const [loaded, setLoaded] = useState();
@@ -3289,19 +3398,19 @@ Changes I want:
 		});
 	}
 	// src/updates/UpdateButton.tsx
-	function UpdateButton({ name, disabled, compact, checking, label, hint = label, Icon = RefreshCwIcon, onClick }) {
+	function UpdateButton({ name, disabled, checking, label, hint = label, Icon = RefreshCwIcon, onClick }) {
 		return /* @__PURE__ */ jsxs(Tooltip, { children: [/* @__PURE__ */ jsx(TooltipTrigger, {
 			render: /* @__PURE__ */ jsx("span", { className: "inline-flex" }),
 			children: /* @__PURE__ */ jsxs(Button, {
-				size: compact ? "icon-sm" : "sm",
-				variant: compact ? "ghost" : "outline",
+				size: "sm",
+				variant: "outline",
 				"aria-label": hint + " · " + name,
 				disabled,
 				onClick,
 				children: [/* @__PURE__ */ jsx(Icon, {
 					"aria-hidden": true,
 					className: checking ? "motion-safe:animate-spin" : void 0
-				}), !compact && /* @__PURE__ */ jsx("span", {
+				}), /* @__PURE__ */ jsx("span", {
 					className: "hidden sm:inline",
 					children: label
 				})]
@@ -3311,7 +3420,7 @@ Changes I want:
 			children: hint
 		})] });
 	}
-	function PluginUpdateButton({ row, disabled, checking, compact, onCheck }) {
+	function PluginUpdateButton({ row, disabled, checking, onCheck }) {
 		const input = useRef(null);
 		const origin = row.clientInstalled ? pluginManagement.installedCopy(row.id)?.origin : void 0;
 		const remote = origin?.kind === "environment" ? origin : null;
@@ -3325,7 +3434,6 @@ Changes I want:
 		return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(UpdateButton, {
 			name: pluginDisplayName(row),
 			disabled: disabled || !!offline,
-			compact,
 			checking,
 			label,
 			hint,
@@ -3463,7 +3571,9 @@ Changes I want:
 		const updatesOff = usePluginUpdatesOff();
 		const { rows, busy, catalog, error, rejected } = usePluginState();
 		const managerDeveloping = manager.development.state !== "off";
-		const updates = offers.filter(({ id }) => id === "plugin-manager" ? !managerDeveloping : !rows.some((row) => row.id === id && row.development));
+		const connected = useConnectedEnvironmentIds();
+		const canOffer = ({ id }) => id === "plugin-manager" ? !managerDeveloping : !rows.some((row) => row.id === id && row.development);
+		const updates = offers.filter(canOffer);
 		const [removal, setRemoval] = useState(null);
 		const [panel, setPanel] = useState(null);
 		const selected = panel && typeof panel === "object" ? rows.find((row) => row.id === panel.id) : void 0;
@@ -3472,6 +3582,7 @@ Changes I want:
 		const [detailTab, setDetailTab] = useState("Overview");
 		const [pendingUpdate, setPendingUpdate] = useState(null);
 		const [checkingUpdate, setCheckingUpdate] = useState(null);
+		const [checkingAll, setCheckingAll] = useState(false);
 		const updateController = useRef(null);
 		const resetUpdateState = () => {
 			updateController.current?.abort();
@@ -3579,25 +3690,50 @@ Changes I want:
 				if (updateController.current === controller) setCheckingUpdate(null);
 			}
 		};
-		const renderActions = (row, compact) => /* @__PURE__ */ jsxs("div", {
+		const checkAll = async () => {
+			setFailure("");
+			setCheckingAll(true);
+			try {
+				await pluginManagement.refresh();
+				if (updatesOff) return;
+				const report = await checkPluginUpdates();
+				if (report.checkError || report.failures.length) return;
+				const skipped = rows.filter((row) => skipsUpdateCheck(row, pluginManagement.installedCopy(row.id), connected));
+				toastManager.add({
+					type: "success",
+					title: report.offers.some(canOffer) ? "Plugin updates found" : "No plugin updates found",
+					...skipped.length && { description: `Not checked: ${skipped.map(pluginDisplayName).join(", ")}` }
+				});
+			} catch (cause) {
+				setFailure(cause instanceof Error ? cause.message : String(cause));
+			} finally {
+				setCheckingAll(false);
+			}
+		};
+		const openPlugin = (id) => show(id === "plugin-manager" ? "manager" : { id });
+		const reviewOffer = (id) => {
+			openPlugin(id);
+			if (id === "plugin-manager") return manager.reviewChecked();
+			const row = rows.find((r) => r.id === id);
+			const next = row && checkedUpdate(id, row.revision);
+			if (next) startUpdateReview(row, next);
+		};
+		const renderActions = (row) => /* @__PURE__ */ jsxs("div", {
 			className: "flex shrink-0 items-center gap-2",
 			children: [/* @__PURE__ */ jsx(PluginUpdateButton, {
 				row,
-				compact,
 				disabled: disabled || editingSource || updatesOff,
 				checking: checkingUpdate === row.id,
 				onCheck: (files) => void checkForUpdates(row, files)
 			}), renderSwitch(row)]
 		});
-		const managerUpdate = (compact) => !manager.staged && !manager.review && !managerDeveloping && /* @__PURE__ */ jsx(UpdateButton, {
+		const managerUpdate = !manager.staged && !manager.review && !managerDeveloping && /* @__PURE__ */ jsx(UpdateButton, {
 			name: "Plugin Manager",
-			compact,
 			disabled: !!manager.task || disabled || updatesOff,
 			checking: manager.task === "checking",
 			label: manager.task === "checking" ? "Checking…" : "Check for updates",
 			onClick: () => {
-				if (compact) show("manager");
-				else setDetailTab("Overview");
+				setDetailTab("Overview");
 				manager.check();
 			}
 		});
@@ -3633,22 +3769,16 @@ Changes I want:
 				title: "Installed plugins",
 				headerAction: /* @__PURE__ */ jsxs("div", {
 					className: "flex flex-wrap items-center gap-2",
-					children: [/* @__PURE__ */ jsxs(Tooltip, { children: [/* @__PURE__ */ jsx(TooltipTrigger, {
-						render: /* @__PURE__ */ jsx(Button, {
-							size: "icon-sm",
-							variant: "outline",
-							"aria-label": "Refresh plugins",
-							disabled,
-							onClick: () => void run(() => pluginManagement.refresh())
-						}),
-						children: /* @__PURE__ */ jsx(RefreshCwIcon, {
+					children: [/* @__PURE__ */ jsxs(Button, {
+						size: "sm",
+						variant: "outline",
+						disabled: disabled || checkingAll,
+						onClick: () => void checkAll(),
+						children: [/* @__PURE__ */ jsx(RefreshCwIcon, {
 							"aria-hidden": true,
-							className: busy ? "motion-safe:animate-spin" : void 0
-						})
-					}), /* @__PURE__ */ jsx(TooltipPopup, {
-						side: "top",
-						children: "Refresh plugins"
-					})] }), /* @__PURE__ */ jsxs(Button, {
+							className: busy || checkingAll ? "motion-safe:animate-spin" : void 0
+						}), updatesOff ? "Refresh plugins" : checkingAll ? "Checking…" : "Check for updates"]
+					}), /* @__PURE__ */ jsxs(Button, {
 						size: "sm",
 						onClick: () => show("install"),
 						children: [/* @__PURE__ */ jsx(PlusIcon, { "aria-hidden": true }), "Install plugin"]
@@ -3689,25 +3819,17 @@ Changes I want:
 						manager: {
 							version: manager.version,
 							description: manager.description,
-							builtIn: manager.builtIn,
+							source: managerSource(manager),
 							staged: manager.staged,
-							development: managerDeveloping,
-							open: () => {
-								show("manager");
-								if (!manager.staged && !manager.task && updates.some((o) => o.id === "plugin-manager")) manager.reviewChecked();
-							},
-							actions: managerUpdate(true)
+							development: !managerDeveloping ? "off" : manager.development.fallback ? "failed" : "running"
 						},
 						rows,
-						open: (id) => {
-							show({ id });
-							const row = rows.find((r) => r.id === id);
-							if (!row || !updates.some((o) => o.id === id)) return;
-							const next = checkedUpdate(id, row.revision);
-							if (next) startUpdateReview(row, next);
-						},
+						disabled: disabled || !!manager.task,
+						open: openPlugin,
+						review: reviewOffer,
 						renderLogo: (row) => /* @__PURE__ */ jsx(PluginLogo, { row }),
-						renderActions: (row) => renderActions(row, true)
+						renderSource: (row) => pluginSource(row, pluginManagement.installedCopy(row.id)),
+						renderSwitch
 					})
 				]
 			}),
@@ -3736,7 +3858,7 @@ Changes I want:
 				step: developmentReview ? "Development mode" : "Update",
 				development: developing,
 				confirming: !!confirming,
-				actions: managing && (isManager ? managerUpdate(false) : selected && renderActions(selected, false)),
+				actions: managing && (isManager ? managerUpdate : selected && renderActions(selected)),
 				onClose: () => {
 					if (isManager) manager.dismiss();
 					show(null);

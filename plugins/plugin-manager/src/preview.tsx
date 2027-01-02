@@ -63,16 +63,17 @@ function Preview() {
         manager={{
           version: manifest.version,
           description: manifest.description,
-          builtIn: true,
+          source: { label: "Folder · workstation" },
           staged: false,
-          development: false,
-          open: () => select(manifest.name),
-          actions: null,
+          development: "running",
         }}
         rows={visible}
+        updates={[{ id: "project-notes", included: false }]}
         open={select}
+        review={select}
+        renderSource={() => ({ label: "ChrisLally/t3code-plugin-catalog" })}
         renderLogo={() => <BlocksIcon className="size-5" />}
-        renderActions={(item) => (
+        renderSwitch={(item) => (
           <Switch
             aria-label={item.title}
             checked={item.enabled}

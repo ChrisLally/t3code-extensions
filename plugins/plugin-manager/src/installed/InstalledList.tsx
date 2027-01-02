@@ -1,73 +1,95 @@
 import type { ReactNode } from "react";
-import { TriangleAlertIcon, ChevronRightIcon, SettingsIcon } from "lucide-react";
+import { SettingsIcon } from "lucide-react";
 import { Badge } from "~/components/ui/badge";
+import { Button } from "~/components/ui/button";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "~/components/ui/table";
 import { pluginDisplayName as displayName } from "~/plugins/catalog";
 import type { Row as PluginRow } from "~/plugins/registry";
+
 export function status(row: PluginRow) {
   if (row.error) return "Needs attention";
   if (row.pending) return "Reload required";
   return row.running ? "Enabled" : "Disabled";
 }
 
+export type SourceLabel = { label: string; detail?: string | undefined };
+
+// Hidden by the table's own width, because this page also opens in the narrow right panel.
+const sourceColumn = "hidden @3xl:table-cell";
+const versionColumn = "hidden @xl:table-cell";
+
 function InstalledRow({
   name,
   version,
   description,
-  badge,
-  development,
+  html = false,
+  source,
   open,
   logo,
-  actions,
-  children,
+  status,
+  control,
 }: {
   name: string;
   version?: string | undefined;
   description?: string | undefined;
-  badge?: string | undefined;
-  development: boolean;
+  html?: boolean;
+  source: SourceLabel;
   open: () => void;
   logo: ReactNode;
-  actions: ReactNode;
-  children?: ReactNode;
+  status: ReactNode;
+  control: ReactNode;
 }) {
   return (
-    <div className="relative flex items-center transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-muted/25">
-      <button
-        type="button"
-        aria-haspopup="dialog"
-        className="flex min-h-12 min-w-0 flex-1 cursor-pointer items-center gap-3 py-2.5 pl-4 pr-2 text-left focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-        onClick={open}
-      >
-        {logo}
-        <span className="min-w-0 flex-1">
-          <span className="flex items-center gap-2">
-            <span className="truncate text-sm font-medium">{name}</span>
-            {version && (
-              <span className="shrink-0 text-xs font-normal text-muted-foreground">{version}</span>
-            )}
-            {badge && (
-              <Badge size="sm" variant="outline">
-                {badge}
-              </Badge>
-            )}
-            {development && (
-              <Badge size="sm" variant="secondary">
-                Development
-              </Badge>
+    // The name's button is what keyboards and screen readers use; its click lands here.
+    <TableRow className="cursor-pointer" onClick={open}>
+      <TableCell className="py-2.5 pl-4">
+        <span className="flex min-w-0 items-center gap-3">
+          {logo}
+          <span className="min-w-0 flex-1">
+            <span className="flex items-center gap-2">
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                className="-mx-1 min-w-0 cursor-pointer truncate rounded-sm px-1 text-left text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+              >
+                {name}
+              </button>
+              {html && (
+                <Badge size="sm" variant="outline">
+                  HTML
+                </Badge>
+              )}
+            </span>
+            {description && (
+              <span className="block truncate text-muted-foreground">{description}</span>
             )}
           </span>
-          {description && (
-            <span className="block truncate text-xs text-muted-foreground">{description}</span>
-          )}
         </span>
-        {children}
-        <ChevronRightIcon
-          className="absolute right-4 size-4 shrink-0 text-muted-foreground"
-          aria-hidden
-        />
-      </button>
-      <div className="mr-11">{actions}</div>
-    </div>
+      </TableCell>
+      <TableCell className={versionColumn + " text-muted-foreground"} title={version}>
+        {/* Every catalog version starts with 0.0.0-. The details show it in full. */}
+        {version?.replace(/^0\.0\.0-/, "")}
+      </TableCell>
+      <TableCell
+        className={sourceColumn + " truncate text-muted-foreground"}
+        title={source.detail ?? source.label}
+      >
+        {source.label}
+      </TableCell>
+      <TableCell className="whitespace-normal">
+        <span className="flex flex-wrap items-center gap-1.5">{status}</span>
+      </TableCell>
+      <TableCell className="cursor-default pr-4" onClick={(event) => event.stopPropagation()}>
+        <span className="flex justify-end">{control}</span>
+      </TableCell>
+    </TableRow>
   );
 }
 
@@ -75,83 +97,123 @@ export function InstalledList({
   updates = [],
   manager,
   rows,
+  disabled = false,
   open,
+  review,
   renderLogo,
-  renderActions,
+  renderSource,
+  renderSwitch,
 }: {
   updates?: readonly { id: string; included: boolean }[];
   manager: {
     version: string;
     description: string;
-    builtIn: boolean;
+    source: SourceLabel;
     staged: boolean;
-    development: boolean;
-    open: () => void;
-    actions: ReactNode;
+    development: "off" | "running" | "failed";
   };
   rows: readonly PluginRow[];
+  disabled?: boolean;
   open: (id: string) => void;
+  review: (id: string) => void;
   renderLogo: (row: PluginRow) => ReactNode;
-  renderActions: (row: PluginRow) => ReactNode;
+  renderSource: (row: PluginRow) => SourceLabel;
+  renderSwitch: (row: PluginRow) => ReactNode;
 }) {
-  const updateLabel = (id: string) => {
+  const updateButton = (id: string, name: string) => {
     const offer = updates.find((item) => item.id === id);
+    if (!offer) return null;
+    const label = offer.included ? "Update available" : "Review update";
     return (
-      offer && (
-        <Badge size="sm" variant="outline">
-          {offer.included ? "Update available" : "Review update"}
-        </Badge>
-      )
+      <Button
+        size="xs"
+        variant="outline"
+        aria-label={label + " · " + name}
+        disabled={disabled}
+        onClick={(event) => {
+          event.stopPropagation();
+          review(id);
+        }}
+      >
+        {label}
+      </Button>
     );
   };
   return (
-    <>
-      <InstalledRow
-        name="Plugin Manager"
-        version={manager.version}
-        description={manager.description}
-        badge={manager.builtIn ? "Built-in" : undefined}
-        development={manager.development}
-        open={manager.open}
-        logo={<SettingsIcon aria-hidden className="size-5 shrink-0 text-muted-foreground" />}
-        actions={manager.actions}
-      >
-        {!manager.staged && updateLabel("plugin-manager")}
-        {manager.staged && <span className="text-xs text-muted-foreground">Reload required</span>}
-      </InstalledRow>
-      {rows.map((row) => (
-        <InstalledRow
-          key={row.id}
-          name={displayName(row)}
-          version={row.version}
-          description={row.description}
-          badge={row.format === "html" ? "HTML" : undefined}
-          development={!!row.development}
-          open={() => open(row.id)}
-          logo={renderLogo(row)}
-          actions={renderActions(row)}
-        >
-          {updateLabel(row.id)}
-          {row.failures && (
-            <TriangleAlertIcon
-              className="size-4 shrink-0 text-warning"
-              role="img"
-              aria-label="Plugin failed during this session"
-            />
-          )}
-          {(row.error || row.pending) && (
-            <span
-              className={
-                row.error
-                  ? "shrink-0 text-xs text-destructive"
-                  : "shrink-0 text-xs text-muted-foreground"
+    <div className="@container overflow-hidden rounded-[inherit]">
+      <Table layout="fixed" aria-label="Installed plugins">
+        <TableHeader>
+          <TableRow className="hover:bg-transparent">
+            <TableHead scope="col" className="pl-4">
+              Plugin
+            </TableHead>
+            <TableHead scope="col" className={versionColumn + " w-28"}>
+              Version
+            </TableHead>
+            <TableHead scope="col" className={sourceColumn + " w-52"}>
+              Source
+            </TableHead>
+            <TableHead scope="col" className="w-34">
+              Status
+            </TableHead>
+            <TableHead scope="col" className="w-16 pr-4 text-right">
+              On
+            </TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <InstalledRow
+            name="Plugin Manager"
+            version={manager.version}
+            description={manager.description}
+            source={manager.source}
+            open={() => open("plugin-manager")}
+            logo={<SettingsIcon aria-hidden className="size-5 shrink-0 text-muted-foreground" />}
+            status={
+              <>
+                {manager.development === "running" && <Badge variant="info">Development</Badge>}
+                {manager.development === "failed" && (
+                  <Badge variant="error">Development failed</Badge>
+                )}
+                {manager.staged ? (
+                  <Badge variant="warning">Reload required</Badge>
+                ) : (
+                  updateButton("plugin-manager", "Plugin Manager")
+                )}
+              </>
+            }
+            control={<span className="sr-only">Always on</span>}
+          />
+          {rows.map((row) => (
+            <InstalledRow
+              key={row.id}
+              name={displayName(row)}
+              version={row.version}
+              description={row.description}
+              html={row.format === "html"}
+              source={renderSource(row)}
+              open={() => open(row.id)}
+              logo={renderLogo(row)}
+              status={
+                <>
+                  {row.development && <Badge variant="info">Development</Badge>}
+                  {row.error || row.pending ? (
+                    <Badge variant={row.error ? "error" : "warning"}>{status(row)}</Badge>
+                  ) : (
+                    row.failures && (
+                      <Badge variant="warning" title="Failed during this session">
+                        Failed
+                      </Badge>
+                    )
+                  )}
+                  {updateButton(row.id, displayName(row))}
+                </>
               }
-            >
-              {status(row)}
-            </span>
-          )}
-        </InstalledRow>
-      ))}
-    </>
+              control={renderSwitch(row)}
+            />
+          ))}
+        </TableBody>
+      </Table>
+    </div>
   );
 }
