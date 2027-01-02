@@ -191,9 +191,11 @@ test("Plugin Manager builds on private imports and stays off the website", async
   modules["~/plugins/catalog"].pluginDisplayName = row => row.title;
   modules["~/plugins/views"].updateViewChoice = (...args) => choices.push(args);
   for (const name of ["MenuItem", "MenuRadioGroup", "MenuGroup", "MenuGroupLabel"]) modules["~/components/ui/menu"][name] = name;
+  modules.react.useRef = current => ({current});
   const menus = activate({modules});
   const launched = [];
-  const shortcut = (id, chatOpen = true) => {
+  const renderPart = ({type, props}) => type(props);
+  const menuItems = menu => {
     const found = [];
     const walk = (node) => {
       if (Array.isArray(node)) return node.forEach(walk);
@@ -203,11 +205,14 @@ test("Plugin Manager builds on private imports and stays off the website", async
       if (node.type !== "MenuItem") walk(node.props.children);
       walk(node.props.render);
     };
-    walk(menus.ShortcutItems({id, chatOpen, open: place => launched.push(place), manage: () => managed++, checklist: null}));
+    walk(renderPart(menu));
     return found;
   };
+  const shortcut = (id, chatOpen = true) => menuItems(menus.ShortcutItems({
+    id, chatOpen, open: place => launched.push(place), manage: () => managed++, checklist: null,
+  }));
   const heading = id => {
-    const [group] = menus.ShortcutItems({id, chatOpen: true}).props.children;
+    const [group] = renderPart(menus.ShortcutItems({id, chatOpen: true})).props.children;
     assert.equal(group.type, "MenuGroup");
     const [label] = group.props.children;
     assert.equal(label.type, "MenuGroupLabel", "The heading names its group and is not a menu item");
@@ -451,7 +456,7 @@ test("Plugin Manager builds on private imports and stays off the website", async
       if (!(at in state)) state[at] = typeof initial === "function" ? initial() : initial;
       return [state[at], value => { state[at] = value; }];
     };
-    return ui.SidebarShortcuts({items:items.slice(0, count), move: (...args) => moved.push(args)}).props.children;
+    return menus.SidebarShortcuts({items:items.slice(0, count), move: (...args) => moved.push(args)}).props.children;
   };
   const button = {}, update = {flexShrink: "0"}, undo = {flexGrow: "1"};
   const row = {clientWidth: 0, others: [], ownerDocument: {}, querySelectorAll: () => row.others};
@@ -459,7 +464,7 @@ test("Plugin Manager builds on private imports and stays off the website", async
     Object.assign(row, {clientWidth, others});
     for (const changed of observers) changed();
   };
-  const keys = count => render(count)[1].props.children.props.children.map(item => item.key);
+  const keys = count => render(count)[1].props.children.map(item => item.key);
   render(4)[0].props.ref({parentElement: row});
   // Two links, four shortcuts and the update button, which can't shrink.
   const full = 6 * 28 + 32;
@@ -474,10 +479,91 @@ test("Plugin Manager builds on private imports and stays off the website", async
   resize(full - 1, [button, button, update]);
   const [, drag, overflow] = render(4);
   moved.length = 0;
-  drag.props.onDragEnd({active: {id: "a"}, over: null});
-  drag.props.onDragEnd({active: {id: "a"}, over: {id: "b"}});
+  renderPart(drag).props.onDragEnd({active: {id: "a"}, over: null});
+  renderPart(drag).props.onDragEnd({active: {id: "a"}, over: {id: "b"}});
   assert.deepEqual(moved, [["a", "b"]]);
   assert.equal(overflow.props["data-sidebar-entry"], "plugin-overflow");
+
+  // A plugin may render nothing, a compound control, or a menu trigger inside a wrapper.
+  const delivered = [];
+  class Button {
+    dispatchEvent(event) { delivered.push(event.type); }
+    hasAttribute() { return false; }
+    contains(target) { return target === this; }
+    getBoundingClientRect() { return {}; }
+  }
+  Object.assign(globalThis, {Node: Button, HTMLButtonElement: Button, MouseEvent: class extends Event {}});
+
+  t.after(() => ["Node", "HTMLButtonElement", "MouseEvent"].forEach(name => delete globalThis[name]));
+  const buttons = [new Button(), new Button()];
+  const cell = (id, ...children) => ({children, childElementCount: children.length, getAttribute: () => id});
+  const cells = [cell("a", buttons[0]), cell("b", buttons[1]), cell("c"), cell("d", ...buttons)];
+  const calls = [];
+  state.length = 0;
+  const composer = () => {
+    let slot = 0;
+    useState = initial => {
+      const at = slot++;
+      if (!(at in state)) state[at] = typeof initial === "function" ? initial() : initial;
+      return [state[at], value => { state[at] = typeof value === "function" ? value(state[at]) : value; }];
+    };
+    return menus.ComposerActions({
+      items: items.map(item => ({...item, pluginId: "counter", content: item})),
+      move: (...args) => calls.push(args), hide: id => calls.push(id), manage: id => calls.push(id),
+    }).props.children;
+  };
+  const composerRow = () => composer()[0].props.children.props;
+  composerRow().ref({children: cells});
+  assert.equal(composer()[0].type, drag.type, "Both rows use the same drag component");
+  assert.deepEqual(composer()[0].props.items.map(item => item.id), ["a", "b"]);
+  const action = () => renderPart(composerRow().children[0]).props;
+  const event = {isTrusted: true, nativeEvent: {target: buttons[0]}, currentTarget: cells[0], target: buttons[0], button: 0, isPrimary: true,
+    stopPropagation() { this.stopped = true; }, preventDefault() { this.defaultPrevented = true; }};
+  action().onContextMenu({...event, defaultPrevented: true});
+  action().onContextMenu({...event, target: new Button()});
+  assert.equal(composer()[1].props.open, false, "Plugin menus and portal events stay with the plugin");
+  action().onKeyDown({...event, key: "F10", shiftKey: true});
+  assert.deepEqual(delivered.splice(0), ["contextmenu"], "Shift+F10 follows the same context menu path");
+  action().onContextMenu({...event});
+  const context = () => composer()[1].props.children.props.children;
+  assert.equal(context().type, menus.ShortcutItems({id: counter.id}).type);
+  const commands = menuItems(context());
+  assert.deepEqual(commands.map(x => x.label), ["Move to start", "Move left", "Move right", "Hide from message box", "Plugin settings"]);
+  commands.slice(2).forEach(x => x.onClick());
+  assert.deepEqual(calls.splice(0), [["a", "b"], "a", "counter"]);
+
+  const strip = renderPart(composer()[0]).props;
+  assert.equal(strip.sensors[0].activationConstraint.distance, 6);
+  t.mock.timers.enable({apis: ["setTimeout"]});
+  const handlers = action();
+  const press = () => {
+    const pointer = {...event};
+    const mouse = {...event};
+    handlers.onPointerDownCapture(pointer);
+    handlers.onMouseDownCapture(mouse);
+    assert.ok(pointer.stopped && mouse.stopped, "Pressing does not open the menu before a drag");
+  };
+  const release = () => {
+    reachesMenu("pointerup", {pointerId: 7});
+    if (reachesMenu("mouseup")) handlers.onMouseUpCapture(event);
+    if (reachesMenu("click")) handlers.children.onClick();
+    t.mock.timers.tick(50);
+  };
+  press();
+  release();
+  assert.equal(opened.at(-1), "a");
+  assert.deepEqual(delivered.splice(0), ["pointerdown", "mousedown"]);
+  press();
+  strip.onDragStart({activatorEvent: {pointerId: 7}});
+  strip.onDragEnd({active: {id: "a"}, over: {id: "b"}});
+  release();
+  assert.deepEqual(calls, [["a", "b"]]);
+  assert.deepEqual(delivered, [], "A drag never opens a press-triggered menu");
+  assert.deepEqual(opened, ["b", "b", "a"], "A drag never clicks the button");
+  cells[1] = cell("b");
+  observers.at(-1)();
+  assert.deepEqual(menuItems(context()).map(x => x.label), ["Hide from message box", "Plugin settings"]);
+  assert.equal(composerRow().children[0].props.movable, false);
 });
 
 test("index.json matches the catalog and manifests", async () => {

@@ -2,6 +2,7 @@ import DiffView from "./updates/PluginDiffView";
 import { ViewIcon } from "./views/ViewIcon";
 import { ViewDialog } from "./views/ViewDialog";
 import Panel from "./PluginsPanel";
+import { ComposerActions } from "./views/ComposerActions";
 import { SidebarItems } from "./views/SidebarItems";
 import { ShortcutItems } from "./views/ShortcutItems";
 import { SidebarShortcuts } from "./views/SidebarShortcuts";
@@ -15,6 +16,7 @@ export default {
   DiffView,
   ViewIcon,
   ViewDialog,
+  ComposerActions,
   SidebarItems,
   ShortcutItems,
   SidebarShortcuts,

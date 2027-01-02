@@ -47,14 +47,88 @@ export function ShortcutItems({
   checklist: ReactNode;
 }) {
   const { actions, visible, setVisible, move } = useSidebarActions();
-  const { rows } = usePluginState();
   const item = actions.find((action) => action.id === id);
   if (!item) return null;
   const { view, pluginId, sidebarOpens } = item;
-  const row = rows.find((candidate) => candidate.id === pluginId);
-  const name = row ? pluginDisplayName(row) : view.title;
   const severalViews = actions.filter((action) => action.pluginId === pluginId).length > 1;
   const places = destinations.filter(({ value }) => view.places.includes(value));
+  return (
+    <ShortcutMenuItems
+      id={id}
+      pluginId={pluginId}
+      view={{ id, title: view.title, severalViews }}
+      manage={manage}
+      visible={visible}
+      move={move}
+      hide={() => setVisible(id, false)}
+      checklist={checklist}
+    >
+      {places.map(({ value, label }) => {
+        const needsChat = !chatOpen && (view.needsChat || value === "panel");
+        const Icon = placeIcons[value];
+        const action = places.length > 1 ? `Open in ${label.toLowerCase()}` : "Open";
+        return (
+          <MenuItem key={value} disabled={needsChat} onClick={() => open(value)}>
+            <Icon aria-hidden />
+            {needsChat ? `${action} (open a chat first)` : action}
+          </MenuItem>
+        );
+      })}
+      <MenuSeparator />
+      {places.length > 1 && (
+        <MenuSub>
+          <MenuSubTrigger>
+            <MousePointerClickIcon aria-hidden />
+            <span className="flex-1 whitespace-nowrap">Open by default in</span>
+            <span className="whitespace-nowrap text-xs text-muted-foreground">
+              {places.find(({ value }) => value === sidebarOpens)?.label}
+            </span>
+          </MenuSubTrigger>
+          <MenuSubPopup>
+            <MenuRadioGroup
+              value={sidebarOpens}
+              onValueChange={(next: ViewPlace) => updateViewChoice(id, { sidebarOpens: next })}
+            >
+              {places.map(({ value, label }) => (
+                <MenuRadioItem key={value} value={value} closeOnClick>
+                  <span className="flex flex-1 items-center justify-between gap-3">
+                    {label}
+                    <MenuRadioItemIndicator />
+                  </span>
+                </MenuRadioItem>
+              ))}
+            </MenuRadioGroup>
+          </MenuSubPopup>
+        </MenuSub>
+      )}
+    </ShortcutMenuItems>
+  );
+}
+
+export function ShortcutMenuItems({
+  id,
+  pluginId,
+  view,
+  manage,
+  visible,
+  move,
+  hide,
+  children,
+  checklist,
+}: {
+  id: string;
+  pluginId: string;
+  view?: { id: PluginSurfaceId; title: string; severalViews: boolean };
+  manage: () => void;
+  visible: readonly { id: string }[];
+  move: (id: string, target: string) => void;
+  hide: () => void;
+  children?: ReactNode;
+  checklist?: ReactNode;
+}) {
+  const { rows } = usePluginState();
+  const row = rows.find((candidate) => candidate.id === pluginId);
+  const name = row ? pluginDisplayName(row) : (view?.title ?? pluginId);
   const index = visible.findIndex((action) => action.id === id);
   // Dragging needs a pointer and can't reach shortcuts under the … button.
   const moves = [
@@ -69,59 +143,22 @@ export function ShortcutItems({
           {/* As wide as the item icons below, so the names line up. */}
           <span className="-mx-0.5 flex w-4 shrink-0 justify-center">
             <InstalledLogo id={pluginId} className={headingIcon}>
-              {row?.icon ? (
-                <PluginLogo row={row} className={headingIcon} />
+              {view && !row?.icon ? (
+                <ViewIcon id={view.id} className={headingIcon} />
               ) : (
-                <ViewIcon id={id} className={headingIcon} />
+                row && <PluginLogo row={row} className={headingIcon} />
               )}
             </InstalledLogo>
           </span>
           <span className="flex min-w-0 max-w-48 gap-2">
             <span className="truncate">{name}</span>
-            {severalViews && view.title !== name && (
+            {view?.severalViews && view.title !== name && (
               <span className="truncate font-normal">{view.title}</span>
             )}
           </span>
         </MenuGroupLabel>
         <MenuSeparator />
-        {places.map(({ value, label }) => {
-          const needsChat = !chatOpen && (view.needsChat || value === "panel");
-          const Icon = placeIcons[value];
-          const action = places.length > 1 ? `Open in ${label.toLowerCase()}` : "Open";
-          return (
-            <MenuItem key={value} disabled={needsChat} onClick={() => open(value)}>
-              <Icon aria-hidden />
-              {needsChat ? `${action} (open a chat first)` : action}
-            </MenuItem>
-          );
-        })}
-        <MenuSeparator />
-        {places.length > 1 && (
-          <MenuSub>
-            <MenuSubTrigger>
-              <MousePointerClickIcon aria-hidden />
-              <span className="flex-1 whitespace-nowrap">Open by default in</span>
-              <span className="whitespace-nowrap text-xs text-muted-foreground">
-                {places.find(({ value }) => value === sidebarOpens)?.label}
-              </span>
-            </MenuSubTrigger>
-            <MenuSubPopup>
-              <MenuRadioGroup
-                value={sidebarOpens}
-                onValueChange={(next: ViewPlace) => updateViewChoice(id, { sidebarOpens: next })}
-              >
-                {places.map(({ value, label }) => (
-                  <MenuRadioItem key={value} value={value} closeOnClick>
-                    <span className="flex flex-1 items-center justify-between gap-3">
-                      {label}
-                      <MenuRadioItemIndicator />
-                    </span>
-                  </MenuRadioItem>
-                ))}
-              </MenuRadioGroup>
-            </MenuSubPopup>
-          </MenuSub>
-        )}
+        {children}
         {index >= 0 && visible.length > 1 && (
           <MenuSub>
             <MenuSubTrigger>
@@ -144,20 +181,24 @@ export function ShortcutItems({
             </MenuSubPopup>
           </MenuSub>
         )}
-        <MenuItem onClick={() => setVisible(id, false)}>
+        <MenuItem onClick={hide}>
           <EyeOffIcon aria-hidden />
-          Hide from sidebar
+          {view ? "Hide from sidebar" : "Hide from message box"}
         </MenuItem>
       </MenuGroup>
-      <MenuSeparator />
-      <MenuSub>
-        <MenuSubTrigger>
-          <ListChecksIcon aria-hidden />
-          Sidebar shortcuts
-        </MenuSubTrigger>
-        <MenuSubPopup>{checklist}</MenuSubPopup>
-      </MenuSub>
-      {/* Shown in the heading, but last here so arrow keys start at Open and wrap up to it. */}
+      {checklist && (
+        <>
+          <MenuSeparator />
+          <MenuSub>
+            <MenuSubTrigger>
+              <ListChecksIcon aria-hidden />
+              Sidebar shortcuts
+            </MenuSubTrigger>
+            <MenuSubPopup>{checklist}</MenuSubPopup>
+          </MenuSub>
+        </>
+      )}
+      {/* Shown in the heading, but last here so arrow keys start at the first action. */}
       <SharedTooltipTrigger
         render={
           <MenuItem

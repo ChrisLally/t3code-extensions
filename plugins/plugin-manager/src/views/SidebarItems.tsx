@@ -1,13 +1,5 @@
-import {
-  closestCenter,
-  DndContext,
-  type DragEndEvent,
-  type DragStartEvent,
-  type Modifier,
-  PointerSensor,
-  useSensor,
-  useSensors,
-} from "@dnd-kit/core";
+import { DndContext, type Modifier } from "@dnd-kit/core";
+import { shieldDrag, useShortcutDrag } from "./ShortcutStrip";
 import { SortableContext, useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { GripVerticalIcon } from "lucide-react";
@@ -37,36 +29,6 @@ const withinList: Modifier = ({ transform, draggingNodeRect: row, containerNodeR
       ? Math.min(Math.max(transform.y, list.top - row.top), list.bottom - row.bottom)
       : transform.y,
 });
-
-/**
- * Keeps a drag from reaching the menu: the release would toggle a row, and Escape would close the
- * menu. Lasts until the pointer is up, because Escape ends the drag while it is still down.
- */
-function shieldMenu({ activatorEvent }: DragStartEvent) {
-  const { pointerId } = activatorEvent as PointerEvent;
-  const shield = new AbortController();
-  const options = { capture: true, signal: shield.signal };
-  const stop = (event: Event) => event.stopPropagation();
-  window.addEventListener("mouseup", stop, options);
-  window.addEventListener("click", stop, options);
-  window.addEventListener(
-    "keydown",
-    (event) => {
-      if (event.key !== "Escape") return;
-      event.stopPropagation();
-      event.preventDefault();
-      // The drag code also listens for Escape on the document, but only after the menu would.
-      document.dispatchEvent(new PointerEvent("pointercancel"));
-    },
-    options,
-  );
-  const released = (event: PointerEvent) => {
-    // The click follows the release.
-    if (event.pointerId === pointerId) setTimeout(() => shield.abort(), 50);
-  };
-  window.addEventListener("pointerup", released, options);
-  window.addEventListener("pointercancel", released, options);
-}
 
 function ShortcutRow({
   item,
@@ -120,23 +82,12 @@ function ShortcutRow({
 /** Plugin shortcuts share one saved order. T3's own entries have a fixed order and stay above. */
 export function SidebarItems({ manage }: { manage: () => void }) {
   const { actions, setVisible, move } = useSidebarActions();
-  const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
+  const drag = useShortcutDrag(move);
   const items = actions.filter((item) => item.defaultSidebar || item.sidebarConfigured);
   const movable = items.length > 1;
-  const handleDragEnd = ({ active, over }: DragEndEvent) => {
-    if (over && active.id !== over.id) move(String(active.id), String(over.id));
-  };
   return (
     <>
-      <DndContext
-        // Announcements can't be rendered inside a menu.
-        accessibility={{ container: document.body }}
-        sensors={sensors}
-        collisionDetection={closestCenter}
-        modifiers={[withinList]}
-        onDragStart={shieldMenu}
-        onDragEnd={handleDragEnd}
-      >
+      <DndContext {...drag} modifiers={[withinList]} onDragStart={shieldDrag}>
         <SortableContext items={items.map((item) => item.id)}>
           <div data-plugin-shortcuts>
             {items.map((item) => (

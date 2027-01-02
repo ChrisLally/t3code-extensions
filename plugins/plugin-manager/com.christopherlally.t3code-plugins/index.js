@@ -61,14 +61,14 @@ export default function activate({ modules }) {
 	const { GitHubIcon } = modules["~/components/Icons"];
 	const { SettingsGroup } = modules["~/components/settings/SettingsGroup"];
 	const { Collapsible, CollapsiblePanel, CollapsibleTrigger } = modules["~/components/ui/collapsible"];
+	const { Checkbox } = modules["~/components/ui/checkbox"];
 	const { appearanceToggles, useAppearancePreferences } = modules["~/plugins/appearance"];
 	const { setThreadDetail, useThreadDetailChoices } = modules["~/plugins/threadDetails"];
-	const { Checkbox } = modules["~/components/ui/checkbox"];
 	const { Tooltip, TooltipPopup, TooltipTrigger } = modules["~/components/ui/tooltip"];
 	const { DndContext, PointerSensor, closestCenter, useSensor, useSensors } = modules["@dnd-kit/core"];
+	const { restrictToHorizontalAxis } = modules["@dnd-kit/modifiers"];
 	const { SortableContext, horizontalListSortingStrategy, useSortable } = modules["@dnd-kit/sortable"];
 	const { CSS } = modules["@dnd-kit/utilities"];
-	const { restrictToHorizontalAxis } = modules["@dnd-kit/modifiers"];
 	const { SidebarMenuButton, SidebarMenuItem } = modules["~/components/ui/sidebar"];
 	// ../../node_modules/.pnpm/lucide-react@0.564.0_react@19.3.0/node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.js
 	/**
@@ -4387,10 +4387,11 @@ Changes I want:
 		return /* @__PURE__ */ jsx(ViewControls, { rows });
 	}
 	// src/installed/PluginSettings.tsx
-	function PluginSettings({ selected, clientSnapshot, disabled, run, requestRemoval, setTask, draft, onDraft }) {
+	function PluginSettings({ composer, selected, clientSnapshot, disabled, run, requestRemoval, setTask, draft, onDraft }) {
 		const plugins = usePlugins();
 		const active = runningPlugin(selected, plugins);
 		const SettingsPanel = active?.SettingsPanel;
+		const actions = composer?.actions.filter((item) => item.pluginId === selected.id);
 		const prepare = (action) => setTask({
 			title: `${action} ${pluginDisplayName(selected)}`,
 			message: `In this T3 frontend checkout, follow AGENTS.md for plugins. ${action} the ${selected.id} plugin. Inspect local changes first. Preserve edits, do not activate code, and report the resulting revision for review.\n\n` + (action === "Customize" ? "Ask if the changes aren’t clear.\n\nChanges I want:\n" : "")
@@ -4434,6 +4435,19 @@ Changes I want:
 									}),
 									/* @__PURE__ */ jsx(ViewSettings, { plugin: active })
 								]
+							}),
+							composer && actions && actions.length > 0 && /* @__PURE__ */ jsxs("section", {
+								className: "space-y-3 rounded-lg border p-4",
+								children: [/* @__PURE__ */ jsx("h3", {
+									className: "text-sm font-medium",
+									children: "Message box"
+								}), actions.map(({ id, action, visible }) => /* @__PURE__ */ jsxs("label", {
+									className: "flex items-center gap-2 text-sm",
+									children: [/* @__PURE__ */ jsx(Checkbox, {
+										checked: visible,
+										onCheckedChange: (checked) => composer.setVisible(id, checked)
+									}), actions.length === 1 ? "Show button in message box" : `Show ${action} in message box`]
+								}, id))]
 							}),
 							Boolean(active.contribute?.appearanceToggles?.length) && /* @__PURE__ */ jsxs("section", {
 								className: "space-y-3 rounded-lg border p-4",
@@ -5469,6 +5483,7 @@ Changes I want:
 						inspectable,
 						disabled
 					}) : /* @__PURE__ */ jsx(PluginSettings, {
+						composer: manager.composer,
 						selected,
 						clientSnapshot,
 						disabled,
@@ -5520,6 +5535,345 @@ Changes I want:
 			})
 		] });
 	}
+	// src/views/ShortcutItems.tsx
+	var placeIcons = {
+		panel: PanelRight,
+		dialog: AppWindow
+	};
+	var headingIcon = "size-3.5 shrink-0";
+	function ShortcutItems({ id, chatOpen, open, manage, checklist }) {
+		const { actions, visible, setVisible, move } = useSidebarActions();
+		const item = actions.find((action) => action.id === id);
+		if (!item) return null;
+		const { view, pluginId, sidebarOpens } = item;
+		const severalViews = actions.filter((action) => action.pluginId === pluginId).length > 1;
+		const places = destinations.filter(({ value }) => view.places.includes(value));
+		return /* @__PURE__ */ jsxs(ShortcutMenuItems, {
+			id,
+			pluginId,
+			view: {
+				id,
+				title: view.title,
+				severalViews
+			},
+			manage,
+			visible,
+			move,
+			hide: () => setVisible(id, false),
+			checklist,
+			children: [
+				places.map(({ value, label }) => {
+					const needsChat = !chatOpen && (view.needsChat || value === "panel");
+					const Icon = placeIcons[value];
+					const action = places.length > 1 ? `Open in ${label.toLowerCase()}` : "Open";
+					return /* @__PURE__ */ jsxs(MenuItem, {
+						disabled: needsChat,
+						onClick: () => open(value),
+						children: [/* @__PURE__ */ jsx(Icon, { "aria-hidden": true }), needsChat ? `${action} (open a chat first)` : action]
+					}, value);
+				}),
+				/* @__PURE__ */ jsx(MenuSeparator, {}),
+				places.length > 1 && /* @__PURE__ */ jsxs(MenuSub, { children: [/* @__PURE__ */ jsxs(MenuSubTrigger, { children: [
+					/* @__PURE__ */ jsx(MousePointerClick, { "aria-hidden": true }),
+					/* @__PURE__ */ jsx("span", {
+						className: "flex-1 whitespace-nowrap",
+						children: "Open by default in"
+					}),
+					/* @__PURE__ */ jsx("span", {
+						className: "whitespace-nowrap text-xs text-muted-foreground",
+						children: places.find(({ value }) => value === sidebarOpens)?.label
+					})
+				] }), /* @__PURE__ */ jsx(MenuSubPopup, { children: /* @__PURE__ */ jsx(MenuRadioGroup, {
+					value: sidebarOpens,
+					onValueChange: (next) => updateViewChoice(id, { sidebarOpens: next }),
+					children: places.map(({ value, label }) => /* @__PURE__ */ jsx(MenuRadioItem, {
+						value,
+						closeOnClick: true,
+						children: /* @__PURE__ */ jsxs("span", {
+							className: "flex flex-1 items-center justify-between gap-3",
+							children: [label, /* @__PURE__ */ jsx(MenuRadioItemIndicator, {})]
+						})
+					}, value))
+				}) })] })
+			]
+		});
+	}
+	function ShortcutMenuItems({ id, pluginId, view, manage, visible, move, hide, children, checklist }) {
+		const { rows } = usePluginState();
+		const row = rows.find((candidate) => candidate.id === pluginId);
+		const name = row ? pluginDisplayName(row) : view?.title ?? pluginId;
+		const index = visible.findIndex((action) => action.id === id);
+		const moves = [
+			{
+				label: "Move to start",
+				to: 0
+			},
+			{
+				label: "Move left",
+				to: index - 1
+			},
+			{
+				label: "Move right",
+				to: index + 1
+			}
+		];
+		return /* @__PURE__ */ jsxs("div", {
+			className: "relative",
+			children: [
+				/* @__PURE__ */ jsxs(MenuGroup, { children: [
+					/* @__PURE__ */ jsxs(MenuGroupLabel, {
+						className: "flex items-center gap-2 py-2 pe-10",
+						children: [/* @__PURE__ */ jsx("span", {
+							className: "-mx-0.5 flex w-4 shrink-0 justify-center",
+							children: /* @__PURE__ */ jsx(InstalledLogo, {
+								id: pluginId,
+								className: headingIcon,
+								children: view && !row?.icon ? /* @__PURE__ */ jsx(ViewIcon, {
+									id: view.id,
+									className: headingIcon
+								}) : row && /* @__PURE__ */ jsx(PluginLogo, {
+									row,
+									className: headingIcon
+								})
+							})
+						}), /* @__PURE__ */ jsxs("span", {
+							className: "flex min-w-0 max-w-48 gap-2",
+							children: [/* @__PURE__ */ jsx("span", {
+								className: "truncate",
+								children: name
+							}), view?.severalViews && view.title !== name && /* @__PURE__ */ jsx("span", {
+								className: "truncate font-normal",
+								children: view.title
+							})]
+						})]
+					}),
+					/* @__PURE__ */ jsx(MenuSeparator, {}),
+					children,
+					index >= 0 && visible.length > 1 && /* @__PURE__ */ jsxs(MenuSub, { children: [/* @__PURE__ */ jsxs(MenuSubTrigger, { children: [/* @__PURE__ */ jsx(ArrowLeftRight, { "aria-hidden": true }), "Move"] }), /* @__PURE__ */ jsx(MenuSubPopup, { children: moves.map(({ label, to }) => {
+						const target = visible[to];
+						return /* @__PURE__ */ jsx(MenuItem, {
+							disabled: !target || to === index,
+							onClick: () => target && move(id, target.id),
+							children: label
+						}, label);
+					}) })] }),
+					/* @__PURE__ */ jsxs(MenuItem, {
+						onClick: hide,
+						children: [/* @__PURE__ */ jsx(EyeOff, { "aria-hidden": true }), view ? "Hide from sidebar" : "Hide from message box"]
+					})
+				] }),
+				checklist && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(MenuSeparator, {}), /* @__PURE__ */ jsxs(MenuSub, { children: [/* @__PURE__ */ jsxs(MenuSubTrigger, { children: [/* @__PURE__ */ jsx(ListChecks, { "aria-hidden": true }), "Sidebar shortcuts"] }), /* @__PURE__ */ jsx(MenuSubPopup, { children: checklist })] })] }),
+				/* @__PURE__ */ jsx(SharedTooltipTrigger, {
+					render: /* @__PURE__ */ jsx(MenuItem, {
+						"aria-label": "Plugin settings",
+						label: "Plugin settings",
+						className: "absolute end-0 top-0.5",
+						onClick: manage
+					}),
+					label: "Plugin settings",
+					children: /* @__PURE__ */ jsx(Settings, { "aria-hidden": true })
+				})
+			]
+		});
+	}
+	// src/views/ShortcutStrip.tsx
+	/**
+	* Keep a drag release from activating a control and Escape from closing the surrounding menu.
+	* Escape ends the drag while the pointer is still down, so wait for the release.
+	*/
+	function shieldDrag({ activatorEvent }) {
+		const { pointerId } = activatorEvent;
+		const shield = new AbortController();
+		const options = {
+			capture: true,
+			signal: shield.signal
+		};
+		const stop = (event) => {
+			event.stopPropagation();
+			if (event.type === "click") event.preventDefault();
+		};
+		window.addEventListener("blur", () => shield.abort(), { signal: shield.signal });
+		window.addEventListener("mouseup", stop, options);
+		window.addEventListener("click", stop, options);
+		window.addEventListener("keydown", (event) => {
+			if (event.key !== "Escape") return;
+			event.stopPropagation();
+			event.preventDefault();
+			document.dispatchEvent(new PointerEvent("pointercancel"));
+		}, options);
+		const released = (event) => {
+			if (event.pointerId === pointerId) setTimeout(() => shield.abort(), 50);
+		};
+		window.addEventListener("pointerup", released, options);
+		window.addEventListener("pointercancel", released, options);
+	}
+	function useShortcutDrag(move) {
+		const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
+		return {
+			accessibility: { container: document.body },
+			sensors,
+			collisionDetection: closestCenter,
+			onDragEnd: ({ active, over }) => {
+				if (over && active.id !== over.id) move(String(active.id), String(over.id));
+			}
+		};
+	}
+	function ShortcutStrip({ items, move, children, onDragStart }) {
+		const drag = useShortcutDrag(move);
+		return /* @__PURE__ */ jsx(DndContext, {
+			...drag,
+			...onDragStart && { onDragStart },
+			modifiers: [restrictToHorizontalAxis],
+			children: /* @__PURE__ */ jsx(SortableContext, {
+				items: items.map((item) => item.id),
+				strategy: horizontalListSortingStrategy,
+				children
+			})
+		});
+	}
+	function useSortableShortcut(id, disabled = false) {
+		const { listeners, setNodeRef, transform, transition, isDragging } = useSortable({
+			id,
+			disabled: {
+				draggable: disabled,
+				droppable: disabled
+			}
+		});
+		return {
+			listeners,
+			ref: setNodeRef,
+			style: {
+				transform: CSS.Translate.toString(transform),
+				transition
+			},
+			isDragging
+		};
+	}
+	// src/views/ComposerActions.tsx
+	function singleButton(node) {
+		let current = node;
+		while (current.childElementCount === 1) {
+			current = current.children[0];
+			if (current.hasAttribute("hidden")) return;
+			if (current instanceof HTMLButtonElement) return current;
+		}
+	}
+	function targetButton(event) {
+		const button = singleButton(event.currentTarget);
+		if (event.target instanceof Node && button?.contains(event.target)) return button;
+	}
+	function ComposerShortcut({ item, press, movable, open }) {
+		const { listeners, ref, style, isDragging } = useSortableShortcut(item.id, !movable);
+		return /* @__PURE__ */ jsx("div", {
+			ref,
+			style,
+			"data-plugin-action": item.id,
+			className: isDragging ? "relative z-10 shrink-0" : "shrink-0 not-has-[>:not(:empty)]:hidden",
+			onPointerDownCapture: (event) => {
+				if (!movable || !event.isTrusted || !event.isPrimary || event.button !== 0 || !targetButton(event)) return;
+				press.current = event.nativeEvent;
+				listeners?.onPointerDown?.(event);
+				event.stopPropagation();
+			},
+			onPointerCancelCapture: () => {
+				press.current = null;
+			},
+			onMouseDownCapture: (event) => {
+				if (movable && event.isTrusted && event.button === 0 && targetButton(event)) event.stopPropagation();
+			},
+			onMouseUpCapture: (event) => {
+				const down = press.current;
+				press.current = null;
+				const button = targetButton(event);
+				if (!down || !button || event.button !== 0 || !(down.target instanceof Node) || !button.contains(down.target)) return;
+				button.dispatchEvent(new PointerEvent("pointerdown", down));
+				button.dispatchEvent(new MouseEvent("mousedown", down));
+			},
+			onContextMenu: (event) => {
+				if (event.defaultPrevented) return;
+				const button = targetButton(event);
+				if (!button) return;
+				event.preventDefault();
+				event.stopPropagation();
+				open(button);
+			},
+			onKeyDown: (event) => {
+				if (event.defaultPrevented || !event.shiftKey || event.key !== "F10") return;
+				const button = singleButton(event.currentTarget);
+				if (!button || event.target !== button) return;
+				event.preventDefault();
+				button.dispatchEvent(new MouseEvent("contextmenu", {
+					bubbles: true,
+					cancelable: true
+				}));
+			},
+			children: item.content
+		});
+	}
+	function ComposerActions({ items, move, hide, manage }) {
+		const press = useRef(null);
+		const [buttons, setButtons] = useState([]);
+		const [observe] = useState(() => (row) => {
+			if (!row) return;
+			const read = () => {
+				const ids = Array.from(row.children).flatMap((node) => singleButton(node) ? [node.getAttribute("data-plugin-action")] : []);
+				setButtons((current) => current.length === ids.length && current.every((id, i) => id === ids[i]) ? current : ids);
+			};
+			const changes = new MutationObserver(read);
+			changes.observe(row, {
+				childList: true,
+				subtree: true,
+				attributeFilter: ["hidden"]
+			});
+			read();
+			return () => changes.disconnect();
+		});
+		const visible = items.filter((item) => buttons.includes(item.id));
+		const [menu, setMenu] = useState();
+		const selected = visible.find((item) => item.id === menu?.id);
+		return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(ShortcutStrip, {
+			items: visible,
+			move,
+			onDragStart: (event) => {
+				press.current = null;
+				shieldDrag(event);
+			},
+			children: /* @__PURE__ */ jsx("div", {
+				className: "contents",
+				ref: observe,
+				children: items.map((item) => /* @__PURE__ */ jsx(ComposerShortcut, {
+					item,
+					press,
+					movable: visible.length > 1 && buttons.includes(item.id),
+					open: (button) => setMenu({
+						id: item.id,
+						button,
+						rect: button.getBoundingClientRect()
+					})
+				}, item.id))
+			})
+		}), /* @__PURE__ */ jsx(Menu, {
+			open: !!selected,
+			onOpenChange: (open) => {
+				if (!open) setMenu(void 0);
+			},
+			children: menu && selected && /* @__PURE__ */ jsx(MenuPopup, {
+				align: "start",
+				side: "top",
+				anchor: { getBoundingClientRect: () => menu.rect },
+				finalFocus: () => menu.button,
+				"aria-label": "Message box button",
+				children: /* @__PURE__ */ jsx(ShortcutMenuItems, {
+					id: selected.id,
+					pluginId: selected.pluginId,
+					manage: () => manage(selected.pluginId),
+					visible,
+					move,
+					hide: () => hide(selected.id)
+				})
+			})
+		})] });
+	}
 	// src/views/SidebarItems.tsx
 	/**
 	* Row padding that leaves a column for the grip. The dots fill only the middle of their 12px icon,
@@ -5539,32 +5893,6 @@ Changes I want:
 		x: 0,
 		y: row && list ? Math.min(Math.max(transform.y, list.top - row.top), list.bottom - row.bottom) : transform.y
 	});
-	/**
-	* Keeps a drag from reaching the menu: the release would toggle a row, and Escape would close the
-	* menu. Lasts until the pointer is up, because Escape ends the drag while it is still down.
-	*/
-	function shieldMenu({ activatorEvent }) {
-		const { pointerId } = activatorEvent;
-		const shield = new AbortController();
-		const options = {
-			capture: true,
-			signal: shield.signal
-		};
-		const stop = (event) => event.stopPropagation();
-		window.addEventListener("mouseup", stop, options);
-		window.addEventListener("click", stop, options);
-		window.addEventListener("keydown", (event) => {
-			if (event.key !== "Escape") return;
-			event.stopPropagation();
-			event.preventDefault();
-			document.dispatchEvent(new PointerEvent("pointercancel"));
-		}, options);
-		const released = (event) => {
-			if (event.pointerId === pointerId) setTimeout(() => shield.abort(), 50);
-		};
-		window.addEventListener("pointerup", released, options);
-		window.addEventListener("pointercancel", released, options);
-	}
 	function ShortcutRow({ item, movable, onVisible }) {
 		const { listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({
 			id: item.id,
@@ -5610,20 +5938,14 @@ Changes I want:
 	/** Plugin shortcuts share one saved order. T3's own entries have a fixed order and stay above. */
 	function SidebarItems({ manage }) {
 		const { actions, setVisible, move } = useSidebarActions();
-		const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
+		const drag = useShortcutDrag(move);
 		const items = actions.filter((item) => item.defaultSidebar || item.sidebarConfigured);
 		const movable = items.length > 1;
-		const handleDragEnd = ({ active, over }) => {
-			if (over && active.id !== over.id) move(String(active.id), String(over.id));
-		};
 		return /* @__PURE__ */ jsxs(Fragment, { children: [
 			/* @__PURE__ */ jsx(DndContext, {
-				accessibility: { container: document.body },
-				sensors,
-				collisionDetection: closestCenter,
+				...drag,
 				modifiers: [withinList],
-				onDragStart: shieldMenu,
-				onDragEnd: handleDragEnd,
+				onDragStart: shieldDrag,
 				children: /* @__PURE__ */ jsx(SortableContext, {
 					items: items.map((item) => item.id),
 					children: /* @__PURE__ */ jsx("div", {
@@ -5643,129 +5965,6 @@ Changes I want:
 			}),
 			movable && /* @__PURE__ */ jsx("style", { children: alignRowsAbove })
 		] });
-	}
-	// src/views/ShortcutItems.tsx
-	var placeIcons = {
-		panel: PanelRight,
-		dialog: AppWindow
-	};
-	var headingIcon = "size-3.5 shrink-0";
-	function ShortcutItems({ id, chatOpen, open, manage, checklist }) {
-		const { actions, visible, setVisible, move } = useSidebarActions();
-		const { rows } = usePluginState();
-		const item = actions.find((action) => action.id === id);
-		if (!item) return null;
-		const { view, pluginId, sidebarOpens } = item;
-		const row = rows.find((candidate) => candidate.id === pluginId);
-		const name = row ? pluginDisplayName(row) : view.title;
-		const severalViews = actions.filter((action) => action.pluginId === pluginId).length > 1;
-		const places = destinations.filter(({ value }) => view.places.includes(value));
-		const index = visible.findIndex((action) => action.id === id);
-		const moves = [
-			{
-				label: "Move to start",
-				to: 0
-			},
-			{
-				label: "Move left",
-				to: index - 1
-			},
-			{
-				label: "Move right",
-				to: index + 1
-			}
-		];
-		return /* @__PURE__ */ jsxs("div", {
-			className: "relative",
-			children: [
-				/* @__PURE__ */ jsxs(MenuGroup, { children: [
-					/* @__PURE__ */ jsxs(MenuGroupLabel, {
-						className: "flex items-center gap-2 py-2 pe-10",
-						children: [/* @__PURE__ */ jsx("span", {
-							className: "-mx-0.5 flex w-4 shrink-0 justify-center",
-							children: /* @__PURE__ */ jsx(InstalledLogo, {
-								id: pluginId,
-								className: headingIcon,
-								children: row?.icon ? /* @__PURE__ */ jsx(PluginLogo, {
-									row,
-									className: headingIcon
-								}) : /* @__PURE__ */ jsx(ViewIcon, {
-									id,
-									className: headingIcon
-								})
-							})
-						}), /* @__PURE__ */ jsxs("span", {
-							className: "flex min-w-0 max-w-48 gap-2",
-							children: [/* @__PURE__ */ jsx("span", {
-								className: "truncate",
-								children: name
-							}), severalViews && view.title !== name && /* @__PURE__ */ jsx("span", {
-								className: "truncate font-normal",
-								children: view.title
-							})]
-						})]
-					}),
-					/* @__PURE__ */ jsx(MenuSeparator, {}),
-					places.map(({ value, label }) => {
-						const needsChat = !chatOpen && (view.needsChat || value === "panel");
-						const Icon = placeIcons[value];
-						const action = places.length > 1 ? `Open in ${label.toLowerCase()}` : "Open";
-						return /* @__PURE__ */ jsxs(MenuItem, {
-							disabled: needsChat,
-							onClick: () => open(value),
-							children: [/* @__PURE__ */ jsx(Icon, { "aria-hidden": true }), needsChat ? `${action} (open a chat first)` : action]
-						}, value);
-					}),
-					/* @__PURE__ */ jsx(MenuSeparator, {}),
-					places.length > 1 && /* @__PURE__ */ jsxs(MenuSub, { children: [/* @__PURE__ */ jsxs(MenuSubTrigger, { children: [
-						/* @__PURE__ */ jsx(MousePointerClick, { "aria-hidden": true }),
-						/* @__PURE__ */ jsx("span", {
-							className: "flex-1 whitespace-nowrap",
-							children: "Open by default in"
-						}),
-						/* @__PURE__ */ jsx("span", {
-							className: "whitespace-nowrap text-xs text-muted-foreground",
-							children: places.find(({ value }) => value === sidebarOpens)?.label
-						})
-					] }), /* @__PURE__ */ jsx(MenuSubPopup, { children: /* @__PURE__ */ jsx(MenuRadioGroup, {
-						value: sidebarOpens,
-						onValueChange: (next) => updateViewChoice(id, { sidebarOpens: next }),
-						children: places.map(({ value, label }) => /* @__PURE__ */ jsx(MenuRadioItem, {
-							value,
-							closeOnClick: true,
-							children: /* @__PURE__ */ jsxs("span", {
-								className: "flex flex-1 items-center justify-between gap-3",
-								children: [label, /* @__PURE__ */ jsx(MenuRadioItemIndicator, {})]
-							})
-						}, value))
-					}) })] }),
-					index >= 0 && visible.length > 1 && /* @__PURE__ */ jsxs(MenuSub, { children: [/* @__PURE__ */ jsxs(MenuSubTrigger, { children: [/* @__PURE__ */ jsx(ArrowLeftRight, { "aria-hidden": true }), "Move"] }), /* @__PURE__ */ jsx(MenuSubPopup, { children: moves.map(({ label, to }) => {
-						const target = visible[to];
-						return /* @__PURE__ */ jsx(MenuItem, {
-							disabled: !target || to === index,
-							onClick: () => target && move(id, target.id),
-							children: label
-						}, label);
-					}) })] }),
-					/* @__PURE__ */ jsxs(MenuItem, {
-						onClick: () => setVisible(id, false),
-						children: [/* @__PURE__ */ jsx(EyeOff, { "aria-hidden": true }), "Hide from sidebar"]
-					})
-				] }),
-				/* @__PURE__ */ jsx(MenuSeparator, {}),
-				/* @__PURE__ */ jsxs(MenuSub, { children: [/* @__PURE__ */ jsxs(MenuSubTrigger, { children: [/* @__PURE__ */ jsx(ListChecks, { "aria-hidden": true }), "Sidebar shortcuts"] }), /* @__PURE__ */ jsx(MenuSubPopup, { children: checklist })] }),
-				/* @__PURE__ */ jsx(SharedTooltipTrigger, {
-					render: /* @__PURE__ */ jsx(MenuItem, {
-						"aria-label": "Plugin settings",
-						label: "Plugin settings",
-						className: "absolute end-0 top-0.5",
-						onClick: manage
-					}),
-					label: "Plugin settings",
-					children: /* @__PURE__ */ jsx(Settings, { "aria-hidden": true })
-				})
-			]
-		});
 	}
 	// src/views/SidebarShortcuts.tsx
 	var labelOf = (item) => item.disabled ? `${item.title} (open a chat first)` : item.title;
@@ -5794,14 +5993,11 @@ Changes I want:
 		};
 	}
 	function SortableShortcut({ item }) {
-		const { listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: item.id });
+		const { listeners, ref, style, isDragging } = useSortableShortcut(item.id);
 		return /* @__PURE__ */ jsx(SidebarMenuItem, {
-			ref: setNodeRef,
+			ref,
 			...listeners,
-			style: {
-				transform: CSS.Translate.toString(transform),
-				transition
-			},
+			style,
 			className: isDragging ? "z-10 min-w-0 *:max-w-full" : "min-w-0 *:max-w-full",
 			"data-plugin-shortcut": "",
 			"data-sidebar-entry": item.id,
@@ -5820,7 +6016,6 @@ Changes I want:
 	}
 	function SidebarShortcuts({ items, move }) {
 		const [overflowOpen, setOverflowOpen] = useState(false);
-		const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
 		const [room, setRoom] = useState(0);
 		const [marker] = useState(() => (node) => {
 			if (node?.parentElement) return observeRoom(node.parentElement, setRoom);
@@ -5828,26 +6023,16 @@ Changes I want:
 		const count = items.length <= room ? items.length : Math.max(0, room - 1);
 		const inline = items.slice(0, count);
 		const overflow = items.slice(count);
-		const handleDragEnd = ({ active, over }) => {
-			if (over && active.id !== over.id) move(String(active.id), String(over.id));
-		};
 		return /* @__PURE__ */ jsxs(Fragment, { children: [
 			/* @__PURE__ */ jsx("li", {
 				ref: marker,
 				hidden: true,
 				"data-plugin-shortcut": ""
 			}),
-			/* @__PURE__ */ jsx(DndContext, {
-				accessibility: { container: document.body },
-				sensors,
-				collisionDetection: closestCenter,
-				modifiers: [restrictToHorizontalAxis],
-				onDragEnd: handleDragEnd,
-				children: /* @__PURE__ */ jsx(SortableContext, {
-					items: inline.map((item) => item.id),
-					strategy: horizontalListSortingStrategy,
-					children: inline.map((item) => /* @__PURE__ */ jsx(SortableShortcut, { item }, item.id))
-				})
+			/* @__PURE__ */ jsx(ShortcutStrip, {
+				items: inline,
+				move,
+				children: inline.map((item) => /* @__PURE__ */ jsx(SortableShortcut, { item }, item.id))
 			}),
 			overflow.length > 0 && /* @__PURE__ */ jsx(SidebarMenuItem, {
 				className: "min-w-0 *:max-w-full",
@@ -5936,6 +6121,7 @@ Changes I want:
 		DiffView: PluginDiffView,
 		ViewIcon,
 		ViewDialog,
+		ComposerActions,
 		SidebarItems,
 		ShortcutItems,
 		SidebarShortcuts,

@@ -1,4 +1,6 @@
 import { Suspense } from "react";
+import type { ManagerInfo } from "~/plugins/managerSession";
+import { Checkbox } from "~/components/ui/checkbox";
 import { Button } from "~/components/ui/button";
 import { pluginDisplayName as displayName, listUses } from "~/plugins/catalog";
 import { clientEditSource, type Snapshot } from "~/plugins/installSource";
@@ -15,6 +17,7 @@ import { CustomizeWithAgent } from "./CustomizeWithAgent";
 import { DevelopmentSetting, type DevelopmentDraft } from "./DevelopmentSetting";
 
 export function PluginSettings({
+  composer,
   selected,
   clientSnapshot,
   disabled,
@@ -24,6 +27,7 @@ export function PluginSettings({
   draft,
   onDraft,
 }: {
+  composer: ManagerInfo["composer"];
   selected: PluginRow;
   clientSnapshot: Snapshot | undefined;
   disabled: boolean;
@@ -36,6 +40,7 @@ export function PluginSettings({
   const plugins = usePlugins();
   const active = runningPlugin(selected, plugins);
   const SettingsPanel = active?.SettingsPanel;
+  const actions = composer?.actions.filter((item) => item.pluginId === selected.id);
   const prepare = (action: string) =>
     setTask({
       title: `${action} ${displayName(selected)}`,
@@ -68,6 +73,22 @@ export function PluginSettings({
                 <h3 className="text-sm font-medium">Views</h3>
                 <p className="text-xs text-muted-foreground">Choose how to access each view.</p>
                 <ViewSettings plugin={active} />
+              </section>
+            )}
+            {composer && actions && actions.length > 0 && (
+              <section className="space-y-3 rounded-lg border p-4">
+                <h3 className="text-sm font-medium">Message box</h3>
+                {actions.map(({ id, action, visible }) => (
+                  <label key={id} className="flex items-center gap-2 text-sm">
+                    <Checkbox
+                      checked={visible}
+                      onCheckedChange={(checked) => composer.setVisible(id, checked)}
+                    />
+                    {actions.length === 1
+                      ? "Show button in message box"
+                      : `Show ${action} in message box`}
+                  </label>
+                ))}
               </section>
             )}
             {Boolean(active.contribute?.appearanceToggles?.length) && (
