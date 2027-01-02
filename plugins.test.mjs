@@ -138,8 +138,10 @@ test("Plugin Manager builds on private imports and stays off the website", async
   assert.equal(SidebarItems()[0].props.checked, true);
 
   const choices = [];
+  modules["~/plugins/managerHost"].usePluginState = () => ({rows: [{id: "counter", title: "Counter plugin"}]});
+  modules["~/plugins/catalog"].pluginDisplayName = row => row.title;
   modules["~/plugins/views"].updateViewChoice = (...args) => choices.push(args);
-  for (const name of ["MenuItem", "MenuRadioGroup"]) modules["~/components/ui/menu"][name] = name;
+  for (const name of ["MenuItem", "MenuRadioGroup", "MenuGroup", "MenuGroupLabel"]) modules["~/components/ui/menu"][name] = name;
   const menus = activate({modules});
   const launched = [];
   const shortcut = (id, chatOpen = true) => {
@@ -154,6 +156,13 @@ test("Plugin Manager builds on private imports and stays off the website", async
     walk(menus.ShortcutItems({id, chatOpen, open: place => launched.push(place), manage: () => managed++, checklist: null}));
     return found;
   };
+  const heading = id => {
+    const [group] = menus.ShortcutItems({id, chatOpen: true}).props.children;
+    assert.equal(group.type, "MenuGroup");
+    const [label] = group.props.children;
+    assert.equal(label.type, "MenuGroupLabel", "The heading names its group and is not a menu item");
+    return label.props.children.slice(1).filter(Boolean).map(({props}) => props.children);
+  };
   const labels = (...args) => shortcut(...args).filter(({type}) => type === "MenuItem").map(({label}) => label);
   Object.assign(counter, {pluginId: "counter", sidebarOpens: "panel"});
   Object.assign(counter.view, {places: ["panel", "dialog"], needsChat: false});
@@ -162,6 +171,10 @@ test("Plugin Manager builds on private imports and stays off the website", async
   untouched.view.places = ["panel"];
   standard.sidebar = false;
   assert.deepEqual(labels(counter.id), ["Open in right panel", "Open in dialog", "Hide from sidebar", "Plugin settings"], "A lone shortcut has nowhere to go");
+  assert.deepEqual(heading(counter.id), ["Counter plugin"], "One view needs only the plugin's name");
+  untouched.pluginId = "counter";
+  assert.deepEqual(heading(counter.id), ["Counter plugin", "Counter"]);
+  untouched.pluginId = "other";
   standard.sidebar = true;
   const [panel, dialogItem, opens] = shortcut(counter.id, false);
   assert.ok(panel.disabled, "The right panel needs a chat");
