@@ -108,7 +108,8 @@ test("Plugin Manager builds on private imports and stays off the website", async
   });
   const element = (type, props, key) => ({type, props, key});
   modules["react/jsx-runtime"] = { jsx: element, jsxs: element };
-  Object.assign(modules.react, {useState: value => [value, () => {}]});
+  let useState = value => [value, () => {}];
+  Object.assign(modules.react, {useState: value => useState(value)});
   Object.assign(modules["@dnd-kit/core"], {useSensor: () => ({}), useSensors: () => []});
   globalThis.document = {body: {}};
   t.after(() => delete globalThis.document);
@@ -153,16 +154,53 @@ test("Plugin Manager builds on private imports and stays off the website", async
     rows[1].props.onClick();
   }
   assert.deepEqual(opened, ["b", "b"]);
-  const shortcuts = count => ui.SidebarShortcuts({items:items.slice(0, count), move: (...args) => moved.push(args)}).props.children;
-  const inlineOf = ([drag]) => drag.props.children.props.children;
-  assert.equal(inlineOf(shortcuts(3)).length, 3);
-  const [drag, overflow] = shortcuts(4);
-  const inline = inlineOf([drag]);
+  // Buttons are 32px, shrink to 24px, and have 4px gaps.
+  const observers = [];
+  class Observer {
+    constructor(changed) { observers.push(changed); }
+    observe() {}
+    disconnect() {}
+  }
+  Object.assign(globalThis, {
+    ResizeObserver: Observer,
+    MutationObserver: Observer,
+    getComputedStyle: (item) => ({fontSize: "16px", columnGap: "4px", flexGrow: "0", flexShrink: "1", ...item}),
+  });
+  t.after(() => ["ResizeObserver", "MutationObserver", "getComputedStyle"].forEach(name => delete globalThis[name]));
+  const state = [];
+  const render = count => {
+    let slot = 0;
+    useState = (initial) => {
+      const at = slot++;
+      if (!(at in state)) state[at] = typeof initial === "function" ? initial() : initial;
+      return [state[at], value => { state[at] = value; }];
+    };
+    return ui.SidebarShortcuts({items:items.slice(0, count), move: (...args) => moved.push(args)}).props.children;
+  };
+  const button = {}, update = {flexShrink: "0"}, undo = {flexGrow: "1"};
+  const row = {clientWidth: 0, others: [], ownerDocument: {}, querySelectorAll: () => row.others};
+  const resize = (clientWidth, others) => {
+    Object.assign(row, {clientWidth, others});
+    for (const changed of observers) changed();
+  };
+  const keys = count => render(count)[1].props.children.props.children.map(item => item.key);
+  render(4)[0].props.ref({parentElement: row});
+  // Two links, four shortcuts and the update button, which can't shrink.
+  const full = 6 * 28 + 32;
+  resize(full, [button, button, update]);
+  assert.deepEqual(keys(4), ["a", "b", "c", "d"], "Everything fits, so there is no overflow");
+  assert.ok(!render(4)[2]);
+  resize(full - 1, [button, button, update]);
+  assert.deepEqual(keys(4), ["a", "b"], "One place short, and … takes another");
+  assert.deepEqual(keys(3), ["a", "b", "c"]);
+  resize(full, [button, button, undo, update]);
+  assert.deepEqual(keys(4), [], "Undo keeps a full button's width");
+  resize(full - 1, [button, button, update]);
+  const [, drag, overflow] = render(4);
   moved.length = 0;
   drag.props.onDragEnd({active: {id: "a"}, over: null});
   drag.props.onDragEnd({active: {id: "a"}, over: {id: "b"}});
   assert.deepEqual(moved, [["a", "b"]]);
-  assert.deepEqual(inline.map(row => row.key), ["a", "b"]);
   assert.equal(overflow.props["data-sidebar-entry"], "plugin-overflow");
 });
 

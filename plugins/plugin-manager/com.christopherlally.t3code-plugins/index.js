@@ -4234,6 +4234,30 @@ Changes I want:
 	}
 	// src/views/SidebarShortcuts.tsx
 	var labelOf = (item) => item.disabled ? `${item.title} (open a chat first)` : item.title;
+	/**
+	* Reports how many shortcuts fit beside the row's other items. Icon buttons are 2rem wide and can
+	* shrink to 1.5rem, the size T3 uses when this row is tight. Items that grow, such as undo, only
+	* get leftover space, so the buttons keep their full size to leave one button's width for it.
+	*/
+	function observeRoom(row, report) {
+		const measure = () => {
+			const rem = parseFloat(getComputedStyle(row.ownerDocument.documentElement).fontSize);
+			const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+			const others = [...row.querySelectorAll(":scope > :not([data-plugin-shortcut])")].map((item) => getComputedStyle(item));
+			const size = others.some((item) => item.flexGrow !== "0") ? 2 * rem : 1.5 * rem;
+			const taken = others.reduce((total, item) => total + gap + (item.flexShrink === "0" ? 2 * rem : size), 0);
+			report(Math.floor((row.clientWidth + gap - taken) / (size + gap)));
+		};
+		const resize = new ResizeObserver(measure);
+		const items = new MutationObserver(measure);
+		resize.observe(row);
+		items.observe(row, { childList: true });
+		measure();
+		return () => {
+			resize.disconnect();
+			items.disconnect();
+		};
+	}
 	function SortableShortcut({ item }) {
 		const { listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: item.id });
 		return /* @__PURE__ */ jsx(SidebarMenuItem, {
@@ -4244,6 +4268,7 @@ Changes I want:
 				transition
 			},
 			className: isDragging ? "z-10 min-w-0 *:max-w-full" : "min-w-0 *:max-w-full",
+			"data-plugin-shortcut": "",
 			"data-sidebar-entry": item.id,
 			children: /* @__PURE__ */ jsx(SharedTooltipTrigger, {
 				render: /* @__PURE__ */ jsx(SidebarMenuButton, {
@@ -4261,48 +4286,60 @@ Changes I want:
 	function SidebarShortcuts({ items, move }) {
 		const [overflowOpen, setOverflowOpen] = useState(false);
 		const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
-		const inlineLimit = 3;
-		const count = items.length > inlineLimit ? 2 : inlineLimit;
+		const [room, setRoom] = useState(0);
+		const [marker] = useState(() => (node) => {
+			if (node?.parentElement) return observeRoom(node.parentElement, setRoom);
+		});
+		const count = items.length <= room ? items.length : Math.max(0, room - 1);
 		const inline = items.slice(0, count);
 		const overflow = items.slice(count);
 		const handleDragEnd = ({ active, over }) => {
 			if (over && active.id !== over.id) move(String(active.id), String(over.id));
 		};
-		return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(DndContext, {
-			accessibility: { container: document.body },
-			sensors,
-			collisionDetection: closestCenter,
-			modifiers: [restrictToHorizontalAxis],
-			onDragEnd: handleDragEnd,
-			children: /* @__PURE__ */ jsx(SortableContext, {
-				items: inline.map((item) => item.id),
-				strategy: horizontalListSortingStrategy,
-				children: inline.map((item) => /* @__PURE__ */ jsx(SortableShortcut, { item }, item.id))
+		return /* @__PURE__ */ jsxs(Fragment, { children: [
+			/* @__PURE__ */ jsx("li", {
+				ref: marker,
+				hidden: true,
+				"data-plugin-shortcut": ""
+			}),
+			/* @__PURE__ */ jsx(DndContext, {
+				accessibility: { container: document.body },
+				sensors,
+				collisionDetection: closestCenter,
+				modifiers: [restrictToHorizontalAxis],
+				onDragEnd: handleDragEnd,
+				children: /* @__PURE__ */ jsx(SortableContext, {
+					items: inline.map((item) => item.id),
+					strategy: horizontalListSortingStrategy,
+					children: inline.map((item) => /* @__PURE__ */ jsx(SortableShortcut, { item }, item.id))
+				})
+			}),
+			overflow.length > 0 && /* @__PURE__ */ jsx(SidebarMenuItem, {
+				className: "min-w-0 *:max-w-full",
+				"data-plugin-shortcut": "",
+				"data-sidebar-entry": "plugin-overflow",
+				children: /* @__PURE__ */ jsxs(Menu, {
+					open: overflowOpen,
+					onOpenChange: setOverflowOpen,
+					children: [/* @__PURE__ */ jsx(MenuTrigger, { render: /* @__PURE__ */ jsx(SidebarMenuButton, {
+						"aria-label": "More plugin actions",
+						size: "icon",
+						children: /* @__PURE__ */ jsx(EllipsisIcon, {})
+					}) }), /* @__PURE__ */ jsx(MenuPopup, {
+						align: "start",
+						side: "top",
+						children: overflow.map((item) => /* @__PURE__ */ jsxs(MenuItem, {
+							"data-sidebar-entry": item.id,
+							disabled: item.disabled,
+							className: "data-disabled:pointer-events-auto",
+							onClick: item.onClick,
+							onContextMenu: () => setOverflowOpen(false),
+							children: [/* @__PURE__ */ jsx(ViewIcon, { id: item.id }), labelOf(item)]
+						}, item.id))
+					})]
+				})
 			})
-		}), overflow.length > 0 && /* @__PURE__ */ jsx(SidebarMenuItem, {
-			className: "min-w-0 *:max-w-full",
-			"data-sidebar-entry": "plugin-overflow",
-			children: /* @__PURE__ */ jsxs(Menu, {
-				open: overflowOpen,
-				onOpenChange: setOverflowOpen,
-				children: [/* @__PURE__ */ jsx(MenuTrigger, { render: /* @__PURE__ */ jsx(SidebarMenuButton, {
-					"aria-label": "More plugin actions",
-					size: "icon",
-					children: /* @__PURE__ */ jsx(EllipsisIcon, {})
-				}) }), /* @__PURE__ */ jsx(MenuPopup, {
-					align: "start",
-					side: "top",
-					children: overflow.map((item) => /* @__PURE__ */ jsxs(MenuItem, {
-						"data-sidebar-entry": item.id,
-						disabled: item.disabled,
-						className: "data-disabled:pointer-events-auto",
-						onClick: item.onClick,
-						onContextMenu: () => setOverflowOpen(false),
-						children: [/* @__PURE__ */ jsx(ViewIcon, { id: item.id }), labelOf(item)]
-					}, item.id))
-				})]
-			})
-		})] });
+		] });
 	}
 	// src/views/PanelItems.tsx
 	function PanelItems({ items, place }) {
