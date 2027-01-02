@@ -451,26 +451,40 @@ function X({ target: n, file: r, source: i }) {
 	] });
 }
 // src/Reader.tsx
-function Z(e, t, n) {
-	function r({ chat: r, active: i }) {
+function Z(e) {
+	if (!e) return;
+	function t(e) {
+		let t = e.composedPath()[0];
+		e.key === "Escape" && e.defaultPrevented && t instanceof Element && t.closest("[data-search-panel]") && e.stopPropagation();
+	}
+	return e.addEventListener("keydown", t), () => e.removeEventListener("keydown", t);
+}
+function Q(e, t, n) {
+	function r({ chat: r, active: i, place: o }) {
 		if (!r) throw Error("Outline requires a chat.");
-		let { environmentId: o, workspaceRoot: s } = r, [c, l] = a([]), [u, d] = a(!1), [f, p] = a(null), m = f ?? "README.md", h = e(o, s ?? "", m, i && !!s);
+		let { environmentId: s, workspaceRoot: c } = r, [l, u] = a([]), [d, f] = a(!1), [p, m] = a(null), h = p ?? "README.md", g = e(s, c ?? "", h, i && !!c);
 		if (!i) return null;
-		if (!s) return /* @__PURE__ */ C("p", {
+		if (!c) return /* @__PURE__ */ C("p", {
 			role: "status",
 			style: { padding: 12 },
 			children: "This thread has no workspace folder."
 		});
-		!f && !h.isPending && (h.data || h.readError) && p(h.readError?.operation === "realpath-target" ? R : L), h.data && !h.error && !h.isPending && c[0] !== m && l([m, ...c.filter((e) => e !== m)].slice(0, 8));
-		function g(e) {
-			e === m ? h.refresh() : d(!1), p(e);
+		!p && !g.isPending && (g.data || g.readError) && m(g.readError?.operation === "realpath-target" ? R : L), g.data && !g.error && !g.isPending && l[0] !== h && u([h, ...l.filter((e) => e !== h)].slice(0, 8));
+		function _(e) {
+			e === h ? g.refresh() : f(!1), m(e);
 		}
 		return /* @__PURE__ */ w("section", {
+			ref: o === "dialog" ? Z : void 0,
 			style: {
 				display: "flex",
 				flexDirection: "column",
-				flex: 1,
-				minHeight: 0,
+				...o === "dialog" ? {
+					height: "min(70dvh, calc(100dvh - 9rem))",
+					flexShrink: 0
+				} : {
+					flex: 1,
+					minHeight: 0
+				},
 				minWidth: 0,
 				color: "var(--foreground)"
 			},
@@ -481,32 +495,32 @@ function Z(e, t, n) {
 					borderBottom: "1px solid var(--border)"
 				},
 				children: /* @__PURE__ */ C(n, {
-					environmentId: o,
-					cwd: s,
-					path: m,
-					recent: c,
-					open: g,
-					refresh: h.refresh,
-					pending: h.isPending,
-					source: u,
-					setSource: d
+					environmentId: s,
+					cwd: c,
+					path: h,
+					recent: l,
+					open: _,
+					refresh: g.refresh,
+					pending: g.isPending,
+					source: d,
+					setSource: f
 				})
-			}), h.error ? /* @__PURE__ */ C("p", {
+			}), g.error ? /* @__PURE__ */ C("p", {
 				role: "alert",
 				style: { padding: 12 },
-				children: h.error
-			}) : h.data ? /* @__PURE__ */ C(t, {
-				source: u,
+				children: g.error
+			}) : g.data ? /* @__PURE__ */ C(t, {
+				source: d,
 				target: {
-					environmentId: o,
-					cwd: s,
-					relativePath: m
+					environmentId: s,
+					cwd: c,
+					relativePath: h
 				},
-				file: h
-			}, m) : /* @__PURE__ */ C("p", {
+				file: g
+			}, h) : /* @__PURE__ */ C("p", {
 				role: "status",
 				style: { padding: 12 },
-				children: h.isPending ? "Reading…" : "File unavailable in this checkout."
+				children: g.isPending ? "Reading…" : "File unavailable in this checkout."
 			})]
 		});
 	}
@@ -514,7 +528,7 @@ function Z(e, t, n) {
 		id: "markdown-outline",
 		contribute: { views: [{
 			id: "main",
-			places: ["panel"],
+			places: ["panel", "dialog"],
 			needsChat: !0,
 			title: "Outline",
 			Component: r
@@ -522,11 +536,11 @@ function Z(e, t, n) {
 	};
 }
 // src/entry.tsx
-function Q() {
-	return Z(u, X, U);
+function $() {
+	return Q(u, X, U);
 }
 
 
-return Q;
+return $;
 })(__host("react"),__host("~/components/files/projectFilesQueryState"),__host("~/components/ui/button"),__host("~/components/ui/combobox"),__host("~/components/ui/refresh-icon"),__host("~/components/ui/select"),__host("~/components/ui/toggle-group"),__host("react/jsx-runtime"),__host("@effect/atom-react"),__host("@t3tools/contracts/auth"),__host("@t3tools/shared/markdownFrontmatter"),__host("~/components/chat/markdownRenderer"),__host("~/components/files/fileSaveSessions"),__host("~/hooks/useSettings"),__host("~/hooks/useTheme"),__host("~/plugins/SourceFileBrowser"),__host("~/state/session"));
 export default function activate(context) { return __t3PluginFactory(context); }

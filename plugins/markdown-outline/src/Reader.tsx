@@ -20,13 +20,31 @@ export type DocumentProps = {
   source: boolean;
 };
 
+// Escape in the editor's Find box closes only Find. Find is removed before React sees the key,
+// so this listens on the DOM.
+function keepFindEscape(section: HTMLElement | null) {
+  if (!section) return;
+  function onKeyDown(event: KeyboardEvent) {
+    const source = event.composedPath()[0];
+    if (
+      event.key === "Escape" &&
+      event.defaultPrevented &&
+      source instanceof Element &&
+      source.closest("[data-search-panel]")
+    )
+      event.stopPropagation();
+  }
+  section.addEventListener("keydown", onKeyDown);
+  return () => section.removeEventListener("keydown", onKeyDown);
+}
+
 export function createOutline(
   useFile: typeof useProjectFileQuery,
   Document: ComponentType<DocumentProps>,
   Header: ComponentType<HeaderProps>,
 ): FrontendPlugin {
   // T3 keys this surface by environment, thread and checkout.
-  function Outline({ chat, active }: PluginViewProps) {
+  function Outline({ chat, active, place }: PluginViewProps) {
     if (!chat) throw Error("Outline requires a chat.");
     const { environmentId, workspaceRoot } = chat;
     const [recent, setRecent] = useState<string[]>([]);
@@ -54,11 +72,12 @@ export function createOutline(
     }
     return (
       <section
+        ref={place === "dialog" ? keepFindEscape : undefined}
         style={{
           display: "flex",
           flexDirection: "column",
-          flex: 1,
-          minHeight: 0,
+          // A dialog grows with its content, but the outline and editor scroll inside a set height.
+          ...(place === "dialog" ? { height: "min(70dvh, calc(100dvh - 9rem))", flexShrink: 0 } : { flex: 1, minHeight: 0 }),
           minWidth: 0,
           color: "var(--foreground)",
         }}
@@ -105,7 +124,13 @@ export function createOutline(
     id: "markdown-outline",
     contribute: {
       views: [
-        { id: "main", places: ["panel"], needsChat: true, title: "Outline", Component: Outline },
+        {
+          id: "main",
+          places: ["panel", "dialog"],
+          needsChat: true,
+          title: "Outline",
+          Component: Outline,
+        },
       ],
     },
   };

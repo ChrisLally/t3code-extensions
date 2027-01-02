@@ -6,9 +6,9 @@ type ThemeColors = { readonly __colors: unique symbol };
 
 declare module "~/hooks/useTheme" {
   export function refreshTheme(): void;
-  export function useRenderedAppearance(): Mode;
   export function useTheme(): {
     theme: string;
+    resolvedTheme: Mode;
     themeHalves: { light?: string; dark?: string } | null;
     appearanceMode: Mode | "system";
     setTheme: (id: string) => boolean;

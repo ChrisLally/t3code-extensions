@@ -1,9 +1,9 @@
-import { useEffect, useEffectEvent, useSyncExternalStore } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import type { PluginViewProps } from "t3code-plugins-sdk/types";
 import { useThemeEditorStore } from "~/components/settings/themeEditorStore";
 import { Dialog, DialogHeader, DialogPanel, DialogPopup, DialogTitle } from "~/components/ui/dialog";
 import { toastManager } from "~/components/ui/toast";
-import { refreshTheme, useRenderedAppearance, useTheme } from "~/hooks/useTheme";
+import { refreshTheme, useTheme } from "~/hooks/useTheme";
 import {
   applyThemeColorPreview,
   getCustomThemes,
@@ -14,16 +14,20 @@ import {
   subscribeToCustomThemes,
 } from "~/themePalette";
 import { Gallery } from "./Gallery";
-import { loadList, loadTheme, modeFor, select, type Entry, type Mode } from "./themes";
+import { loadList, loadTheme, modeFor, select, type Entry } from "./themes";
 import { showTrialBar } from "./trialBar";
 
-type Trial = { theme: ReturnType<typeof parseThemeFile>; mode: Mode; oneMode: boolean };
+/** `view` is the window showing the bar. A chat can have its own. */
+type Trial = { theme: ReturnType<typeof parseThemeFile>; place: PluginViewProps["place"]; view: Window };
 type State = { trial?: Trial; reopened?: boolean };
 
-// The gallery's dialog closes when a trial starts, so the trial lives outside it.
+// The trial outlives the gallery: the dialog closes when it starts, and a panel tab can close at any time.
 let state: State = {};
+// The theme loading in any open gallery. Starting or ending a trial cancels it, so it can't appear afterwards.
+let pending: AbortController | undefined;
 const listeners = new Set<() => void>();
 function setState(next: State) {
+  pending?.abort();
   state = next;
   for (const listener of listeners) listener();
 }
@@ -41,43 +45,52 @@ function failed(title: string, error: unknown) {
   toastManager.add({ type: "error", title, description: error instanceof Error ? error.message : String(error) });
 }
 
-function ThemeGallery({ close }: { close: () => void }) {
-  const mode = useRenderedAppearance();
-  const { setTheme, setThemeHalf } = useTheme();
+/** `close` is missing in the panel, where the gallery stays open. */
+function ThemeGallery({ close }: { close?: () => void }) {
+  const root = useRef<HTMLDivElement>(null);
+  const { trial } = useSyncExternalStore(subscribe, () => state);
+  // The saved theme's mode, because a trial can show the other one.
+  const { resolvedTheme: mode, setTheme, setThemeHalf } = useTheme();
   const saved = useSyncExternalStore(subscribeToCustomThemes, getCustomThemes);
   const editing = useThemeEditorStore((store) => store.session !== null);
   return (
-    <Gallery
-      load={loadList}
-      mode={mode}
-      saved={new Set(saved.map(({ id }) => id))}
-      blocked={editing ? "Close T3’s theme editor to try a theme." : undefined}
-      onTry={async (entry: Entry, signal) => {
-        const theme = await loadTheme(entry, parseThemeFile, signal);
-        signal.throwIfAborted();
-        const modes = getThemeModes(theme);
-        const shown = modeFor(modes, mode);
-        applyThemeColorPreview(getThemeColorsForMode(theme, shown)!, shown, theme.syntax, theme.css);
-        setState({ trial: { theme, mode: shown, oneMode: modes.length === 1 } });
-        close();
-      }}
-      onUse={(entry) => {
-        const theme = saved.find(({ id }) => id === entry.id)!;
-        const description = select(theme, getThemeModes(theme), { setTheme, setThemeHalf });
-        toastManager.add({ type: "success", title: `Using ${theme.label}`, description });
-        close();
-      }}
-    />
+    <div ref={root} style={{ display: "flex", flex: 1, minHeight: 0, padding: close ? 0 : "12px 12px 0" }}>
+      <Gallery
+        load={loadList}
+        mode={mode}
+        saved={new Set(saved.map(({ id }) => id))}
+        trying={trial?.theme.id}
+        blocked={editing ? "Close T3’s theme editor to try a theme." : undefined}
+        onTry={async (entry: Entry, closed) => {
+          pending?.abort();
+          pending = new AbortController();
+          const signal = AbortSignal.any([closed, pending.signal]);
+          const theme = await loadTheme(entry, parseThemeFile, signal);
+          signal.throwIfAborted();
+          setState({ trial: { theme, place: close ? "dialog" : "panel", view: root.current!.ownerDocument.defaultView! } });
+          close?.();
+        }}
+        onUse={(entry) => {
+          const theme = saved.find(({ id }) => id === entry.id)!;
+          const description = select(theme, getThemeModes(theme), { setTheme, setThemeHalf });
+          toastManager.add({ type: "success", title: `Using ${theme.label}`, description });
+          // Choosing the theme that was already selected must still end a trial of another one.
+          restore();
+          close?.();
+        }}
+      />
+    </div>
   );
 }
 
 function Runtime() {
   const { trial, reopened } = useSyncExternalStore(subscribe, () => state);
-  const { theme, themeHalves, appearanceMode, setTheme, setThemeHalf } = useTheme();
+  const { theme, themeHalves, appearanceMode, resolvedTheme, setTheme, setThemeHalf } = useTheme();
   const editing = useThemeEditorStore((store) => store.session !== null);
 
-  const keep = useEffectEvent(() => {
-    if (!trial) return;
+  const keep = useEffectEvent((shown: Trial) => {
+    // The bar can briefly still name the last theme after another one replaces it.
+    if (trial !== shown) return;
     try {
       installCustomTheme(trial.theme);
       const description = select(trial.theme, getThemeModes(trial.theme), { setTheme, setThemeHalf });
@@ -89,18 +102,42 @@ function Runtime() {
     restore();
   });
 
+  // Follows the system when it switches between light and dark, which T3 doesn't do during a preview.
+  const trying = trial?.theme;
+  useLayoutEffect(() => {
+    if (!trying) return;
+    const mode = modeFor(getThemeModes(trying), resolvedTheme);
+    applyThemeColorPreview(getThemeColorsForMode(trying, mode)!, mode, trying.syntax, trying.css);
+  }, [trying, resolvedTheme]);
+
   useEffect(() => {
     if (!trial) return;
-    return showTrialBar(trial.theme.label, trial.oneMode ? `${trial.mode} theme only` : undefined, {
-      keep,
-      undo: () => restore(),
-      back: () => restore({ reopened: true }),
-    });
+    const { theme, place, view } = trial;
+    const modes = getThemeModes(theme);
+    const remove = showTrialBar(
+      theme.label,
+      modes.length === 1 ? `${modes[0]} theme only` : undefined,
+      {
+        keep: () => keep(trial),
+        undo: () => restore(),
+        back: place === "dialog" ? () => restore({ reopened: true }) : undefined,
+      },
+      view,
+    );
+    // Closing a chat's own window moves the bar to the main one.
+    const moveToMain = () => setState({ trial: { ...trial, view: window } });
+    if (view !== window) view.addEventListener("pagehide", moveToMain);
+    return () => {
+      view.removeEventListener("pagehide", moveToMain);
+      remove();
+    };
   }, [trial]);
 
-  // The editor shows its own preview and restores the saved theme when it closes.
-  useEffect(() => {
-    if (editing && state.trial) setState({});
+  // The editor applies its own preview in a later effect, once it has loaded.
+  useLayoutEffect(() => {
+    if (!editing) return;
+    if (state.trial) restore();
+    else pending?.abort();
   }, [editing]);
 
   // A theme picked elsewhere stays hidden behind the preview, so let it win. Turning the plugin off also ends the trial.
@@ -131,7 +168,7 @@ function Runtime() {
 }
 
 function GalleryView(props: PluginViewProps) {
-  return props.place === "dialog" ? <ThemeGallery close={props.close} /> : null;
+  return props.place === "dialog" ? <ThemeGallery close={props.close} /> : <ThemeGallery />;
 }
 
 function PaletteIcon({ className }: { className?: string }) {
@@ -157,8 +194,9 @@ export default function activate() {
           title: "Themes",
           icon: PaletteIcon,
           Component: GalleryView,
-          places: ["dialog"],
+          places: ["panel", "dialog"],
           needsChat: false,
+          defaults: { sidebar: true, sidebarOpens: "dialog" },
           dialogSize: "wide",
         },
       ],

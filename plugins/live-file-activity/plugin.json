@@ -9,7 +9,7 @@
     "workspace"
   ],
   "displayName": "Live Activity",
-  "description": "Follow file reads, edits and commands by path in the current chat’s right panel.",
+  "description": "Follow file reads, edits and commands by path in the current chat.",
   "author": {
     "name": "Christopher Lally"
   },
@@ -33,5 +33,5 @@
       ]
     }
   },
-  "version": "0.0.0-20270101.6"
+  "version": "0.0.0-20270102.7"
 }

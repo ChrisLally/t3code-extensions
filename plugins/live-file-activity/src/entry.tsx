@@ -58,8 +58,18 @@ function Connected({ environmentId, threadId, workspaceRoot, openWorkspaceFile }
     />
   );
 }
-function Surface({ active, chat }: PluginViewProps) {
-  return active && chat ? <Connected {...chat} /> : null;
+function Surface(props: PluginViewProps) {
+  const { active, chat } = props;
+  if (!active || !chat) return null;
+  const open = chat.openWorkspaceFile;
+  if (props.place === "panel" || !open) return <Connected {...chat} />;
+  const { close } = props;
+  // Files opens in the right panel, which the dialog covers.
+  const openAndClose = (path: string) => {
+    open(path);
+    close();
+  };
+  return <Connected {...chat} openWorkspaceFile={openAndClose} />;
 }
 export default function activate() {
   return {
@@ -68,7 +78,7 @@ export default function activate() {
       views: [
         {
           id: "main",
-          places: ["panel"],
+          places: ["panel", "dialog"],
           needsChat: true,
           title: "Live Activity",
           Component: Surface,

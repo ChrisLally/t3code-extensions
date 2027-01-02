@@ -35,7 +35,7 @@
     {
       "name": "live-file-activity",
       "keywords": ["agent", "file history", "commands", "folder tree", "workspace"],
-      "description": "Follow file reads, edits and commands by path in the current chat’s right panel.",
+      "description": "Follow file reads, edits and commands by path in the current chat.",
       "source": "./plugins/live-file-activity"
     },
     {

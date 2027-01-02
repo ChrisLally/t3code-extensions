@@ -1,10 +1,10 @@
-// @t3-plugin-imports {"react":["useEffect","useEffectEvent","useRef","useState","useSyncExternalStore"],"react/jsx-runtime":["Fragment","jsx","jsxs"],"~/components/settings/themeEditorStore":["useThemeEditorStore"],"~/components/ui/dialog":["Dialog","DialogHeader","DialogPanel","DialogPopup","DialogTitle"],"~/components/ui/toast":["toastManager"],"~/hooks/useTheme":["refreshTheme","useRenderedAppearance","useTheme"],"~/themePalette":["applyThemeColorPreview","getCustomThemes","getThemeColorsForMode","getThemeModes","installCustomTheme","parseThemeFile","subscribeToCustomThemes"]}
+// @t3-plugin-imports {"react":["useEffect","useEffectEvent","useLayoutEffect","useRef","useState","useSyncExternalStore"],"react/jsx-runtime":["Fragment","jsx","jsxs"],"~/components/settings/themeEditorStore":["useThemeEditorStore"],"~/components/ui/dialog":["Dialog","DialogHeader","DialogPanel","DialogPopup","DialogTitle"],"~/components/ui/toast":["toastManager"],"~/hooks/useTheme":["refreshTheme","useTheme"],"~/themePalette":["applyThemeColorPreview","getCustomThemes","getThemeColorsForMode","getThemeModes","installCustomTheme","parseThemeFile","subscribeToCustomThemes"]}
 function __host(id) {
   const mod = globalThis.__t3PluginHost?.[id];
   if (!mod || typeof mod !== "object") throw Error("Missing host module " + id + ". Check hostModules and update the frontend.");
   return mod;
 }
-const __t3PluginFactory = (({"useEffect":e,"useEffectEvent":t,"useRef":n,"useState":r,"useSyncExternalStore":i},{"useThemeEditorStore":a},{"Dialog":o,"DialogHeader":s,"DialogPanel":c,"DialogPopup":l,"DialogTitle":u},{"toastManager":d},{"refreshTheme":f,"useRenderedAppearance":p,"useTheme":m},{"applyThemeColorPreview":h,"getCustomThemes":g,"getThemeColorsForMode":_,"getThemeModes":v,"installCustomTheme":y,"parseThemeFile":b,"subscribeToCustomThemes":x},{"Fragment":S,"jsx":C,"jsxs":w}) => {
+const __t3PluginFactory = (({"useEffect":e,"useEffectEvent":t,"useLayoutEffect":n,"useRef":r,"useState":i,"useSyncExternalStore":a},{"useThemeEditorStore":o},{"Dialog":s,"DialogHeader":c,"DialogPanel":l,"DialogPopup":u,"DialogTitle":d},{"toastManager":f},{"refreshTheme":p,"useTheme":m},{"applyThemeColorPreview":h,"getCustomThemes":g,"getThemeColorsForMode":_,"getThemeModes":v,"installCustomTheme":y,"parseThemeFile":b,"subscribeToCustomThemes":x},{"Fragment":S,"jsx":C,"jsxs":w}) => {
 
 
 
@@ -60,9 +60,9 @@ var I = 12, L = {
 	query: "",
 	mode: "all",
 	shown: I
-}, R = "\n.themes-gallery { display:flex; flex:1; flex-direction:column; gap:12px; min-height:0; color:var(--foreground); font-size:14px; }\n.themes-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }\n.themes-bar input { flex:1; min-width:180px; padding:6px 10px; border:1px solid var(--input); border-radius:8px; background:var(--background); color:inherit; }\n.themes-gallery button { padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:transparent; color:inherit; font-size:13px; cursor:pointer; }\n.themes-gallery button:hover:not(:disabled) { background:var(--muted); }\n.themes-gallery button[aria-pressed=true] { background:var(--secondary); color:var(--secondary-foreground); border-color:var(--ring); }\n.themes-gallery button:disabled { opacity:.6; cursor:default; }\n.themes-gallery button.themes-try { border-color:transparent; background:var(--primary); color:var(--primary-foreground); }\n.themes-gallery button.themes-try:hover:not(:disabled) { background:var(--primary); opacity:.9; }\n.themes-gallery :is(button,input,a):focus-visible { outline:2px solid var(--ring); outline-offset:2px; }\n.themes-quiet { color:var(--muted-foreground); font-size:12px; }\n.themes-scroll { flex:1; min-height:0; overflow-y:auto; padding:2px; }\n.themes-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; margin:0; padding:0; list-style:none; }\n.themes-card { display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--border); border-radius:12px; background:var(--card); color:var(--card-foreground); }\n.themes-shot { display:grid; place-items:center; aspect-ratio:16/10; background:var(--muted); }\n.themes-shot img { width:100%; height:100%; object-fit:cover; }\n.themes-info { display:flex; flex:1; flex-direction:column; gap:6px; padding:10px 12px 12px; }\n.themes-info h3 { margin:0; font-weight:600; overflow-wrap:anywhere; }\n.themes-about { display:-webkit-box; margin:0; overflow:hidden; -webkit-box-orient:vertical; -webkit-line-clamp:2; }\n.themes-actions { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding-top:4px; }\n.themes-gallery a { text-decoration:underline; text-underline-offset:2px; }\n.themes-tag { padding:1px 6px; border:1px solid var(--border); border-radius:6px; }\n.themes-message { display:grid; flex:1; place-content:center; justify-items:center; gap:10px; text-align:center; }\n.themes-more { display:flex; justify-content:center; padding:16px; }\n";
+}, R = "\n.themes-gallery { display:flex; flex:1; flex-direction:column; gap:12px; min-width:0; min-height:0; color:var(--foreground); font-size:14px; }\n.themes-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }\n.themes-bar input { flex:1; min-width:180px; padding:6px 10px; border:1px solid var(--input); border-radius:8px; background:var(--background); color:inherit; }\n.themes-gallery button { padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:transparent; color:inherit; font-size:13px; cursor:pointer; }\n.themes-gallery button:hover:not(:disabled) { background:var(--muted); }\n.themes-gallery button[aria-pressed=true] { background:var(--secondary); color:var(--secondary-foreground); border-color:var(--ring); }\n.themes-gallery button:disabled { opacity:.6; cursor:default; }\n.themes-gallery button.themes-try { border-color:transparent; background:var(--primary); color:var(--primary-foreground); }\n.themes-gallery button.themes-try:hover:not(:disabled) { background:var(--primary); opacity:.9; }\n.themes-gallery :is(button,input,a):focus-visible { outline:2px solid var(--ring); outline-offset:2px; }\n.themes-quiet { color:var(--muted-foreground); font-size:12px; }\n.themes-scroll { flex:1; min-height:0; overflow-y:auto; padding:2px; }\n.themes-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr)); gap:16px; margin:0; padding:0; list-style:none; }\n.themes-card { display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--border); border-radius:12px; background:var(--card); color:var(--card-foreground); }\n.themes-shot { display:grid; place-items:center; aspect-ratio:16/10; background:var(--muted); }\n.themes-shot img { width:100%; height:100%; object-fit:cover; }\n.themes-info { display:flex; flex:1; flex-direction:column; gap:6px; padding:10px 12px 12px; }\n.themes-info h3 { margin:0; font-weight:600; overflow-wrap:anywhere; }\n.themes-about { display:-webkit-box; margin:0; overflow:hidden; -webkit-box-orient:vertical; -webkit-line-clamp:2; }\n.themes-actions { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding-top:4px; }\n.themes-gallery a { text-decoration:underline; text-underline-offset:2px; }\n.themes-tag { padding:1px 6px; border:1px solid var(--border); border-radius:6px; }\n.themes-message { display:grid; flex:1; place-content:center; justify-items:center; gap:10px; text-align:center; }\n.themes-more { display:flex; justify-content:center; padding:16px; }\n";
 function z({ entry: e, mode: t }) {
-	let [n, i] = r(!1);
+	let [n, r] = i(!1);
 	return /* @__PURE__ */ C("div", {
 		className: "themes-shot",
 		children: n ? /* @__PURE__ */ C("span", {
@@ -74,53 +74,52 @@ function z({ entry: e, mode: t }) {
 			loading: "lazy",
 			decoding: "async",
 			referrerPolicy: "no-referrer",
-			onError: () => i(!0)
+			onError: () => r(!0)
 		})
 	});
 }
 var B = (e) => e instanceof Error ? e.message : String(e);
-function V({ load: t, mode: i, saved: a, blocked: o, onTry: s, onUse: c }) {
-	let [l, u] = r(), [d, f] = r(""), [p, m] = r(""), [h, g] = r(0), [_, v] = r(L), [y, b] = r(""), x = n(null), T = n(null);
+function V({ load: t, mode: n, saved: a, trying: o, blocked: s, onTry: c, onUse: l }) {
+	let [u, d] = i(), [f, p] = i(""), [m, h] = i(""), [g, _] = i(0), [v, y] = i(L), [b, x] = i(""), T = r(null), D = r(null);
 	e(() => {
 		let e = new AbortController();
-		return x.current = e, () => e.abort();
+		return T.current = e, () => e.abort();
 	}, []), e(() => {
 		let e = new AbortController();
-		return t(e.signal).then(u, (t) => {
-			e.signal.aborted || f(B(t));
+		return t(e.signal).then(d, (t) => {
+			e.signal.aborted || p(B(t));
 		}), () => e.abort();
-	}, [t, h]), e(() => {
-		L = _;
-	}, [_]), e(() => {
-		l && L.id && T.current?.querySelector(`[data-theme="${L.id}"]`)?.scrollIntoView({ block: "center" });
-	}, [l]);
-	let D = async (e) => {
-		let { signal: t } = x.current;
-		m(""), L = {
-			..._,
+	}, [t, g]), e(() => {
+		L = v;
+	}, [v]), e(() => {
+		u && L.id && D.current?.querySelector(`[data-theme="${L.id}"]`)?.scrollIntoView({ block: "center" });
+	}, [u]);
+	let O = async (e) => {
+		let { signal: t } = T.current;
+		h(""), L = {
+			...v,
 			id: e.id
 		};
 		try {
-			if (a.has(e.id)) return c(e);
-			b(e.id), await s(e, t);
-		} catch (n) {
-			if (t.aborted) return;
-			m(`${e.name}: ${B(n)}`);
+			if (a.has(e.id)) return l(e);
+			x(e.id), await c(e, t);
+		} catch (t) {
+			t instanceof Error && t.name === "AbortError" || h(`${e.name}: ${B(t)}`);
 		}
-		t.aborted || b("");
-	}, O = l && P(l, _.query, _.mode);
+		x("");
+	}, k = u && P(u, v.query, v.mode);
 	return /* @__PURE__ */ w("div", {
 		className: "themes-gallery",
-		children: [/* @__PURE__ */ C("style", { children: R }), O ? /* @__PURE__ */ w(S, { children: [
+		children: [/* @__PURE__ */ C("style", { children: R }), k ? /* @__PURE__ */ w(S, { children: [
 			/* @__PURE__ */ w("div", {
 				className: "themes-bar",
 				children: [/* @__PURE__ */ C("input", {
 					type: "search",
 					"aria-label": "Search themes by name or author",
 					placeholder: "Search by name or author",
-					value: _.query,
-					onChange: (e) => v({
-						..._,
+					value: v.query,
+					onChange: (e) => y({
+						...v,
 						query: e.target.value,
 						shown: I
 					})
@@ -134,9 +133,9 @@ function V({ load: t, mode: i, saved: a, blocked: o, onTry: s, onUse: c }) {
 						"dark"
 					].map((e) => /* @__PURE__ */ C("button", {
 						type: "button",
-						"aria-pressed": _.mode === e,
-						onClick: () => v({
-							..._,
+						"aria-pressed": v.mode === e,
+						onClick: () => y({
+							...v,
 							mode: e,
 							shown: I
 						}),
@@ -151,26 +150,26 @@ function V({ load: t, mode: i, saved: a, blocked: o, onTry: s, onUse: c }) {
 			/* @__PURE__ */ w("div", {
 				role: "status",
 				className: "themes-quiet",
-				children: [O.length === 1 ? "1 theme" : `${O.length} themes`, ", newest first"]
+				children: [k.length === 1 ? "1 theme" : `${k.length} themes`, ", newest first"]
 			}),
-			(o || p) && /* @__PURE__ */ C("div", {
+			(s || m) && /* @__PURE__ */ C("div", {
 				role: "alert",
-				children: o || p
+				children: s || m
 			}),
 			/* @__PURE__ */ w("div", {
 				className: "themes-scroll",
 				children: [
-					!O.length && /* @__PURE__ */ C("p", { children: "No themes match. Try another search or choose All." }),
+					!k.length && /* @__PURE__ */ C("p", { children: "No themes match. Try another search or choose All." }),
 					/* @__PURE__ */ C("ul", {
 						className: "themes-grid",
-						ref: T,
-						children: O.slice(0, _.shown).map((e) => /* @__PURE__ */ w("li", {
+						ref: D,
+						children: k.slice(0, v.shown).map((e) => /* @__PURE__ */ w("li", {
 							className: "themes-card",
 							"data-theme": e.id,
 							children: [/* @__PURE__ */ C(z, {
 								entry: e,
-								mode: i
-							}, i), /* @__PURE__ */ w("div", {
+								mode: n
+							}, n), /* @__PURE__ */ w("div", {
 								className: "themes-info",
 								children: [
 									/* @__PURE__ */ C("h3", { children: e.name }),
@@ -208,39 +207,39 @@ function V({ load: t, mode: i, saved: a, blocked: o, onTry: s, onUse: c }) {
 										}), /* @__PURE__ */ C("button", {
 											type: "button",
 											className: "themes-try",
-											"aria-label": `${a.has(e.id) ? "Use" : "Try"} ${e.name}`,
-											disabled: !!y || !!o,
-											onClick: () => void D(e),
-											children: y === e.id ? "Loading…" : a.has(e.id) ? "Use it" : "Try it"
+											"aria-label": `${o === e.id ? "Trying" : a.has(e.id) ? "Use" : "Try"} ${e.name}`,
+											disabled: !!b || !!s || o === e.id,
+											onClick: () => void O(e),
+											children: o === e.id ? "Trying" : b === e.id ? "Loading…" : a.has(e.id) ? "Use it" : "Try it"
 										})]
 									})
 								]
 							})]
 						}, e.id))
 					}),
-					O.length > _.shown && /* @__PURE__ */ C("div", {
+					k.length > v.shown && /* @__PURE__ */ C("div", {
 						className: "themes-more",
 						children: /* @__PURE__ */ C("button", {
 							type: "button",
-							onClick: () => v({
-								..._,
-								shown: _.shown + I
+							onClick: () => y({
+								...v,
+								shown: v.shown + I
 							}),
 							children: "Show more"
 						})
 					})
 				]
 			})
-		] }) : d ? /* @__PURE__ */ w("div", {
+		] }) : f ? /* @__PURE__ */ w("div", {
 			className: "themes-message",
 			role: "alert",
 			children: [
 				/* @__PURE__ */ C("strong", { children: "Couldn’t load themes" }),
-				/* @__PURE__ */ C("span", { children: d }),
+				/* @__PURE__ */ C("span", { children: f }),
 				/* @__PURE__ */ C("button", {
 					type: "button",
 					onClick: () => {
-						f(""), g(h + 1);
+						p(""), _(g + 1);
 					},
 					children: "Try again"
 				})
@@ -254,152 +253,196 @@ function V({ load: t, mode: i, saved: a, blocked: o, onTry: s, onUse: c }) {
 }
 // src/trialBar.ts
 var H = "\n.bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; max-width:calc(100vw - 32px); box-sizing:border-box; padding:8px 8px 8px 14px; border:1px solid #52525b; border-radius:12px; background:#18181b; color:#fafafa; box-shadow:0 8px 30px #0008; font:13px/1.4 system-ui,sans-serif; }\n.note { color:#d4d4d8; }\nbutton { padding:5px 11px; border:1px solid #71717a; border-radius:8px; background:transparent; color:inherit; font:inherit; cursor:pointer; }\nbutton:hover { background:#3f3f46; }\nbutton.keep { border-color:#fafafa; background:#fafafa; color:#18181b; }\nbutton.keep:hover { background:#e4e4e7; }\nbutton:focus-visible { outline:2px solid #93c5fd; outline-offset:2px; }\n";
-function U(e, t, n) {
-	let r = document.createElement("div");
-	for (let [e, t] of Object.entries({
+function U(e, t, n, r = window) {
+	let i = document.createElement("div"), a = {
 		all: "initial",
+		direction: "ltr",
+		"unicode-bidi": "isolate",
 		display: "block",
-		position: "fixed",
 		top: "60px",
 		left: "50%",
-		transform: "translateX(-50%)",
 		"z-index": "2147483647",
 		"-webkit-app-region": "no-drag"
-	})) r.style.setProperty(e, t, "important");
-	let i = r.attachShadow({ mode: "open" }), a = document.createElement("style");
-	a.textContent = H;
-	let o = document.createElement("div");
-	o.className = "bar", o.setAttribute("role", "region"), o.setAttribute("aria-label", "Theme trial");
-	let s = document.createElement("span");
-	s.setAttribute("role", "status"), s.append("Trying ", Object.assign(document.createElement("strong"), { textContent: e })), t && s.append(Object.assign(document.createElement("span"), {
+	}, o = (e) => {
+		for (let [t, n] of Object.entries(e)) i.style.setProperty(t, n, "important");
+	};
+	o(a);
+	let s = i.attachShadow({ mode: "open" }), c = document.createElement("style");
+	c.textContent = H;
+	let l = document.createElement("div");
+	l.className = "bar", l.setAttribute("role", "region"), l.setAttribute("aria-label", "Theme trial");
+	let u = document.createElement("span");
+	u.setAttribute("role", "status"), u.append("Trying ", Object.assign(document.createElement("strong"), { textContent: e })), t && u.append(Object.assign(document.createElement("span"), {
 		className: "note",
 		textContent: " · " + t
 	}));
-	let c = (e, t, n = "") => Object.assign(document.createElement("button"), {
+	let d = (e, t, n = "") => Object.assign(document.createElement("button"), {
 		type: "button",
 		textContent: e,
 		onclick: t,
 		className: n
 	});
-	o.append(s, c("Keep", n.keep, "keep"), c("Undo (Esc)", n.undo), c("Back to themes", n.back)), i.append(a, o), document.body.append(r);
-	let l = (e) => {
-		e.key !== "Escape" || e.isComposing || e.target instanceof Element && e.target.closest("[role=\"dialog\"],[role=\"alertdialog\"],[role=\"menu\"],[role=\"listbox\"]") || (e.preventDefault(), e.stopImmediatePropagation(), n.undo());
+	l.append(u, d("Keep", n.keep, "keep"), d("Undo (Esc)", n.undo)), n.back && l.append(d("Back to themes", n.back)), s.append(c, l);
+	let { body: f } = r.document, p = () => {
+		let e = f.querySelector("[data-slot=\"sheet-popup\"][data-open]"), t = e ?? f;
+		i.parentElement !== t && (o(e ? {
+			position: "static",
+			transform: "none",
+			flex: "none",
+			margin: "8px"
+		} : {
+			position: "fixed",
+			transform: "translateX(-50%)",
+			margin: "0"
+		}), i.popover = e ? null : "manual", t.append(i), e || i.showPopover());
 	};
-	return window.addEventListener("keydown", l, !0), () => {
-		window.removeEventListener("keydown", l, !0), r.remove();
+	p();
+	let m = new MutationObserver(p);
+	m.observe(f, {
+		subtree: !0,
+		childList: !0,
+		attributeFilter: ["data-open"]
+	});
+	let h = (e) => {
+		if (e.key !== "Escape" || e.isComposing || e.keyCode === 229) return;
+		let t = e.target?.closest?.("[role=\"dialog\"],[role=\"alertdialog\"],[role=\"menu\"],[role=\"listbox\"],[role=\"combobox\"][aria-expanded=\"true\"]");
+		t && t !== i.parentElement || (e.preventDefault(), e.stopImmediatePropagation(), n.undo());
+	};
+	return r.addEventListener("keydown", h, !0), () => {
+		m.disconnect(), r.removeEventListener("keydown", h, !0), i.remove();
 	};
 }
 // src/entry.tsx
-var W = {}, G = /* @__PURE__ */ new Set();
-function K(e) {
-	W = e;
-	for (let e of G) e();
-}
+var W = {}, G, K = /* @__PURE__ */ new Set();
 function q(e) {
-	return G.add(e), () => G.delete(e);
+	G?.abort(), W = e;
+	for (let e of K) e();
 }
-function J(e = {}) {
-	K(e), f();
+function J(e) {
+	return K.add(e), () => K.delete(e);
 }
-function Y(e, t) {
-	d.add({
+function Y(e = {}) {
+	q(e), p();
+}
+function X(e, t) {
+	f.add({
 		type: "error",
 		title: e,
 		description: t instanceof Error ? t.message : String(t)
 	});
 }
-function X({ close: e }) {
-	let t = p(), { setTheme: n, setThemeHalf: r } = m(), o = i(x, g), s = a((e) => e.session !== null);
-	return /* @__PURE__ */ C(V, {
-		load: M,
-		mode: t,
-		saved: new Set(o.map(({ id: e }) => e)),
-		blocked: s ? "Close T3’s theme editor to try a theme." : void 0,
-		onTry: async (n, r) => {
-			let i = await N(n, b, r);
-			r.throwIfAborted();
-			let a = v(i), o = k(a, t);
-			h(_(i, o), o, i.syntax, i.css), K({ trial: {
-				theme: i,
-				mode: o,
-				oneMode: a.length === 1
-			} }), e();
+function Z({ close: e }) {
+	let t = r(null), { trial: n } = a(J, () => W), { resolvedTheme: i, setTheme: s, setThemeHalf: c } = m(), l = a(x, g), u = o((e) => e.session !== null);
+	return /* @__PURE__ */ C("div", {
+		ref: t,
+		style: {
+			display: "flex",
+			flex: 1,
+			minHeight: 0,
+			padding: e ? 0 : "12px 12px 0"
 		},
-		onUse: (t) => {
-			let i = o.find(({ id: e }) => e === t.id), a = F(i, v(i), {
-				setTheme: n,
-				setThemeHalf: r
-			});
-			d.add({
-				type: "success",
-				title: `Using ${i.label}`,
-				description: a
-			}), e();
-		}
+		children: /* @__PURE__ */ C(V, {
+			load: M,
+			mode: i,
+			saved: new Set(l.map(({ id: e }) => e)),
+			trying: n?.theme.id,
+			blocked: u ? "Close T3’s theme editor to try a theme." : void 0,
+			onTry: async (n, r) => {
+				G?.abort(), G = new AbortController();
+				let i = AbortSignal.any([r, G.signal]), a = await N(n, b, i);
+				i.throwIfAborted(), q({ trial: {
+					theme: a,
+					place: e ? "dialog" : "panel",
+					view: t.current.ownerDocument.defaultView
+				} }), e?.();
+			},
+			onUse: (t) => {
+				let n = l.find(({ id: e }) => e === t.id), r = F(n, v(n), {
+					setTheme: s,
+					setThemeHalf: c
+				});
+				f.add({
+					type: "success",
+					title: `Using ${n.label}`,
+					description: r
+				}), Y(), e?.();
+			}
+		})
 	});
 }
-function Z() {
-	let { trial: n, reopened: r } = i(q, () => W), { theme: f, themeHalves: p, appearanceMode: h, setTheme: g, setThemeHalf: _ } = m(), b = a((e) => e.session !== null), x = t(() => {
-		if (n) {
+function Q() {
+	let { trial: r, reopened: i } = a(J, () => W), { theme: p, themeHalves: g, appearanceMode: b, resolvedTheme: x, setTheme: S, setThemeHalf: T } = m(), E = o((e) => e.session !== null), D = t((e) => {
+		if (r === e) {
 			try {
-				y(n.theme);
-				let e = F(n.theme, v(n.theme), {
-					setTheme: g,
-					setThemeHalf: _
+				y(r.theme);
+				let e = F(r.theme, v(r.theme), {
+					setTheme: S,
+					setThemeHalf: T
 				});
-				d.add({
+				f.add({
 					type: "success",
-					title: `${n.theme.label} added`,
+					title: `${r.theme.label} added`,
 					description: e
 				});
 			} catch (e) {
-				Y(`Couldn’t keep ${n.theme.label}`, e);
+				X(`Couldn’t keep ${r.theme.label}`, e);
 			}
-			J();
+			Y();
 		}
-	});
-	e(() => {
-		if (n) return U(n.theme.label, n.oneMode ? `${n.mode} theme only` : void 0, {
-			keep: x,
-			undo: () => J(),
-			back: () => J({ reopened: !0 })
-		});
-	}, [n]), e(() => {
-		b && W.trial && K({});
-	}, [b]);
-	let S = JSON.stringify([
-		f,
+	}), O = r?.theme;
+	n(() => {
+		if (!O) return;
+		let e = k(v(O), x);
+		h(_(O, e), e, O.syntax, O.css);
+	}, [O, x]), e(() => {
+		if (!r) return;
+		let { theme: e, place: t, view: n } = r, i = v(e), a = U(e.label, i.length === 1 ? `${i[0]} theme only` : void 0, {
+			keep: () => D(r),
+			undo: () => Y(),
+			back: t === "dialog" ? () => Y({ reopened: !0 }) : void 0
+		}, n), o = () => q({ trial: {
+			...r,
+			view: window
+		} });
+		return n !== window && n.addEventListener("pagehide", o), () => {
+			n.removeEventListener("pagehide", o), a();
+		};
+	}, [r]), n(() => {
+		E && (W.trial ? Y() : G?.abort());
+	}, [E]);
+	let A = JSON.stringify([
 		p,
-		h
+		g,
+		b
 	]);
 	e(() => () => {
-		W.trial ? J() : K({});
-	}, [S]);
-	let T = () => K({});
-	return r ? /* @__PURE__ */ C(o, {
+		W.trial ? Y() : q({});
+	}, [A]);
+	let j = () => q({});
+	return i ? /* @__PURE__ */ C(s, {
 		open: !0,
-		onOpenChange: (e) => !e && T(),
-		children: /* @__PURE__ */ w(l, {
+		onOpenChange: (e) => !e && j(),
+		children: /* @__PURE__ */ w(u, {
 			style: {
 				width: "90vw",
 				maxWidth: "56rem"
 			},
-			children: [/* @__PURE__ */ C(s, { children: /* @__PURE__ */ C(u, { children: "Themes" }) }), /* @__PURE__ */ C(c, {
+			children: [/* @__PURE__ */ C(c, { children: /* @__PURE__ */ C(d, { children: "Themes" }) }), /* @__PURE__ */ C(l, {
 				style: {
 					display: "flex",
 					flexDirection: "column",
 					height: "70dvh",
 					minHeight: 0
 				},
-				children: /* @__PURE__ */ C(X, { close: () => W.reopened && T() })
+				children: /* @__PURE__ */ C(Z, { close: () => W.reopened && j() })
 			})]
 		})
 	}) : null;
 }
-function Q(e) {
-	return e.place === "dialog" ? /* @__PURE__ */ C(X, { close: e.close }) : null;
+function $(e) {
+	return e.place === "dialog" ? /* @__PURE__ */ C(Z, { close: e.close }) : /* @__PURE__ */ C(Z, {});
 }
-function $({ className: e }) {
+function ee({ className: e }) {
 	return /* @__PURE__ */ w("svg", {
 		"aria-hidden": !0,
 		className: e,
@@ -434,23 +477,27 @@ function $({ className: e }) {
 		]
 	});
 }
-function ee() {
+function te() {
 	return {
 		id: "themes",
-		Runtime: Z,
+		Runtime: Q,
 		contribute: { views: [{
 			id: "gallery",
 			title: "Themes",
-			icon: $,
-			Component: Q,
-			places: ["dialog"],
+			icon: ee,
+			Component: $,
+			places: ["panel", "dialog"],
 			needsChat: !1,
+			defaults: {
+				sidebar: !0,
+				sidebarOpens: "dialog"
+			},
 			dialogSize: "wide"
 		}] }
 	};
 }
 
 
-return ee;
+return te;
 })(__host("react"),__host("~/components/settings/themeEditorStore"),__host("~/components/ui/dialog"),__host("~/components/ui/toast"),__host("~/hooks/useTheme"),__host("~/themePalette"),__host("react/jsx-runtime"));
 export default function activate(context) { return __t3PluginFactory(context); }

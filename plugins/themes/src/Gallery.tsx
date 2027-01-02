@@ -11,7 +11,7 @@ let last: { query: string; mode: Mode | "all"; shown: number; id?: string } = {
 };
 
 const css = `
-.themes-gallery { display:flex; flex:1; flex-direction:column; gap:12px; min-height:0; color:var(--foreground); font-size:14px; }
+.themes-gallery { display:flex; flex:1; flex-direction:column; gap:12px; min-width:0; min-height:0; color:var(--foreground); font-size:14px; }
 .themes-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
 .themes-bar input { flex:1; min-width:180px; padding:6px 10px; border:1px solid var(--input); border-radius:8px; background:var(--background); color:inherit; }
 .themes-gallery button { padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:transparent; color:inherit; font-size:13px; cursor:pointer; }
@@ -23,7 +23,7 @@ const css = `
 .themes-gallery :is(button,input,a):focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
 .themes-quiet { color:var(--muted-foreground); font-size:12px; }
 .themes-scroll { flex:1; min-height:0; overflow-y:auto; padding:2px; }
-.themes-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; margin:0; padding:0; list-style:none; }
+.themes-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr)); gap:16px; margin:0; padding:0; list-style:none; }
 .themes-card { display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--border); border-radius:12px; background:var(--card); color:var(--card-foreground); }
 .themes-shot { display:grid; place-items:center; aspect-ratio:16/10; background:var(--muted); }
 .themes-shot img { width:100%; height:100%; object-fit:cover; }
@@ -63,6 +63,7 @@ export function Gallery({
   load,
   mode,
   saved,
+  trying,
   blocked,
   onTry,
   onUse,
@@ -70,6 +71,8 @@ export function Gallery({
   load: (signal: AbortSignal) => Promise<Entry[]>;
   mode: Mode;
   saved: ReadonlySet<string>;
+  /** The theme being tried while the gallery stays open. */
+  trying?: string | undefined;
   /** Why themes can't be tried or used right now. */
   blocked?: string | undefined;
   onTry: (entry: Entry, signal: AbortSignal) => Promise<void>;
@@ -113,10 +116,10 @@ export function Gallery({
       setLoading(entry.id);
       await onTry(entry, signal);
     } catch (error) {
-      if (signal.aborted) return;
-      setError(`${entry.name}: ${message(error)}`);
+      // Closing the gallery, ending a trial or starting another cancels the download.
+      if (!(error instanceof Error && error.name === "AbortError")) setError(`${entry.name}: ${message(error)}`);
     }
-    if (!signal.aborted) setLoading("");
+    setLoading("");
   };
 
   const found = entries && search(entries, view.query, view.mode);
@@ -173,11 +176,11 @@ export function Gallery({
                       <button
                         type="button"
                         className="themes-try"
-                        aria-label={`${saved.has(entry.id) ? "Use" : "Try"} ${entry.name}`}
-                        disabled={!!loading || !!blocked}
+                        aria-label={`${trying === entry.id ? "Trying" : saved.has(entry.id) ? "Use" : "Try"} ${entry.name}`}
+                        disabled={!!loading || !!blocked || trying === entry.id}
                         onClick={() => void run(entry)}
                       >
-                        {loading === entry.id ? "Loading…" : saved.has(entry.id) ? "Use it" : "Try it"}
+                        {trying === entry.id ? "Trying" : loading === entry.id ? "Loading…" : saved.has(entry.id) ? "Use it" : "Try it"}
                       </button>
                     </div>
                   </div>

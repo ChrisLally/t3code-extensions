@@ -11,7 +11,7 @@ export function ViewControls({
   update,
 }: {
   iconPicker: ReactNode;
-  view: Pick<PluginView, "places" | "title">;
+  view: { title: string; places: readonly ViewPlace[] };
   panel: boolean;
   sidebar: boolean;
   sidebarOpens: ViewPlace;

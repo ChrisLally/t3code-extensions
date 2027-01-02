@@ -30,7 +30,7 @@ export default function activate() {
       views: [
         {
           id: "main",
-          places: ["panel"],
+          places: ["panel", "dialog"],
           needsChat: true,
           title: "Live Activity",
           Component: Preview,

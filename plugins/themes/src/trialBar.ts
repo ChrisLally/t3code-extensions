@@ -8,25 +8,30 @@ button.keep:hover { background:#e4e4e7; }
 button:focus-visible { outline:2px solid #93c5fd; outline-offset:2px; }
 `;
 
-type Actions = { keep: () => void; undo: () => void; back: () => void };
+type Actions = { keep: () => void; undo: () => void; back?: (() => void) | undefined };
 
 /**
  * Shows the bar and returns a function that removes it. It has fixed colors inside a shadow root with
  * important inline styles, because the tried theme's CSS applies to the whole document.
+ * `view` is the window to show it in, because a chat can have its own window.
  */
-export function showTrialBar(name: string, note: string | undefined, actions: Actions) {
+export function showTrialBar(name: string, note: string | undefined, actions: Actions, view: Window = window) {
   const host = document.createElement("div");
   const styles = {
     all: "initial",
+    // "all" leaves these two alone.
+    direction: "ltr",
+    "unicode-bidi": "isolate",
     display: "block",
-    position: "fixed",
     top: "60px",
     left: "50%",
-    transform: "translateX(-50%)",
     "z-index": "2147483647",
     "-webkit-app-region": "no-drag",
   };
-  for (const [property, value] of Object.entries(styles)) host.style.setProperty(property, value, "important");
+  const setStyles = (values: Record<string, string>) => {
+    for (const [property, value] of Object.entries(values)) host.style.setProperty(property, value, "important");
+  };
+  setStyles(styles);
 
   const root = host.attachShadow({ mode: "open" });
   const style = document.createElement("style");
@@ -45,22 +50,45 @@ export function showTrialBar(name: string, note: string | undefined, actions: Ac
     text,
     button("Keep", actions.keep, "keep"),
     button("Undo (Esc)", actions.undo),
-    button("Back to themes", actions.back),
   );
+  if (actions.back) bar.append(button("Back to themes", actions.back));
   root.append(style, bar);
-  document.body.append(host);
 
-  // Works even if the theme makes the app unreadable. Menus and dialogs opened during a trial keep their own Escape.
+  // The bar normally sits in the browser's top layer, above anything theme CSS can draw. In a narrow window the right
+  // panel is a modal sheet that keeps keyboard focus inside it, so the bar sits below the panel's content instead.
+  const { body } = view.document;
+  const place = () => {
+    const sheet = body.querySelector('[data-slot="sheet-popup"][data-open]');
+    const home = sheet ?? body;
+    if (host.parentElement === home) return;
+    setStyles(
+      sheet
+        ? { position: "static", transform: "none", flex: "none", margin: "8px" }
+        : { position: "fixed", transform: "translateX(-50%)", margin: "0" },
+    );
+    host.popover = sheet ? null : "manual";
+    home.append(host);
+    if (!sheet) host.showPopover();
+  };
+  place();
+  const sheets = new MutationObserver(place);
+  sheets.observe(body, { subtree: true, childList: true, attributeFilter: ["data-open"] });
+
+  // Works even if the theme makes the app unreadable. Open menus, dialogs and searches keep their own Escape.
   const onKeyDown = (event: KeyboardEvent) => {
-    if (event.key !== "Escape" || event.isComposing) return;
-    if (event.target instanceof Element && event.target.closest('[role="dialog"],[role="alertdialog"],[role="menu"],[role="listbox"]')) return;
+    if (event.key !== "Escape" || event.isComposing || event.keyCode === 229) return;
+    // The target can be a document, which has no `closest`, or belong to another window, where `instanceof` fails.
+    const target = event.target as Partial<Element> | null;
+    const layer = target?.closest?.('[role="dialog"],[role="alertdialog"],[role="menu"],[role="listbox"],[role="combobox"][aria-expanded="true"]');
+    if (layer && layer !== host.parentElement) return;
     event.preventDefault();
     event.stopImmediatePropagation();
     actions.undo();
   };
-  window.addEventListener("keydown", onKeyDown, true);
+  view.addEventListener("keydown", onKeyDown, true);
   return () => {
-    window.removeEventListener("keydown", onKeyDown, true);
+    sheets.disconnect();
+    view.removeEventListener("keydown", onKeyDown, true);
     host.remove();
   };
 }

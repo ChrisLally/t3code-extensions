@@ -239,15 +239,25 @@ function T({ environmentId: e, threadId: t, workspaceRoot: r, openWorkspaceFile:
 		status: p ? "Thread unavailable. Activity may be stale." : m === "live" ? r ? c ? "" : "Update the plugins frontend to open files here." : "No workspace available. Paths cannot be verified." : "Waiting for live thread data…"
 	});
 }
-function E({ active: e, chat: t }) {
-	return e && t ? /* @__PURE__ */ l(T, { ...t }) : null;
+function E(e) {
+	let { active: t, chat: n } = e;
+	if (!t || !n) return null;
+	let r = n.openWorkspaceFile;
+	if (e.place === "panel" || !r) return /* @__PURE__ */ l(T, { ...n });
+	let { close: i } = e, a = (e) => {
+		r(e), i();
+	};
+	return /* @__PURE__ */ l(T, {
+		...n,
+		openWorkspaceFile: a
+	});
 }
 function D() {
 	return {
 		id: "live-file-activity",
 		contribute: { views: [{
 			id: "main",
-			places: ["panel"],
+			places: ["panel", "dialog"],
 			needsChat: !0,
 			title: "Live Activity",
 			Component: E,

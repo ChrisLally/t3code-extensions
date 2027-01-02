@@ -14,7 +14,7 @@ If you don’t see **Settings → Plugins**, follow the [prebuilt frontend setup
 
 ## Markdown Outline
 
-[Markdown Outline](plugins/markdown-outline/) previews Markdown with a collapsible heading sidebar, searches workspace Markdown files and edits source with T3 autosave in a thread’s right panel.
+[Markdown Outline](plugins/markdown-outline/) previews Markdown with a collapsible heading sidebar, searches workspace Markdown files and edits source with T3 autosave.
 
 ## Decisions
 
@@ -26,7 +26,7 @@ If you don’t see **Settings → Plugins**, follow the [prebuilt frontend setup
 
 ## Live Activity
 
-[Live Activity](plugins/live-file-activity/) shows recent file reads, edits and observed commands in a thread. Switch between a list and a folder tree in the right panel.
+[Live Activity](plugins/live-file-activity/) shows recent file reads, edits and observed commands in a thread. Switch between a list and a folder tree.
 
 ## Edit Warnings
 
