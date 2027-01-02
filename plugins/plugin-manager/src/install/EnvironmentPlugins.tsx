@@ -5,7 +5,7 @@ import type { EnvironmentOrigin } from "~/plugins/installSource";
 import type { EnvironmentId } from "~/plugins/managerHost";
 import { useConnectedEnvironmentIds } from "~/state/environments";
 import { CatalogCardGrid } from "./CatalogCardGrid";
-import { FolderBrowser } from "./EnvironmentFolder";
+import { FolderPicker } from "./FolderPicker";
 import { useFoundPlugins, type EnvironmentPluginSearch } from "./useEnvironmentPlugins";
 
 /** One environment's plugins, then any other folder on it. */
@@ -64,7 +64,7 @@ export function EnvironmentPlugins({
         </section>
       )}
       <section className="max-w-xl space-y-4 border-t pt-4 first:border-t-0 first:pt-0">
-        <FolderBrowser
+        <FolderPicker
           environmentId={environmentId}
           disabled={disabled}
           folderLabel="Another plugin or catalog folder"

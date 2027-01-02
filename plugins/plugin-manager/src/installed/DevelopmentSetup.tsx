@@ -11,7 +11,8 @@ import {
 import type { EnvironmentId } from "~/plugins/managerHost";
 import { readProjects } from "~/state/entities";
 import { useConnectedEnvironmentIds, useEnvironmentLabel } from "~/state/environments";
-import { EnvironmentSelect, FolderBrowser } from "../install/EnvironmentFolder";
+import { EnvironmentSelect } from "../install/EnvironmentFolder";
+import { FolderPicker } from "../install/FolderPicker";
 
 const foundIn: Record<DevelopmentMatch["from"], string> = {
   project: "Found in a T3 project",
@@ -69,7 +70,6 @@ function SourcePicker({
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<Awaited<ReturnType<typeof findDevelopmentSources>>>();
   const [chosen, setChosen] = useState<DevelopmentMatch>();
-  const [browsing, setBrowsing] = useState(false);
   const [inspecting, setInspecting] = useState(false);
   const [error, setError] = useState("");
   const inspection = useRef<AbortController | null>(null);
@@ -199,19 +199,13 @@ function SourcePicker({
           </div>
         </>
       )}
-      {browsing || (result && !matches.length) ? (
-        <FolderBrowser
-          environmentId={environmentId}
-          disabled={busy}
-          folderLabel="Plugin folder"
-          action="Review this folder"
-          inspect={(origin) => void inspect(origin)}
-        />
-      ) : (
-        <Button size="sm" variant="ghost" disabled={busy} onClick={() => setBrowsing(true)}>
-          Browse for another folder…
-        </Button>
-      )}
+      <FolderPicker
+        environmentId={environmentId}
+        disabled={busy}
+        folderLabel={matches.length ? "Another plugin folder" : "Plugin folder"}
+        action="Review folder"
+        inspect={(origin) => void inspect(origin)}
+      />
       {inspecting && (
         <div className="flex items-center gap-2">
           <p role="status">Reading the plugin files…</p>

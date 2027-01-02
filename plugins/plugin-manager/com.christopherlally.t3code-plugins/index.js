@@ -1,4 +1,4 @@
-// @t3-plugin-imports {"@dnd-kit/core":["DndContext","PointerSensor","closestCenter","useSensor","useSensors"],"@dnd-kit/modifiers":["restrictToHorizontalAxis"],"@dnd-kit/sortable":["SortableContext","horizontalListSortingStrategy","useSortable"],"@dnd-kit/utilities":["CSS"],"effect/Cause":["squash"],"effect/Effect":["runPromiseExit","timeout"],"effect/reactivity/AtomRegistry":["getResult"],"react":["Suspense","createElement","forwardRef","useEffect","useMemo","useRef","useState"],"react/jsx-runtime":["Fragment","jsx","jsxs"],"~/components/AppRouteModal":["AppRouteModalClose"],"~/components/EnvironmentMachineIcon":["EnvironmentMachineIcon"],"~/components/Icons":["GitHubIcon"],"~/components/ProjectFavicon":["ProjectIconGlyph"],"~/components/WorkspaceBreadcrumb":["WorkspaceBreadcrumb","WorkspaceBreadcrumbItem","WorkspaceBreadcrumbSeparator","WorkspaceBreadcrumbText"],"~/components/diffs/StyledDiffCodeView":["StyledDiffCodeView"],"~/components/files/fileSurfaceChrome":["FileSurfaceAction"],"~/components/files/projectFilesQueryState":["getProjectFileQueryAtom","useProjectEntriesQuery"],"~/components/settings/SettingsGroup":["SettingsGroup"],"~/components/settings/settingsLayout":["SettingResetButton","SettingsRow","SettingsSection"],"~/components/ui/alert-dialog":["AlertDialog","AlertDialogClose","AlertDialogDescription","AlertDialogFooter","AlertDialogHeader","AlertDialogPopup","AlertDialogTitle"],"~/components/ui/badge":["Badge"],"~/components/ui/button":["Button","InlineButton"],"~/components/ui/checkbox":["Checkbox"],"~/components/ui/collapsible":["Collapsible","CollapsiblePanel","CollapsibleTrigger"],"~/components/ui/dialog":["Dialog","DialogDescription","DialogHeader","DialogPanel","DialogPopup","DialogTitle","DialogTrigger"],"~/components/ui/input":["Input"],"~/components/ui/input-group":["InputGroup","InputGroupAddon","InputGroupInput"],"~/components/ui/menu":["Menu","MenuCheckboxItem","MenuGroup","MenuGroupLabel","MenuItem","MenuPopup","MenuRadioGroup","MenuRadioItem","MenuRadioItemIndicator","MenuSeparator","MenuSub","MenuSubPopup","MenuSubTrigger","MenuTrigger"],"~/components/ui/select":["Select","SelectItem","SelectPopup","SelectTrigger","SelectValue"],"~/components/ui/shared-tooltip":["SharedTooltipTrigger"],"~/components/ui/sidebar":["SidebarMenuButton","SidebarMenuItem"],"~/components/ui/spinner":["Spinner"],"~/components/ui/switch":["Switch"],"~/components/ui/table":["Table","TableBody","TableCell","TableHead","TableHeader","TableRow"],"~/components/ui/toast":["toastManager"],"~/components/ui/toggle-group":["ToggleGroup","ToggleGroupItem"],"~/components/ui/tooltip":["Tooltip","TooltipPopup","TooltipTrigger"],"~/hooks/useSettings":["useClientSettings"],"~/hooks/useTheme":["useTheme"],"~/lib/diffRendering":["useDiffThemeName"],"~/lib/syntaxHighlighting":["PREFERRED_HIGHLIGHTER"],"~/lib/utils":["cn"],"~/plugins/AgentTaskDialog":["AgentTaskDialog"],"~/plugins/DialogSidebar":["DialogNavItem","DialogSidebar"],"~/plugins/PluginBoundary":["PluginBoundary"],"~/plugins/PluginDevelopment":["useDevelopmentControls","useDevelopmentReview"],"~/plugins/PluginViewIcon":["PluginViewIcon"],"~/plugins/SourceFileBrowser":["SourceFileBrowser","SourceMarkdown","SourcePreview"],"~/plugins/SourceFileHeader":["SourceEditorPicker","useSourceEditorPickerConfig"],"~/plugins/ToolDetailDialog":["ToolDetailPopup"],"~/plugins/appearance":["appearanceToggles","useAppearancePreferences"],"~/plugins/automaticUpdates":["checkInstalledUpdate","checkPluginUpdates","checkedUpdate","recheckPluginUpdates","useAutomaticChecks","useAvailableUpdates","useIncludeManager","usePluginUpdatesOff"],"~/plugins/catalog":["catalogSearchText","describeUses","formatSourceUrlLabel","listUses","pluginDisplayName","pluginSourceWebUrl"],"~/plugins/checkout":["verifyCheckout"],"~/plugins/developmentSources":["findDevelopmentSources"],"~/plugins/environmentSource":["discoverEnvironmentPlugins","environmentSource","pluginHome"],"~/plugins/inspectablePackage":["preparedToPackage"],"~/plugins/installSource":["clientEditSource","discoverCatalog","environmentDirectory","folderSource","githubSource","inspectSource","ownerChange","readCatalogLogo"],"~/plugins/managerDiff":["prepareDiff"],"~/plugins/managerHost":["ApproveDevelopment","ApproveEnable","ApproveInstall","IncludeInUpdates","isAbsolutePath","pluginCompatibilityError","pluginIconUrl","pluginManagement","runningPlugin","useLocalEnvironmentId","usePluginState","usePlugins"],"~/plugins/savedSources":["acceptTransfer","address","changeLibraries","defaultCatalog","defaultLibrary","followsLatest","libraryId","loadLibrary","openGithubLink","readLibraries","resetLibraries","samePluginOrigin","setDefaultCatalog"],"~/plugins/threadDetails":["setThreadDetail","useThreadDetailChoices"],"~/plugins/usePluginSourceLocation":["usePluginFolderLocation","usePluginSourceLocation"],"~/plugins/viewIcons":["IconPickerDialog","readIconImage","saveViewIconChoice","useViewIconChoice"],"~/plugins/views":["pluginViews","surfacePluginId","updateViewChoice","useSidebarActions","useViewChoices","viewOptions"],"~/rpc/atomRegistry":["appAtomRegistry"],"~/state/entities":["readProjects"],"~/state/environments":["useConnectedEnvironmentIds","useEnvironmentConnected","useEnvironmentConnectedWithConfig","useEnvironmentLabel","useEnvironmentMachine"],"~/state/filesystem":["filesystemEnvironment","useFilesystemReadAccess"],"~/state/query":["useEnvironmentQuery"]}
+// @t3-plugin-imports {"@dnd-kit/core":["DndContext","PointerSensor","closestCenter","useSensor","useSensors"],"@dnd-kit/modifiers":["restrictToHorizontalAxis"],"@dnd-kit/sortable":["SortableContext","horizontalListSortingStrategy","useSortable"],"@dnd-kit/utilities":["CSS"],"effect/Cause":["squash"],"effect/Effect":["runPromiseExit","timeout"],"effect/reactivity/AtomRegistry":["getResult"],"react":["Suspense","createElement","forwardRef","useEffect","useMemo","useRef","useState"],"react/jsx-runtime":["Fragment","jsx","jsxs"],"~/components/AppRouteModal":["AppRouteModalClose"],"~/components/EnvironmentMachineIcon":["EnvironmentMachineIcon"],"~/components/Icons":["GitHubIcon"],"~/components/ProjectFavicon":["ProjectIconGlyph"],"~/components/WorkspaceBreadcrumb":["WorkspaceBreadcrumb","WorkspaceBreadcrumbItem","WorkspaceBreadcrumbSeparator","WorkspaceBreadcrumbText"],"~/components/diffs/StyledDiffCodeView":["StyledDiffCodeView"],"~/components/files/fileSurfaceChrome":["FileSurfaceAction"],"~/components/files/projectFilesQueryState":["getProjectFileQueryAtom","useProjectEntriesQuery"],"~/components/settings/SettingsGroup":["SettingsGroup"],"~/components/settings/settingsLayout":["SettingResetButton","SettingsRow","SettingsSection"],"~/components/ui/alert-dialog":["AlertDialog","AlertDialogClose","AlertDialogDescription","AlertDialogFooter","AlertDialogHeader","AlertDialogPopup","AlertDialogTitle"],"~/components/ui/badge":["Badge"],"~/components/ui/button":["Button","InlineButton"],"~/components/ui/checkbox":["Checkbox"],"~/components/ui/collapsible":["Collapsible","CollapsiblePanel","CollapsibleTrigger"],"~/components/ui/command":["Command","CommandDialog","CommandDialogPopup","CommandDialogTrigger","CommandFooter","CommandInput","CommandItem","CommandList","CommandListHeading","CommandPanel"],"~/components/ui/dialog":["Dialog","DialogDescription","DialogHeader","DialogPanel","DialogPopup","DialogTitle","DialogTrigger"],"~/components/ui/input":["Input"],"~/components/ui/input-group":["InputGroup","InputGroupAddon","InputGroupInput"],"~/components/ui/menu":["Menu","MenuCheckboxItem","MenuGroup","MenuGroupLabel","MenuItem","MenuPopup","MenuRadioGroup","MenuRadioItem","MenuRadioItemIndicator","MenuSeparator","MenuSub","MenuSubPopup","MenuSubTrigger","MenuTrigger"],"~/components/ui/select":["Select","SelectItem","SelectPopup","SelectTrigger","SelectValue"],"~/components/ui/shared-tooltip":["SharedTooltipTrigger"],"~/components/ui/sidebar":["SidebarMenuButton","SidebarMenuItem"],"~/components/ui/spinner":["Spinner"],"~/components/ui/switch":["Switch"],"~/components/ui/table":["Table","TableBody","TableCell","TableHead","TableHeader","TableRow"],"~/components/ui/toast":["toastManager"],"~/components/ui/toggle-group":["ToggleGroup","ToggleGroupItem"],"~/components/ui/tooltip":["Tooltip","TooltipPopup","TooltipTrigger"],"~/hooks/useSettings":["useClientSettings"],"~/hooks/useTheme":["useTheme"],"~/lib/diffRendering":["useDiffThemeName"],"~/lib/syntaxHighlighting":["PREFERRED_HIGHLIGHTER"],"~/lib/utils":["cn"],"~/plugins/AgentTaskDialog":["AgentTaskDialog"],"~/plugins/DialogSidebar":["DialogNavItem","DialogSidebar"],"~/plugins/PluginBoundary":["PluginBoundary"],"~/plugins/PluginDevelopment":["useDevelopmentControls","useDevelopmentReview"],"~/plugins/PluginViewIcon":["PluginViewIcon"],"~/plugins/SourceFileBrowser":["SourceFileBrowser","SourceMarkdown","SourcePreview"],"~/plugins/SourceFileHeader":["SourceEditorPicker","useSourceEditorPickerConfig"],"~/plugins/ToolDetailDialog":["ToolDetailPopup"],"~/plugins/appearance":["appearanceToggles","useAppearancePreferences"],"~/plugins/automaticUpdates":["checkInstalledUpdate","checkPluginUpdates","checkedUpdate","recheckPluginUpdates","useAutomaticChecks","useAvailableUpdates","useIncludeManager","usePluginUpdatesOff"],"~/plugins/catalog":["catalogSearchText","describeUses","formatSourceUrlLabel","listUses","pluginDisplayName","pluginSourceWebUrl"],"~/plugins/checkout":["verifyCheckout"],"~/plugins/developmentSources":["findDevelopmentSources"],"~/plugins/environmentSource":["discoverEnvironmentPlugins","environmentSource","pluginHome"],"~/plugins/inspectablePackage":["preparedToPackage"],"~/plugins/installSource":["clientEditSource","discoverCatalog","environmentDirectory","folderSource","githubSource","inspectSource","ownerChange","readCatalogLogo"],"~/plugins/managerDiff":["prepareDiff"],"~/plugins/managerHost":["ApproveDevelopment","ApproveEnable","ApproveInstall","IncludeInUpdates","isAbsolutePath","pluginCompatibilityError","pluginIconUrl","pluginManagement","runningPlugin","useLocalEnvironmentId","usePluginState","usePlugins"],"~/plugins/savedSources":["acceptTransfer","address","changeLibraries","defaultCatalog","defaultLibrary","followsLatest","libraryId","loadLibrary","openGithubLink","readLibraries","resetLibraries","samePluginOrigin","setDefaultCatalog"],"~/plugins/threadDetails":["setThreadDetail","useThreadDetailChoices"],"~/plugins/usePluginSourceLocation":["usePluginFolderLocation","usePluginSourceLocation"],"~/plugins/viewIcons":["IconPickerDialog","readIconImage","saveViewIconChoice","useViewIconChoice"],"~/plugins/views":["pluginViews","surfacePluginId","updateViewChoice","useSidebarActions","useViewChoices","viewOptions"],"~/rpc/atomRegistry":["appAtomRegistry"],"~/state/entities":["readProjects"],"~/state/environments":["useConnectedEnvironmentIds","useEnvironment","useEnvironmentConnected","useEnvironmentConnectedWithConfig","useEnvironmentLabel","useEnvironmentMachine"],"~/state/filesystem":["filesystemEnvironment","useFilesystemReadAccess"],"~/state/query":["useEnvironmentQuery"]}
 export default function activate({ modules }) {
 	const { prepareDiff } = modules["~/plugins/managerDiff"];
 	const { Suspense, createElement, forwardRef, useEffect, useMemo, useRef, useState } = modules["react"];
@@ -27,7 +27,7 @@ export default function activate({ modules }) {
 	const { checkInstalledUpdate, checkPluginUpdates, checkedUpdate, recheckPluginUpdates, useAutomaticChecks, useAvailableUpdates, useIncludeManager, usePluginUpdatesOff } = modules["~/plugins/automaticUpdates"];
 	const { catalogSearchText, describeUses, formatSourceUrlLabel, listUses, pluginDisplayName, pluginSourceWebUrl } = modules["~/plugins/catalog"];
 	const { useDevelopmentControls, useDevelopmentReview } = modules["~/plugins/PluginDevelopment"];
-	const { useConnectedEnvironmentIds, useEnvironmentConnected, useEnvironmentConnectedWithConfig, useEnvironmentLabel, useEnvironmentMachine } = modules["~/state/environments"];
+	const { useConnectedEnvironmentIds, useEnvironment, useEnvironmentConnected, useEnvironmentConnectedWithConfig, useEnvironmentLabel, useEnvironmentMachine } = modules["~/state/environments"];
 	const { AppRouteModalClose } = modules["~/components/AppRouteModal"];
 	const { Input } = modules["~/components/ui/input"];
 	const { Spinner } = modules["~/components/ui/spinner"];
@@ -39,6 +39,8 @@ export default function activate({ modules }) {
 	const { ToolDetailPopup } = modules["~/plugins/ToolDetailDialog"];
 	const { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } = modules["~/components/ui/select"];
 	const { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } = modules["~/components/ui/table"];
+	const { Checkbox } = modules["~/components/ui/checkbox"];
+	const { Command, CommandDialog, CommandDialogPopup, CommandDialogTrigger, CommandFooter, CommandInput, CommandItem, CommandList, CommandListHeading, CommandPanel } = modules["~/components/ui/command"];
 	const { filesystemEnvironment, useFilesystemReadAccess } = modules["~/state/filesystem"];
 	const { useEnvironmentQuery } = modules["~/state/query"];
 	const { InputGroup, InputGroupAddon, InputGroupInput } = modules["~/components/ui/input-group"];
@@ -61,7 +63,6 @@ export default function activate({ modules }) {
 	const { GitHubIcon } = modules["~/components/Icons"];
 	const { SettingsGroup } = modules["~/components/settings/SettingsGroup"];
 	const { Collapsible, CollapsiblePanel, CollapsibleTrigger } = modules["~/components/ui/collapsible"];
-	const { Checkbox } = modules["~/components/ui/checkbox"];
 	const { appearanceToggles, useAppearancePreferences } = modules["~/plugins/appearance"];
 	const { setThreadDetail, useThreadDetailChoices } = modules["~/plugins/threadDetails"];
 	const { Tooltip, TooltipPopup, TooltipTrigger } = modules["~/components/ui/tooltip"];
@@ -223,6 +224,19 @@ export default function activate({ modules }) {
 			key: "h6l3hr"
 		}]
 	]);
+	/**
+	* @license lucide-react v0.564.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var ArrowUp = createLucideIcon("arrow-up", [["path", {
+		d: "m5 12 7-7 7 7",
+		key: "hav0vg"
+	}], ["path", {
+		d: "M12 19V5",
+		key: "x0mq9r"
+	}]]);
 	/**
 	* @license lucide-react v0.564.0 - ISC
 	*
@@ -1172,6 +1186,248 @@ export default function activate({ modules }) {
 			}, value)) })]
 		});
 	}
+	// src/install/folderPaths.ts
+	function openDirectory(path) {
+		if (/[\\/]$/.test(path)) return path;
+		return path + (path.includes("\\") || /^[a-z]:$/i.test(path) ? "\\" : "/");
+	}
+	function startingDirectory(selected, base) {
+		if (selected) return openDirectory(selected);
+		const path = base?.trim() || "~";
+		return openDirectory(/^(?:~|\/|\\\\|[a-z]:[\\/])/i.test(path) ? path : "~/" + path);
+	}
+	function parentDirectory(directory) {
+		const path = directory.replace(/[\\/]+$/, "");
+		if (!path || /^[a-z]:$/i.test(path) || /^\\\\[^\\]+\\[^\\]+$/.test(path)) return null;
+		return path.slice(0, Math.max(path.lastIndexOf("/"), path.lastIndexOf("\\")) + 1) || null;
+	}
+	function folderRequest(environmentId, query) {
+		const path = query === "~" || /^[a-z]:$/i.test(query) ? openDirectory(query) : query;
+		if (!/^(?:~[\\/]|\/|[a-z]:[\\/]|\\\\[^\\]+\\[^\\]+)/i.test(path) || path.includes("\0") || path.split(/[\\/]/).includes("..")) return null;
+		const end = Math.max(path.lastIndexOf("/"), path.lastIndexOf("\\")) + 1;
+		const directory = /^\\\\[^\\]+\\[^\\]+$/.test(path) ? openDirectory(path) : path.slice(0, end);
+		return {
+			request: {
+				environmentId,
+				input: { partialPath: directory }
+			},
+			filter: path.slice(directory.length)
+		};
+	}
+	function folderChoices(listing, filter, showHidden) {
+		const { data, error, isPending } = listing;
+		if (error || isPending || !data) return {
+			entries: [],
+			selected: null,
+			message: error ?? "Loading folders…"
+		};
+		const needle = filter.normalize().toLowerCase();
+		const entries = data.entries.filter(({ name }) => (showHidden || filter.startsWith(".") || !name.startsWith(".")) && (!needle || name.normalize().toLowerCase().includes(needle)));
+		const exactIndex = filter ? entries.findIndex(({ name }) => name === filter) : -1;
+		if (exactIndex > 0) entries.unshift(...entries.splice(exactIndex, 1));
+		const exact = exactIndex < 0 ? null : entries[0];
+		const selected = filter ? exact?.fullPath ?? null : data.parentPath;
+		let message = null;
+		if (!entries.length) {
+			if (filter) message = "No matching folders.";
+			else if (data.entries.length) message = "Only hidden folders here.";
+			else message = "No subfolders found. You may not have permission to list this folder.";
+		}
+		return {
+			entries,
+			selected,
+			message
+		};
+	}
+	// src/install/FolderPicker.tsx
+	var suggestionLimit = 50;
+	function FolderCommands({ environmentId, initial, choose, cancel }) {
+		const input = useRef(null);
+		const highlighted = useRef(null);
+		const [query, setQuery] = useState(initial);
+		const [hidden, setHidden] = useState(false);
+		const target = folderRequest(environmentId, query);
+		const listing = useEnvironmentQuery(target ? filesystemEnvironment.browse(target.request) : null);
+		const filter = target?.filter ?? "";
+		const { entries, selected, message } = folderChoices(listing, filter, hidden);
+		const up = target && parentDirectory(listing.data?.parentPath ?? target.request.input.partialPath);
+		const path = target && selected && isAbsolutePath(selected) ? selected : null;
+		const navigate = (folder) => {
+			highlighted.current = null;
+			setQuery(openDirectory(folder));
+			input.current?.focus();
+		};
+		return /* @__PURE__ */ jsxs(Command, {
+			mode: "none",
+			value: query,
+			autoHighlight: false,
+			onValueChange: setQuery,
+			onItemHighlighted: (value) => {
+				highlighted.current = typeof value === "string" ? value : null;
+			},
+			children: [
+				/* @__PURE__ */ jsx(CommandInput, {
+					ref: input,
+					"aria-label": "Folder path",
+					placeholder: "Type or paste a folder path",
+					startAddon: /* @__PURE__ */ jsx(FolderOpen, {}),
+					autoComplete: "off",
+					dir: "ltr",
+					spellCheck: false,
+					onPaste: (event) => {
+						const pasted = event.clipboardData.getData("text/plain").trim().replace(/^(["'])(.*)\1$/, "$2");
+						if (isAbsolutePath(pasted) || /^~([\\/]|$)/.test(pasted)) {
+							event.preventDefault();
+							highlighted.current = null;
+							setQuery(pasted);
+						}
+					},
+					onKeyDown: (event) => {
+						if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+						const active = entries.find((entry) => entry.fullPath === highlighted.current);
+						if (event.key === "ArrowUp" && event.altKey && up) {
+							event.preventDefault();
+							navigate(up);
+						} else if (event.key === "Enter" && (event.metaKey || event.ctrlKey || !active)) {
+							event.preventBaseUIHandler();
+							event.preventDefault();
+							if (path) choose(path);
+							else if (entries.length === 1 && entries[0]) navigate(entries[0].fullPath);
+						} else if (event.key === "Tab" && !event.shiftKey) {
+							const completion = active ?? (filter && entries.length === 1 ? entries[0] : null);
+							if (!completion) return;
+							event.preventDefault();
+							navigate(completion.fullPath);
+						}
+					}
+				}),
+				/* @__PURE__ */ jsxs(CommandPanel, {
+					className: "flex min-h-0 flex-col",
+					children: [/* @__PURE__ */ jsx(CommandList, {
+						"aria-label": "Folders",
+						children: entries.slice(0, suggestionLimit).map(({ name, fullPath }) => /* @__PURE__ */ jsxs(CommandItem, {
+							value: fullPath,
+							onClick: () => navigate(fullPath),
+							children: [/* @__PURE__ */ jsx(Folder, { className: "size-4 shrink-0" }), /* @__PURE__ */ jsx("span", {
+								className: "truncate",
+								dir: "auto",
+								children: name
+							})]
+						}, fullPath))
+					}), !target || message ? /* @__PURE__ */ jsx("p", {
+						role: listing.error || !target && query ? "alert" : "status",
+						className: "px-4 py-3 text-sm text-muted-foreground wrap-anywhere",
+						children: target ? message : "Enter an absolute path or a path under ~/ and leave out .. segments."
+					}) : entries.length > suggestionLimit && /* @__PURE__ */ jsxs("p", {
+						role: "status",
+						className: "px-4 py-2 text-xs text-muted-foreground",
+						children: [entries.length - suggestionLimit, " more folders. Keep typing to narrow the list."]
+					})]
+				}),
+				/* @__PURE__ */ jsxs(CommandFooter, {
+					className: "flex-wrap",
+					children: [/* @__PURE__ */ jsxs("div", {
+						className: "flex items-center gap-3",
+						children: [/* @__PURE__ */ jsxs(Button, {
+							variant: "ghost",
+							size: "xs",
+							disabled: !up,
+							onClick: () => up && navigate(up),
+							children: [/* @__PURE__ */ jsx(ArrowUp, {}), " Up"]
+						}), /* @__PURE__ */ jsxs("label", {
+							className: "flex items-center gap-2 text-xs",
+							children: [/* @__PURE__ */ jsx(Checkbox, {
+								checked: hidden,
+								onCheckedChange: setHidden
+							}), " Show hidden"]
+						})]
+					}), /* @__PURE__ */ jsxs("div", {
+						className: "flex items-center gap-2",
+						children: [/* @__PURE__ */ jsx(Button, {
+							size: "sm",
+							variant: "ghost",
+							onClick: cancel,
+							children: "Cancel"
+						}), /* @__PURE__ */ jsx(Button, {
+							size: "sm",
+							disabled: !path,
+							onClick: () => path && choose(path),
+							children: "Use folder"
+						})]
+					})]
+				})
+			]
+		});
+	}
+	/** Mount once per environment so a choice cannot cross filesystems. */
+	function FolderPicker({ environmentId, disabled, folderLabel, action = "Inspect folder", inspect }) {
+		const environment = useEnvironment(environmentId);
+		const access = useFilesystemReadAccess(environmentId);
+		const [path, setPath] = useState("");
+		const [open, setOpen] = useState(false);
+		if (environment?.connection.phase !== "connected") return /* @__PURE__ */ jsx("p", {
+			role: "alert",
+			children: "Reconnect to the selected environment."
+		});
+		if (!access.canReadFiles) return access.isPending ? /* @__PURE__ */ jsx("p", {
+			role: "status",
+			children: "Checking folder access…"
+		}) : /* @__PURE__ */ jsx("p", {
+			role: "alert",
+			children: access.error ?? "This connection does not have permission to read folders."
+		});
+		const label = environment.label || environmentId;
+		return /* @__PURE__ */ jsxs("div", {
+			className: "grid gap-2",
+			children: [/* @__PURE__ */ jsx("span", {
+				className: "font-medium",
+				children: folderLabel
+			}), /* @__PURE__ */ jsxs("div", {
+				className: "flex min-w-0 items-center gap-2",
+				children: [/* @__PURE__ */ jsxs(CommandDialog, {
+					open,
+					onOpenChange: setOpen,
+					children: [/* @__PURE__ */ jsxs(CommandDialogTrigger, {
+						disabled,
+						render: /* @__PURE__ */ jsx(Button, {
+							variant: "outline",
+							className: "min-w-0 flex-1 justify-start"
+						}),
+						children: [/* @__PURE__ */ jsx(FolderOpen, {}), /* @__PURE__ */ jsx("span", {
+							className: "truncate",
+							title: path,
+							children: path || "Choose folder…"
+						})]
+					}), /* @__PURE__ */ jsxs(CommandDialogPopup, {
+						"aria-label": `Choose a folder on ${label}`,
+						className: "overflow-hidden",
+						children: [/* @__PURE__ */ jsxs(CommandListHeading, {
+							className: "px-4 pt-3",
+							children: ["Choose a folder on ", label]
+						}), /* @__PURE__ */ jsx(FolderCommands, {
+							environmentId,
+							initial: startingDirectory(path, environment.serverConfig?.settings.addProjectBaseDirectory),
+							cancel: () => setOpen(false),
+							choose: (folder) => {
+								setPath(folder);
+								setOpen(false);
+							}
+						})]
+					})]
+				}), path && /* @__PURE__ */ jsx(Button, {
+					size: "sm",
+					disabled,
+					onClick: () => inspect({
+						kind: "environment",
+						environmentId,
+						label,
+						path
+					}),
+					children: action
+				})]
+			})]
+		});
+	}
 	// src/install/EnvironmentFolder.tsx
 	function EnvironmentOption({ id }) {
 		return /* @__PURE__ */ jsx("option", {
@@ -1202,107 +1458,6 @@ export default function activate({ modules }) {
 			children: "Reconnect to the selected environment."
 		})] });
 	}
-	/** Key by environment so a path never carries over to another filesystem. */
-	function FolderBrowser({ environmentId, disabled, folderLabel = "Plugin or catalog folder", action = "Inspect folder", inspect }) {
-		const [input, setInput] = useState("");
-		const [browse, setBrowse] = useState("");
-		const path = input.trim();
-		const label = useEnvironmentLabel(environmentId);
-		const access = useFilesystemReadAccess(environmentId);
-		const listing = useEnvironmentQuery(access.canReadFiles && browse ? filesystemEnvironment.browse({
-			environmentId,
-			input: { partialPath: browse }
-		}) : null);
-		const valid = isAbsolutePath(path) && !path.split(/[\\/]/).includes("..");
-		const directory = listing.data?.parentPath;
-		const choose = (folder) => {
-			setInput(folder);
-			setBrowse(folder.replace(/[\\/]$/, "") + "/");
-		};
-		if (!access.canReadFiles) return access.isPending ? null : /* @__PURE__ */ jsx("p", {
-			role: "alert",
-			children: access.error ?? "This connection cannot read files."
-		});
-		return /* @__PURE__ */ jsxs(Fragment, { children: [
-			/* @__PURE__ */ jsxs("label", {
-				className: "grid gap-2",
-				children: [/* @__PURE__ */ jsx("span", {
-					className: "font-medium",
-					children: folderLabel
-				}), /* @__PURE__ */ jsx(Input, {
-					value: input,
-					placeholder: "Paste an absolute path or browse folders",
-					onChange: (e) => {
-						setInput(e.target.value);
-						setBrowse("");
-					}
-				})]
-			}),
-			path && !valid && /* @__PURE__ */ jsx("p", {
-				role: "alert",
-				children: "Enter an absolute folder path without .. segments."
-			}),
-			/* @__PURE__ */ jsxs("div", {
-				className: "flex gap-2",
-				children: [/* @__PURE__ */ jsx(Button, {
-					size: "sm",
-					variant: "outline",
-					disabled: disabled || !!path && !valid,
-					onClick: () => path ? choose(path) : setBrowse("~"),
-					children: "Browse folders"
-				}), /* @__PURE__ */ jsx(Button, {
-					size: "sm",
-					disabled: !valid || disabled,
-					onClick: () => inspect({
-						kind: "environment",
-						environmentId,
-						label: label ?? environmentId,
-						path
-					}),
-					children: action
-				})]
-			}),
-			browse && (listing.error ? /* @__PURE__ */ jsx("p", {
-				role: "alert",
-				children: listing.error
-			}) : listing.isPending ? /* @__PURE__ */ jsx("p", { children: "Loading folders…" }) : directory && /* @__PURE__ */ jsxs("div", {
-				className: "space-y-1 rounded-lg border p-2",
-				children: [/* @__PURE__ */ jsxs("div", {
-					className: "flex items-center gap-2",
-					children: [
-						/* @__PURE__ */ jsx("span", {
-							className: "flex-1 break-all text-xs",
-							children: directory
-						}),
-						/* @__PURE__ */ jsx(Button, {
-							size: "sm",
-							variant: "ghost",
-							onClick: () => {
-								setInput("");
-								setBrowse(directory + "/../");
-							},
-							children: "Up"
-						}),
-						/* @__PURE__ */ jsx(Button, {
-							size: "sm",
-							variant: "outline",
-							onClick: () => {
-								setInput(directory);
-								setBrowse("");
-							},
-							children: "Use folder"
-						})
-					]
-				}), listing.data?.entries.map((entry) => /* @__PURE__ */ jsxs(Button, {
-					variant: "ghost",
-					size: "sm",
-					className: "w-full justify-start",
-					onClick: () => choose(entry.fullPath),
-					children: [/* @__PURE__ */ jsx(FolderOpen, {}), entry.name]
-				}, entry.fullPath))]
-			}))
-		] });
-	}
 	function EnvironmentFolder({ disabled, inspect, action }) {
 		const ids = useConnectedEnvironmentIds();
 		const [id, setId] = useState(null);
@@ -1313,7 +1468,8 @@ export default function activate({ modules }) {
 				value: id,
 				disabled,
 				onChange: setId
-			}), target && /* @__PURE__ */ jsx(FolderBrowser, {
+			}), target && /* @__PURE__ */ jsx(FolderPicker, {
+				folderLabel: "Catalog folder",
 				environmentId: target,
 				disabled,
 				action,
@@ -1915,7 +2071,7 @@ export default function activate({ modules }) {
 				]
 			}), /* @__PURE__ */ jsx("section", {
 				className: "max-w-xl space-y-4 border-t pt-4 first:border-t-0 first:pt-0",
-				children: /* @__PURE__ */ jsx(FolderBrowser, {
+				children: /* @__PURE__ */ jsx(FolderPicker, {
 					environmentId,
 					disabled,
 					folderLabel: "Another plugin or catalog folder",
@@ -3117,7 +3273,6 @@ Changes I want:
 		const [attempt, setAttempt] = useState(0);
 		const [result, setResult] = useState();
 		const [chosen, setChosen] = useState();
-		const [browsing, setBrowsing] = useState(false);
 		const [inspecting, setInspecting] = useState(false);
 		const [error, setError] = useState("");
 		const inspection = useRef(null);
@@ -3246,18 +3401,12 @@ Changes I want:
 						})]
 					})
 				] }),
-				browsing || result && !matches.length ? /* @__PURE__ */ jsx(FolderBrowser, {
+				/* @__PURE__ */ jsx(FolderPicker, {
 					environmentId,
 					disabled: busy,
-					folderLabel: "Plugin folder",
-					action: "Review this folder",
+					folderLabel: matches.length ? "Another plugin folder" : "Plugin folder",
+					action: "Review folder",
 					inspect: (origin) => void inspect(origin)
-				}) : /* @__PURE__ */ jsx(Button, {
-					size: "sm",
-					variant: "ghost",
-					disabled: busy,
-					onClick: () => setBrowsing(true),
-					children: "Browse for another folder…"
 				}),
 				inspecting && /* @__PURE__ */ jsxs("div", {
 					className: "flex items-center gap-2",

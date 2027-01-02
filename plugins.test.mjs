@@ -80,6 +80,53 @@ test("catalog entries point to matching plugin manifests", async () => {
   assert.ok(names.has("plugin-manager"));
 });
 
+test("folder picker browses the selected environment and respects its path roots", async () => {
+  const {folderRequest, parentDirectory, startingDirectory} = await import("./plugins/plugin-manager/src/install/folderPaths.ts");
+  assert.equal(startingDirectory("", ""), "~/");
+  assert.equal(startingDirectory("", "Projects"), "~/Projects/");
+  assert.equal(startingDirectory("/work/plugin", "/other"), "/work/plugin/");
+  assert.equal(startingDirectory("", "D:\\Repos"), "D:\\Repos\\");
+  for (const [environmentId, query, partialPath, filter] of [
+    ["remote", "~/Projects/My plug", "~/Projects/", "My plug"],
+    ["remote", "~", "~/", ""],
+    ["windows", "D:", "D:\\", ""],
+    ["windows", "D:\\tools\\.t", "D:\\tools\\", ".t"],
+    ["windows", "\\\\host\\share", "\\\\host\\share\\", ""],
+  ]) {
+    assert.deepEqual(folderRequest(environmentId, query), {request: {environmentId, input: {partialPath}}, filter});
+  }
+  for (const query of ["relative", "/a/../b", "D:\\tools\\..\\", "/a\0b"])
+    assert.equal(folderRequest("remote", query), null);
+  assert.equal(parentDirectory("/home/me"), "/home/");
+  assert.equal(parentDirectory("D:\\tools\\"), "D:\\");
+  for (const root of ["/", "D:\\", "\\\\host\\share"]) assert.equal(parentDirectory(root), null);
+});
+
+test("folder picker hides dot folders and never chooses a partial match or a stale result", async () => {
+  const {folderChoices} = await import("./plugins/plugin-manager/src/install/folderPaths.ts");
+  const parentPath = "/remote/home";
+  const entries = [".t3", "My plugin", "plugin"].map(name => ({name, fullPath: parentPath + "/" + name}));
+  const listing = {data: {parentPath, entries}, isPending: false, error: null};
+  const choices = (filter, hidden = false) => folderChoices(listing, filter, hidden);
+  assert.deepEqual(choices("").entries, entries.slice(1));
+  assert.equal(choices("").selected, parentPath);
+  assert.deepEqual(choices("", true).entries, entries);
+  assert.deepEqual(choices(".t").entries, [entries[0]]);
+  assert.equal(choices(".t3").selected, "/remote/home/.t3");
+  assert.equal(choices("plug").selected, null);
+  assert.equal(choices("plugin").entries[0].fullPath, choices("plugin").selected);
+  assert.match(choices("missing").message, /No matching/);
+  const empty = folderChoices({...listing, data: {parentPath, entries: []}}, "", false);
+  assert.match(empty.message, /No subfolders/);
+  assert.equal(empty.selected, parentPath);
+  for (const error of ["Permission denied", "Disconnected", null]) {
+    const result = folderChoices({...listing, error, isPending: !error}, "plugin", false);
+    assert.equal(result.selected, null);
+    assert.deepEqual(result.entries, []);
+    assert.equal(result.message, error ?? "Loading folders…");
+  }
+});
+
 test("Plugin Manager builds on private imports and stays off the website", async (t) => {
   const root = new URL("./plugins/plugin-manager/", import.meta.url);
   const manifest = await json(new URL("plugin.json", root));
