@@ -2,51 +2,63 @@ import { formatSourceUrlLabel, pluginSourceWebUrl } from "~/plugins/catalog";
 import {
   clientEditSource,
   environmentDirectory,
-  fromPluginCatalog,
-  pluginCatalogOrigin,
+  type InstallOrigin,
   type Snapshot,
 } from "~/plugins/installSource";
 import type { ManagerInfo } from "~/plugins/managerSession";
 import type { Row as PluginRow } from "~/plugins/registry";
-import { followsLatest, type Library } from "~/plugins/savedSources";
-import type { SourceNote } from "./InstalledList";
+import { defaultLibrary, followsLatest, libraryId, type Library } from "~/plugins/savedSources";
+import type { SourceLabel } from "./InstalledList";
 
 const latestChanges = "latest changes";
 
-/** Where a plugin comes from, when that isn't our catalog's releases. Development has a badge. */
+function folder(origin: Extract<InstallOrigin, { kind: "environment" }>): SourceLabel {
+  return {
+    label: "Folder · " + origin.label,
+    detail: origin.label + " · " + environmentDirectory(origin),
+  };
+}
+
+/** `note` is set when a plugin doesn't come from our catalog's releases. */
 export function pluginSource(
   row: PluginRow,
   snapshot: Snapshot | undefined,
   libraries: readonly Library[],
-): SourceNote | undefined {
-  if (row.development) return;
-  if (snapshot?.source === clientEditSource) return { label: "Edited on this device" };
+): SourceLabel {
+  const unusual = (source: SourceLabel) => ({ ...source, note: source.label });
+  if (snapshot?.source === clientEditSource) return unusual({ label: "Edited on this device" });
   const origin = snapshot?.origin;
+  // The Development badge already marks these.
   if (origin?.kind === "environment")
-    return {
-      label: "Folder · " + origin.label,
-      detail: origin.label + " · " + environmentDirectory(origin),
-    };
+    return row.development ? folder(origin) : unusual(folder(origin));
   if (origin?.kind === "github") {
-    const label = [
-      !fromPluginCatalog(origin) && formatSourceUrlLabel(origin.url),
-      followsLatest(libraries, origin) && latestChanges,
-    ]
-      .filter(Boolean)
-      .join(" · ");
-    return label ? { label, detail: origin.url } : undefined;
+    const latest = followsLatest(libraries, origin);
+    const repository = formatSourceUrlLabel(origin.url);
+    const source = {
+      label: latest ? `${repository} · ${latestChanges}` : repository,
+      detail: origin.url,
+    };
+    if (libraryId({ name: "", origin }) !== libraryId(defaultLibrary)) return unusual(source);
+    return latest ? { ...source, note: latestChanges } : source;
   }
-  if (origin?.kind === "folder") return { label: "Local folder", detail: origin.name };
+  if (origin?.kind === "folder") return unusual({ label: "Local folder", detail: origin.name });
   const url = pluginSourceWebUrl(row);
-  return url ? { label: formatSourceUrlLabel(url), detail: url } : { label: "Local build" };
+  return unusual(
+    url ? { label: formatSourceUrlLabel(url), detail: url } : { label: "Local build" },
+  );
 }
 
 export function managerSource(
-  { development }: ManagerInfo,
+  { development, builtIn, source }: ManagerInfo,
   libraries: readonly Library[],
-): SourceNote | undefined {
-  if (development.state === "off" && followsLatest(libraries, pluginCatalogOrigin))
-    return { label: latestChanges, detail: pluginCatalogOrigin.url };
+): SourceLabel {
+  if (development.origin && !development.fallback) return folder(development.origin);
+  const label = builtIn
+    ? { label: "Built-in", detail: "Included with this frontend" }
+    : { label: formatSourceUrlLabel(source), detail: source };
+  return development.state === "off" && followsLatest(libraries, defaultLibrary.origin)
+    ? { ...label, note: latestChanges }
+    : label;
 }
 
 /** The combined check can't read these, so the result must not claim they are up to date. */

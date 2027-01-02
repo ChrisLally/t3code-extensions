@@ -4,6 +4,7 @@ import { BlocksIcon } from "lucide-react";
 import { Switch } from "~/components/ui/switch";
 import type { Row } from "~/plugins/registry";
 import manifest from "../plugin.json";
+import { ColumnsMenu, useColumns } from "./installed/columns";
 import { InstalledList } from "./installed/InstalledList";
 import { ViewControls } from "./views/ViewControls";
 import "~/index.css";
@@ -19,6 +20,7 @@ const rows: Row[] = ["Counter", "Live activity", "Project notes"].map((title, in
   enabled: index !== 1,
 }));
 function Preview() {
+  const optional = useColumns();
   const [scenario, setScenario] = useState("Installed");
   const [items, setItems] = useState(rows);
   const [selected, select] = useState("counter");
@@ -59,12 +61,14 @@ function Preview() {
       )}
       {busy && <p>Loading plugins…</p>}
       {current?.error && <p role="alert">{current.error}</p>}
+      <ColumnsMenu {...optional} />
       <InstalledList
+        columns={optional.columns}
         manager={{
           logo: <BlocksIcon className="size-5" />,
           version: manifest.version,
           description: manifest.description,
-          source: undefined,
+          source: { label: "Built-in" },
           staged: false,
           development: "running",
         }}
@@ -73,7 +77,9 @@ function Preview() {
         open={select}
         review={select}
         renderSource={(row) =>
-          row.id === "project-notes" ? { label: "someone/their-plugins" } : undefined
+          row.id === "project-notes"
+            ? { label: "someone/their-plugins", note: "someone/their-plugins" }
+            : { label: "ChrisLally/t3code-plugin-catalog" }
         }
         renderLogo={() => <BlocksIcon className="size-5" />}
         renderSwitch={(item) => (

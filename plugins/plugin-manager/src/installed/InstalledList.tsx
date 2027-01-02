@@ -13,6 +13,7 @@ import {
 import { pluginDisplayName as displayName } from "~/plugins/catalog";
 import type { Row as PluginRow } from "~/plugins/registry";
 import { cn } from "~/lib/utils";
+import type { Column } from "./columns";
 
 export function status(row: PluginRow) {
   if (row.error) return "Needs attention";
@@ -20,12 +21,19 @@ export function status(row: PluginRow) {
   return row.running ? "Enabled" : "Disabled";
 }
 
-export type SourceNote = { label: string; detail?: string | undefined };
+export type SourceLabel = {
+  label: string;
+  detail?: string | undefined;
+  /** Shown under the name while the Source column isn't. */
+  note?: string | undefined;
+};
 
 // Hidden by the table's own width, because this page also opens in the narrow right panel.
 const versionColumn = "hidden @xl:table-cell";
+const sourceColumn = "hidden @3xl:table-cell";
 
 function InstalledRow({
+  columns,
   name,
   version,
   description,
@@ -36,25 +44,17 @@ function InstalledRow({
   status,
   control,
 }: {
+  columns: readonly Column[];
   name: string;
   version?: string | undefined;
   description?: string | undefined;
   html?: boolean;
-  source: SourceNote | undefined;
+  source: SourceLabel;
   open: () => void;
   logo: ReactNode;
   status: ReactNode;
   control: ReactNode;
 }) {
-  const note = (className: string) =>
-    source && (
-      <span
-        className={cn("block truncate text-xs text-muted-foreground", className)}
-        title={source.detail ?? source.label}
-      >
-        {source.label}
-      </span>
-    );
   return (
     // The name's button is what keyboards and screen readers use; its click lands here.
     <TableRow className="cursor-pointer" onClick={open}>
@@ -76,18 +76,37 @@ function InstalledRow({
                 </Badge>
               )}
             </span>
-            {note("@xl:hidden")}
+            {source.note && (
+              <span
+                className={cn(
+                  "block truncate text-xs text-muted-foreground",
+                  columns.includes("source") && "@3xl:hidden",
+                )}
+                title={source.detail}
+              >
+                {source.note}
+              </span>
+            )}
             {description && (
               <span className="block truncate text-muted-foreground">{description}</span>
             )}
           </span>
         </span>
       </TableCell>
-      <TableCell className={versionColumn + " text-muted-foreground"}>
-        {/* Every catalog version starts with 0.0.0-. The details show it in full. */}
-        <span title={version}>{version?.replace(/^0\.0\.0-/, "")}</span>
-        {note("")}
-      </TableCell>
+      {columns.includes("version") && (
+        <TableCell className={versionColumn + " text-muted-foreground"} title={version}>
+          {/* Every catalog version starts with 0.0.0-. The details show it in full. */}
+          {version?.replace(/^0\.0\.0-/, "")}
+        </TableCell>
+      )}
+      {columns.includes("source") && (
+        <TableCell
+          className={sourceColumn + " truncate text-muted-foreground"}
+          title={source.detail ?? source.label}
+        >
+          {source.label}
+        </TableCell>
+      )}
       <TableCell className="whitespace-normal">
         <span className="flex flex-wrap items-center gap-1.5">{status}</span>
       </TableCell>
@@ -102,6 +121,7 @@ function InstalledRow({
 }
 
 export function InstalledList({
+  columns,
   updates = [],
   manager,
   rows,
@@ -112,12 +132,13 @@ export function InstalledList({
   renderSource,
   renderSwitch,
 }: {
+  columns: readonly Column[];
   updates?: readonly { id: string; included: boolean }[];
   manager: {
     logo: ReactNode;
     version: string;
     description: string;
-    source: SourceNote | undefined;
+    source: SourceLabel;
     staged: boolean;
     development: "off" | "running" | "failed";
   };
@@ -126,7 +147,7 @@ export function InstalledList({
   open: (id: string) => void;
   review: (id: string) => void;
   renderLogo: (row: PluginRow) => ReactNode;
-  renderSource: (row: PluginRow) => SourceNote | undefined;
+  renderSource: (row: PluginRow) => SourceLabel;
   renderSwitch: (row: PluginRow) => ReactNode;
 }) {
   const updateButton = (id: string, name: string) => {
@@ -156,9 +177,16 @@ export function InstalledList({
             <TableHead scope="col" className="pl-4">
               Plugin
             </TableHead>
-            <TableHead scope="col" className={versionColumn + " w-40"}>
-              Version
-            </TableHead>
+            {columns.includes("version") && (
+              <TableHead scope="col" className={versionColumn + " w-28"}>
+                Version
+              </TableHead>
+            )}
+            {columns.includes("source") && (
+              <TableHead scope="col" className={sourceColumn + " w-52"}>
+                Source
+              </TableHead>
+            )}
             <TableHead scope="col" className="w-34">
               Status
             </TableHead>
@@ -170,6 +198,7 @@ export function InstalledList({
         </TableHeader>
         <TableBody>
           <InstalledRow
+            columns={columns}
             name="Plugin Manager"
             version={manager.version}
             description={manager.description}
@@ -194,6 +223,7 @@ export function InstalledList({
           {rows.map((row) => (
             <InstalledRow
               key={row.id}
+              columns={columns}
               name={displayName(row)}
               version={row.version}
               description={row.description}

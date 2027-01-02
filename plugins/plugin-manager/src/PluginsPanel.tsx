@@ -32,6 +32,7 @@ import { AgentTask, type AgentTaskRequest } from "./installed/AgentTask";
 import { DevelopmentReview } from "./installed/DevelopmentReview";
 import { DevelopmentSetting, type DevelopmentDraft } from "./installed/DevelopmentSetting";
 import { EnableReview } from "./installed/EnableReview";
+import { ColumnsMenu, useColumns } from "./installed/columns";
 import { InstalledList } from "./installed/InstalledList";
 import { PluginDetails } from "./installed/PluginDetails";
 import { PluginSettings } from "./installed/PluginSettings";
@@ -72,6 +73,7 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
   const libraries = libraryList(catalog?.installation).items;
   const managerDeveloping = manager.development.state !== "off";
   const connected = useConnectedEnvironmentIds();
+  const optional = useColumns();
   // Development copies have their own checks.
   const canOffer = ({ id }: { id: string }) =>
     id === "plugin-manager"
@@ -332,6 +334,7 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
         title="Installed plugins"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">
+            <ColumnsMenu {...optional} />
             <Button
               size="sm"
               variant="outline"
@@ -385,6 +388,7 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
           </p>
         ))}
         <InstalledList
+          columns={optional.columns}
           updates={updates}
           manager={{
             logo: managerLogo,
