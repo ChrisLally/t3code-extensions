@@ -25,5 +25,5 @@
       "uses": ["reads-chats", "saves-on-device"]
     }
   },
-  "version": "0.0.0-20270102.4"
+  "version": "0.0.0-20270102.5"
 }
