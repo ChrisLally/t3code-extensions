@@ -3,6 +3,13 @@ import { useEffect, useRef, useState } from "react";
 import { SettingsRow, SettingsSection } from "~/components/settings/settingsLayout";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
+import {
+  Select,
+  SelectItem,
+  SelectPopup,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/select";
 import { Switch } from "~/components/ui/switch";
 import {
   Table,
@@ -12,6 +19,7 @@ import {
   TableHeader,
   TableRow,
 } from "~/components/ui/table";
+import { recheckPluginUpdates } from "~/plugins/automaticUpdates";
 import { discoverCatalog, githubSource } from "~/plugins/installSource";
 import {
   address,
@@ -35,6 +43,40 @@ export function libraryList(installation?: string) {
   }
 }
 
+function CatalogUpdates({
+  library,
+  change,
+}: {
+  library: Library;
+  change: (action: LibraryAction) => void;
+}) {
+  if (library.origin.kind !== "github")
+    return <span className="text-muted-foreground">Current files</span>;
+  const branch = /\/tree\/([^/]+)/.exec(library.origin.url)?.[1] ?? "main";
+  const options = [
+    { value: "releases", label: "Releases" },
+    { value: "latest", label: "Latest from " + branch },
+  ] as const;
+  return (
+    <Select
+      items={options}
+      value={library.latest ? "latest" : "releases"}
+      onValueChange={(next) => change(next === "latest" ? "latest" : "releases")}
+    >
+      <SelectTrigger size="sm" aria-label={`Updates from ${library.name}`} className="min-w-0">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectPopup>
+        {options.map(({ value, label }) => (
+          <SelectItem key={value} value={value}>
+            {label}
+          </SelectItem>
+        ))}
+      </SelectPopup>
+    </Select>
+  );
+}
+
 function SourceRow({
   library,
   change,
@@ -52,9 +94,14 @@ function SourceRow({
         <div className="font-medium">{library.name}</div>
         {remote && !connected && <span className="text-muted-foreground">Offline</span>}
         <div className="text-muted-foreground sm:hidden">{address(library)}</div>
+        {!confirm && (
+          <div className="mt-2 sm:hidden">
+            <CatalogUpdates library={library} change={change} />
+          </div>
+        )}
       </TableCell>
       {confirm ? (
-        <TableCell colSpan={3} className="whitespace-normal">
+        <TableCell colSpan={4} className="whitespace-normal">
           Remove this catalog? Installed plugins and their update paths will stay on this device.
           <div className="mt-2 flex flex-wrap gap-2">
             <Button size="sm" variant="ghost" onClick={() => setConfirm(false)}>
@@ -69,6 +116,9 @@ function SourceRow({
         <>
           <TableCell className="hidden whitespace-normal wrap-anywhere sm:table-cell">
             <span className="text-muted-foreground">{address(library)}</span>
+          </TableCell>
+          <TableCell className="hidden sm:table-cell">
+            <CatalogUpdates library={library} change={change} />
           </TableCell>
           <TableCell className="text-center">
             <Switch
@@ -144,6 +194,8 @@ export function PluginSources({
         }
       }
       onChange(changeLibraries(installation, library, action));
+      if (action === "releases" || action === "latest" || action === "remove")
+        void recheckPluginUpdates();
       reset();
     } catch (error) {
       if (!controller.signal.aborted) {
@@ -194,6 +246,7 @@ export function PluginSources({
                   }
                   try {
                     onChange(resetLibraries(installation));
+                    void recheckPluginUpdates();
                     setError("");
                     setConfirmReset(false);
                   } catch (error) {
@@ -269,8 +322,9 @@ export function PluginSources({
         <Table layout="fixed" aria-label="Plugin catalogs">
           <TableHeader>
             <TableRow>
-              <TableHead className="sm:w-[30%]">Catalog</TableHead>
+              <TableHead className="sm:w-[25%]">Catalog</TableHead>
               <TableHead className="hidden sm:table-cell">URL or folder</TableHead>
+              <TableHead className="hidden w-44 sm:table-cell">Updates</TableHead>
               <TableHead className="w-20 text-center">Visible</TableHead>
               <TableHead className="w-12">
                 <span className="sr-only">Remove</span>
@@ -287,6 +341,13 @@ export function PluginSources({
             ))}
           </TableBody>
         </Table>
+      )}
+      {!readError && !mode && (
+        <p className="px-4 py-3 text-xs text-muted-foreground">
+          <strong>Releases</strong> offers a plugin when its author releases it, or its latest files
+          if it has no releases. <strong>Latest</strong> offers every change as soon as it is
+          pushed.
+        </p>
       )}
     </SettingsSection>
   );

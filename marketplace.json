@@ -79,6 +79,11 @@
       "keywords": ["scratchpad", "notes", "tools", "example"],
       "source": "./plugins/project-notes",
       "description": "Use a temporary scratchpad in Settings → Tools. Notes disappear when the tab unloads."
+    },
+    {
+      "name": "plugin-manager",
+      "description": "Manage plugins on this device.",
+      "source": "./plugins/plugin-manager"
     }
   ]
 }

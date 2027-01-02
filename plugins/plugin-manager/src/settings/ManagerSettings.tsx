@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { SettingsRow, SettingsSection } from "~/components/settings/settingsLayout";
 import { Switch } from "~/components/ui/switch";
-import { useAutomaticChecks, usePluginUpdatesOff } from "~/plugins/automaticUpdates";
+import {
+  useAutomaticChecks,
+  useIncludeManager,
+  usePluginUpdatesOff,
+} from "~/plugins/automaticUpdates";
 import { defaultCatalog, setDefaultCatalog } from "~/plugins/savedSources";
 import { CatalogSelect } from "./CatalogSelect";
 import { PluginSources, libraryList } from "./PluginSources";
@@ -10,6 +14,7 @@ export function ManagerSettings({ installation }: { installation: string }) {
   const [libraries, setLibraries] = useState(() => libraryList(installation));
   const off = usePluginUpdatesOff();
   const [automatic, setAutomatic] = useAutomaticChecks(installation);
+  const [included, setIncluded] = useIncludeManager(installation);
   const [error, setError] = useState("");
   return (
     <>
@@ -27,6 +32,18 @@ export function ManagerSettings({ installation }: { installation: string }) {
               checked={!off && automatic}
               disabled={off}
               onCheckedChange={setAutomatic}
+            />
+          }
+        />
+        <SettingsRow
+          title="Include Plugin Manager in Update everything"
+          description="Update it when you confirm Update everything in the sidebar, without reviewing the changes first."
+          control={
+            <Switch
+              aria-label="Include Plugin Manager in Update everything"
+              checked={!off && included}
+              disabled={off}
+              onCheckedChange={setIncluded}
             />
           }
         />

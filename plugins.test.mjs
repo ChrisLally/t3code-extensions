@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { buildIndex, indexFile } from "./build-index.mjs";
+import { buildIndex, parseEntry, readListed } from "./build-index.mjs";
 
 const knownUses = new Set(["reads-chats", "edits-files", "changes-settings", "runs-commands", "network", "saves-on-device"]);
 
@@ -12,16 +13,25 @@ async function json(url) {
 test("catalog entries point to matching plugin manifests", async () => {
   const { plugins } = await json(new URL("./marketplace.json", import.meta.url));
   const names = new Set();
-  for (const { name, source, description, keywords } of plugins) {
+  for (const { name, source: listed, description, keywords } of plugins) {
     assert.match(name, /^[a-z0-9]+(-[a-z0-9]+)*$/);
     assert.equal(names.has(name), false);
     names.add(name);
-    assert.equal(source, "./plugins/" + name);
+    const source = "./plugins/" + name;
+    const { sha } = parseEntry({ name, source: listed });
+    if (sha) {
+      assert.equal(listed.ref, `${name}-v${readListed({ name, source: listed }).version}`);
+      // Commits from forks are also reachable on GitHub, so releases must be on this branch.
+      execFileSync("git", ["merge-base", "--is-ancestor", sha, "HEAD"], { cwd: import.meta.dirname });
+    }
+    // The listing describes what people install, which can be older than these files.
+    const released = readListed({ name, source: listed });
+    assert.equal(released.name, name);
     const manifest = await json(new URL(source + "/plugin.json", import.meta.url));
     assert.equal(manifest.name, name);
     assert.ok(description?.trim(), name);
-    assert.equal(description, manifest.description, name);
-    assert.deepEqual(keywords, manifest.keywords, name);
+    assert.equal(description, released.description, name);
+    assert.deepEqual(keywords, released.keywords, name);
     if (keywords !== undefined) {
       assert.ok(Array.isArray(keywords) && keywords.length <= 5, name);
       assert.equal(new Set(keywords).size, keywords.length, name);
@@ -30,6 +40,8 @@ test("catalog entries point to matching plugin manifests", async () => {
         assert.ok(term && term === term.trim().toLowerCase(), name);
       }
     }
+    // Plugin Manager ships with the frontend and has its own test below.
+    if (name === "plugin-manager") continue;
     assert.ok((await readFile(new URL(source + "/README.md", import.meta.url), "utf8")).trim(), name);
     assert.match(manifest.version, /^0\.0\.0-\d{8}\.[1-9]\d*$/);
     assert.equal(manifest.$schema, "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json");
@@ -65,15 +77,15 @@ test("catalog entries point to matching plugin manifests", async () => {
   assert.ok(names.has("counter"));
   assert.ok(names.has("github-dashboard"));
   assert.ok(names.has("project-notes"));
+  assert.ok(names.has("plugin-manager"));
 });
 
-test("Plugin Manager is a private release outside marketplace discovery", async (t) => {
+test("Plugin Manager builds on private imports and stays off the website", async (t) => {
   const root = new URL("./plugins/plugin-manager/", import.meta.url);
   const manifest = await json(new URL("plugin.json", root));
   assert.equal(manifest.name, "plugin-manager");
   assert.match(manifest.version, /^0\.0\.0-\d{8}\.[1-9]\d*$/);
-  const market = await json(new URL("./marketplace.json", import.meta.url));
-  assert.ok(!market.plugins.some(({name, source}) => name === manifest.name || source === "./plugins/plugin-manager"));
+  assert.ok(!JSON.parse(buildIndex()).plugins.some((plugin) => plugin.manifest.name === manifest.name));
   const entry = new URL("com.christopherlally.t3code-plugins/index.js", root);
   const code = await readFile(entry, "utf8");
   assert.ok(Buffer.byteLength(code) <= 2 * 1024 * 1024);
@@ -155,9 +167,9 @@ test("Plugin Manager is a private release outside marketplace discovery", async 
 });
 
 test("index.json matches the catalog and manifests", async () => {
-  const { plugins } = JSON.parse(await readFile(indexFile, "utf8"));
-  assert.ok(plugins.length);
-  assert.equal(await readFile(indexFile, "utf8"), buildIndex(), "Run pnpm run index and commit index.json.");
+  const index = await readFile(new URL("./index.json", import.meta.url), "utf8");
+  assert.ok(JSON.parse(index).plugins.length);
+  assert.equal(index, buildIndex(), "Run pnpm run index and commit index.json.");
 });
 
 test("Interface Extras contributes the sticky settings search option", async () => {

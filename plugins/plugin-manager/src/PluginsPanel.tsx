@@ -40,6 +40,7 @@ import { managerSource, pluginSource, skipsUpdateCheck } from "./installed/plugi
 import { useInspectablePackage } from "./installed/useInspectablePackage";
 import { ManagerDetails } from "./settings/ManagerDetails";
 import { ManagerSettings } from "./settings/ManagerSettings";
+import { libraryList } from "./settings/PluginSources";
 import { InstalledLogo } from "./shared/ChosenIcon";
 import { PluginDialog, type DetailTab } from "./shared/PluginDialog";
 import { PluginLogo } from "./shared/PluginLogo";
@@ -67,6 +68,8 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
   const { updates: offers, failures, managerNotice } = useAvailableUpdates();
   const updatesOff = usePluginUpdatesOff();
   const { rows, busy, catalog, error, rejected } = usePluginState();
+  // An unreadable catalog list is reported and reset in Plugin Manager’s settings.
+  const libraries = libraryList(catalog?.installation).items;
   const managerDeveloping = manager.development.state !== "off";
   const connected = useConnectedEnvironmentIds();
   // Development copies have their own checks.
@@ -390,7 +393,13 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
           open={openPlugin}
           review={reviewOffer}
           renderLogo={installedLogo}
-          renderSource={(row) => pluginSource(row, pluginManagement.installedCopy(row.id))}
+          renderSource={(row) =>
+            pluginSource(
+              row,
+              pluginManagement.installedCopy(row.id),
+              libraries,
+            )
+          }
           renderSwitch={renderSwitch}
         />
       </SettingsSection>

@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { buildIndex, indexFile } from "./build-index.mjs";
+import { writeIndex } from "./build-index.mjs";
 
 // Gives each plugin that changed since the last push one new version. Running it again changes nothing.
 if (process.argv.length > 2)
@@ -42,4 +42,4 @@ for (const { file, manifest } of changes) {
   console.log(manifest.name, manifest.version);
 }
 if (!changes.length) console.log("No plugins need a new version.");
-writeFileSync(indexFile, buildIndex());
+writeIndex();

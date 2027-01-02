@@ -4,10 +4,11 @@
   "packageManager": "pnpm@12.26.0",
   "scripts": {
     "bump": "node bump.mjs",
+    "release": "node release.mjs",
     "build": "pnpm -r run build",
     "index": "node build-index.mjs",
     "themes": "node themes/build.mjs",
     "check:host": "node check-host.mjs",
-    "test": "node --test plugins.test.mjs themes/build.test.mjs"
+    "test": "node --test plugins.test.mjs release.test.mjs themes/build.test.mjs"
   }
 }

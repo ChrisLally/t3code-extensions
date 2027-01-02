@@ -2,6 +2,7 @@ import { formatSourceUrlLabel, pluginSourceWebUrl } from "~/plugins/catalog";
 import { clientEditSource, environmentDirectory, type Snapshot } from "~/plugins/installSource";
 import type { ManagerInfo } from "~/plugins/managerSession";
 import type { Row as PluginRow } from "~/plugins/registry";
+import { followsLatest, type Library } from "~/plugins/savedSources";
 import type { SourceLabel } from "./InstalledList";
 
 type EnvironmentOrigin = NonNullable<ManagerInfo["development"]["origin"]>;
@@ -13,12 +14,21 @@ function folder(origin: EnvironmentOrigin): SourceLabel {
   };
 }
 
-export function pluginSource(row: PluginRow, snapshot: Snapshot | undefined): SourceLabel {
+export function pluginSource(
+  row: PluginRow,
+  snapshot: Snapshot | undefined,
+  libraries: readonly Library[],
+): SourceLabel {
   if (snapshot?.source === clientEditSource) return { label: "Edited on this device" };
   const origin = snapshot?.origin;
   if (origin?.kind === "environment") return folder(origin);
   if (origin?.kind === "github")
-    return { label: formatSourceUrlLabel(origin.url), detail: origin.url };
+    return {
+      label:
+        formatSourceUrlLabel(origin.url) +
+        (followsLatest(libraries, origin) ? " · latest changes" : ""),
+      detail: origin.url,
+    };
   if (origin?.kind === "folder") return { label: "Local folder", detail: origin.name };
   const url = pluginSourceWebUrl(row);
   return url ? { label: formatSourceUrlLabel(url), detail: url } : { label: "Local build" };

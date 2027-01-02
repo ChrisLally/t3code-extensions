@@ -59,13 +59,19 @@ In **Settings → Plugins**, choose **Check for updates** above the list, or ope
 
 ## Versioning
 
-Leave versions alone while you work, and keep them out of commit titles. Right before pushing, run `pnpm run bump` once and commit the result. It gives each plugin that changed since the last push one new version, and running it again changes nothing. Each plugin uses `0.0.0-YYYYMMDD.N` with the UTC date and its own increasing release number. The counter starts at 1 and continues across dates. T3 Code checks package contents for updates even if the version stays the same. Plugin Manager is the exception: it is only offered as an update when its version is higher.
+Leave versions alone while you work, and keep them out of commit titles. Right before pushing, run `pnpm run bump` once and commit the result. It gives each plugin that changed since the last push one new version, and running it again changes nothing. Each plugin uses `0.0.0-YYYYMMDD.N` with the UTC date and its own increasing release number. The counter starts at 1 and continues across dates. Keep versions at `0.0.0` for now.
+
+### Releasing
+
+People who installed a plugin get a new version when you release it. After its new version is committed, run `pnpm run release <plugin>`, such as `pnpm run release themes`. You can name several. It records the plugin’s last commit in `marketplace.json`, refreshes `index.json`, then commits that and adds a tag such as `themes-v0.0.0-20270102.4`. It never pushes. Run the push command it prints once the push is approved.
+
+Until its first release, a plugin offers every change on `main`. Anyone can also [follow `main` for the whole catalog](https://plugins.christopherlally.com/plugins-catalog#choose-releases-or-the-latest-changes).
 
 ## Development
 
 Start a compiled plugin with the [React surface template](templates/react-surface/). It includes a browser preview, TypeScript checks and a Vite build. The template, Fide and Markdown Outline use [t3code-plugins-sdk](https://plugins.christopherlally.com/plugins-sdk). Before sharing a build, [check its host imports](https://plugins.christopherlally.com/plugins-sdk#check-frontend-compatibility) and test it in Desktop.
 
-Each frontend release checks the committed bundles on this catalog’s `main` branch, including unlisted plugins and the React starter. A missing static import or missing SDK import metadata in a plugin that requests host modules blocks publication. See [how to run the check locally](https://github.com/ChrisLally/t3code-plugins/blob/main/AGENTS.md#publishing-the-frontend).
+Each frontend release checks each plugin’s released bundle, or the one on this catalog’s `main` branch if it has no release. This includes unlisted plugins and the React starter. A missing static import or missing SDK import metadata in a plugin that requests host modules blocks publication. See [how to run the check locally](https://github.com/ChrisLally/t3code-plugins/blob/main/AGENTS.md#publishing-the-frontend).
 
 ### What each plugin uses
 
@@ -99,7 +105,7 @@ pnpm build
 pnpm test
 ```
 
-[Plugin Manager](plugins/plugin-manager/) ships with the frontend. It checks this repository’s `main` branch directly for updates. Leave it out of `marketplace.json` and the public index. Run `pnpm --dir plugins/plugin-manager build` after changing it, and commit the generated entry with the source. For an in-memory preview, set `T3_FRONTEND` to the absolute path of the installed frontend source checkout and run `pnpm --dir plugins/plugin-manager dev`.
+[Plugin Manager](plugins/plugin-manager/) ships with the frontend. It is listed in `marketplace.json` so it can be released like any other plugin. Browse and the website leave it out. Run `pnpm --dir plugins/plugin-manager build` after changing it, and commit the generated entry with the source. For an in-memory preview, set `T3_FRONTEND` to the absolute path of the installed frontend source checkout and run `pnpm --dir plugins/plugin-manager dev`.
 
 To build only Fide, run `pnpm --dir plugins/fide run build`. It targets the public Fide service. Commit each rebuilt entry with its source changes so GitHub installs receive the reviewed code. You can also select the catalog root under **Local folder**. No frontend checkout is needed to build or install the package. Running it requires a compatible plugin host.
 

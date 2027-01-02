@@ -24,7 +24,6 @@ import { DialogNavItem, DialogSidebar } from "~/plugins/DialogSidebar";
 import { environmentSource, pluginHome } from "~/plugins/environmentSource";
 import {
   folderSource,
-  githubSource,
   type Choice,
   type Prepared,
   type Source,
@@ -35,6 +34,7 @@ import {
   defaultCatalog,
   libraryId,
   loadLibrary,
+  openGithubLink,
   type CatalogTransfer,
 } from "~/plugins/savedSources";
 import { ToolDetailPopup } from "~/plugins/ToolDetailDialog";
@@ -482,7 +482,10 @@ export function InstallPluginDialog({ onClose }: { readonly onClose: () => void 
                     className="max-w-xl space-y-4"
                     onSubmit={(event) => {
                       event.preventDefault();
-                      if (url.trim()) void openSource((signal) => githubSource(url, signal));
+                      if (url.trim() && catalog)
+                        void openSource((signal) =>
+                          openGithubLink(catalog.installation, url, signal),
+                        );
                     }}
                   >
                     <label className="block space-y-2">
