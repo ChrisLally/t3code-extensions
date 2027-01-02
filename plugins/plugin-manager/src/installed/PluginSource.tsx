@@ -1,27 +1,22 @@
+import type { ComponentProps } from "react";
 import { Spinner } from "~/components/ui/spinner";
-import { type Prepared, type Snapshot } from "~/plugins/installSource";
-import { pluginManagement } from "~/plugins/managerHost";
-import type { Row as PluginRow } from "~/plugins/registry";
+import type { Installed } from "~/plugins/catalog";
+import type { Snapshot } from "~/plugins/installSource";
 import { PluginSourceFiles } from "../shared/PluginPackagePreview";
 import type { useInspectablePackage } from "./useInspectablePackage";
 
 export function PluginSource({
-  selected,
-  clientSnapshot,
+  item,
+  snapshot,
   inspectable,
-  editingSource,
-  setEditingSource,
-  checkingUpdate,
-  startUpdateReview,
+  note,
+  ...editor
 }: {
-  selected: PluginRow;
-  clientSnapshot: Snapshot | undefined;
+  item: Pick<Installed, "id" | "repository" | "source">;
+  snapshot: Snapshot | undefined;
   inspectable: ReturnType<typeof useInspectablePackage>;
-  editingSource: boolean;
-  setEditingSource: (editing: boolean) => void;
-  checkingUpdate: string | null;
-  startUpdateReview: (row: PluginRow, prepared: Prepared) => void;
-}) {
+  note?: string;
+} & Pick<ComponentProps<typeof PluginSourceFiles>, "editing" | "onEditing" | "onReview">) {
   if (inspectable.loading)
     return (
       <div
@@ -41,23 +36,15 @@ export function PluginSource({
   if (!inspectable.pkg?.files.length)
     return <p className="text-muted-foreground">No source files are available for this plugin.</p>;
   return (
-    <PluginSourceFiles
-      item={selected}
-      snapshot={clientSnapshot}
-      root={selected.id}
-      files={inspectable.pkg.files}
-      editing={editingSource}
-      onEditing={setEditingSource}
-      onReview={
-        clientSnapshot && !selected.development && !selected.pending && !checkingUpdate
-          ? async (path, text) => {
-              startUpdateReview(
-                selected,
-                await pluginManagement.proposeEdit(selected.id, selected.revision, path, text),
-              );
-            }
-          : undefined
-      }
-    />
+    <>
+      {note && <p className="mb-3 text-xs text-muted-foreground">{note}</p>}
+      <PluginSourceFiles
+        item={item}
+        snapshot={snapshot}
+        root={item.id}
+        files={inspectable.pkg.files}
+        {...editor}
+      />
+    </>
   );
 }

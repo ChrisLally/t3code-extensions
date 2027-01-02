@@ -31,6 +31,7 @@ import { InstallPluginDialog } from "./install/InstallPluginDialog";
 import { AgentTask, type AgentTaskRequest } from "./installed/AgentTask";
 import { DevelopmentReview } from "./installed/DevelopmentReview";
 import { DevelopmentSetting, type DevelopmentDraft } from "./installed/DevelopmentSetting";
+import { DevelopmentSource, PluginDevelopmentSource } from "./installed/DevelopmentSource";
 import { EnableReview } from "./installed/EnableReview";
 import { ColumnsMenu, useColumns } from "./installed/columns";
 import { InstalledList } from "./installed/InstalledList";
@@ -41,6 +42,7 @@ import { managerSource, pluginSource, skipsUpdateCheck } from "./installed/plugi
 import { useInspectablePackage } from "./installed/useInspectablePackage";
 import { ManagerDetails } from "./settings/ManagerDetails";
 import { ManagerSettings } from "./settings/ManagerSettings";
+import { ManagerSource } from "./settings/ManagerSource";
 import { libraryList } from "./settings/PluginSources";
 import { InstalledLogo } from "./shared/ChosenIcon";
 import { PluginDialog, type DetailTab } from "./shared/PluginDialog";
@@ -442,7 +444,6 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
         locked={saving || (isManager ? !!manager.task : editingSource)}
         tab={managing ? detailTab : null}
         onTab={setDetailTab}
-        hasSource={!isManager}
         onBack={
           developmentReview
             ? closeDevelopmentReview
@@ -502,6 +503,10 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
         ) : isManager ? (
           manager.review || detailTab === "Overview" ? (
             <ManagerDetails manager={manager} />
+          ) : detailTab === "Source" ? (
+            <DevelopmentSource development={manager.development}>
+              <ManagerSource manager={manager} />
+            </DevelopmentSource>
           ) : (
             catalog && (
               <div className="mx-auto w-full max-w-3xl space-y-4">
@@ -544,15 +549,30 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
             onClose={() => show(null)}
           />
         ) : detailTab === "Source" ? (
-          <PluginSource
-            selected={selected}
-            clientSnapshot={clientSnapshot}
-            inspectable={inspectable}
-            editingSource={editingSource}
-            setEditingSource={setEditingSource}
-            checkingUpdate={checkingUpdate}
-            startUpdateReview={startUpdateReview}
-          />
+          <PluginDevelopmentSource key={selected.id} row={selected}>
+            <PluginSource
+              item={selected}
+              snapshot={clientSnapshot}
+              inspectable={inspectable}
+              editing={editingSource}
+              onEditing={setEditingSource}
+              onReview={
+                clientSnapshot && !selected.development && !selected.pending && !checkingUpdate
+                  ? async (path, text) => {
+                      startUpdateReview(
+                        selected,
+                        await pluginManagement.proposeEdit(
+                          selected.id,
+                          selected.revision,
+                          path,
+                          text,
+                        ),
+                      );
+                    }
+                  : undefined
+              }
+            />
+          </PluginDevelopmentSource>
         ) : detailTab === "Overview" ? (
           <PluginDetails
             selected={selected}

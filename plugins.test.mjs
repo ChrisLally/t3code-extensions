@@ -249,25 +249,42 @@ test("Plugin Manager builds on private imports and stays off the website", async
   assert.deepEqual(moved, [[standard.id, counter.id], [standard.id, untouched.id]]);
 
   const reactStub = {...modules.react};
-  Object.assign(modules.react, {useEffect: run => void run(), useRef: current => ({current})});
+  Object.assign(modules.react, {useEffect: run => void run(), useRef: current => ({current}), useMemo: run => run()});
+  modules["~/plugins/inspectablePackage"].preparedToPackage = ({snapshot}) => ({files: [{path: "index.js", contents: snapshot.code}]});
   for (const [path, name] of [["~/plugins/DialogSidebar", "DialogNavItem"], ["~/components/ui/alert-dialog", "AlertDialog"]]) modules[path][name] = name;
   modules["~/components/settings/settingsLayout"].SettingsSection = "SettingsSection";
   let readFiles;
+  let controls = {state: "off"};
   const plugin = {id: "counter", title: "Counter plugin", enabled: true, revision: "1"};
   Object.assign(modules["~/plugins/managerHost"], {
     usePluginState: () => ({rows: [plugin]}), pluginCompatibilityError: () => undefined,
     pluginManagement: {read: () => readFiles(), installedCopy: () => undefined},
   });
   Object.assign(modules["~/plugins/automaticUpdates"], {useAvailableUpdates: () => ({updates: [], failures: []}), usePluginUpdatesOff: () => false});
-  Object.assign(modules["~/plugins/PluginDevelopment"], {useDevelopmentReview() {}});
+  Object.assign(modules["~/plugins/PluginDevelopment"], {useDevelopmentReview() {}, useDevelopmentControls: () => controls});
   Object.defineProperty(globalThis, "localStorage", {configurable: true, value: {getItem: () => null}});
   t.after(() => delete globalThis.localStorage);
   Object.assign(modules["~/state/environments"], {useConnectedEnvironmentIds: () => []});
   modules["~/plugins/installSource"].environmentDirectory = () => "/work/manager";
   modules["~/plugins/catalog"].formatSourceUrlLabel = url => url;
   Object.assign(modules["~/plugins/savedSources"], {defaultLibrary: {}, followsLatest: () => false});
+  let online = true, listed, query, file;
+  const reads = [];
+  modules["~/state/environments"].useEnvironmentConnectedWithConfig = () => online;
+  Object.assign(modules["~/components/files/projectFilesQueryState"], {
+    useProjectEntriesQuery: (...args) => { listed = args; return query; },
+    getProjectFileQueryAtom: (...args) => args,
+  });
+  modules["~/rpc/atomRegistry"].appAtomRegistry = {refresh: atom => reads.push(atom)};
+  Object.assign(modules["effect/Effect"], {timeout: effect => effect, runPromiseExit: async effect => effect});
+  modules["effect/reactivity/AtomRegistry"].getResult = () => file;
+  modules["effect/Cause"].squash = cause => cause;
+  modules["~/components/ui/toggle-group"].ToggleGroup = "ToggleGroup";
+  query = {data: null, error: null, isPending: true};
   const {Panel} = activate({modules});
   const manager = {development: {state: "off"}, description: "Manage plugins.", version: "1", source: "https://github.com/example/manager", clearTarget() {}};
+  const find = (node, test) => Array.isArray(node) ? node.map(child => find(child, test)).find(Boolean) : node?.props && (test(node) ? node : find(node.props.children, test));
+  const unwrap = node => typeof node?.type === "function" ? unwrap(node.type(node.props)) : node;
   const openDialog = async (read, panel) => {
     readFiles = read;
     const slots = [];
@@ -280,7 +297,6 @@ test("Plugin Manager builds on private imports and stays off the website", async
       };
       return Panel({manager});
     };
-    const find = (node, test) => Array.isArray(node) ? node.map(child => find(child, test)).find(Boolean) : node?.props && (test(node) ? node : find(node.props.children, test));
     const section = draw().props.children.find(node => node?.type === "SettingsSection");
     find(section, ({props}) => props.open && props.renderSource).props.open(panel);
     const dialog = () => find(draw(), ({props}) => props.onTab);
@@ -290,7 +306,7 @@ test("Plugin Manager builds on private imports and stays off the website", async
       const tabs = [];
       find(type(props), node => { if (node.type === "DialogNavItem") tabs.push(node.props.label); });
       const body = [props.children].flat().at(-1);
-      return {tabs, tab: props.tab, body: body.type(body.props)};
+      return {tabs, tab: props.tab, body: unwrap(body)};
     };
     return {view, select: tab => dialog().props.onTab(tab)};
   };
@@ -308,7 +324,7 @@ test("Plugin Manager builds on private imports and stays off the website", async
   finish({files: [{path: "index.js", contents: ""}]});
   await settle();
   assert.deepEqual(loading.view().tabs, tabs);
-  assert.deepEqual(loading.view().body.props.files.map(({path}) => path), ["index.js"]);
+  assert.deepEqual(find(loading.view().body, node => node.props.files).props.files.map(({path}) => path), ["index.js"]);
   const failed = await openDialog(() => Promise.reject(Error("Could not read index.js")), "counter");
   await settle();
   assert.deepEqual(failed.view().tabs, tabs);
@@ -321,16 +337,89 @@ test("Plugin Manager builds on private imports and stays off the website", async
   await settle();
   empty.select("Source");
   assert.match(text(empty.view().body), /No source files/);
+  const copy = (code) => ({item: {id: "plugin-manager", source: code}, snapshot: {code}});
   const own = async (changes) => {
-    Object.assign(manager, changes);
-    return (await openDialog(() => slow, "plugin-manager")).view();
+    Object.assign(manager, {development: {state: "off"}, builtIn: false}, changes);
+    const dialog = await openDialog(() => assert.fail("Plugin Manager is not in the plugin list"), "plugin-manager");
+    assert.deepEqual(dialog.view().tabs, tabs);
+    assert.doesNotMatch(text(dialog.view().body), /source code/);
+    dialog.select("Source");
+    if (manager.development.origin) {
+      const shown = dialog.view().body;
+      assert.ok(!find(shown, node => node.props.files), "The folder comes first");
+      find(shown, ({type}) => type === "ToggleGroup").props.onValueChange(["running"]);
+    }
+    const body = dialog.view().body;
+    const running = manager.development.origin ? unwrap(find(body, ({type}) => typeof type === "function")) : body;
+    const {props: source} = find(running, node => node.props.files);
+    assert.deepEqual(source.files.map(({contents}) => contents), [manager.active.snapshot.code], "Shows the running copy");
+    assert.equal(source.item, manager.active.item);
+    assert.ok(!source.onReview && !source.onEditing, "View only");
+    return {note: text(running), snapshot: source.snapshot};
   };
-  assert.deepEqual((await own()).tabs, ["Overview", "Settings"], "Plugin Manager has no Source tab");
-  assert.match(text((await own()).body), /open the Source link below/);
-  assert.match(text((await own({builtIn: true})).body), /open the Update source link below.*Update source/);
+  const builtIn = await own({builtIn: true, active: copy("built in")});
+  assert.match(builtIn.note, /built files running now.*came with this frontend.*may show a newer version.*Development mode/);
+  assert.equal(builtIn.snapshot, undefined, "The built-in copy is not labelled as installed");
+  const installed = await own({staged: true, active: copy("installed")});
+  assert.match(installed.note, /built files running now, from the update you installed/);
+  assert.equal(installed.snapshot, manager.active.snapshot);
   const development = {state: "enabled", origin: {kind: "environment", label: "Laptop"}};
-  assert.match(text((await own({development})).body), /open the development folder listed below/);
-  assert.match(text((await own({development: {...development, fallback: true}})).body), /open the Update source link below/);
+  const folder = await own({development, active: copy("folder")});
+  assert.match(folder.note, /built files running now, saved from your development folder/);
+  assert.equal(folder.snapshot, manager.active.snapshot);
+  const fallback = await own({builtIn: true, development: {...development, fallback: true}, active: copy("original")});
+  assert.match(fallback.note, /came with this frontend/, "A failed folder is not described as running");
+
+  // Development mode shows the folder itself, for Plugin Manager and ordinary plugins alike.
+  const origin = {kind: "environment", environmentId: "laptop", label: "Laptop"};
+  const refreshed = [];
+  const entries = ["src", "src/entry.ts", ".gitignore", "node_modules/react/index.js", "vendor/.git/config", "com.christopherlally.t3code-plugins/index.js"]
+    .map(path => ({path, kind: path === "src" ? "directory" : "file"}));
+  for (const id of ["plugin-manager", "counter"]) {
+    const openFolder = async (listing = {}, state = "current", fallback = false) => {
+      query = {data: {entries, truncated: false}, error: null, isPending: false, refresh: () => refreshed.push(id), ...listing};
+      const development = {state, fallback, origin};
+      Object.assign(manager, {development, builtIn: false, active: copy("running")});
+      controls = development;
+      const dialog = await openDialog(() => new Promise(() => {}), id);
+      dialog.select("Source");
+      return unwrap(find(dialog.view().body, ({type}) => typeof type === "function"));
+    };
+    reads.length = 0;
+    const shown = await openFolder();
+    assert.deepEqual(listed, ["laptop", "/work/manager"], "Lists only the chosen folder");
+    const source = find(shown, node => node.props.files).props;
+    assert.deepEqual(source.files.map(({path}) => path), ["src/entry.ts", ".gitignore", "com.christopherlally.t3code-plugins/index.js"]);
+    assert.ok(!source.onReview && !source.onEditing && !source.snapshot, "View only, and not labelled as the installed copy");
+    assert.deepEqual(reads, [], "Nothing is read until a file is opened");
+    file = {_tag: "Success", value: {contents: "export {}"}};
+    assert.equal(await source.files[0].load(), "export {}");
+    assert.deepEqual(reads, [["laptop", "/work/manager", "src/entry.ts"]]);
+    file = {_tag: "Success", value: {contents: "secret", readOnly: true}};
+    await assert.rejects(source.files[0].load(), /outside the development folder/);
+    file = {_tag: "Success", value: {contents: "part", truncated: true}};
+    await assert.rejects(source.files[0].load(), /over 1 MiB/);
+    file = {_tag: "Failure", cause: Error("File is gone")};
+    await assert.rejects(source.files[0].load(), /File is gone/);
+    find(shown, ({props}) => props.onClick).props.onClick();
+    assert.equal(refreshed.pop(), id);
+
+    assert.match(text(shown), /At the last check, the running copy matched the built files here.*only after a rebuild/);
+    assert.match(text(await openFolder({}, "available")), /changed since the running copy was saved/);
+    assert.match(text(await openFolder({}, {error: "Build is broken"})), /may be older than these files/);
+    assert.match(text(await openFolder({}, "enabled", true)), /failed, so the original copy is running/);
+    assert.match(text(await openFolder({data: {entries, truncated: true}})), /list is incomplete/);
+    assert.match(text(await openFolder({data: {entries: [], truncated: false}})), /no files to show/);
+    assert.match(text(await openFolder({data: null, isPending: true})), /Loading folder/);
+    const missing = await openFolder({data: null, error: "Failed to list"});
+    assert.match(text(missing), /Couldn’t list this folder.*still exists.*Failed to list/);
+    assert.ok(!find(missing, node => node.props.files));
+    online = false;
+    const away = await openFolder();
+    assert.match(text(away), /Not connected to Laptop/);
+    assert.ok(!find(away, node => node.props.files));
+    online = true;
+  }
   Object.assign(modules.react, reactStub);
 
   const opened = [];

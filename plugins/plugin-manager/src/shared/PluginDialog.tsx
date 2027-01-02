@@ -27,7 +27,6 @@ export function PluginDialog({
   locked,
   tab,
   onTab,
-  hasSource,
   onBack,
   step,
   development,
@@ -43,7 +42,6 @@ export function PluginDialog({
   locked: boolean;
   tab: DetailTab | null;
   onTab: (tab: DetailTab) => void;
-  hasSource: boolean;
   onBack: (() => void) | undefined;
   /** Names the review that Back leaves. */
   step: "Update" | "Development mode";
@@ -69,19 +67,16 @@ export function PluginDialog({
                 aria-label="Plugin section"
                 className="flex flex-wrap gap-1 px-3 md:flex-col md:flex-nowrap"
               >
-                {sections.map(
-                  ([label, Icon]) =>
-                    (label !== "Source" || hasSource) && (
-                      <DialogNavItem
-                        key={label}
-                        active={tab === label}
-                        icon={<Icon aria-hidden />}
-                        label={label}
-                        disabled={locked}
-                        onSelect={() => onTab(label)}
-                      />
-                    ),
-                )}
+                {sections.map(([label, Icon]) => (
+                  <DialogNavItem
+                    key={label}
+                    active={tab === label}
+                    icon={<Icon aria-hidden />}
+                    label={label}
+                    disabled={locked}
+                    onSelect={() => onTab(label)}
+                  />
+                ))}
               </nav>
             </DialogSidebar>
           )}

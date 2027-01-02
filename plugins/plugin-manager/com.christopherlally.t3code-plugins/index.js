@@ -1,7 +1,7 @@
-// @t3-plugin-imports {"@dnd-kit/core":["DndContext","PointerSensor","closestCenter","useSensor","useSensors"],"@dnd-kit/modifiers":["restrictToHorizontalAxis"],"@dnd-kit/sortable":["SortableContext","horizontalListSortingStrategy","useSortable"],"@dnd-kit/utilities":["CSS"],"react":["Suspense","createElement","forwardRef","useEffect","useRef","useState"],"react/jsx-runtime":["Fragment","jsx","jsxs"],"~/components/AppRouteModal":["AppRouteModalClose"],"~/components/EnvironmentMachineIcon":["EnvironmentMachineIcon"],"~/components/Icons":["GitHubIcon"],"~/components/ProjectFavicon":["ProjectIconGlyph"],"~/components/WorkspaceBreadcrumb":["WorkspaceBreadcrumb","WorkspaceBreadcrumbItem","WorkspaceBreadcrumbSeparator","WorkspaceBreadcrumbText"],"~/components/diffs/StyledDiffCodeView":["StyledDiffCodeView"],"~/components/files/fileSurfaceChrome":["FileSurfaceAction"],"~/components/settings/SettingsGroup":["SettingsGroup"],"~/components/settings/settingsLayout":["SettingResetButton","SettingsRow","SettingsSection"],"~/components/ui/alert-dialog":["AlertDialog","AlertDialogClose","AlertDialogDescription","AlertDialogFooter","AlertDialogHeader","AlertDialogPopup","AlertDialogTitle"],"~/components/ui/badge":["Badge"],"~/components/ui/button":["Button","InlineButton"],"~/components/ui/checkbox":["Checkbox"],"~/components/ui/collapsible":["Collapsible","CollapsiblePanel","CollapsibleTrigger"],"~/components/ui/dialog":["Dialog","DialogDescription","DialogHeader","DialogPanel","DialogPopup","DialogTitle","DialogTrigger"],"~/components/ui/input":["Input"],"~/components/ui/input-group":["InputGroup","InputGroupAddon","InputGroupInput"],"~/components/ui/menu":["Menu","MenuCheckboxItem","MenuGroup","MenuGroupLabel","MenuItem","MenuPopup","MenuRadioGroup","MenuRadioItem","MenuRadioItemIndicator","MenuSeparator","MenuSub","MenuSubPopup","MenuSubTrigger","MenuTrigger"],"~/components/ui/select":["Select","SelectItem","SelectPopup","SelectTrigger","SelectValue"],"~/components/ui/shared-tooltip":["SharedTooltipTrigger"],"~/components/ui/sidebar":["SidebarMenuButton","SidebarMenuItem"],"~/components/ui/spinner":["Spinner"],"~/components/ui/switch":["Switch"],"~/components/ui/table":["Table","TableBody","TableCell","TableHead","TableHeader","TableRow"],"~/components/ui/toast":["toastManager"],"~/components/ui/toggle-group":["ToggleGroup","ToggleGroupItem"],"~/components/ui/tooltip":["Tooltip","TooltipPopup","TooltipTrigger"],"~/hooks/useSettings":["useClientSettings"],"~/hooks/useTheme":["useTheme"],"~/lib/diffRendering":["useDiffThemeName"],"~/lib/syntaxHighlighting":["PREFERRED_HIGHLIGHTER"],"~/lib/utils":["cn"],"~/plugins/AgentTaskDialog":["AgentTaskDialog"],"~/plugins/DialogSidebar":["DialogNavItem","DialogSidebar"],"~/plugins/PluginBoundary":["PluginBoundary"],"~/plugins/PluginDevelopment":["useDevelopmentControls","useDevelopmentReview"],"~/plugins/PluginViewIcon":["PluginViewIcon"],"~/plugins/SourceFileBrowser":["SourceFileBrowser","SourceMarkdown","SourcePreview"],"~/plugins/SourceFileHeader":["SourceEditorPicker","useSourceEditorPickerConfig"],"~/plugins/ToolDetailDialog":["ToolDetailPopup"],"~/plugins/appearance":["appearanceToggles","useAppearancePreferences"],"~/plugins/automaticUpdates":["checkInstalledUpdate","checkPluginUpdates","checkedUpdate","recheckPluginUpdates","useAutomaticChecks","useAvailableUpdates","useIncludeManager","usePluginUpdatesOff"],"~/plugins/catalog":["catalogSearchText","describeUses","formatSourceUrlLabel","listUses","pluginDisplayName","pluginSourceWebUrl"],"~/plugins/checkout":["verifyCheckout"],"~/plugins/developmentSources":["findDevelopmentSources"],"~/plugins/environmentSource":["discoverEnvironmentPlugins","environmentSource","pluginHome"],"~/plugins/inspectablePackage":["preparedToPackage"],"~/plugins/installSource":["clientEditSource","discoverCatalog","environmentDirectory","folderSource","githubSource","inspectSource","ownerChange","readCatalogLogo"],"~/plugins/managerDiff":["prepareDiff"],"~/plugins/managerHost":["ApproveDevelopment","ApproveEnable","ApproveInstall","IncludeInUpdates","isAbsolutePath","pluginCompatibilityError","pluginIconUrl","pluginManagement","runningPlugin","useLocalEnvironmentId","usePluginState","usePlugins"],"~/plugins/savedSources":["acceptTransfer","address","changeLibraries","defaultCatalog","defaultLibrary","followsLatest","libraryId","loadLibrary","openGithubLink","readLibraries","resetLibraries","samePluginOrigin","setDefaultCatalog"],"~/plugins/threadDetails":["setThreadDetail","useThreadDetailChoices"],"~/plugins/usePluginSourceLocation":["usePluginFolderLocation","usePluginSourceLocation"],"~/plugins/viewIcons":["IconPickerDialog","readIconImage","saveViewIconChoice","useViewIconChoice"],"~/plugins/views":["pluginViews","surfacePluginId","updateViewChoice","useSidebarActions","useViewChoices","viewOptions"],"~/state/entities":["readProjects"],"~/state/environments":["useConnectedEnvironmentIds","useEnvironmentConnected","useEnvironmentConnectedWithConfig","useEnvironmentLabel","useEnvironmentMachine"],"~/state/filesystem":["filesystemEnvironment","useFilesystemReadAccess"],"~/state/query":["useEnvironmentQuery"]}
+// @t3-plugin-imports {"@dnd-kit/core":["DndContext","PointerSensor","closestCenter","useSensor","useSensors"],"@dnd-kit/modifiers":["restrictToHorizontalAxis"],"@dnd-kit/sortable":["SortableContext","horizontalListSortingStrategy","useSortable"],"@dnd-kit/utilities":["CSS"],"effect/Cause":["squash"],"effect/Effect":["runPromiseExit","timeout"],"effect/reactivity/AtomRegistry":["getResult"],"react":["Suspense","createElement","forwardRef","useEffect","useMemo","useRef","useState"],"react/jsx-runtime":["Fragment","jsx","jsxs"],"~/components/AppRouteModal":["AppRouteModalClose"],"~/components/EnvironmentMachineIcon":["EnvironmentMachineIcon"],"~/components/Icons":["GitHubIcon"],"~/components/ProjectFavicon":["ProjectIconGlyph"],"~/components/WorkspaceBreadcrumb":["WorkspaceBreadcrumb","WorkspaceBreadcrumbItem","WorkspaceBreadcrumbSeparator","WorkspaceBreadcrumbText"],"~/components/diffs/StyledDiffCodeView":["StyledDiffCodeView"],"~/components/files/fileSurfaceChrome":["FileSurfaceAction"],"~/components/files/projectFilesQueryState":["getProjectFileQueryAtom","useProjectEntriesQuery"],"~/components/settings/SettingsGroup":["SettingsGroup"],"~/components/settings/settingsLayout":["SettingResetButton","SettingsRow","SettingsSection"],"~/components/ui/alert-dialog":["AlertDialog","AlertDialogClose","AlertDialogDescription","AlertDialogFooter","AlertDialogHeader","AlertDialogPopup","AlertDialogTitle"],"~/components/ui/badge":["Badge"],"~/components/ui/button":["Button","InlineButton"],"~/components/ui/checkbox":["Checkbox"],"~/components/ui/collapsible":["Collapsible","CollapsiblePanel","CollapsibleTrigger"],"~/components/ui/dialog":["Dialog","DialogDescription","DialogHeader","DialogPanel","DialogPopup","DialogTitle","DialogTrigger"],"~/components/ui/input":["Input"],"~/components/ui/input-group":["InputGroup","InputGroupAddon","InputGroupInput"],"~/components/ui/menu":["Menu","MenuCheckboxItem","MenuGroup","MenuGroupLabel","MenuItem","MenuPopup","MenuRadioGroup","MenuRadioItem","MenuRadioItemIndicator","MenuSeparator","MenuSub","MenuSubPopup","MenuSubTrigger","MenuTrigger"],"~/components/ui/select":["Select","SelectItem","SelectPopup","SelectTrigger","SelectValue"],"~/components/ui/shared-tooltip":["SharedTooltipTrigger"],"~/components/ui/sidebar":["SidebarMenuButton","SidebarMenuItem"],"~/components/ui/spinner":["Spinner"],"~/components/ui/switch":["Switch"],"~/components/ui/table":["Table","TableBody","TableCell","TableHead","TableHeader","TableRow"],"~/components/ui/toast":["toastManager"],"~/components/ui/toggle-group":["ToggleGroup","ToggleGroupItem"],"~/components/ui/tooltip":["Tooltip","TooltipPopup","TooltipTrigger"],"~/hooks/useSettings":["useClientSettings"],"~/hooks/useTheme":["useTheme"],"~/lib/diffRendering":["useDiffThemeName"],"~/lib/syntaxHighlighting":["PREFERRED_HIGHLIGHTER"],"~/lib/utils":["cn"],"~/plugins/AgentTaskDialog":["AgentTaskDialog"],"~/plugins/DialogSidebar":["DialogNavItem","DialogSidebar"],"~/plugins/PluginBoundary":["PluginBoundary"],"~/plugins/PluginDevelopment":["useDevelopmentControls","useDevelopmentReview"],"~/plugins/PluginViewIcon":["PluginViewIcon"],"~/plugins/SourceFileBrowser":["SourceFileBrowser","SourceMarkdown","SourcePreview"],"~/plugins/SourceFileHeader":["SourceEditorPicker","useSourceEditorPickerConfig"],"~/plugins/ToolDetailDialog":["ToolDetailPopup"],"~/plugins/appearance":["appearanceToggles","useAppearancePreferences"],"~/plugins/automaticUpdates":["checkInstalledUpdate","checkPluginUpdates","checkedUpdate","recheckPluginUpdates","useAutomaticChecks","useAvailableUpdates","useIncludeManager","usePluginUpdatesOff"],"~/plugins/catalog":["catalogSearchText","describeUses","formatSourceUrlLabel","listUses","pluginDisplayName","pluginSourceWebUrl"],"~/plugins/checkout":["verifyCheckout"],"~/plugins/developmentSources":["findDevelopmentSources"],"~/plugins/environmentSource":["discoverEnvironmentPlugins","environmentSource","pluginHome"],"~/plugins/inspectablePackage":["preparedToPackage"],"~/plugins/installSource":["clientEditSource","discoverCatalog","environmentDirectory","folderSource","githubSource","inspectSource","ownerChange","readCatalogLogo"],"~/plugins/managerDiff":["prepareDiff"],"~/plugins/managerHost":["ApproveDevelopment","ApproveEnable","ApproveInstall","IncludeInUpdates","isAbsolutePath","pluginCompatibilityError","pluginIconUrl","pluginManagement","runningPlugin","useLocalEnvironmentId","usePluginState","usePlugins"],"~/plugins/savedSources":["acceptTransfer","address","changeLibraries","defaultCatalog","defaultLibrary","followsLatest","libraryId","loadLibrary","openGithubLink","readLibraries","resetLibraries","samePluginOrigin","setDefaultCatalog"],"~/plugins/threadDetails":["setThreadDetail","useThreadDetailChoices"],"~/plugins/usePluginSourceLocation":["usePluginFolderLocation","usePluginSourceLocation"],"~/plugins/viewIcons":["IconPickerDialog","readIconImage","saveViewIconChoice","useViewIconChoice"],"~/plugins/views":["pluginViews","surfacePluginId","updateViewChoice","useSidebarActions","useViewChoices","viewOptions"],"~/rpc/atomRegistry":["appAtomRegistry"],"~/state/entities":["readProjects"],"~/state/environments":["useConnectedEnvironmentIds","useEnvironmentConnected","useEnvironmentConnectedWithConfig","useEnvironmentLabel","useEnvironmentMachine"],"~/state/filesystem":["filesystemEnvironment","useFilesystemReadAccess"],"~/state/query":["useEnvironmentQuery"]}
 export default function activate({ modules }) {
 	const { prepareDiff } = modules["~/plugins/managerDiff"];
-	const { Suspense, createElement, forwardRef, useEffect, useRef, useState } = modules["react"];
+	const { Suspense, createElement, forwardRef, useEffect, useMemo, useRef, useState } = modules["react"];
 	const { StyledDiffCodeView } = modules["~/components/diffs/StyledDiffCodeView"];
 	const { FileSurfaceAction } = modules["~/components/files/fileSurfaceChrome"];
 	const { Badge } = modules["~/components/ui/badge"];
@@ -52,6 +52,11 @@ export default function activate({ modules }) {
 	const { verifyCheckout } = modules["~/plugins/checkout"];
 	const { findDevelopmentSources } = modules["~/plugins/developmentSources"];
 	const { readProjects } = modules["~/state/entities"];
+	const { getProjectFileQueryAtom, useProjectEntriesQuery } = modules["~/components/files/projectFilesQueryState"];
+	const { squash } = modules["effect/Cause"];
+	const { runPromiseExit, timeout } = modules["effect/Effect"];
+	const { getResult } = modules["effect/reactivity/AtomRegistry"];
+	const { appAtomRegistry } = modules["~/rpc/atomRegistry"];
 	const { Menu, MenuCheckboxItem, MenuGroup, MenuGroupLabel, MenuItem, MenuPopup, MenuRadioGroup, MenuRadioItem, MenuRadioItemIndicator, MenuSeparator, MenuSub, MenuSubPopup, MenuSubTrigger, MenuTrigger } = modules["~/components/ui/menu"];
 	const { GitHubIcon } = modules["~/components/Icons"];
 	const { SettingsGroup } = modules["~/components/settings/SettingsGroup"];
@@ -3388,6 +3393,147 @@ Changes I want:
 			})]
 		});
 	}
+	// src/installed/folderFiles.ts
+	var readLimitMs = 3e4;
+	var skipped = /(?:^|\/)(?:node_modules|\.git)(?:\/|$)/;
+	/** Lists the folder's files. Each one is read from disk when it is opened. */
+	function folderFiles(origin, entries) {
+		return entries.filter(({ path, kind }) => kind === "file" && !skipped.test(path)).map(({ path }) => ({
+			path,
+			load: () => readFolderFile(origin, path)
+		}));
+	}
+	async function readFolderFile(origin, path) {
+		const atom = getProjectFileQueryAtom(origin.environmentId, environmentDirectory(origin), path);
+		appAtomRegistry.refresh(atom);
+		const exit = await runPromiseExit(timeout(getResult(appAtomRegistry, atom, { suspendOnWaiting: true }), readLimitMs));
+		if (exit._tag === "Failure") throw squash(exit.cause);
+		const file = exit.value;
+		if (file.readOnly) throw Error("This link points outside the development folder.");
+		if (file.truncated) throw Error("This file is over 1 MiB. Open it in an editor instead.");
+		return file.contents;
+	}
+	// src/installed/DevelopmentSource.tsx
+	function runningText({ state, fallback }) {
+		if (fallback) return "The build from this folder failed, so the original copy is running.";
+		switch (state) {
+			case "current": return "At the last check, the running copy matched the built files here.";
+			case "available": return "The built files here have changed since the running copy was saved. Apply the update from its notification.";
+			case "reload": return "The running copy is not the saved build. Reload the frontend to run it.";
+			case "checking": return "Checking whether the running copy matches the built files here…";
+			case "paused": return "This plugin is not running.";
+			default: return "The running copy may be older than these files.";
+		}
+	}
+	/** Shows the development folder's own files, with the copy that is running one click away. */
+	function DevelopmentSource({ development, children }) {
+		const [view, setView] = useState("folder");
+		const { origin } = development;
+		if (!origin) return children;
+		return /* @__PURE__ */ jsxs("div", {
+			className: "flex min-h-0 flex-1 flex-col gap-3",
+			children: [/* @__PURE__ */ jsxs(ToggleGroup, {
+				"aria-label": "Files to show",
+				className: "shrink-0",
+				value: [view],
+				onValueChange: ([next]) => {
+					if (next) setView(next);
+				},
+				children: [/* @__PURE__ */ jsx(ToggleGroupItem, {
+					value: "folder",
+					children: "Development folder"
+				}), /* @__PURE__ */ jsx(ToggleGroupItem, {
+					value: "running",
+					children: "Running copy"
+				})]
+			}), view === "running" ? /* @__PURE__ */ jsx("div", {
+				className: "flex min-h-0 flex-1 flex-col",
+				children
+			}) : /* @__PURE__ */ jsx(DevelopmentFolder, {
+				development,
+				origin
+			})]
+		});
+	}
+	function PluginDevelopmentSource({ row, children }) {
+		return /* @__PURE__ */ jsx(DevelopmentSource, {
+			development: useDevelopmentControls(row),
+			children
+		});
+	}
+	function DevelopmentFolder({ development, origin }) {
+		const path = environmentDirectory(origin);
+		const connected = useEnvironmentConnectedWithConfig(origin.environmentId);
+		const { data, error, isPending, refresh } = useProjectEntriesQuery(origin.environmentId, path);
+		const [reads, setReads] = useState(0);
+		const files = useMemo(() => data && folderFiles(origin, data.entries), [
+			data,
+			origin,
+			reads
+		]);
+		if (!connected) return /* @__PURE__ */ jsxs("p", {
+			role: "status",
+			className: "text-muted-foreground",
+			children: [
+				"Not connected to ",
+				origin.label,
+				". The folder’s files appear here after it reconnects."
+			]
+		});
+		const reload = () => {
+			refresh();
+			setReads((count) => count + 1);
+		};
+		return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsxs("div", {
+			className: "flex items-start justify-between gap-3 text-xs text-muted-foreground",
+			children: [/* @__PURE__ */ jsxs("div", {
+				className: "min-w-0 space-y-1",
+				children: [
+					/* @__PURE__ */ jsxs("p", {
+						className: "break-all",
+						children: [
+							origin.label,
+							" · ",
+							path
+						]
+					}),
+					/* @__PURE__ */ jsxs("p", { children: [runningText(development), " If the plugin has a build step, source edits run only after a rebuild."] }),
+					data?.truncated && /* @__PURE__ */ jsx("p", {
+						role: "status",
+						children: "This list is incomplete. Open the folder in an editor to see every file."
+					})
+				]
+			}), /* @__PURE__ */ jsxs(Button, {
+				size: "xs",
+				variant: "outline",
+				disabled: isPending,
+				onClick: reload,
+				children: [/* @__PURE__ */ jsx(RefreshCw, { "aria-hidden": true }), "Refresh files"]
+			})]
+		}), error ? /* @__PURE__ */ jsxs("div", {
+			role: "alert",
+			className: "space-y-1 text-destructive wrap-anywhere",
+			children: [/* @__PURE__ */ jsx("p", { children: "Couldn’t list this folder. Check that it still exists and can be read." }), /* @__PURE__ */ jsx("p", {
+				className: "text-xs",
+				children: error
+			})]
+		}) : !files ? /* @__PURE__ */ jsxs("div", {
+			role: "status",
+			className: "flex flex-1 items-center justify-center gap-2 text-muted-foreground",
+			children: [/* @__PURE__ */ jsx(Spinner, {
+				"aria-hidden": true,
+				className: "size-4"
+			}), "Loading folder…"]
+		}) : !files.length ? /* @__PURE__ */ jsx("p", {
+			className: "text-muted-foreground",
+			children: "This folder has no files to show."
+		}) : /* @__PURE__ */ jsx(PluginSourceFiles, {
+			item: {},
+			origin,
+			root: path.split(/[\\/]/).findLast(Boolean) ?? path,
+			files
+		})] });
+	}
 	// src/installed/EnableReview.tsx
 	function EnableReview({ selected, clientSnapshot, inspectable, disabled, saving, run, onClose }) {
 		const origin = clientSnapshot?.origin;
@@ -4358,7 +4504,7 @@ Changes I want:
 		});
 	}
 	// src/installed/PluginSource.tsx
-	function PluginSource({ selected, clientSnapshot, inspectable, editingSource, setEditingSource, checkingUpdate, startUpdateReview }) {
+	function PluginSource({ item, snapshot, inspectable, note, ...editor }) {
 		if (inspectable.loading) return /* @__PURE__ */ jsxs("div", {
 			role: "status",
 			className: "flex flex-1 items-center justify-center gap-2 text-muted-foreground",
@@ -4376,17 +4522,16 @@ Changes I want:
 			className: "text-muted-foreground",
 			children: "No source files are available for this plugin."
 		});
-		return /* @__PURE__ */ jsx(PluginSourceFiles, {
-			item: selected,
-			snapshot: clientSnapshot,
-			root: selected.id,
+		return /* @__PURE__ */ jsxs(Fragment, { children: [note && /* @__PURE__ */ jsx("p", {
+			className: "mb-3 text-xs text-muted-foreground",
+			children: note
+		}), /* @__PURE__ */ jsx(PluginSourceFiles, {
+			item,
+			snapshot,
+			root: item.id,
 			files: inspectable.pkg.files,
-			editing: editingSource,
-			onEditing: setEditingSource,
-			onReview: clientSnapshot && !selected.development && !selected.pending && !checkingUpdate ? async (path, text) => {
-				startUpdateReview(selected, await pluginManagement.proposeEdit(selected.id, selected.revision, path, text));
-			} : void 0
-		});
+			...editor
+		})] });
 	}
 	// src/installed/pluginSource.ts
 	var latestChanges = "latest changes";
@@ -4495,8 +4640,7 @@ Changes I want:
 	}
 	// src/settings/ManagerDetails.tsx
 	function ManagerDetails({ manager }) {
-		const { origin, state, fallback } = manager.development;
-		const sourceLabel = manager.builtIn ? "Update source" : "Source";
+		const { origin, state } = manager.development;
 		return /* @__PURE__ */ jsxs("div", {
 			className: manager.review ? "space-y-4" : "mx-auto w-full max-w-3xl space-y-4",
 			children: [
@@ -4529,10 +4673,6 @@ Changes I want:
 						]
 					}),
 					/* @__PURE__ */ jsxs("p", { children: [manager.description, " Plugin Manager is required and always enabled."] }),
-					/* @__PURE__ */ jsx("p", {
-						className: "text-muted-foreground",
-						children: origin && !fallback ? "To see its source code, open the development folder listed below." : `To see its source code, open the ${sourceLabel} link below.`
-					}),
 					/* @__PURE__ */ jsxs("dl", {
 						className: "grid grid-cols-[auto_1fr] gap-x-4 gap-y-2",
 						children: [
@@ -4543,7 +4683,7 @@ Changes I want:
 							/* @__PURE__ */ jsx("dd", { children: manager.version }),
 							/* @__PURE__ */ jsx("dt", {
 								className: "text-muted-foreground",
-								children: sourceLabel
+								children: manager.builtIn ? "Update source" : "Source"
 							}),
 							/* @__PURE__ */ jsx("dd", {
 								className: "min-w-0",
@@ -4647,13 +4787,38 @@ Changes I want:
 			}
 		})] });
 	}
+	// src/settings/ManagerSource.tsx
+	function describeFiles({ builtIn, development }) {
+		if (development.origin && !development.fallback) return "These are the built files running now, saved from your development folder.";
+		const change = " To change Plugin Manager, use Development mode in Settings.";
+		if (builtIn) return "These are the built files running now. They came with this frontend. The Update source link in Overview may show a newer version." + change;
+		return "These are the built files running now, from the update you installed. The GitHub link opens the code they were built from." + change;
+	}
+	/**
+	* Shows the running copy. It is view-only because the frontend accepts only official releases and
+	* development folders, and a bad edit could break the controls that restore the built-in copy.
+	*/
+	function ManagerSource({ manager }) {
+		const { active, builtIn } = manager;
+		const pkg = useMemo(() => preparedToPackage(active), [active]);
+		return /* @__PURE__ */ jsx(PluginSource, {
+			item: active.item,
+			snapshot: builtIn ? void 0 : active.snapshot,
+			inspectable: {
+				loading: false,
+				pkg,
+				error: void 0
+			},
+			note: describeFiles(manager)
+		});
+	}
 	// src/shared/PluginDialog.tsx
 	var sections = [
 		["Overview", LayoutGrid],
 		["Settings", Settings],
 		["Source", Code]
 	];
-	function PluginDialog({ open, name, description, icon, locked, tab, onTab, hasSource, onBack, step, development, confirming, actions, onClose, children }) {
+	function PluginDialog({ open, name, description, icon, locked, tab, onTab, onBack, step, development, confirming, actions, onClose, children }) {
 		const title = confirming ? `Enable ${name}?` : name;
 		return /* @__PURE__ */ jsx(Dialog, {
 			open,
@@ -4669,7 +4834,7 @@ Changes I want:
 					children: /* @__PURE__ */ jsx("nav", {
 						"aria-label": "Plugin section",
 						className: "flex flex-wrap gap-1 px-3 md:flex-col md:flex-nowrap",
-						children: sections.map(([label, Icon]) => (label !== "Source" || hasSource) && /* @__PURE__ */ jsx(DialogNavItem, {
+						children: sections.map(([label, Icon]) => /* @__PURE__ */ jsx(DialogNavItem, {
 							active: tab === label,
 							icon: /* @__PURE__ */ jsx(Icon, { "aria-hidden": true }),
 							label,
@@ -5214,7 +5379,6 @@ Changes I want:
 				locked: saving || (isManager ? !!manager.task : editingSource),
 				tab: managing ? detailTab : null,
 				onTab: setDetailTab,
-				hasSource: !isManager,
 				onBack: developmentReview ? closeDevelopmentReview : reviewing ? isManager ? manager.dismiss : resetUpdateState : void 0,
 				step: developmentReview ? "Development mode" : "Update",
 				development: developing,
@@ -5252,7 +5416,10 @@ Changes I want:
 							});
 						}),
 						onBack: closeDevelopmentReview
-					}, developmentReview.item.revision) : isManager ? manager.review || detailTab === "Overview" ? /* @__PURE__ */ jsx(ManagerDetails, { manager }) : catalog && /* @__PURE__ */ jsxs("div", {
+					}, developmentReview.item.revision) : isManager ? manager.review || detailTab === "Overview" ? /* @__PURE__ */ jsx(ManagerDetails, { manager }) : detailTab === "Source" ? /* @__PURE__ */ jsx(DevelopmentSource, {
+						development: manager.development,
+						children: /* @__PURE__ */ jsx(ManagerSource, { manager })
+					}) : catalog && /* @__PURE__ */ jsxs("div", {
 						className: "mx-auto w-full max-w-3xl space-y-4",
 						children: [/* @__PURE__ */ jsx(DevelopmentSetting, {
 							id: "plugin-manager",
@@ -5284,15 +5451,19 @@ Changes I want:
 						saving,
 						run,
 						onClose: () => show(null)
-					}) : detailTab === "Source" ? /* @__PURE__ */ jsx(PluginSource, {
-						selected,
-						clientSnapshot,
-						inspectable,
-						editingSource,
-						setEditingSource,
-						checkingUpdate,
-						startUpdateReview
-					}) : detailTab === "Overview" ? /* @__PURE__ */ jsx(PluginDetails, {
+					}) : detailTab === "Source" ? /* @__PURE__ */ jsx(PluginDevelopmentSource, {
+						row: selected,
+						children: /* @__PURE__ */ jsx(PluginSource, {
+							item: selected,
+							snapshot: clientSnapshot,
+							inspectable,
+							editing: editingSource,
+							onEditing: setEditingSource,
+							onReview: clientSnapshot && !selected.development && !selected.pending && !checkingUpdate ? async (path, text) => {
+								startUpdateReview(selected, await pluginManagement.proposeEdit(selected.id, selected.revision, path, text));
+							} : void 0
+						})
+					}, selected.id) : detailTab === "Overview" ? /* @__PURE__ */ jsx(PluginDetails, {
 						selected,
 						clientSnapshot,
 						inspectable,
