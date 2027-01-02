@@ -23,7 +23,7 @@ You can ask an agent in any chat to write an instruction, then save it from its 
 
 Nothing is saved until you choose **Save**. If you were already writing an instruction, you’re asked before it’s replaced.
 
-Selected text loses formatting such as headings, bold, list markers and link addresses, and can gain extra blank lines. To keep the text exactly as written, ask the agent to put the instruction in a code block, then select the text inside it.
+Headings, bold, lists, links and tables are saved as Markdown, as they are when you copy a reply. Code blocks keep their text but lose the ``` lines around them. Selecting only part of a bold phrase, link or list item can save just the words. To keep the text exactly as written, ask the agent to put the instruction in a code block, then select the text inside it.
 
 ### Keep your instructions in view
 

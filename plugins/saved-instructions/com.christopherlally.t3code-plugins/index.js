@@ -438,7 +438,7 @@ function de() {
 			selectionMenu: [{
 				id: "save",
 				label: "Save as instruction",
-				run: ({ text: e }) => ie(e)
+				run: ({ markdown: e }) => ie(e)
 			}],
 			composerActions: [{
 				id: "menu",

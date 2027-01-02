@@ -10,7 +10,7 @@ export default function activate(): FrontendPlugin {
     Runtime: SelectionDialog,
     contribute: {
       selectionMenu: [
-        { id: "save", label: "Save as instruction", run: ({ text }) => saveSelection(text) },
+        { id: "save", label: "Save as instruction", run: ({ markdown }) => saveSelection(markdown) },
       ],
       composerActions: [{ id: "menu", value: InstructionsMenu }],
       views: [

@@ -118,7 +118,7 @@ async function load(t, storage) {
   host.menu = (props) => flatten({ type: Menu, props: { environmentId: "env", ...props } });
   // A fresh render each time, as after the host closes and reopens the view.
   host.dialogs = () => flatten({ type: plugin.Runtime, props: { activeThread: null } });
-  host.select = (text) => plugin.contribute.selectionMenu[0].run({ text, role: "assistant" });
+  host.select = (text) => plugin.contribute.selectionMenu[0].run({ text: "Plain", markdown: text, role: "assistant" });
   host.view = (place = "dialog") => flatten({ type: view.Component, props: { place } });
   return Object.assign(host, { plugin });
 }
