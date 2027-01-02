@@ -1,11 +1,17 @@
 import type { FrontendPlugin } from "t3code-plugins-sdk/types";
 import { InstructionsMenu } from "./InstructionsMenu";
 import { InstructionsView } from "./InstructionsView";
+import { SelectionDialog } from "./SelectionDialog";
+import { saveSelection } from "./store";
 
 export default function activate(): FrontendPlugin {
   return {
     id: "saved-instructions",
+    Runtime: SelectionDialog,
     contribute: {
+      selectionMenu: [
+        { id: "save", label: "Save as instruction", run: ({ text }) => saveSelection(text) },
+      ],
       composerActions: [{ id: "menu", value: InstructionsMenu }],
       views: [
         {

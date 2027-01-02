@@ -7,7 +7,15 @@ import { Textarea } from "~/components/ui/textarea";
 import { toastManager } from "~/components/ui/toast";
 import { ConfirmButton } from "./ConfirmButton";
 import { key, remove, save, type Instruction } from "./instructions";
-import { change, setDraft, useDraft, useInstructions, type Draft } from "./store";
+import {
+  change,
+  isChanged,
+  newDraft,
+  setDraft,
+  useDraft,
+  useInstructions,
+  type Draft,
+} from "./store";
 
 function attempt(failure: string, apply: (storage: Storage) => void) {
   try {
@@ -29,48 +37,54 @@ export function InstructionsView({ place }: Pick<PluginViewProps, "place">) {
   // Only a form opened here takes focus. One restored after a chat switch must not.
   const [opened, setOpened] = useState(false);
   const addButton = useRef<HTMLButtonElement>(null);
-  const edit = (original: Instruction) => {
+  const open = (next: Draft) => {
     setOpened(true);
-    setDraft({ original, name: original.name, text: original.text });
+    setDraft(next);
   };
   return (
     // The dialog brings its own padding.
     <div className={`mx-auto w-full max-w-2xl text-sm ${place === "panel" ? "p-4" : ""}`}>
       {!items ? (
-        <div className="space-y-3">
-          <p role="alert">
-            Your saved instructions can’t be read. Nothing was changed. To start again with just the
-            example, delete the saved data.
-          </p>
-          <ConfirmButton
-            variant="destructive-outline"
-            title="Delete all saved instructions?"
-            description="You’ll start again with just the example. You can’t undo this."
-            confirm="Delete"
-            focusAfter={addButton}
-            onConfirm={() =>
-              attempt("Couldn’t delete the saved data", (storage) => storage.removeItem(key))
-            }
-          >
-            Delete saved data
-          </ConfirmButton>
-        </div>
+        <Unreadable focusAfter={addButton} />
       ) : draft ? (
         <InstructionForm draft={draft} autoFocus={opened} focusAfter={addButton} />
       ) : (
-        <InstructionList items={items} edit={edit} addButton={addButton} />
+        <InstructionList items={items} open={open} addButton={addButton} />
       )}
+    </div>
+  );
+}
+
+export function Unreadable({ focusAfter }: { focusAfter: RefObject<HTMLElement | null> }) {
+  return (
+    <div className="space-y-3">
+      <p role="alert">
+        Your saved instructions can’t be read. Nothing was changed. To start again with just the
+        example, delete the saved data.
+      </p>
+      <ConfirmButton
+        variant="destructive-outline"
+        title="Delete all saved instructions?"
+        description="You’ll start again with just the example. You can’t undo this."
+        confirm="Delete"
+        focusAfter={focusAfter}
+        onConfirm={() =>
+          attempt("Couldn’t delete the saved data", (storage) => storage.removeItem(key))
+        }
+      >
+        Delete saved data
+      </ConfirmButton>
     </div>
   );
 }
 
 function InstructionList({
   items,
-  edit,
+  open,
   addButton,
 }: {
   items: Instruction[];
-  edit: (instruction: Instruction) => void;
+  open: (draft: Draft) => void;
   addButton: RefObject<HTMLButtonElement | null>;
 }) {
   return (
@@ -79,12 +93,7 @@ function InstructionList({
         Add one to your message with the button beside the attachment button in a chat. Saved on this
         device.
       </p>
-      <Button
-        ref={addButton}
-        type="button"
-        size="sm"
-        onClick={() => edit({ id: `${Date.now()}-${Math.random()}`, name: "", text: "" })}
-      >
+      <Button ref={addButton} type="button" size="sm" onClick={() => open(newDraft())}>
         Add instruction
       </Button>
       {items.length ? (
@@ -103,7 +112,7 @@ function InstructionList({
                   size="sm"
                   variant="outline"
                   aria-label={`Edit ${item.name}`}
-                  onClick={() => edit(item)}
+                  onClick={() => open({ original: item, name: item.name, text: item.text })}
                 >
                   Edit
                 </Button>
@@ -133,18 +142,19 @@ function InstructionList({
   );
 }
 
-function InstructionForm({
+export function InstructionForm({
   draft,
   autoFocus,
+  nameRef,
   focusAfter,
 }: {
   draft: Draft;
   autoFocus: boolean;
-  focusAfter: RefObject<HTMLButtonElement | null>;
+  nameRef?: RefObject<HTMLInputElement | null>;
+  focusAfter: RefObject<HTMLElement | null>;
 }) {
   const id = useId();
   const { original, name, text } = draft;
-  const changed = name !== original.name || text !== original.text;
   const finished = useRef(false);
   const finish = () => {
     finished.current = true;
@@ -163,7 +173,7 @@ function InstructionForm({
       aria-labelledby={`${id}-title`}
       onSubmit={(event) => {
         event.preventDefault();
-        const instruction = { id: original.id, name: name.trim(), text: text.trim() };
+        const instruction = { id: original.id, name: name.trim(), text };
         if (attempt("Couldn’t save the instruction", (storage) => save(storage, instruction)))
           finish();
       }}
@@ -171,10 +181,17 @@ function InstructionForm({
       <h3 id={`${id}-title`} className="font-medium">
         {original.name ? "Edit instruction" : "New instruction"}
       </h3>
+      {!original.name && !original.text && (
+        <p className="text-muted-foreground">
+          You can also ask an agent in any chat to write one in a code block, which keeps its
+          formatting. Select the text in its reply, then choose “Save as instruction”.
+        </p>
+      )}
       <div className="space-y-2">
         <Label htmlFor={`${id}-name`}>Name</Label>
         <Input
           id={`${id}-name`}
+          {...(nameRef && { ref: nameRef })}
           autoFocus={autoFocus}
           value={name}
           onChange={(event) => setDraft({ ...draft, name: event.target.value })}
@@ -193,7 +210,7 @@ function InstructionForm({
         <Button type="submit" size="sm" disabled={!name.trim() || !text.trim()}>
           Save
         </Button>
-        {changed ? (
+        {isChanged(draft) ? (
           <ConfirmButton
             variant="outline"
             title="Discard your changes?"

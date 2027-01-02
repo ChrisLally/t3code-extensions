@@ -14,6 +14,19 @@ Choose **Edit** or **Delete** beside an instruction to change or remove it. Chan
 
 If you close Saved Instructions or switch chats while writing, what you typed is still there when you come back. Reloading T3 Code clears it.
 
+### Save part of an agent’s reply
+
+You can ask an agent in any chat to write an instruction, then save it from its reply.
+
+1. Select the text in the reply, then choose **Save as instruction** in the menu that appears.
+2. Enter a name and check the text, then choose **Save**.
+
+Nothing is saved until you choose **Save**. If you were already writing an instruction, you’re asked before it’s replaced.
+
+Selected text loses formatting such as headings, bold, list markers and link addresses, and can gain extra blank lines. To keep the text exactly as written, ask the agent to put the instruction in a code block, then select the text inside it.
+
+### Keep your instructions in view
+
 To keep your instructions open beside a chat, choose **Saved Instructions** from the right panel’s **+** menu. To hide the icon or change what it opens, right-click it.
 
 ## Use an instruction
@@ -24,7 +37,7 @@ To keep your instructions open beside a chat, choose **Saved Instructions** from
 
 Nothing is sent until you send it. Changing a saved instruction doesn’t change messages you’ve already written.
 
-The plugin looks at your unsent message only when you pick an instruction, to decide whether it needs a blank line. It doesn’t save or share your message.
+The plugin looks at your unsent message only when you pick an instruction, to decide whether it needs a blank line. It doesn’t save or share your message. It reads text from a reply only when you choose **Save as instruction**.
 
 ## Remove your saved instructions
 
@@ -34,6 +47,7 @@ Instructions are saved only on this device, and anyone using this T3 Code profil
 
 - **The button is missing.** Check that the plugin is turned on. The button also hides while you answer an agent’s question, edit a queued message or dictate.
 - **The sidebar icon is missing.** Right-click the bottom row of the sidebar to check that it isn’t hidden. You can still choose **Edit instructions** in a chat.
+- **Save as instruction is missing.** It appears only for text selected within one agent reply, not for your own messages.
 - **An instruction wasn’t added.** Your message couldn’t be edited at that moment. Try again.
 - **Your saved instructions can’t be read.** The saved data is damaged or unavailable. The plugin leaves it alone until you choose **Edit instructions**, then **Delete saved data**, which removes every saved instruction and brings back the example.
 

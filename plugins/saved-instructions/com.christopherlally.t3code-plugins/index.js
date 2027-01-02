@@ -4,7 +4,7 @@ function __host(id) {
   if (!mod || typeof mod !== "object") throw Error("Missing host module " + id + ". Check hostModules and update the frontend.");
   return mod;
 }
-const __t3PluginFactory = (({"useEffect":e,"useId":t,"useRef":n,"useState":r,"useSyncExternalStore":i},{"Button":a},{"Dialog":o,"DialogHeader":s,"DialogPanel":c,"DialogPopup":l,"DialogTitle":u},{"Menu":d,"MenuItem":f,"MenuPopup":p,"MenuSeparator":m,"MenuTrigger":h},{"SharedTooltipTrigger":g},{"toastManager":_},{"readComposerDraftPrompt":v},{"Input":y},{"Label":b},{"Textarea":x},{"AlertDialog":S,"AlertDialogClose":C,"AlertDialogDescription":w,"AlertDialogFooter":T,"AlertDialogHeader":E,"AlertDialogPopup":D,"AlertDialogTitle":O},{"Fragment":k,"jsx":A,"jsxs":j}) => {
+const __t3PluginFactory = (({"useEffect":e,"useId":t,"useRef":n,"useState":r,"useSyncExternalStore":i},{"Button":a},{"Dialog":o,"DialogHeader":s,"DialogPanel":c,"DialogPopup":l,"DialogTitle":u},{"Menu":d,"MenuItem":f,"MenuPopup":p,"MenuSeparator":m,"MenuTrigger":ee},{"SharedTooltipTrigger":te},{"toastManager":h},{"readComposerDraftPrompt":g},{"Input":_},{"Label":v},{"Textarea":y},{"AlertDialog":b,"AlertDialogClose":x,"AlertDialogDescription":S,"AlertDialogFooter":C,"AlertDialogHeader":w,"AlertDialogPopup":T,"AlertDialogTitle":E},{"Fragment":D,"jsx":O,"jsxs":k}) => {
 
 
 
@@ -18,48 +18,60 @@ const __t3PluginFactory = (({"useEffect":e,"useId":t,"useRef":n,"useState":r,"us
 
 
 // src/ConfirmButton.tsx
-function M({ title: e, description: t, confirm: i, cancel: o = "Cancel", onConfirm: s, focusAfter: c, ...l }) {
+function A({ open: e, onOpenChange: t, title: n, description: r, confirm: i, cancel: o = "Cancel", onConfirm: s, finalFocus: c }) {
+	return /* @__PURE__ */ O(b, {
+		open: e,
+		onOpenChange: t,
+		children: /* @__PURE__ */ k(T, {
+			...c && { finalFocus: c },
+			children: [/* @__PURE__ */ k(w, { children: [/* @__PURE__ */ O(E, { children: n }), /* @__PURE__ */ O(S, { children: r })] }), /* @__PURE__ */ k(C, { children: [/* @__PURE__ */ O(x, {
+				render: /* @__PURE__ */ O(a, { variant: "outline" }),
+				children: o
+			}), /* @__PURE__ */ O(a, {
+				variant: "destructive",
+				onClick: s,
+				children: i
+			})] })]
+		})
+	});
+}
+function j({ title: e, description: t, confirm: i, cancel: o, onConfirm: s, focusAfter: c, ...l }) {
 	let [u, d] = r(!1), f = n(!1);
-	return /* @__PURE__ */ j(k, { children: [/* @__PURE__ */ A(a, {
+	return /* @__PURE__ */ k(D, { children: [/* @__PURE__ */ O(a, {
 		type: "button",
 		size: "sm",
 		...l,
 		onClick: () => {
 			f.current = !1, d(!0);
 		}
-	}), /* @__PURE__ */ A(S, {
+	}), /* @__PURE__ */ O(A, {
 		open: u,
 		onOpenChange: d,
-		children: /* @__PURE__ */ j(D, {
-			finalFocus: () => f.current && c.current || !0,
-			children: [/* @__PURE__ */ j(E, { children: [/* @__PURE__ */ A(O, { children: e }), /* @__PURE__ */ A(w, { children: t })] }), /* @__PURE__ */ j(T, { children: [/* @__PURE__ */ A(C, {
-				render: /* @__PURE__ */ A(a, { variant: "outline" }),
-				children: o
-			}), /* @__PURE__ */ A(a, {
-				variant: "destructive",
-				onClick: () => {
-					f.current = !0, d(!1), s();
-				},
-				children: i
-			})] })]
-		})
+		title: e,
+		description: t,
+		confirm: i,
+		...o && { cancel: o },
+		onConfirm: () => {
+			f.current = !0, d(!1), s();
+		},
+		finalFocus: () => f.current && c.current || !0
 	})] });
 }
 // src/instructions.ts
-var N = "saved-instructions", P = {
+var M = "saved-instructions", N = {
 	id: "example",
 	name: "Plan first",
 	text: "Before changing anything, tell me your plan in a few short bullets and wait for my OK."
 };
-function F(e) {
-	let t = e.getItem(N);
-	if (t === null) return [P];
+function P(e) {
+	let t = e.getItem(M);
+	if (t === null) return [N];
 	let n = JSON.parse(t);
-	if (!Array.isArray(n) || !n.every(I)) throw Error("Invalid saved instructions.");
+	if (!Array.isArray(n) || !n.every(F)) throw Error("Invalid saved instructions.");
 	if (new Set(n.map(({ id: e }) => e)).size !== n.length) throw Error("Saved instructions share an ID.");
 	return n;
 }
-function I(e) {
+function F(e) {
 	let { id: t, name: n, text: r } = e ?? {};
 	return [
 		t,
@@ -67,45 +79,69 @@ function I(e) {
 		r
 	].every((e) => typeof e == "string" && e.trim() !== "");
 }
+function I(e, t) {
+	let n = P(e), r = n.some(({ id: e }) => e === t.id) ? n.map((e) => e.id === t.id ? t : e) : [...n, t];
+	e.setItem(M, JSON.stringify(r));
+}
 function L(e, t) {
-	let n = F(e), r = n.some(({ id: e }) => e === t.id) ? n.map((e) => e.id === t.id ? t : e) : [...n, t];
-	e.setItem(N, JSON.stringify(r));
+	let n = P(e).filter((e) => e.id !== t);
+	e.setItem(M, JSON.stringify(n));
 }
 function R(e, t) {
-	let n = F(e).filter((e) => e.id !== t);
-	e.setItem(N, JSON.stringify(n));
-}
-function z(e, t) {
 	if (!e?.trim()) return t;
 	let n = /\n*$/.exec(e)[0].length;
 	return "\n".repeat(Math.max(0, 2 - n)) + t;
 }
 // src/store.ts
-var B = null, V = /* @__PURE__ */ new Set(), H = () => V.forEach((e) => e());
+var z = null, B = null, V = /* @__PURE__ */ new Set(), H = () => V.forEach((e) => e());
 function U(e) {
 	return V.add(e), window.addEventListener("storage", e), () => {
 		V.delete(e), window.removeEventListener("storage", e);
 	};
 }
-var W = () => B;
-function G(e) {
-	B = e, H();
+var ne = () => z;
+function W(e) {
+	z = e, e || (B = null), H();
 }
-var K = () => i(U, W);
-function q(e) {
+var G = () => i(U, ne), K = (e = "") => ({
+	original: {
+		id: `${Date.now()}-${Math.random()}`,
+		name: "",
+		text: e
+	},
+	name: "",
+	text: e
+}), q = ({ original: e, name: t, text: n }) => t !== e.name || n !== e.text, re = () => i(U, () => B);
+function ie(e) {
+	z && q(z) ? (B = {
+		text: e,
+		asking: !0
+	}, H()) : J(e);
+}
+function J(e) {
+	B = {
+		text: e,
+		asking: !1
+	}, W(K(e));
+}
+function ae() {
+	if (B && !B.asking && z && !q(z)) return W(null);
+	B = null, H();
+}
+function oe(e) {
 	e(localStorage), H();
 }
-function J() {
+function se() {
 	try {
-		return localStorage.getItem(N);
+		return localStorage.getItem(M);
 	} catch {
 		return;
 	}
 }
 function Y() {
-	i(U, J);
+	i(U, se);
 	try {
-		return F(localStorage);
+		return P(localStorage);
 	} catch {
 		return null;
 	}
@@ -113,9 +149,9 @@ function Y() {
 // src/InstructionsView.tsx
 function X(e, t) {
 	try {
-		return q(t), !0;
+		return oe(t), !0;
 	} catch (t) {
-		return _.add({
+		return h.add({
 			type: "error",
 			title: e,
 			description: t instanceof Error ? t.message : String(t)
@@ -123,168 +159,172 @@ function X(e, t) {
 	}
 }
 function Z({ place: e }) {
-	let t = Y(), i = K(), [a, o] = r(!1), s = n(null);
-	return /* @__PURE__ */ A("div", {
+	let t = Y(), i = G(), [a, o] = r(!1), s = n(null);
+	return /* @__PURE__ */ O("div", {
 		className: `mx-auto w-full max-w-2xl text-sm ${e === "panel" ? "p-4" : ""}`,
-		children: t ? i ? /* @__PURE__ */ A($, {
+		children: t ? i ? /* @__PURE__ */ O($, {
 			draft: i,
 			autoFocus: a,
 			focusAfter: s
-		}) : /* @__PURE__ */ A(Q, {
+		}) : /* @__PURE__ */ O(ce, {
 			items: t,
-			edit: (e) => {
-				o(!0), G({
-					original: e,
-					name: e.name,
-					text: e.text
-				});
+			open: (e) => {
+				o(!0), W(e);
 			},
 			addButton: s
-		}) : /* @__PURE__ */ j("div", {
-			className: "space-y-3",
-			children: [/* @__PURE__ */ A("p", {
-				role: "alert",
-				children: "Your saved instructions can’t be read. Nothing was changed. To start again with just the example, delete the saved data."
-			}), /* @__PURE__ */ A(M, {
-				variant: "destructive-outline",
-				title: "Delete all saved instructions?",
-				description: "You’ll start again with just the example. You can’t undo this.",
-				confirm: "Delete",
-				focusAfter: s,
-				onConfirm: () => X("Couldn’t delete the saved data", (e) => e.removeItem(N)),
-				children: "Delete saved data"
-			})]
-		})
+		}) : /* @__PURE__ */ O(Q, { focusAfter: s })
 	});
 }
-function Q({ items: e, edit: t, addButton: n }) {
-	return /* @__PURE__ */ j("div", {
+function Q({ focusAfter: e }) {
+	return /* @__PURE__ */ k("div", {
+		className: "space-y-3",
+		children: [/* @__PURE__ */ O("p", {
+			role: "alert",
+			children: "Your saved instructions can’t be read. Nothing was changed. To start again with just the example, delete the saved data."
+		}), /* @__PURE__ */ O(j, {
+			variant: "destructive-outline",
+			title: "Delete all saved instructions?",
+			description: "You’ll start again with just the example. You can’t undo this.",
+			confirm: "Delete",
+			focusAfter: e,
+			onConfirm: () => X("Couldn’t delete the saved data", (e) => e.removeItem(M)),
+			children: "Delete saved data"
+		})]
+	});
+}
+function ce({ items: e, open: t, addButton: n }) {
+	return /* @__PURE__ */ k("div", {
 		className: "space-y-4",
 		children: [
-			/* @__PURE__ */ A("p", {
+			/* @__PURE__ */ O("p", {
 				className: "text-muted-foreground",
 				children: "Add one to your message with the button beside the attachment button in a chat. Saved on this device."
 			}),
-			/* @__PURE__ */ A(a, {
+			/* @__PURE__ */ O(a, {
 				ref: n,
 				type: "button",
 				size: "sm",
-				onClick: () => t({
-					id: `${Date.now()}-${Math.random()}`,
-					name: "",
-					text: ""
-				}),
+				onClick: () => t(K()),
 				children: "Add instruction"
 			}),
-			e.length ? /* @__PURE__ */ A("ul", {
+			e.length ? /* @__PURE__ */ O("ul", {
 				className: "space-y-2",
-				children: e.map((e) => /* @__PURE__ */ j("li", {
+				children: e.map((e) => /* @__PURE__ */ k("li", {
 					className: "flex flex-wrap items-start gap-3 rounded-lg border p-3",
-					children: [/* @__PURE__ */ j("div", {
+					children: [/* @__PURE__ */ k("div", {
 						className: "min-w-48 flex-1",
-						children: [/* @__PURE__ */ A("p", {
+						children: [/* @__PURE__ */ O("p", {
 							className: "font-medium wrap-anywhere",
 							children: e.name
-						}), /* @__PURE__ */ A("p", {
+						}), /* @__PURE__ */ O("p", {
 							className: "line-clamp-3 whitespace-pre-line text-muted-foreground wrap-anywhere",
 							children: e.text
 						})]
-					}), /* @__PURE__ */ j("div", {
+					}), /* @__PURE__ */ k("div", {
 						className: "flex gap-2",
-						children: [/* @__PURE__ */ A(a, {
+						children: [/* @__PURE__ */ O(a, {
 							type: "button",
 							size: "sm",
 							variant: "outline",
 							"aria-label": `Edit ${e.name}`,
-							onClick: () => t(e),
+							onClick: () => t({
+								original: e,
+								name: e.name,
+								text: e.text
+							}),
 							children: "Edit"
-						}), /* @__PURE__ */ A(M, {
+						}), /* @__PURE__ */ O(j, {
 							variant: "destructive-outline",
 							"aria-label": `Delete ${e.name}`,
 							title: `Delete “${e.name}”?`,
 							description: "You can’t undo this.",
 							confirm: "Delete",
 							focusAfter: n,
-							onConfirm: () => X("Couldn’t delete the instruction", (t) => R(t, e.id)),
+							onConfirm: () => X("Couldn’t delete the instruction", (t) => L(t, e.id)),
 							children: "Delete"
 						})]
 					})]
 				}, e.id))
-			}) : /* @__PURE__ */ A("p", { children: "No saved instructions yet." })
+			}) : /* @__PURE__ */ O("p", { children: "No saved instructions yet." })
 		]
 	});
 }
-function $({ draft: r, autoFocus: i, focusAfter: o }) {
-	let s = t(), { original: c, name: l, text: u } = r, d = l !== c.name || u !== c.text, f = n(!1), p = () => {
-		f.current = !0, G(null);
+function $({ draft: r, autoFocus: i, nameRef: o, focusAfter: s }) {
+	let c = t(), { original: l, name: u, text: d } = r, f = n(!1), p = () => {
+		f.current = !0, W(null);
 	};
 	return e(() => () => {
-		f.current && o.current?.focus();
-	}, [o]), /* @__PURE__ */ j("form", {
+		f.current && s.current?.focus();
+	}, [s]), /* @__PURE__ */ k("form", {
 		className: "space-y-4",
-		"aria-labelledby": `${s}-title`,
+		"aria-labelledby": `${c}-title`,
 		onSubmit: (e) => {
 			e.preventDefault();
 			let t = {
-				id: c.id,
-				name: l.trim(),
-				text: u.trim()
+				id: l.id,
+				name: u.trim(),
+				text: d
 			};
-			X("Couldn’t save the instruction", (e) => L(e, t)) && p();
+			X("Couldn’t save the instruction", (e) => I(e, t)) && p();
 		},
 		children: [
-			/* @__PURE__ */ A("h3", {
-				id: `${s}-title`,
+			/* @__PURE__ */ O("h3", {
+				id: `${c}-title`,
 				className: "font-medium",
-				children: c.name ? "Edit instruction" : "New instruction"
+				children: l.name ? "Edit instruction" : "New instruction"
 			}),
-			/* @__PURE__ */ j("div", {
+			!l.name && !l.text && /* @__PURE__ */ O("p", {
+				className: "text-muted-foreground",
+				children: "You can also ask an agent in any chat to write one in a code block, which keeps its formatting. Select the text in its reply, then choose “Save as instruction”."
+			}),
+			/* @__PURE__ */ k("div", {
 				className: "space-y-2",
-				children: [/* @__PURE__ */ A(b, {
-					htmlFor: `${s}-name`,
+				children: [/* @__PURE__ */ O(v, {
+					htmlFor: `${c}-name`,
 					children: "Name"
-				}), /* @__PURE__ */ A(y, {
-					id: `${s}-name`,
+				}), /* @__PURE__ */ O(_, {
+					id: `${c}-name`,
+					...o && { ref: o },
 					autoFocus: i,
-					value: l,
-					onChange: (e) => G({
+					value: u,
+					onChange: (e) => W({
 						...r,
 						name: e.target.value
 					})
 				})]
 			}),
-			/* @__PURE__ */ j("div", {
+			/* @__PURE__ */ k("div", {
 				className: "space-y-2",
-				children: [/* @__PURE__ */ A(b, {
-					htmlFor: `${s}-text`,
+				children: [/* @__PURE__ */ O(v, {
+					htmlFor: `${c}-text`,
 					children: "Instruction"
-				}), /* @__PURE__ */ A(x, {
-					id: `${s}-text`,
+				}), /* @__PURE__ */ O(y, {
+					id: `${c}-text`,
 					rows: 6,
-					value: u,
-					onChange: (e) => G({
+					value: d,
+					onChange: (e) => W({
 						...r,
 						text: e.target.value
 					})
 				})]
 			}),
-			/* @__PURE__ */ j("div", {
+			/* @__PURE__ */ k("div", {
 				className: "flex gap-2",
-				children: [/* @__PURE__ */ A(a, {
+				children: [/* @__PURE__ */ O(a, {
 					type: "submit",
 					size: "sm",
-					disabled: !l.trim() || !u.trim(),
+					disabled: !u.trim() || !d.trim(),
 					children: "Save"
-				}), d ? /* @__PURE__ */ A(M, {
+				}), q(r) ? /* @__PURE__ */ O(j, {
 					variant: "outline",
 					title: "Discard your changes?",
 					description: "What you typed here will be lost.",
 					confirm: "Discard",
 					cancel: "Keep editing",
-					focusAfter: o,
+					focusAfter: s,
 					onConfirm: p,
 					children: "Cancel"
-				}) : /* @__PURE__ */ A(a, {
+				}) : /* @__PURE__ */ O(a, {
 					type: "button",
 					size: "sm",
 					variant: "outline",
@@ -296,31 +336,31 @@ function $({ draft: r, autoFocus: i, focusAfter: o }) {
 	});
 }
 // src/InstructionsMenu.tsx
-function ee({ environmentId: e, threadId: t, draftId: i, insertTextAtEnd: y, focus: b }) {
-	let x = Y(), S = x ? x.length ? null : "No saved instructions yet. Choose Edit instructions to add one." : "Your saved instructions can’t be read. Nothing was changed. Choose Edit instructions to fix this.", [C, w] = r(!1), T = n(!1), E = ({ name: n, text: r }) => {
+function le({ environmentId: e, threadId: t, draftId: i, insertTextAtEnd: _, focus: v }) {
+	let y = Y(), b = y ? y.length ? null : "No saved instructions yet. Choose Edit instructions to add one." : "Your saved instructions can’t be read. Nothing was changed. Choose Edit instructions to fix this.", [x, S] = r(!1), C = n(!1), w = ({ name: n, text: r }) => {
 		let a = t === null ? i : {
 			environmentId: e,
 			threadId: t
 		};
-		T.current = a !== null && y(z(v(a), r)), T.current || _.add({
+		C.current = a !== null && _(R(g(a), r)), C.current || h.add({
 			type: "error",
 			title: `“${n}” wasn’t added`,
 			description: "Your message can’t be edited right now. Try again in a moment."
 		});
 	};
-	return /* @__PURE__ */ j(k, { children: [/* @__PURE__ */ j(d, {
+	return /* @__PURE__ */ k(D, { children: [/* @__PURE__ */ k(d, {
 		onOpenChange: (e) => {
-			e && (T.current = !1);
+			e && (C.current = !1);
 		},
-		children: [/* @__PURE__ */ A(g, {
+		children: [/* @__PURE__ */ O(te, {
 			label: "Saved instructions",
-			render: /* @__PURE__ */ A(h, { render: /* @__PURE__ */ A(a, {
+			render: /* @__PURE__ */ O(ee, { render: /* @__PURE__ */ O(a, {
 				type: "button",
 				variant: "ghost",
 				size: "icon-sm",
 				"aria-label": "Saved instructions"
 			}) }),
-			children: /* @__PURE__ */ A("svg", {
+			children: /* @__PURE__ */ O("svg", {
 				"aria-hidden": !0,
 				viewBox: "0 0 24 24",
 				fill: "none",
@@ -328,50 +368,81 @@ function ee({ environmentId: e, threadId: t, draftId: i, insertTextAtEnd: y, foc
 				strokeWidth: 2,
 				strokeLinecap: "round",
 				strokeLinejoin: "round",
-				children: /* @__PURE__ */ A("path", { d: "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2zM7 11h10M7 15h6M7 7h8" })
+				children: /* @__PURE__ */ O("path", { d: "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2zM7 11h10M7 15h6M7 7h8" })
 			})
-		}), /* @__PURE__ */ j(p, {
+		}), /* @__PURE__ */ k(p, {
 			align: "start",
 			className: "max-w-72",
-			finalFocus: () => !T.current,
+			finalFocus: () => !C.current,
 			children: [
-				S && /* @__PURE__ */ A("p", {
+				b && /* @__PURE__ */ O("p", {
 					className: "px-2 py-1 text-sm text-muted-foreground",
-					children: S
+					children: b
 				}),
-				x?.map((e) => /* @__PURE__ */ A(f, {
-					onClick: () => E(e),
-					children: /* @__PURE__ */ A("span", {
+				y?.map((e) => /* @__PURE__ */ O(f, {
+					onClick: () => w(e),
+					children: /* @__PURE__ */ O("span", {
 						className: "truncate",
 						children: e.name
 					})
 				}, e.id)),
-				/* @__PURE__ */ A(m, {}),
-				/* @__PURE__ */ A(f, {
+				/* @__PURE__ */ O(m, {}),
+				/* @__PURE__ */ O(f, {
 					onClick: () => {
-						T.current = !0, w(!0);
+						C.current = !0, S(!0);
 					},
 					children: "Edit instructions"
 				})
 			]
 		})]
-	}), /* @__PURE__ */ A(o, {
-		open: C,
-		onOpenChange: w,
-		children: /* @__PURE__ */ j(l, {
-			finalFocus: () => (b(), !1),
-			children: [/* @__PURE__ */ A(s, { children: /* @__PURE__ */ A(u, { children: "Saved Instructions" }) }), /* @__PURE__ */ A(c, { children: /* @__PURE__ */ A(Z, { place: "dialog" }) })]
+	}), /* @__PURE__ */ O(o, {
+		open: x,
+		onOpenChange: S,
+		children: /* @__PURE__ */ k(l, {
+			finalFocus: () => (v(), !1),
+			children: [/* @__PURE__ */ O(s, { children: /* @__PURE__ */ O(u, { children: "Saved Instructions" }) }), /* @__PURE__ */ O(c, { children: /* @__PURE__ */ O(Z, { place: "dialog" }) })]
 		})
 	})] });
 }
+// src/SelectionDialog.tsx
+function ue() {
+	let e = re(), t = G(), r = Y(), i = n(null), a = (e) => {
+		e || ae();
+	};
+	return /* @__PURE__ */ k(D, { children: [/* @__PURE__ */ O(A, {
+		open: e?.asking === !0,
+		onOpenChange: a,
+		title: "Replace your unfinished instruction?",
+		description: "You have unsaved changes in Saved Instructions. Replacing them with the selected text loses what you typed.",
+		confirm: "Replace",
+		cancel: "Keep editing",
+		onConfirm: () => e && J(e.text),
+		finalFocus: () => i.current ?? !0
+	}), /* @__PURE__ */ O(o, {
+		open: e?.asking === !1,
+		onOpenChange: a,
+		children: /* @__PURE__ */ k(l, { children: [/* @__PURE__ */ O(s, { children: /* @__PURE__ */ O(u, { children: "Save as instruction" }) }), /* @__PURE__ */ O(c, { children: r ? t && /* @__PURE__ */ O($, {
+			draft: t,
+			autoFocus: !0,
+			nameRef: i,
+			focusAfter: i
+		}) : /* @__PURE__ */ O(Q, { focusAfter: i }) })] })
+	})] });
+}
 // src/entry.tsx
-function te() {
+function de() {
 	return {
 		id: "saved-instructions",
+		Runtime: ue,
 		contribute: {
+			selectionMenu: [{
+				id: "save",
+				label: "Save as instruction",
+				run: ({ text: e }) => ie(e)
+			}],
 			composerActions: [{
 				id: "menu",
-				value: ee
+				value: le
 			}],
 			views: [{
 				id: "manage",
@@ -389,6 +460,6 @@ function te() {
 }
 
 
-return te;
+return de;
 })(__host("react"),__host("~/components/ui/button"),__host("~/components/ui/dialog"),__host("~/components/ui/menu"),__host("~/components/ui/shared-tooltip"),__host("~/components/ui/toast"),__host("~/composerDraftStore"),__host("~/components/ui/input"),__host("~/components/ui/label"),__host("~/components/ui/textarea"),__host("~/components/ui/alert-dialog"),__host("react/jsx-runtime"));
 export default function activate(context) { return __t3PluginFactory(context); }

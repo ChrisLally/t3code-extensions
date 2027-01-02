@@ -117,6 +117,8 @@ async function load(t, storage) {
   const [view] = plugin.contribute.views;
   host.menu = (props) => flatten({ type: Menu, props: { environmentId: "env", ...props } });
   // A fresh render each time, as after the host closes and reopens the view.
+  host.dialogs = () => flatten({ type: plugin.Runtime, props: { activeThread: null } });
+  host.select = (text) => plugin.contribute.selectionMenu[0].run({ text, role: "assistant" });
   host.view = (place = "dialog") => flatten({ type: view.Component, props: { place } });
   return Object.assign(host, { plugin });
 }
@@ -131,6 +133,7 @@ const words = (node) => [node?.props?.children ?? node].flat().filter((part) => 
 const find = (nodes, type, text) =>
   nodes.find((node) => node.type === type && (text === undefined || words(node) === text));
 const press = (nodes, text) => find(nodes, "Button", text).props.onClick();
+const isOpen = (nodes, type) => find(nodes, type).props.open;
 const say = (nodes) => nodes.filter(({ type }) => type === "p").map(words).join(" ");
 
 test("the built menu inserts from the right draft and reports a refusal", async (t) => {
@@ -259,4 +262,83 @@ test("Edit instructions opens the same screen and returns to the draft untouched
   assert.equal(find(menu(chat), "DialogPopup").props.finalFocus(), false);
   assert.equal(focused, 1);
   assert.deepEqual(inserted, []);
+});
+
+test("selected reply text fills in the form, and only saving keeps it", async (t) => {
+  const storage = memory("[]");
+  const { plugin, dialogs, select, view, menu } = await load(t, storage);
+  assert.equal(plugin.contribute.selectionMenu[0].label, "Save as instruction");
+  assert.equal(plugin.contribute.messageActions, undefined);
+  assert.equal(isOpen(dialogs(), "Dialog"), false);
+  const text = "  Line A\n\n  - **Line** B\n";
+  select(text);
+  assert.equal(isOpen(dialogs(), "Dialog"), true);
+  assert.equal(isOpen(dialogs(), "AlertDialog"), false);
+  assert.equal(find(dialogs(), "Textarea").props.value, text);
+  assert.equal(find(dialogs(), "Input").props.value, "");
+  assert.equal(find(dialogs(), "Input").props.autoFocus, true);
+  assert.ok(find(dialogs(), "Button", "Save").props.disabled, "It needs a name");
+
+  // Cancelling or closing an untouched selection leaves nothing behind.
+  press(dialogs(), "Cancel");
+  assert.equal(isOpen(dialogs(), "Dialog"), false);
+  select(text);
+  find(dialogs(), "Dialog").props.onOpenChange(false);
+  assert.equal(isOpen(dialogs(), "Dialog"), false);
+  assert.equal(find(view(), "form"), undefined);
+  assert.equal(storage.data.get(key), "[]");
+
+  // Closing keeps an edit in progress, and the view's own form never reopens this dialog.
+  select(text);
+  find(dialogs(), "Input").props.onChange({ target: { value: "Mine" } });
+  find(dialogs(), "Dialog").props.onOpenChange(false);
+  assert.equal(find(view(), "Input").props.value, "Mine");
+  press(view(), "Discard");
+  press(view(), "Add instruction");
+  assert.match(say(view()), /ask an agent in any chat.*Save as instruction/);
+  assert.equal(isOpen(dialogs(), "Dialog"), false);
+
+  select(text);
+  assert.equal(isOpen(dialogs(), "AlertDialog"), false, "An empty form is replaced without asking");
+  find(dialogs(), "Input").props.onChange({ target: { value: "Mine" } });
+  find(dialogs(), "form").props.onSubmit({ preventDefault() {} });
+  assert.equal(isOpen(dialogs(), "Dialog"), false);
+  const [saved] = read(storage);
+  assert.deepEqual([saved.name, saved.text], ["Mine", text]);
+  assert.ok(find(menu({}), "span", "Mine"));
+});
+
+test("selected text replaces an unfinished edit only after confirming", async (t) => {
+  const storage = memory(JSON.stringify([first]));
+  const { dialogs, select, view } = await load(t, storage);
+  press(view(), "Edit");
+  find(view(), "Input").props.onChange({ target: { value: "Half done" } });
+  select("New text");
+  assert.equal(isOpen(dialogs(), "AlertDialog"), true);
+  assert.equal(isOpen(dialogs(), "Dialog"), false);
+  find(dialogs(), "AlertDialog").props.onOpenChange(false);
+  assert.equal(isOpen(dialogs(), "AlertDialog"), false);
+  assert.equal(isOpen(dialogs(), "Dialog"), false);
+  assert.equal(find(view(), "Input").props.value, "Half done", "Keep editing changes nothing");
+
+  select("New text");
+  press(dialogs(), "Replace");
+  assert.equal(isOpen(dialogs(), "AlertDialog"), false);
+  assert.equal(isOpen(dialogs(), "Dialog"), true);
+  assert.equal(find(dialogs(), "Textarea").props.value, "New text");
+  assert.equal(find(dialogs(), "Input").props.value, "");
+  assert.deepEqual(read(storage), [first], "The saved instruction is unchanged");
+});
+
+test("selected text waits for damaged data to be dealt with", async (t) => {
+  const storage = memory("{broken");
+  const { dialogs, select } = await load(t, storage);
+  select("New text");
+  assert.equal(isOpen(dialogs(), "Dialog"), true);
+  assert.match(say(dialogs()), /can’t be read/);
+  assert.equal(find(dialogs(), "form"), undefined);
+  assert.equal(storage.data.get(key), "{broken");
+  press(dialogs(), "Delete");
+  assert.equal(storage.data.size, 0);
+  assert.equal(find(dialogs(), "Textarea").props.value, "New text");
 });
