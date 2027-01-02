@@ -75,7 +75,7 @@ Until its first release, a plugin offers every change on `main`. Anyone can also
 
 Start a compiled plugin with the [React surface template](templates/react-surface/). It includes a browser preview, TypeScript checks and a Vite build. The template, Fide and Markdown Outline use [t3code-plugins-sdk](https://plugins.christopherlally.com/plugins-sdk). Before sharing a build, [check its host imports](https://plugins.christopherlally.com/plugins-sdk#check-frontend-compatibility) and test it in Desktop.
 
-Each frontend release checks each plugin’s released bundle, or the one on this catalog’s `main` branch if it has no release. This includes unlisted plugins and the React starter. A missing static import or missing SDK import metadata in a plugin that requests host modules blocks publication. See [how to run the check locally](https://github.com/ChrisLally/t3code-plugins/blob/main/AGENTS.md#publishing-the-frontend).
+Each frontend release checks each plugin’s released bundle, or the one on this catalog’s `main` branch if it has no release. This includes unlisted plugins and the React starter. A missing static import or missing SDK import metadata in a plugin that requests host modules blocks publication. To run the check yourself, commit your changes here, build the frontend, then run `node apps/web/scripts/check-catalog.mjs apps/web/dist/plugin-host.json /absolute/path/to/t3code-plugin-catalog` from the frontend checkout.
 
 ### What each plugin uses
 

@@ -1,6 +1,6 @@
 # Markdown Outline
 
-Open **Outline** from a thread’s right panel. To use it in a dialog, turn on **Left sidebar** in **Settings → Plugins → Markdown Outline → Settings → Views** and set **Sidebar opens** to **Dialog**. It starts with `README.md` and checks `docs/README.md` if T3 cannot resolve the root file. Click the filename to choose a recent file or enter a workspace-relative `.md` or `.markdown` path. The dropdown searches the current checkout. If search is unavailable, enter the path directly or update the plugins frontend. Recent paths stay in memory while the panel or dialog is open.
+Open **Outline** from a thread’s right panel. To use it in a dialog, turn on **Left sidebar** in **Settings → Plugins → Markdown Outline → Settings → Views** and set **Open by default in** to **Dialog**. It starts with `README.md` and checks `docs/README.md` if T3 cannot resolve the root file. Click the filename to choose a recent file or enter a workspace-relative `.md` or `.markdown` path. The dropdown searches the current checkout. If search is unavailable, enter the path directly or update the plugins frontend. Recent paths stay in memory while the panel or dialog is open.
 
 ## Navigate and edit
 
