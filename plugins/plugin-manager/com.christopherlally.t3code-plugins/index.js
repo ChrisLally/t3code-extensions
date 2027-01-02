@@ -1,4 +1,4 @@
-// @t3-plugin-imports {"lucide-react":["BlocksIcon","ChevronLeftIcon","ChevronRightIcon","CodeIcon","EllipsisIcon","ExpandIcon","ExternalLinkIcon","FolderOpenIcon","GitBranchIcon","ImageIcon","ImageUpIcon","LayoutGridIcon","MoonIcon","PlusIcon","RefreshCwIcon","RotateCcwIcon","SearchIcon","ServerIcon","SettingsIcon","SmileIcon","StoreIcon","SunIcon","Trash2Icon","WrapTextIcon"],"react":["Suspense","useEffect","useRef","useState"],"react/jsx-runtime":["Fragment","jsx","jsxs"],"~/components/AppRouteModal":["AppRouteModalClose"],"~/components/ProjectFavicon":["ProjectIconGlyph"],"~/components/WorkspaceBreadcrumb":["WorkspaceBreadcrumb","WorkspaceBreadcrumbItem","WorkspaceBreadcrumbSeparator","WorkspaceBreadcrumbText"],"~/components/diffs/StyledDiffCodeView":["StyledDiffCodeView"],"~/components/files/fileSurfaceChrome":["FileSurfaceAction"],"~/components/settings/SettingsGroup":["SettingsGroup"],"~/components/settings/settingsLayout":["SettingResetButton","SettingsRow","SettingsSection"],"~/components/ui/alert-dialog":["AlertDialog","AlertDialogClose","AlertDialogDescription","AlertDialogFooter","AlertDialogHeader","AlertDialogPopup","AlertDialogTitle"],"~/components/ui/badge":["Badge"],"~/components/ui/button":["Button","InlineButton"],"~/components/ui/checkbox":["Checkbox"],"~/components/ui/collapsible":["Collapsible","CollapsiblePanel","CollapsibleTrigger"],"~/components/ui/dialog":["Dialog","DialogDescription","DialogHeader","DialogPanel","DialogPopup","DialogTitle","DialogTrigger"],"~/components/ui/input":["Input"],"~/components/ui/input-group":["InputGroup","InputGroupAddon","InputGroupInput"],"~/components/ui/menu":["Menu","MenuCheckboxItem","MenuGroup","MenuGroupLabel","MenuItem","MenuPopup","MenuSeparator","MenuTrigger"],"~/components/ui/select":["Select","SelectItem","SelectPopup","SelectTrigger","SelectValue"],"~/components/ui/shared-tooltip":["SharedTooltipTrigger"],"~/components/ui/sidebar":["SidebarMenuButton","SidebarMenuItem"],"~/components/ui/spinner":["Spinner"],"~/components/ui/switch":["Switch"],"~/components/ui/table":["Table","TableBody","TableCell","TableHead","TableHeader","TableRow"],"~/components/ui/toast":["toastManager"],"~/components/ui/toggle-group":["ToggleGroup","ToggleGroupItem"],"~/components/ui/tooltip":["Tooltip","TooltipPopup","TooltipTrigger"],"~/hooks/useSettings":["useClientSettings"],"~/hooks/useTheme":["useTheme"],"~/lib/diffRendering":["useDiffThemeName"],"~/lib/syntaxHighlighting":["PREFERRED_HIGHLIGHTER"],"~/lib/utils":["cn"],"~/plugins/AgentTaskDialog":["AgentTaskDialog"],"~/plugins/DialogSidebar":["DialogNavItem","DialogSidebar"],"~/plugins/PluginBoundary":["PluginBoundary"],"~/plugins/PluginDevelopment":["useDevelopmentControls","useDevelopmentReview"],"~/plugins/PluginViewIcon":["PluginViewIcon"],"~/plugins/SourceFileBrowser":["SourceFileBrowser","SourceMarkdown","SourcePreview"],"~/plugins/SourceFileHeader":["SourceEditorPicker","useSourceEditorPickerConfig"],"~/plugins/ToolDetailDialog":["ToolDetailPopup"],"~/plugins/appearance":["appearanceToggles","useAppearancePreferences"],"~/plugins/automaticUpdates":["checkInstalledUpdate","checkPluginUpdates","checkedUpdate","useAutomaticChecks","useAvailableUpdates","usePluginUpdatesOff"],"~/plugins/catalog":["catalogSearchText","describeUses","formatSourceUrlLabel","listUses","pluginDisplayName","pluginSourceWebUrl"],"~/plugins/checkout":["verifyCheckout"],"~/plugins/developmentSources":["findDevelopmentSources"],"~/plugins/environmentSource":["discoverEnvironmentPlugins","environmentSource","pluginHome"],"~/plugins/inspectablePackage":["preparedToPackage"],"~/plugins/installSource":["clientEditSource","discoverCatalog","environmentDirectory","folderSource","githubSource","inspectSource","ownerChange","readCatalogLogo"],"~/plugins/managerDiff":["prepareDiff"],"~/plugins/managerHost":["ApproveDevelopment","ApproveEnable","ApproveInstall","IncludeInUpdates","isAbsolutePath","pluginCompatibilityError","pluginIconUrl","pluginManagement","runningPlugin","useLocalEnvironmentId","usePluginState","usePlugins"],"~/plugins/savedSources":["acceptTransfer","address","changeLibraries","defaultCatalog","defaultLibrary","libraryId","loadLibrary","readLibraries","resetLibraries","samePluginOrigin","setDefaultCatalog"],"~/plugins/threadDetails":["setThreadDetail","useThreadDetailChoices"],"~/plugins/usePluginSourceLocation":["usePluginFolderLocation","usePluginSourceLocation"],"~/plugins/viewIcons":["IconPickerDialog","readIconImage","saveViewIconChoice","useViewIconChoice"],"~/plugins/views":["pluginViews","surfacePluginId","useSidebarActions","useViewChoices","viewOptions"],"~/state/entities":["readProjects"],"~/state/environments":["useConnectedEnvironmentIds","useEnvironmentConnected","useEnvironmentConnectedWithConfig","useEnvironmentLabel"],"~/state/filesystem":["filesystemEnvironment","useFilesystemReadAccess"],"~/state/query":["useEnvironmentQuery"]}
+// @t3-plugin-imports {"@dnd-kit/core":["DndContext","PointerSensor","closestCenter","useSensor","useSensors"],"@dnd-kit/modifiers":["restrictToHorizontalAxis"],"@dnd-kit/sortable":["SortableContext","horizontalListSortingStrategy","useSortable"],"@dnd-kit/utilities":["CSS"],"lucide-react":["BlocksIcon","ChevronLeftIcon","ChevronRightIcon","CodeIcon","EllipsisIcon","ExpandIcon","ExternalLinkIcon","FolderOpenIcon","GitBranchIcon","ImageIcon","ImageUpIcon","LayoutGridIcon","MoonIcon","PlusIcon","RefreshCwIcon","RotateCcwIcon","SearchIcon","ServerIcon","SettingsIcon","SmileIcon","StoreIcon","SunIcon","Trash2Icon","WrapTextIcon"],"react":["Suspense","useEffect","useRef","useState"],"react/jsx-runtime":["Fragment","jsx","jsxs"],"~/components/AppRouteModal":["AppRouteModalClose"],"~/components/ProjectFavicon":["ProjectIconGlyph"],"~/components/WorkspaceBreadcrumb":["WorkspaceBreadcrumb","WorkspaceBreadcrumbItem","WorkspaceBreadcrumbSeparator","WorkspaceBreadcrumbText"],"~/components/diffs/StyledDiffCodeView":["StyledDiffCodeView"],"~/components/files/fileSurfaceChrome":["FileSurfaceAction"],"~/components/settings/SettingsGroup":["SettingsGroup"],"~/components/settings/settingsLayout":["SettingResetButton","SettingsRow","SettingsSection"],"~/components/ui/alert-dialog":["AlertDialog","AlertDialogClose","AlertDialogDescription","AlertDialogFooter","AlertDialogHeader","AlertDialogPopup","AlertDialogTitle"],"~/components/ui/badge":["Badge"],"~/components/ui/button":["Button","InlineButton"],"~/components/ui/checkbox":["Checkbox"],"~/components/ui/collapsible":["Collapsible","CollapsiblePanel","CollapsibleTrigger"],"~/components/ui/dialog":["Dialog","DialogDescription","DialogHeader","DialogPanel","DialogPopup","DialogTitle","DialogTrigger"],"~/components/ui/input":["Input"],"~/components/ui/input-group":["InputGroup","InputGroupAddon","InputGroupInput"],"~/components/ui/menu":["Menu","MenuCheckboxItem","MenuGroup","MenuGroupLabel","MenuItem","MenuPopup","MenuSeparator","MenuTrigger"],"~/components/ui/select":["Select","SelectItem","SelectPopup","SelectTrigger","SelectValue"],"~/components/ui/shared-tooltip":["SharedTooltipTrigger"],"~/components/ui/sidebar":["SidebarMenuButton","SidebarMenuItem"],"~/components/ui/spinner":["Spinner"],"~/components/ui/switch":["Switch"],"~/components/ui/table":["Table","TableBody","TableCell","TableHead","TableHeader","TableRow"],"~/components/ui/toast":["toastManager"],"~/components/ui/toggle-group":["ToggleGroup","ToggleGroupItem"],"~/components/ui/tooltip":["Tooltip","TooltipPopup","TooltipTrigger"],"~/hooks/useSettings":["useClientSettings"],"~/hooks/useTheme":["useTheme"],"~/lib/diffRendering":["useDiffThemeName"],"~/lib/syntaxHighlighting":["PREFERRED_HIGHLIGHTER"],"~/lib/utils":["cn"],"~/plugins/AgentTaskDialog":["AgentTaskDialog"],"~/plugins/DialogSidebar":["DialogNavItem","DialogSidebar"],"~/plugins/PluginBoundary":["PluginBoundary"],"~/plugins/PluginDevelopment":["useDevelopmentControls","useDevelopmentReview"],"~/plugins/PluginViewIcon":["PluginViewIcon"],"~/plugins/SourceFileBrowser":["SourceFileBrowser","SourceMarkdown","SourcePreview"],"~/plugins/SourceFileHeader":["SourceEditorPicker","useSourceEditorPickerConfig"],"~/plugins/ToolDetailDialog":["ToolDetailPopup"],"~/plugins/appearance":["appearanceToggles","useAppearancePreferences"],"~/plugins/automaticUpdates":["checkInstalledUpdate","checkPluginUpdates","checkedUpdate","useAutomaticChecks","useAvailableUpdates","usePluginUpdatesOff"],"~/plugins/catalog":["catalogSearchText","describeUses","formatSourceUrlLabel","listUses","pluginDisplayName","pluginSourceWebUrl"],"~/plugins/checkout":["verifyCheckout"],"~/plugins/developmentSources":["findDevelopmentSources"],"~/plugins/environmentSource":["discoverEnvironmentPlugins","environmentSource","pluginHome"],"~/plugins/inspectablePackage":["preparedToPackage"],"~/plugins/installSource":["clientEditSource","discoverCatalog","environmentDirectory","folderSource","githubSource","inspectSource","ownerChange","readCatalogLogo"],"~/plugins/managerDiff":["prepareDiff"],"~/plugins/managerHost":["ApproveDevelopment","ApproveEnable","ApproveInstall","IncludeInUpdates","isAbsolutePath","pluginCompatibilityError","pluginIconUrl","pluginManagement","runningPlugin","useLocalEnvironmentId","usePluginState","usePlugins"],"~/plugins/savedSources":["acceptTransfer","address","changeLibraries","defaultCatalog","defaultLibrary","libraryId","loadLibrary","readLibraries","resetLibraries","samePluginOrigin","setDefaultCatalog"],"~/plugins/threadDetails":["setThreadDetail","useThreadDetailChoices"],"~/plugins/usePluginSourceLocation":["usePluginFolderLocation","usePluginSourceLocation"],"~/plugins/viewIcons":["IconPickerDialog","readIconImage","saveViewIconChoice","useViewIconChoice"],"~/plugins/views":["pluginViews","surfacePluginId","useSidebarActions","useViewChoices","viewOptions"],"~/state/entities":["readProjects"],"~/state/environments":["useConnectedEnvironmentIds","useEnvironmentConnected","useEnvironmentConnectedWithConfig","useEnvironmentLabel"],"~/state/filesystem":["filesystemEnvironment","useFilesystemReadAccess"],"~/state/query":["useEnvironmentQuery"]}
 export default function activate({ modules }) {
 	const { prepareDiff } = modules["~/plugins/managerDiff"];
 	const { BlocksIcon, ChevronLeftIcon, ChevronRightIcon, CodeIcon, EllipsisIcon, ExpandIcon, ExternalLinkIcon, FolderOpenIcon, GitBranchIcon, ImageIcon, ImageUpIcon, LayoutGridIcon, MoonIcon, PlusIcon, RefreshCwIcon, RotateCcwIcon, SearchIcon, ServerIcon, SettingsIcon, SmileIcon, StoreIcon, SunIcon, Trash2Icon, WrapTextIcon } = modules["lucide-react"];
@@ -59,6 +59,10 @@ export default function activate({ modules }) {
 	const { setThreadDetail, useThreadDetailChoices } = modules["~/plugins/threadDetails"];
 	const { Checkbox } = modules["~/components/ui/checkbox"];
 	const { Tooltip, TooltipPopup, TooltipTrigger } = modules["~/components/ui/tooltip"];
+	const { DndContext, PointerSensor, closestCenter, useSensor, useSensors } = modules["@dnd-kit/core"];
+	const { restrictToHorizontalAxis } = modules["@dnd-kit/modifiers"];
+	const { SortableContext, horizontalListSortingStrategy, useSortable } = modules["@dnd-kit/sortable"];
+	const { CSS } = modules["@dnd-kit/utilities"];
 	const { SidebarMenuButton, SidebarMenuItem } = modules["~/components/ui/sidebar"];
 	// src/updates/PluginDiffView.tsx
 	function PluginDiffView({ current, currentFormat, next }) {
@@ -2825,55 +2829,121 @@ Changes I want:
 		] });
 	}
 	// src/views/ViewControls.tsx
-	function ViewControls({ view, iconPicker, panel, sidebar, sidebarOpens, threadDetails, update }) {
-		return /* @__PURE__ */ jsxs("fieldset", {
-			className: "flex flex-wrap items-center gap-4 text-sm",
-			children: [
-				/* @__PURE__ */ jsx("legend", {
-					className: "mb-2 font-medium",
-					children: /* @__PURE__ */ jsxs("span", {
-						className: "flex items-center gap-2",
-						children: [iconPicker, view.title]
-					})
-				}),
-				view.places.includes("panel") && /* @__PURE__ */ jsxs("label", {
-					className: "flex items-center gap-2",
-					children: [/* @__PURE__ */ jsx(Checkbox, {
-						checked: panel,
-						onCheckedChange: (checked) => update({ panel: checked })
-					}), "Right panel tab"]
-				}),
-				/* @__PURE__ */ jsxs("label", {
-					className: "flex items-center gap-2",
-					children: [/* @__PURE__ */ jsx(Checkbox, {
-						checked: sidebar,
-						onCheckedChange: (checked) => update({ sidebar: checked })
-					}), "Left sidebar shortcut"]
-				}),
-				sidebar && view.places.length > 1 && /* @__PURE__ */ jsxs("label", { children: [
-					"Opens in",
-					" ",
-					/* @__PURE__ */ jsxs("select", {
-						className: "rounded border bg-background p-1",
-						value: sidebarOpens,
-						onChange: (e) => update({ sidebarOpens: e.target.value === "panel" ? "panel" : "dialog" }),
-						children: [/* @__PURE__ */ jsx("option", {
-							value: "panel",
+	var destinations = [{
+		value: "panel",
+		label: "Right panel"
+	}, {
+		value: "dialog",
+		label: "Dialog"
+	}];
+	var hasPanel = ({ view }) => view.places.includes("panel");
+	var hasChoice = ({ view }) => view.places.length > 1;
+	function Unsupported() {
+		return /* @__PURE__ */ jsxs("span", {
+			className: "text-muted-foreground/60",
+			children: [/* @__PURE__ */ jsx("span", {
+				"aria-hidden": true,
+				children: "–"
+			}), /* @__PURE__ */ jsx("span", {
+				className: "sr-only",
+				children: "Not supported"
+			})]
+		});
+	}
+	/** Columns appear only when at least one view supports them. */
+	function ViewControls({ rows }) {
+		const panel = rows.some(hasPanel);
+		const opens = rows.some(hasChoice);
+		const details = rows.some((row) => row.threadDetails);
+		return /* @__PURE__ */ jsx("div", {
+			style: { "--table-min-width": `${16 + (panel ? 6 : 0) + (opens ? 9 : 0) + (details ? 7 : 0)}rem` },
+			children: /* @__PURE__ */ jsxs(Table, {
+				layout: "fixed",
+				"aria-label": "Views",
+				children: [/* @__PURE__ */ jsx(TableHeader, { children: /* @__PURE__ */ jsxs(TableRow, {
+					className: "hover:bg-transparent",
+					children: [
+						/* @__PURE__ */ jsx(TableHead, {
+							scope: "col",
+							children: "View"
+						}),
+						/* @__PURE__ */ jsx(TableHead, {
+							scope: "col",
+							className: "w-24 text-center",
+							children: "Left sidebar"
+						}),
+						opens && /* @__PURE__ */ jsx(TableHead, {
+							scope: "col",
+							className: "w-36",
+							children: "Sidebar opens"
+						}),
+						panel && /* @__PURE__ */ jsx(TableHead, {
+							scope: "col",
+							className: "w-24 text-center",
 							children: "Right panel"
-						}), /* @__PURE__ */ jsx("option", {
-							value: "dialog",
-							children: "Dialog"
-						})]
-					})
-				] }),
-				threadDetails && /* @__PURE__ */ jsxs("label", {
-					className: "flex items-center gap-2",
-					children: [/* @__PURE__ */ jsx(Checkbox, {
-						checked: threadDetails.checked,
-						onCheckedChange: threadDetails.change
-					}), "Thread details"]
-				})
-			]
+						}),
+						details && /* @__PURE__ */ jsx(TableHead, {
+							scope: "col",
+							className: "w-28 text-center",
+							children: "Thread details"
+						})
+					]
+				}) }), /* @__PURE__ */ jsx(TableBody, { children: rows.map((row) => {
+					const { title } = row.view;
+					return /* @__PURE__ */ jsxs(TableRow, { children: [
+						/* @__PURE__ */ jsx(TableCell, { children: /* @__PURE__ */ jsxs("span", {
+							className: "flex min-w-0 items-center gap-2",
+							children: [row.iconPicker, /* @__PURE__ */ jsx("span", {
+								className: "truncate text-sm font-medium",
+								title,
+								children: title
+							})]
+						}) }),
+						/* @__PURE__ */ jsx(TableCell, {
+							className: "text-center",
+							children: /* @__PURE__ */ jsx(Checkbox, {
+								"aria-label": `Show ${title} in the left sidebar`,
+								className: "align-middle",
+								checked: row.sidebar,
+								onCheckedChange: (checked) => row.update({ sidebar: checked })
+							})
+						}),
+						opens && /* @__PURE__ */ jsx(TableCell, { children: hasChoice(row) ? /* @__PURE__ */ jsxs(Select, {
+							items: destinations,
+							value: row.sidebarOpens,
+							disabled: !row.sidebar,
+							onValueChange: (next) => next && row.update({ sidebarOpens: next }),
+							children: [/* @__PURE__ */ jsx(SelectTrigger, {
+								size: "xs",
+								className: "min-w-0",
+								"aria-label": `Where the ${title} sidebar shortcut opens`,
+								children: /* @__PURE__ */ jsx(SelectValue, {})
+							}), /* @__PURE__ */ jsx(SelectPopup, { children: destinations.map(({ value, label }) => /* @__PURE__ */ jsx(SelectItem, {
+								value,
+								children: label
+							}, value)) })]
+						}) : /* @__PURE__ */ jsx(Unsupported, {}) }),
+						panel && /* @__PURE__ */ jsx(TableCell, {
+							className: "text-center",
+							children: hasPanel(row) ? /* @__PURE__ */ jsx(Checkbox, {
+								"aria-label": `Show ${title} in the right panel menu`,
+								className: "align-middle",
+								checked: row.panel,
+								onCheckedChange: (checked) => row.update({ panel: checked })
+							}) : /* @__PURE__ */ jsx(Unsupported, {})
+						}),
+						details && /* @__PURE__ */ jsx(TableCell, {
+							className: "text-center",
+							children: row.threadDetails ? /* @__PURE__ */ jsx(Checkbox, {
+								"aria-label": `Show ${title} in Thread details`,
+								className: "align-middle",
+								checked: row.threadDetails.checked,
+								onCheckedChange: row.threadDetails.change
+							}) : /* @__PURE__ */ jsx(Unsupported, {})
+						})
+					] }, row.id);
+				}) })]
+			})
 		});
 	}
 	// src/views/ViewSettings.tsx
@@ -2881,33 +2951,30 @@ Changes I want:
 		const { catalog } = usePluginState();
 		const details = useThreadDetailChoices();
 		const [choices, set] = useViewChoices();
-		return viewOptions(plugin, choices).map(({ id, view, panel, sidebar, sidebarOpens }) => {
-			function update(patch) {
-				set((current) => ({
-					...current,
-					[id]: {
-						...current[id],
-						...patch
-					}
-				}));
-			}
-			return /* @__PURE__ */ jsx(ViewControls, {
-				view,
-				iconPicker: catalog && /* @__PURE__ */ jsx(ViewIconPicker, {
-					installation: catalog.installation,
-					id,
-					title: view.title
-				}),
-				threadDetails: "ThreadDetails" in view && view.ThreadDetails ? {
-					checked: details[id] === true,
-					change: (checked) => setThreadDetail(id, checked)
-				} : void 0,
-				panel,
-				sidebar,
-				sidebarOpens,
-				update
-			}, id);
-		});
+		const rows = viewOptions(plugin, choices).map(({ id, view, panel, sidebar, sidebarOpens }) => ({
+			id,
+			view,
+			panel,
+			sidebar,
+			sidebarOpens,
+			iconPicker: catalog && /* @__PURE__ */ jsx(ViewIconPicker, {
+				installation: catalog.installation,
+				id,
+				title: view.title
+			}),
+			threadDetails: "ThreadDetails" in view && view.ThreadDetails ? {
+				checked: details[id] === true,
+				change: (checked) => setThreadDetail(id, checked)
+			} : void 0,
+			update: (patch) => set((current) => ({
+				...current,
+				[id]: {
+					...current[id],
+					...patch
+				}
+			}))
+		}));
+		return /* @__PURE__ */ jsx(ViewControls, { rows });
 	}
 	// src/installed/PluginSettings.tsx
 	function PluginSettings({ selected, clientSnapshot, disabled, run, requestRemoval, setTask, draft, onDraft }) {
@@ -3930,33 +3997,66 @@ Changes I want:
 		] });
 	}
 	// src/views/SidebarItems.tsx
-	function SidebarItems({ manage }) {
-		const { actions, setVisible } = useSidebarActions();
-		return /* @__PURE__ */ jsxs(Fragment, { children: [actions.filter((item) => item.defaultSidebar || item.sidebarConfigured).map((item) => /* @__PURE__ */ jsx(MenuCheckboxItem, {
-			indicatorPlacement: "end",
-			checked: item.sidebar,
-			onCheckedChange: (checked) => setVisible(item.id, checked),
-			children: /* @__PURE__ */ jsxs("span", {
-				className: "flex items-center gap-2 text-muted-foreground [&_svg]:size-3.5",
-				children: [/* @__PURE__ */ jsx(ViewIcon, { id: item.id }), /* @__PURE__ */ jsx("span", {
-					className: "text-foreground",
-					children: item.view.title
-				})]
+	function SidebarItems({ manage, entry }) {
+		const { actions, visible, setVisible, move } = useSidebarActions();
+		const index = visible.findIndex((item) => item.id === entry);
+		const moves = [
+			{
+				label: "Move to start",
+				to: 0
+			},
+			{
+				label: "Move left",
+				to: index - 1
+			},
+			{
+				label: "Move right",
+				to: index + 1
+			}
+		];
+		return /* @__PURE__ */ jsxs(Fragment, { children: [
+			actions.filter((item) => item.defaultSidebar || item.sidebarConfigured).map((item) => /* @__PURE__ */ jsx(MenuCheckboxItem, {
+				indicatorPlacement: "end",
+				checked: item.sidebar,
+				onCheckedChange: (checked) => setVisible(item.id, checked),
+				children: /* @__PURE__ */ jsxs("span", {
+					className: "flex items-center gap-2 text-muted-foreground [&_svg]:size-3.5",
+					children: [/* @__PURE__ */ jsx(ViewIcon, { id: item.id }), /* @__PURE__ */ jsx("span", {
+						className: "text-foreground",
+						children: item.view.title
+					})]
+				})
+			}, item.id)),
+			entry && index >= 0 && visible.length > 1 && /* @__PURE__ */ jsxs(Fragment, { children: [
+				/* @__PURE__ */ jsx(MenuSeparator, {}),
+				moves.map(({ label, to }) => {
+					const target = visible[to];
+					return /* @__PURE__ */ jsx(MenuItem, {
+						disabled: !target || to === index,
+						onClick: () => target && move(entry, target.id),
+						children: label
+					}, label);
+				}),
+				/* @__PURE__ */ jsx(MenuSeparator, {})
+			] }),
+			/* @__PURE__ */ jsx(MenuItem, {
+				onClick: manage,
+				children: "Manage plugin views…"
 			})
-		}, item.id)), /* @__PURE__ */ jsx(MenuItem, {
-			onClick: manage,
-			children: "Manage plugin views…"
-		})] });
+		] });
 	}
 	// src/views/SidebarShortcuts.tsx
-	function SidebarShortcuts({ items }) {
-		const labelOf = (item) => item.disabled ? `${item.title} (open a chat first)` : item.title;
-		const inlineLimit = 3;
-		const count = items.length > inlineLimit ? 2 : inlineLimit;
-		const inline = items.slice(0, count);
-		const overflow = items.slice(count);
-		return /* @__PURE__ */ jsxs(Fragment, { children: [inline.map((item) => /* @__PURE__ */ jsx(SidebarMenuItem, {
-			className: "min-w-0 *:max-w-full",
+	var labelOf = (item) => item.disabled ? `${item.title} (open a chat first)` : item.title;
+	function SortableShortcut({ item }) {
+		const { listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: item.id });
+		return /* @__PURE__ */ jsx(SidebarMenuItem, {
+			ref: setNodeRef,
+			...listeners,
+			style: {
+				transform: CSS.Translate.toString(transform),
+				transition
+			},
+			className: isDragging ? "z-10 min-w-0 *:max-w-full" : "min-w-0 *:max-w-full",
 			"data-sidebar-entry": item.id,
 			children: /* @__PURE__ */ jsx(SharedTooltipTrigger, {
 				render: /* @__PURE__ */ jsx(SidebarMenuButton, {
@@ -3969,22 +4069,52 @@ Changes I want:
 				}),
 				label: labelOf(item)
 			})
-		}, item.id)), overflow.length > 0 && /* @__PURE__ */ jsx(SidebarMenuItem, {
+		});
+	}
+	function SidebarShortcuts({ items, move }) {
+		const [overflowOpen, setOverflowOpen] = useState(false);
+		const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
+		const inlineLimit = 3;
+		const count = items.length > inlineLimit ? 2 : inlineLimit;
+		const inline = items.slice(0, count);
+		const overflow = items.slice(count);
+		const handleDragEnd = ({ active, over }) => {
+			if (over && active.id !== over.id) move(String(active.id), String(over.id));
+		};
+		return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(DndContext, {
+			accessibility: { container: document.body },
+			sensors,
+			collisionDetection: closestCenter,
+			modifiers: [restrictToHorizontalAxis],
+			onDragEnd: handleDragEnd,
+			children: /* @__PURE__ */ jsx(SortableContext, {
+				items: inline.map((item) => item.id),
+				strategy: horizontalListSortingStrategy,
+				children: inline.map((item) => /* @__PURE__ */ jsx(SortableShortcut, { item }, item.id))
+			})
+		}), overflow.length > 0 && /* @__PURE__ */ jsx(SidebarMenuItem, {
 			className: "min-w-0 *:max-w-full",
 			"data-sidebar-entry": "plugin-overflow",
-			children: /* @__PURE__ */ jsxs(Menu, { children: [/* @__PURE__ */ jsx(MenuTrigger, { render: /* @__PURE__ */ jsx(SidebarMenuButton, {
-				"aria-label": "More plugin actions",
-				size: "icon",
-				children: /* @__PURE__ */ jsx(EllipsisIcon, {})
-			}) }), /* @__PURE__ */ jsx(MenuPopup, {
-				align: "start",
-				side: "top",
-				children: overflow.map((item) => /* @__PURE__ */ jsxs(MenuItem, {
-					disabled: item.disabled,
-					onClick: item.onClick,
-					children: [/* @__PURE__ */ jsx(ViewIcon, { id: item.id }), labelOf(item)]
-				}, item.id))
-			})] })
+			children: /* @__PURE__ */ jsxs(Menu, {
+				open: overflowOpen,
+				onOpenChange: setOverflowOpen,
+				children: [/* @__PURE__ */ jsx(MenuTrigger, { render: /* @__PURE__ */ jsx(SidebarMenuButton, {
+					"aria-label": "More plugin actions",
+					size: "icon",
+					children: /* @__PURE__ */ jsx(EllipsisIcon, {})
+				}) }), /* @__PURE__ */ jsx(MenuPopup, {
+					align: "start",
+					side: "top",
+					children: overflow.map((item) => /* @__PURE__ */ jsxs(MenuItem, {
+						"data-sidebar-entry": item.id,
+						disabled: item.disabled,
+						className: "data-disabled:pointer-events-auto",
+						onClick: item.onClick,
+						onContextMenu: () => setOverflowOpen(false),
+						children: [/* @__PURE__ */ jsx(ViewIcon, { id: item.id }), labelOf(item)]
+					}, item.id))
+				})]
+			})
 		})] });
 	}
 	// src/views/PanelItems.tsx

@@ -87,16 +87,22 @@ function Preview() {
       {selected === manifest.name && <p>Plugin Manager is required and always enabled.</p>}
       {current?.enabled && (
         <ViewControls
-          iconPicker={
-            <ViewIconPicker
-              installation="preview"
-              id={`plugin:${selected}/main`}
-              title={current.title ?? selected}
-            />
-          }
-          view={{ title: current.title ?? selected, places: ["panel", "dialog"] }}
-          {...controls}
-          update={(patch) => setOptions({ ...options, [selected]: { ...controls, ...patch } })}
+          rows={[
+            {
+              id: selected,
+              iconPicker: (
+                <ViewIconPicker
+                  installation="preview"
+                  id={`plugin:${selected}/main`}
+                  title={current.title ?? selected}
+                />
+              ),
+              view: { title: current.title ?? selected, places: ["panel", "dialog"] },
+              ...controls,
+              update: (patch) =>
+                setOptions({ ...options, [selected]: { ...controls, ...patch } }),
+            },
+          ]}
         />
       )}
     </div>

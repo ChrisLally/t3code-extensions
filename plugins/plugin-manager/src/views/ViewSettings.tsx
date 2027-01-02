@@ -8,29 +8,24 @@ export function ViewSettings({ plugin }: { plugin: FrontendPlugin }) {
   const { catalog } = usePluginState();
   const details = useThreadDetailChoices();
   const [choices, set] = useViewChoices();
-  return viewOptions(plugin, choices).map(({ id, view, panel, sidebar, sidebarOpens }) => {
-    function update(patch: NonNullable<PluginView["defaults"]>) {
-      set((current) => ({ ...current, [id]: { ...current[id], ...patch } }));
-    }
-    return (
-      <ViewControls
-        key={id}
-        view={view}
-        iconPicker={
-          catalog && (
-            <ViewIconPicker installation={catalog.installation} id={id} title={view.title} />
-          )
-        }
-        threadDetails={
-          "ThreadDetails" in view && view.ThreadDetails
-            ? { checked: details[id] === true, change: (checked) => setThreadDetail(id, checked) }
-            : undefined
-        }
-        panel={panel}
-        sidebar={sidebar}
-        sidebarOpens={sidebarOpens}
-        update={update}
-      />
-    );
-  });
+  const rows = viewOptions(plugin, choices).map(({ id, view, panel, sidebar, sidebarOpens }) => ({
+    id,
+    view,
+    panel,
+    sidebar,
+    sidebarOpens,
+    iconPicker: catalog && (
+      <ViewIconPicker installation={catalog.installation} id={id} title={view.title} />
+    ),
+    threadDetails:
+      "ThreadDetails" in view && view.ThreadDetails
+        ? {
+            checked: details[id] === true,
+            change: (checked: boolean) => setThreadDetail(id, checked),
+          }
+        : undefined,
+    update: (patch: NonNullable<PluginView["defaults"]>) =>
+      set((current) => ({ ...current, [id]: { ...current[id], ...patch } })),
+  }));
+  return <ViewControls rows={rows} />;
 }

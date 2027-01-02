@@ -67,7 +67,7 @@ test("catalog entries point to matching plugin manifests", async () => {
   assert.ok(names.has("project-notes"));
 });
 
-test("Plugin Manager is a private release outside marketplace discovery", async () => {
+test("Plugin Manager is a private release outside marketplace discovery", async (t) => {
   const root = new URL("./plugins/plugin-manager/", import.meta.url);
   const manifest = await json(new URL("plugin.json", root));
   assert.equal(manifest.name, "plugin-manager");
@@ -87,22 +87,27 @@ test("Plugin Manager is a private release outside marketplace discovery", async 
   const untouched = { id:"plugin:other/main", view:{title:"Other"}, sidebar:false };
   const standard = { id:"plugin:default/main", view:{title:"Default"}, sidebar:false, defaultSidebar:true };
   const actions = [counter, untouched, standard];
+  const moved = [];
   modules["~/plugins/views"].useSidebarActions = () => ({
-    actions, setVisible(id, value) {
+    actions, visible: actions.filter(({sidebar}) => sidebar), move: (...args) => moved.push(args), setVisible(id, value) {
       assert.equal(id, counter.id);
       counter.sidebar = value;
     },
   });
   const element = (type, props, key) => ({type, props, key});
   modules["react/jsx-runtime"] = { jsx: element, jsxs: element };
+  Object.assign(modules.react, {useState: value => [value, () => {}]});
+  Object.assign(modules["@dnd-kit/core"], {useSensor: () => ({}), useSensors: () => []});
+  globalThis.document = {body: {}};
+  t.after(() => delete globalThis.document);
   const ui = activate({modules});
   for (const name of ["Panel", "SidebarItems", "SidebarShortcuts", "PanelItems", "Appearance", "Notification", "ViewIcon", "ViewDialog", "DiffView"]) {
     assert.equal(typeof ui[name], "function", name);
   }
   let managed = 0;
-  const menu = () => ui.SidebarItems({manage: () => managed++}).props.children;
+  const menu = (entry) => ui.SidebarItems({entry, manage: () => managed++}).props.children;
   const SidebarItems = () => menu()[0];
-  menu()[1].props.onClick();
+  menu()[2].props.onClick();
   assert.equal(managed, 1);
   let closed = 0;
   const dialog = ui.ViewDialog({title:"Counter",html:true,children:"view",close:()=>closed++});
@@ -119,6 +124,15 @@ test("Plugin Manager is a private release outside marketplace discovery", async 
   unchecked[0].props.onCheckedChange(true);
   assert.equal(SidebarItems()[0].props.checked, true);
 
+  assert.ok(!menu("usage")[1], "T3's own entries can't move");
+  assert.ok(!menu(counter.id)[1], "A lone shortcut has nowhere to go");
+  standard.sidebar = untouched.sidebar = true;
+  const moves = entry => menu(entry)[1].props.children[1];
+  assert.deepEqual(moves(counter.id).map(item => item.props.disabled), [true, true, false]);
+  assert.deepEqual(moves(standard.id).map(item => item.props.disabled), [false, false, true]);
+  for (const item of moves(standard.id).slice(0, 2)) item.props.onClick();
+  assert.deepEqual(moved, [[standard.id, counter.id], [standard.id, untouched.id]]);
+
   const opened = [];
   const items = ["a", "b", "c", "d"].map(id => ({id, title: id, onClick: () => opened.push(id)}));
   for (const place of ["menu", "launcher"]) {
@@ -127,9 +141,15 @@ test("Plugin Manager is a private release outside marketplace discovery", async 
     rows[1].props.onClick();
   }
   assert.deepEqual(opened, ["b", "b"]);
-  const shortcuts = count => ui.SidebarShortcuts({items:items.slice(0, count)}).props.children;
-  assert.equal(shortcuts(3)[0].length, 3);
-  const [inline, overflow] = shortcuts(4);
+  const shortcuts = count => ui.SidebarShortcuts({items:items.slice(0, count), move: (...args) => moved.push(args)}).props.children;
+  const inlineOf = ([drag]) => drag.props.children.props.children;
+  assert.equal(inlineOf(shortcuts(3)).length, 3);
+  const [drag, overflow] = shortcuts(4);
+  const inline = inlineOf([drag]);
+  moved.length = 0;
+  drag.props.onDragEnd({active: {id: "a"}, over: null});
+  drag.props.onDragEnd({active: {id: "a"}, over: {id: "b"}});
+  assert.deepEqual(moved, [["a", "b"]]);
   assert.deepEqual(inline.map(row => row.key), ["a", "b"]);
   assert.equal(overflow.props["data-sidebar-entry"], "plugin-overflow");
 });
