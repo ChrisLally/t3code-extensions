@@ -1,11 +1,23 @@
 import type { FrontendPlugin } from "t3code-plugins-sdk/types";
 import { InstructionsMenu } from "./InstructionsMenu";
-import { InstructionsSettings } from "./InstructionsSettings";
+import { InstructionsView } from "./InstructionsView";
 
 export default function activate(): FrontendPlugin {
   return {
     id: "saved-instructions",
-    SettingsPanel: InstructionsSettings,
-    contribute: { composerActions: [{ id: "menu", value: InstructionsMenu }] },
+    contribute: {
+      composerActions: [{ id: "menu", value: InstructionsMenu }],
+      views: [
+        {
+          id: "manage",
+          title: "Saved Instructions",
+          icon: "message-square-text",
+          Component: InstructionsView,
+          needsChat: false,
+          // A panel needs a chat, so the shortcut opens the dialog, which works anywhere.
+          defaults: { sidebar: true, sidebarOpens: "dialog" },
+        },
+      ],
+    },
   };
 }

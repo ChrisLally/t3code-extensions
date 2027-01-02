@@ -125,7 +125,7 @@
         "license": "MIT",
         "extensions": {
           "com.christopherlally.t3code-plugins": {
-            "minFrontendVersion": "0.0.0-20270101.28",
+            "minFrontendVersion": "0.0.0-20270102.31",
             "hostModules": true,
             "icon": {
               "mask": "com.christopherlally.t3code-plugins/mark.png"
@@ -134,7 +134,7 @@
               {
                 "light": "com.christopherlally.t3code-plugins/screenshots/menu-light.png",
                 "dark": "com.christopherlally.t3code-plugins/screenshots/menu-dark.png",
-                "alt": "Illustration of the Saved Instructions menu open above a message, with three sample instructions"
+                "alt": "Illustration of the Saved Instructions menu open above a message, with three sample instructions and Edit instructions below them"
               }
             ],
             "uses": [
