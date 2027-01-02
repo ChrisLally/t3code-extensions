@@ -442,49 +442,14 @@ function Q() {
 function $(e) {
 	return e.place === "dialog" ? /* @__PURE__ */ C(Z, { close: e.close }) : /* @__PURE__ */ C(Z, {});
 }
-function ee({ className: e }) {
-	return /* @__PURE__ */ w("svg", {
-		"aria-hidden": !0,
-		className: e,
-		viewBox: "0 0 24 24",
-		fill: "none",
-		stroke: "currentColor",
-		strokeWidth: 2,
-		strokeLinecap: "round",
-		strokeLinejoin: "round",
-		children: [
-			/* @__PURE__ */ C("path", { d: "M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" }),
-			/* @__PURE__ */ C("circle", {
-				cx: "13.5",
-				cy: "6.5",
-				r: ".5"
-			}),
-			/* @__PURE__ */ C("circle", {
-				cx: "17.5",
-				cy: "10.5",
-				r: ".5"
-			}),
-			/* @__PURE__ */ C("circle", {
-				cx: "6.5",
-				cy: "12.5",
-				r: ".5"
-			}),
-			/* @__PURE__ */ C("circle", {
-				cx: "8.5",
-				cy: "7.5",
-				r: ".5"
-			})
-		]
-	});
-}
-function te() {
+function ee() {
 	return {
 		id: "themes",
 		Runtime: Q,
 		contribute: { views: [{
 			id: "gallery",
 			title: "Themes",
-			icon: ee,
+			icon: "palette",
 			Component: $,
 			places: ["panel", "dialog"],
 			needsChat: !1,
@@ -498,6 +463,6 @@ function te() {
 }
 
 
-return te;
+return ee;
 })(__host("react"),__host("~/components/settings/themeEditorStore"),__host("~/components/ui/dialog"),__host("~/components/ui/toast"),__host("~/hooks/useTheme"),__host("~/themePalette"),__host("react/jsx-runtime"));
 export default function activate(context) { return __t3PluginFactory(context); }
