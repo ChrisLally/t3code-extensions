@@ -18,7 +18,7 @@ Your message and ticks stay when you switch tabs or chats, but not when T3 Code 
 
 **Push** sends your commits straight to the current branch, including `main`, without asking again. A branch that isn’t on the remote yet is published.
 
-**Pull** works only when your branch has no commits of its own to push. If both sides have new commits, merge or rebase in a terminal first.
+**Pull** works only when your branch has no commits of its own to push. If both sides have new commits, merge or rebase in a terminal first. Pull also stops if the branch changed since the panel last read it.
 
 “Committed, but not pushed” means your commit is safe on this machine. Fix the cause, then choose **Push**.
 
