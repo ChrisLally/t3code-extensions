@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { SettingsIcon } from "lucide-react";
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
 import {
@@ -106,6 +105,7 @@ export function InstalledList({
 }: {
   updates?: readonly { id: string; included: boolean }[];
   manager: {
+    logo: ReactNode;
     version: string;
     description: string;
     source: SourceLabel;
@@ -168,7 +168,7 @@ export function InstalledList({
             description={manager.description}
             source={manager.source}
             open={() => open("plugin-manager")}
-            logo={<SettingsIcon aria-hidden className="size-5 shrink-0 text-muted-foreground" />}
+            logo={manager.logo}
             status={
               <>
                 {manager.development === "running" && <Badge variant="info">Development</Badge>}

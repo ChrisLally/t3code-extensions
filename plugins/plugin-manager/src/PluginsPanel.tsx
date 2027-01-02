@@ -40,12 +40,24 @@ import { managerSource, pluginSource, skipsUpdateCheck } from "./installed/plugi
 import { useInspectablePackage } from "./installed/useInspectablePackage";
 import { ManagerDetails } from "./settings/ManagerDetails";
 import { ManagerSettings } from "./settings/ManagerSettings";
+import { InstalledLogo } from "./shared/ChosenIcon";
 import { PluginDialog, type DetailTab } from "./shared/PluginDialog";
 import { PluginLogo } from "./shared/PluginLogo";
 import { PluginUpdateButton, UpdateButton } from "./updates/UpdateButton";
 import { UpdateReview } from "./updates/UpdateReview";
 
 type Panel = "install" | "manager" | { id: string; confirmRevision?: string };
+
+const managerLogo = (
+  <InstalledLogo id="plugin-manager">
+    <SettingsIcon aria-hidden className="size-5 shrink-0 text-muted-foreground" />
+  </InstalledLogo>
+);
+const installedLogo = (row: PluginRow) => (
+  <InstalledLogo id={row.id}>
+    <PluginLogo row={row} />
+  </InstalledLogo>
+);
 
 function canToggle(row: PluginRow) {
   return row.enabled || !pluginCompatibilityError(row);
@@ -362,6 +374,7 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
         <InstalledList
           updates={updates}
           manager={{
+            logo: managerLogo,
             version: manager.version,
             description: manager.description,
             source: managerSource(manager),
@@ -376,7 +389,7 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
           disabled={disabled || !!manager.task}
           open={openPlugin}
           review={reviewOffer}
-          renderLogo={(row) => <PluginLogo row={row} />}
+          renderLogo={installedLogo}
           renderSource={(row) => pluginSource(row, pluginManagement.installedCopy(row.id))}
           renderSwitch={renderSwitch}
         />
@@ -399,9 +412,9 @@ export default function PluginsPanel({ manager }: { manager: ManagerInfo }) {
         }
         icon={
           isManager ? (
-            <SettingsIcon aria-hidden className="size-5 shrink-0" />
+            managerLogo
           ) : selected ? (
-            <PluginLogo row={selected} />
+            installedLogo(selected)
           ) : (
             <BlocksIcon aria-hidden className="size-4 shrink-0" />
           )

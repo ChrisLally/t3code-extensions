@@ -1,6 +1,8 @@
+import { SettingsIcon } from "lucide-react";
 import { Badge } from "~/components/ui/badge";
 import { environmentDirectory } from "~/plugins/installSource";
 import type { ManagerInfo } from "~/plugins/managerSession";
+import { LogoPicker } from "../installed/LogoPicker";
 import { PluginSourceText } from "../shared/PluginPackagePreview";
 
 export function ManagerDetails({ manager }: { manager: ManagerInfo }) {
@@ -10,7 +12,10 @@ export function ManagerDetails({ manager }: { manager: ManagerInfo }) {
       {!manager.review && (
         <>
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-lg font-semibold">Plugin Manager</h3>
+            <LogoPicker id="plugin-manager" title="Plugin Manager">
+              <SettingsIcon aria-hidden className="size-10 text-muted-foreground" />
+            </LogoPicker>
+            <h3 className="ml-2 text-lg font-semibold">Plugin Manager</h3>
             {manager.builtIn && (
               <Badge size="sm" variant="outline">
                 Built-in

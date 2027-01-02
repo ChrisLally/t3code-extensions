@@ -1,7 +1,7 @@
-// @t3-plugin-imports {"@dnd-kit/core":["DndContext","PointerSensor","closestCenter","useSensor","useSensors"],"@dnd-kit/modifiers":["restrictToHorizontalAxis"],"@dnd-kit/sortable":["SortableContext","horizontalListSortingStrategy","useSortable"],"@dnd-kit/utilities":["CSS"],"lucide-react":["BlocksIcon","ChevronLeftIcon","ChevronRightIcon","CodeIcon","EllipsisIcon","ExpandIcon","ExternalLinkIcon","FolderOpenIcon","GitBranchIcon","ImageIcon","ImageUpIcon","LayoutGridIcon","MoonIcon","PlusIcon","RefreshCwIcon","RotateCcwIcon","SearchIcon","ServerIcon","SettingsIcon","SmileIcon","StoreIcon","SunIcon","Trash2Icon","WrapTextIcon"],"react":["Suspense","useEffect","useRef","useState"],"react/jsx-runtime":["Fragment","jsx","jsxs"],"~/components/AppRouteModal":["AppRouteModalClose"],"~/components/ProjectFavicon":["ProjectIconGlyph"],"~/components/WorkspaceBreadcrumb":["WorkspaceBreadcrumb","WorkspaceBreadcrumbItem","WorkspaceBreadcrumbSeparator","WorkspaceBreadcrumbText"],"~/components/diffs/StyledDiffCodeView":["StyledDiffCodeView"],"~/components/files/fileSurfaceChrome":["FileSurfaceAction"],"~/components/settings/SettingsGroup":["SettingsGroup"],"~/components/settings/settingsLayout":["SettingResetButton","SettingsRow","SettingsSection"],"~/components/ui/alert-dialog":["AlertDialog","AlertDialogClose","AlertDialogDescription","AlertDialogFooter","AlertDialogHeader","AlertDialogPopup","AlertDialogTitle"],"~/components/ui/badge":["Badge"],"~/components/ui/button":["Button","InlineButton"],"~/components/ui/checkbox":["Checkbox"],"~/components/ui/collapsible":["Collapsible","CollapsiblePanel","CollapsibleTrigger"],"~/components/ui/dialog":["Dialog","DialogDescription","DialogHeader","DialogPanel","DialogPopup","DialogTitle","DialogTrigger"],"~/components/ui/input":["Input"],"~/components/ui/input-group":["InputGroup","InputGroupAddon","InputGroupInput"],"~/components/ui/menu":["Menu","MenuCheckboxItem","MenuGroup","MenuGroupLabel","MenuItem","MenuPopup","MenuSeparator","MenuTrigger"],"~/components/ui/select":["Select","SelectItem","SelectPopup","SelectTrigger","SelectValue"],"~/components/ui/shared-tooltip":["SharedTooltipTrigger"],"~/components/ui/sidebar":["SidebarMenuButton","SidebarMenuItem"],"~/components/ui/spinner":["Spinner"],"~/components/ui/switch":["Switch"],"~/components/ui/table":["Table","TableBody","TableCell","TableHead","TableHeader","TableRow"],"~/components/ui/toast":["toastManager"],"~/components/ui/toggle-group":["ToggleGroup","ToggleGroupItem"],"~/components/ui/tooltip":["Tooltip","TooltipPopup","TooltipTrigger"],"~/hooks/useSettings":["useClientSettings"],"~/hooks/useTheme":["useTheme"],"~/lib/diffRendering":["useDiffThemeName"],"~/lib/syntaxHighlighting":["PREFERRED_HIGHLIGHTER"],"~/lib/utils":["cn"],"~/plugins/AgentTaskDialog":["AgentTaskDialog"],"~/plugins/DialogSidebar":["DialogNavItem","DialogSidebar"],"~/plugins/PluginBoundary":["PluginBoundary"],"~/plugins/PluginDevelopment":["useDevelopmentControls","useDevelopmentReview"],"~/plugins/PluginViewIcon":["PluginViewIcon"],"~/plugins/SourceFileBrowser":["SourceFileBrowser","SourceMarkdown","SourcePreview"],"~/plugins/SourceFileHeader":["SourceEditorPicker","useSourceEditorPickerConfig"],"~/plugins/ToolDetailDialog":["ToolDetailPopup"],"~/plugins/appearance":["appearanceToggles","useAppearancePreferences"],"~/plugins/automaticUpdates":["checkInstalledUpdate","checkPluginUpdates","checkedUpdate","useAutomaticChecks","useAvailableUpdates","usePluginUpdatesOff"],"~/plugins/catalog":["catalogSearchText","describeUses","formatSourceUrlLabel","listUses","pluginDisplayName","pluginSourceWebUrl"],"~/plugins/checkout":["verifyCheckout"],"~/plugins/developmentSources":["findDevelopmentSources"],"~/plugins/environmentSource":["discoverEnvironmentPlugins","environmentSource","pluginHome"],"~/plugins/inspectablePackage":["preparedToPackage"],"~/plugins/installSource":["clientEditSource","discoverCatalog","environmentDirectory","folderSource","githubSource","inspectSource","ownerChange","readCatalogLogo"],"~/plugins/managerDiff":["prepareDiff"],"~/plugins/managerHost":["ApproveDevelopment","ApproveEnable","ApproveInstall","IncludeInUpdates","isAbsolutePath","pluginCompatibilityError","pluginIconUrl","pluginManagement","runningPlugin","useLocalEnvironmentId","usePluginState","usePlugins"],"~/plugins/savedSources":["acceptTransfer","address","changeLibraries","defaultCatalog","defaultLibrary","libraryId","loadLibrary","readLibraries","resetLibraries","samePluginOrigin","setDefaultCatalog"],"~/plugins/threadDetails":["setThreadDetail","useThreadDetailChoices"],"~/plugins/usePluginSourceLocation":["usePluginFolderLocation","usePluginSourceLocation"],"~/plugins/viewIcons":["IconPickerDialog","readIconImage","saveViewIconChoice","useViewIconChoice"],"~/plugins/views":["pluginViews","surfacePluginId","useSidebarActions","useViewChoices","viewOptions"],"~/state/entities":["readProjects"],"~/state/environments":["useConnectedEnvironmentIds","useEnvironmentConnected","useEnvironmentConnectedWithConfig","useEnvironmentLabel"],"~/state/filesystem":["filesystemEnvironment","useFilesystemReadAccess"],"~/state/query":["useEnvironmentQuery"]}
+// @t3-plugin-imports {"@dnd-kit/core":["DndContext","PointerSensor","closestCenter","useSensor","useSensors"],"@dnd-kit/modifiers":["restrictToHorizontalAxis"],"@dnd-kit/sortable":["SortableContext","horizontalListSortingStrategy","useSortable"],"@dnd-kit/utilities":["CSS"],"lucide-react":["BlocksIcon","ChevronLeftIcon","ChevronRightIcon","CodeIcon","EllipsisIcon","ExpandIcon","ExternalLinkIcon","FolderOpenIcon","GitBranchIcon","ImageIcon","ImageUpIcon","LayoutGridIcon","MoonIcon","PencilIcon","PlusIcon","RefreshCwIcon","RotateCcwIcon","SearchIcon","ServerIcon","SettingsIcon","SmileIcon","StoreIcon","SunIcon","Trash2Icon","WrapTextIcon"],"react":["Suspense","useEffect","useRef","useState"],"react/jsx-runtime":["Fragment","jsx","jsxs"],"~/components/AppRouteModal":["AppRouteModalClose"],"~/components/ProjectFavicon":["ProjectIconGlyph"],"~/components/WorkspaceBreadcrumb":["WorkspaceBreadcrumb","WorkspaceBreadcrumbItem","WorkspaceBreadcrumbSeparator","WorkspaceBreadcrumbText"],"~/components/diffs/StyledDiffCodeView":["StyledDiffCodeView"],"~/components/files/fileSurfaceChrome":["FileSurfaceAction"],"~/components/settings/SettingsGroup":["SettingsGroup"],"~/components/settings/settingsLayout":["SettingResetButton","SettingsRow","SettingsSection"],"~/components/ui/alert-dialog":["AlertDialog","AlertDialogClose","AlertDialogDescription","AlertDialogFooter","AlertDialogHeader","AlertDialogPopup","AlertDialogTitle"],"~/components/ui/badge":["Badge"],"~/components/ui/button":["Button","InlineButton"],"~/components/ui/checkbox":["Checkbox"],"~/components/ui/collapsible":["Collapsible","CollapsiblePanel","CollapsibleTrigger"],"~/components/ui/dialog":["Dialog","DialogDescription","DialogHeader","DialogPanel","DialogPopup","DialogTitle","DialogTrigger"],"~/components/ui/input":["Input"],"~/components/ui/input-group":["InputGroup","InputGroupAddon","InputGroupInput"],"~/components/ui/menu":["Menu","MenuCheckboxItem","MenuGroup","MenuGroupLabel","MenuItem","MenuPopup","MenuSeparator","MenuTrigger"],"~/components/ui/select":["Select","SelectItem","SelectPopup","SelectTrigger","SelectValue"],"~/components/ui/shared-tooltip":["SharedTooltipTrigger"],"~/components/ui/sidebar":["SidebarMenuButton","SidebarMenuItem"],"~/components/ui/spinner":["Spinner"],"~/components/ui/switch":["Switch"],"~/components/ui/table":["Table","TableBody","TableCell","TableHead","TableHeader","TableRow"],"~/components/ui/toast":["toastManager"],"~/components/ui/toggle-group":["ToggleGroup","ToggleGroupItem"],"~/components/ui/tooltip":["Tooltip","TooltipPopup","TooltipTrigger"],"~/hooks/useSettings":["useClientSettings"],"~/hooks/useTheme":["useTheme"],"~/lib/diffRendering":["useDiffThemeName"],"~/lib/syntaxHighlighting":["PREFERRED_HIGHLIGHTER"],"~/lib/utils":["cn"],"~/plugins/AgentTaskDialog":["AgentTaskDialog"],"~/plugins/DialogSidebar":["DialogNavItem","DialogSidebar"],"~/plugins/PluginBoundary":["PluginBoundary"],"~/plugins/PluginDevelopment":["useDevelopmentControls","useDevelopmentReview"],"~/plugins/PluginViewIcon":["PluginViewIcon"],"~/plugins/SourceFileBrowser":["SourceFileBrowser","SourceMarkdown","SourcePreview"],"~/plugins/SourceFileHeader":["SourceEditorPicker","useSourceEditorPickerConfig"],"~/plugins/ToolDetailDialog":["ToolDetailPopup"],"~/plugins/appearance":["appearanceToggles","useAppearancePreferences"],"~/plugins/automaticUpdates":["checkInstalledUpdate","checkPluginUpdates","checkedUpdate","useAutomaticChecks","useAvailableUpdates","usePluginUpdatesOff"],"~/plugins/catalog":["catalogSearchText","describeUses","formatSourceUrlLabel","listUses","pluginDisplayName","pluginSourceWebUrl"],"~/plugins/checkout":["verifyCheckout"],"~/plugins/developmentSources":["findDevelopmentSources"],"~/plugins/environmentSource":["discoverEnvironmentPlugins","environmentSource","pluginHome"],"~/plugins/inspectablePackage":["preparedToPackage"],"~/plugins/installSource":["clientEditSource","discoverCatalog","environmentDirectory","folderSource","githubSource","inspectSource","ownerChange","readCatalogLogo"],"~/plugins/managerDiff":["prepareDiff"],"~/plugins/managerHost":["ApproveDevelopment","ApproveEnable","ApproveInstall","IncludeInUpdates","isAbsolutePath","pluginCompatibilityError","pluginIconUrl","pluginManagement","runningPlugin","useLocalEnvironmentId","usePluginState","usePlugins"],"~/plugins/savedSources":["acceptTransfer","address","changeLibraries","defaultCatalog","defaultLibrary","libraryId","loadLibrary","readLibraries","resetLibraries","samePluginOrigin","setDefaultCatalog"],"~/plugins/threadDetails":["setThreadDetail","useThreadDetailChoices"],"~/plugins/usePluginSourceLocation":["usePluginFolderLocation","usePluginSourceLocation"],"~/plugins/viewIcons":["IconPickerDialog","readIconImage","saveViewIconChoice","useViewIconChoice"],"~/plugins/views":["pluginViews","surfacePluginId","useSidebarActions","useViewChoices","viewOptions"],"~/state/entities":["readProjects"],"~/state/environments":["useConnectedEnvironmentIds","useEnvironmentConnected","useEnvironmentConnectedWithConfig","useEnvironmentLabel"],"~/state/filesystem":["filesystemEnvironment","useFilesystemReadAccess"],"~/state/query":["useEnvironmentQuery"]}
 export default function activate({ modules }) {
 	const { prepareDiff } = modules["~/plugins/managerDiff"];
-	const { BlocksIcon, ChevronLeftIcon, ChevronRightIcon, CodeIcon, EllipsisIcon, ExpandIcon, ExternalLinkIcon, FolderOpenIcon, GitBranchIcon, ImageIcon, ImageUpIcon, LayoutGridIcon, MoonIcon, PlusIcon, RefreshCwIcon, RotateCcwIcon, SearchIcon, ServerIcon, SettingsIcon, SmileIcon, StoreIcon, SunIcon, Trash2Icon, WrapTextIcon } = modules["lucide-react"];
+	const { BlocksIcon, ChevronLeftIcon, ChevronRightIcon, CodeIcon, EllipsisIcon, ExpandIcon, ExternalLinkIcon, FolderOpenIcon, GitBranchIcon, ImageIcon, ImageUpIcon, LayoutGridIcon, MoonIcon, PencilIcon, PlusIcon, RefreshCwIcon, RotateCcwIcon, SearchIcon, ServerIcon, SettingsIcon, SmileIcon, StoreIcon, SunIcon, Trash2Icon, WrapTextIcon } = modules["lucide-react"];
 	const { Suspense, useEffect, useRef, useState } = modules["react"];
 	const { StyledDiffCodeView } = modules["~/components/diffs/StyledDiffCodeView"];
 	const { FileSurfaceAction } = modules["~/components/files/fileSurfaceChrome"];
@@ -12,12 +12,12 @@ export default function activate({ modules }) {
 	const { useDiffThemeName } = modules["~/lib/diffRendering"];
 	const { PREFERRED_HIGHLIGHTER } = modules["~/lib/syntaxHighlighting"];
 	const { Fragment, jsx, jsxs } = modules["react/jsx-runtime"];
-	const { ProjectIconGlyph } = modules["~/components/ProjectFavicon"];
-	const { PluginBoundary } = modules["~/plugins/PluginBoundary"];
-	const { PluginViewIcon } = modules["~/plugins/PluginViewIcon"];
 	const { ApproveDevelopment, ApproveEnable, ApproveInstall, IncludeInUpdates, isAbsolutePath, pluginCompatibilityError, pluginIconUrl, pluginManagement, runningPlugin, useLocalEnvironmentId, usePluginState, usePlugins } = modules["~/plugins/managerHost"];
 	const { IconPickerDialog, readIconImage, saveViewIconChoice, useViewIconChoice } = modules["~/plugins/viewIcons"];
 	const { pluginViews, surfacePluginId, useSidebarActions, useViewChoices, viewOptions } = modules["~/plugins/views"];
+	const { ProjectIconGlyph } = modules["~/components/ProjectFavicon"];
+	const { PluginBoundary } = modules["~/plugins/PluginBoundary"];
+	const { PluginViewIcon } = modules["~/plugins/PluginViewIcon"];
 	const { cn } = modules["~/lib/utils"];
 	const { Dialog, DialogDescription, DialogHeader, DialogPanel, DialogPopup, DialogTitle, DialogTrigger } = modules["~/components/ui/dialog"];
 	const { SettingResetButton, SettingsRow, SettingsSection } = modules["~/components/settings/settingsLayout"];
@@ -54,8 +54,8 @@ export default function activate({ modules }) {
 	const { readProjects } = modules["~/state/entities"];
 	const { SettingsGroup } = modules["~/components/settings/SettingsGroup"];
 	const { Collapsible, CollapsiblePanel, CollapsibleTrigger } = modules["~/components/ui/collapsible"];
-	const { appearanceToggles, useAppearancePreferences } = modules["~/plugins/appearance"];
 	const { Menu, MenuCheckboxItem, MenuGroup, MenuGroupLabel, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } = modules["~/components/ui/menu"];
+	const { appearanceToggles, useAppearancePreferences } = modules["~/plugins/appearance"];
 	const { setThreadDetail, useThreadDetailChoices } = modules["~/plugins/threadDetails"];
 	const { Checkbox } = modules["~/components/ui/checkbox"];
 	const { Tooltip, TooltipPopup, TooltipTrigger } = modules["~/components/ui/tooltip"];
@@ -128,6 +128,47 @@ export default function activate({ modules }) {
 			})]
 		});
 	}
+	// src/shared/ChosenIcon.tsx
+	/** Empty while the plugin is off. */
+	function usePluginViews(pluginId) {
+		const plugin = usePlugins().find((item) => item.id === pluginId);
+		return plugin ? pluginViews(plugin) : [];
+	}
+	/** Shows `fallback` without a choice, or when the chosen view is gone. */
+	function ChosenIcon({ pluginId, choice, className, fallback }) {
+		const views = usePluginViews(pluginId);
+		if (!choice || choice.kind === "logo") return fallback;
+		if (choice.kind === "image") return /* @__PURE__ */ jsx(PluginViewIcon, {
+			icon: { src: choice.src },
+			className
+		});
+		if (choice.kind !== "view") return /* @__PURE__ */ jsx(ProjectIconGlyph, {
+			icon: choice,
+			className
+		});
+		const icon = views.find((view) => view.id === choice.view)?.icon;
+		return icon ? /* @__PURE__ */ jsx(PluginBoundary, {
+			pluginId,
+			part: "View icon",
+			resetKeys: [icon],
+			fallback,
+			children: /* @__PURE__ */ jsx(PluginViewIcon, {
+				icon,
+				className
+			})
+		}) : fallback;
+	}
+	/** The logo picked on this device, or the author's in `children`. */
+	function InstalledLogo({ id, className = "size-5 shrink-0", children }) {
+		const { catalog } = usePluginState();
+		const choice = useViewIconChoice(catalog?.installation, id);
+		return /* @__PURE__ */ jsx(ChosenIcon, {
+			pluginId: id,
+			choice,
+			className,
+			fallback: children
+		});
+	}
 	// src/shared/PluginLogo.tsx
 	function maskColor(background) {
 		if (!background) return "currentColor";
@@ -174,37 +215,35 @@ export default function activate({ modules }) {
 			choice: useViewIconChoice(catalog?.installation, props.id)
 		});
 	}
-	/** Without a choice, or when the chosen view is gone, this is the author's icon or the logo. */
+	/** In order: the choice, the author's icon for this view, then the plugin's logo. */
 	function ViewIconArtwork({ id, className = "size-4", choice }) {
 		const pluginId = surfacePluginId(id);
-		const plugin = usePlugins().find((item) => item.id === pluginId);
 		const row = usePluginState().rows.find((item) => item.id === pluginId);
-		const logo = row ? /* @__PURE__ */ jsx(PluginLogo, {
-			row,
-			className
-		}) : /* @__PURE__ */ jsx(BlocksIcon, { className });
-		if (choice?.kind === "logo") return logo;
-		if (choice?.kind === "image") return /* @__PURE__ */ jsx(PluginViewIcon, {
-			icon: { src: choice.src },
-			className
-		});
-		if (choice && choice.kind !== "view") return /* @__PURE__ */ jsx(ProjectIconGlyph, {
-			icon: choice,
-			className
-		});
-		const views = plugin ? pluginViews(plugin) : [];
-		const iconOf = (view) => views.find((item) => item.id === view)?.icon;
-		const icon = iconOf(choice?.view) ?? iconOf(id.split("/")[1]);
-		return icon ? /* @__PURE__ */ jsx(PluginBoundary, {
-			pluginId,
-			part: "View icon",
-			resetKeys: [icon],
-			fallback: logo,
-			children: /* @__PURE__ */ jsx(PluginViewIcon, {
-				icon,
+		const logo = /* @__PURE__ */ jsx(InstalledLogo, {
+			id: pluginId,
+			className,
+			children: row ? /* @__PURE__ */ jsx(PluginLogo, {
+				row,
 				className
+			}) : /* @__PURE__ */ jsx(BlocksIcon, { className })
+		});
+		if (choice?.kind === "logo") return logo;
+		const shared = {
+			pluginId,
+			className
+		};
+		return /* @__PURE__ */ jsx(ChosenIcon, {
+			...shared,
+			choice,
+			fallback: /* @__PURE__ */ jsx(ChosenIcon, {
+				...shared,
+				choice: {
+					kind: "view",
+					view: id.split("/")[1]
+				},
+				fallback: logo
 			})
-		}) : logo;
+		});
 	}
 	// src/views/ViewDialog.tsx
 	function ViewDialog({ title, html, close, children }) {
@@ -875,16 +914,16 @@ export default function activate({ modules }) {
 			})]
 		});
 	}
-	function PluginOverview({ item, pkg, origin, status, children }) {
+	function PluginOverview({ item, pkg, origin, status, logo = /* @__PURE__ */ jsx(PluginLogo, {
+		item,
+		pkg
+	}), children }) {
 		return /* @__PURE__ */ jsxs("div", {
 			className: "space-y-5",
 			children: [
 				/* @__PURE__ */ jsxs("div", {
 					className: "flex items-start gap-4",
-					children: [/* @__PURE__ */ jsx(PluginLogo, {
-						item,
-						pkg
-					}), /* @__PURE__ */ jsxs("div", {
+					children: [logo, /* @__PURE__ */ jsxs("div", {
 						className: "min-w-0 flex-1 space-y-1",
 						children: [
 							/* @__PURE__ */ jsxs("div", {
@@ -2484,10 +2523,7 @@ Changes I want:
 					description: manager.description,
 					source: manager.source,
 					open: () => open("plugin-manager"),
-					logo: /* @__PURE__ */ jsx(SettingsIcon, {
-						"aria-hidden": true,
-						className: "size-5 shrink-0 text-muted-foreground"
-					}),
+					logo: manager.logo,
 					status: /* @__PURE__ */ jsxs(Fragment, { children: [
 						manager.development === "running" && /* @__PURE__ */ jsx(Badge, {
 							variant: "info",
@@ -2534,6 +2570,133 @@ Changes I want:
 			})
 		});
 	}
+	// src/shared/IconPicker.tsx
+	/** A button that shows an icon and opens a menu to change it on this device. */
+	function IconPicker({ installation, id, title, kind, pluginIcons, className, children }) {
+		const [choosing, setChoosing] = useState(false);
+		const upload = useRef(null);
+		const choice = useViewIconChoice(installation, id);
+		const fail = (error) => toastManager.add({
+			type: "error",
+			title: `Could not change the ${kind} for ${title}`,
+			description: error instanceof Error ? error.message : String(error)
+		});
+		const save = (next) => {
+			try {
+				saveViewIconChoice(installation, id, next);
+			} catch (error) {
+				fail(error);
+			}
+		};
+		const current = choice && (choice.kind === "lucide" || choice.kind === "emoji" || choice.kind === "monogram") ? choice : null;
+		return /* @__PURE__ */ jsxs(Fragment, { children: [
+			/* @__PURE__ */ jsxs(Menu, { children: [/* @__PURE__ */ jsx(MenuTrigger, {
+				render: /* @__PURE__ */ jsx(Button, {
+					type: "button",
+					variant: "outline",
+					size: "icon-sm",
+					className,
+					"aria-label": `Change ${kind} for ${title}`,
+					title: `Change ${kind}`
+				}),
+				children
+			}), /* @__PURE__ */ jsxs(MenuPopup, {
+				align: "start",
+				children: [
+					/* @__PURE__ */ jsxs(MenuItem, {
+						onClick: () => setChoosing(true),
+						children: [/* @__PURE__ */ jsx(SmileIcon, { "aria-hidden": true }), "Choose icon…"]
+					}),
+					/* @__PURE__ */ jsxs(MenuItem, {
+						onClick: () => upload.current?.click(),
+						children: [/* @__PURE__ */ jsx(ImageUpIcon, { "aria-hidden": true }), "Upload image…"]
+					}),
+					pluginIcons.length > 0 && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(MenuSeparator, {}), /* @__PURE__ */ jsxs(MenuGroup, { children: [/* @__PURE__ */ jsx(MenuGroupLabel, { children: "From this plugin" }), pluginIcons.map((item) => /* @__PURE__ */ jsxs(MenuItem, {
+						onClick: () => save(item.choice),
+						children: [item.artwork, item.label]
+					}, item.label))] })] }),
+					choice && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(MenuSeparator, {}), /* @__PURE__ */ jsxs(MenuItem, {
+						onClick: () => save(null),
+						children: [/* @__PURE__ */ jsx(RotateCcwIcon, { "aria-hidden": true }), "Reset to default"]
+					})] })
+				]
+			})] }),
+			/* @__PURE__ */ jsx("input", {
+				ref: upload,
+				type: "file",
+				hidden: true,
+				accept: "image/png,image/jpeg,image/webp,image/svg+xml",
+				"aria-label": `Upload the ${kind} for ${title}`,
+				onChange: (event) => {
+					const file = event.target.files?.[0];
+					event.target.value = "";
+					if (file) readIconImage(file).then((src) => save({
+						kind: "image",
+						src
+					}), fail);
+				}
+			}),
+			choosing && /* @__PURE__ */ jsx(Suspense, {
+				fallback: null,
+				children: /* @__PURE__ */ jsx(IconPickerDialog, {
+					current: current ?? {
+						kind: "lucide",
+						name: "blocks",
+						color: "gray"
+					},
+					projectName: title,
+					title: `Choose icon for ${title}`,
+					open: true,
+					onOpenChange: setChoosing,
+					onSelect: save
+				})
+			})
+		] });
+	}
+	// src/installed/LogoPicker.tsx
+	/** The large logo on a plugin's page. `children` is the author's. */
+	function LogoPicker({ id, title, children }) {
+		const { catalog } = usePluginState();
+		const views = usePluginViews(id);
+		if (!catalog) return children;
+		const seen = /* @__PURE__ */ new Set();
+		const pluginIcons = [];
+		for (const { id: view, title: label, icon } of views) {
+			if (!icon || seen.has(icon)) continue;
+			seen.add(icon);
+			const choice = {
+				kind: "view",
+				view
+			};
+			pluginIcons.push({
+				label,
+				choice,
+				artwork: /* @__PURE__ */ jsx(ChosenIcon, {
+					pluginId: id,
+					choice,
+					className: "size-4",
+					fallback: null
+				})
+			});
+		}
+		return /* @__PURE__ */ jsxs(IconPicker, {
+			installation: catalog.installation,
+			id,
+			title,
+			kind: "logo",
+			pluginIcons,
+			className: "relative size-16 shrink-0 rounded-xl sm:size-16",
+			children: [/* @__PURE__ */ jsx(InstalledLogo, {
+				id,
+				className: "size-10 shrink-0",
+				children
+			}), /* @__PURE__ */ jsx("span", {
+				"aria-hidden": true,
+				className: "absolute -right-1 -bottom-1 flex size-5 items-center justify-center rounded-full border bg-background text-muted-foreground",
+				children: /* @__PURE__ */ jsx(PencilIcon, { className: "size-3" })
+			})]
+		});
+	}
 	// src/installed/PluginDetails.tsx
 	function formatOrigin(snapshot) {
 		const origin = snapshot?.origin;
@@ -2561,6 +2724,14 @@ Changes I want:
 				}),
 				/* @__PURE__ */ jsx(PluginOverview, {
 					status: status(selected),
+					logo: /* @__PURE__ */ jsx(LogoPicker, {
+						id: selected.id,
+						title: pluginDisplayName(selected),
+						children: /* @__PURE__ */ jsx(PluginLogo, {
+							item: selected,
+							pkg: inspectable.pkg
+						})
+					}),
 					item: selected,
 					pkg: inspectable.pkg,
 					origin,
@@ -2721,9 +2892,8 @@ Changes I want:
 	/** The plugin's other artwork: its logo, and each different icon its other views use. */
 	function usePluginIcons(id) {
 		const pluginId = surfacePluginId(id);
-		const plugin = usePlugins().find((item) => item.id === pluginId);
 		const row = usePluginState().rows.find((item) => item.id === pluginId);
-		const views = plugin ? pluginViews(plugin) : [];
+		const views = usePluginViews(pluginId);
 		const own = views.find((view) => view.id === id.split("/")[1])?.icon;
 		const seen = /* @__PURE__ */ new Set([own]);
 		const icons = [];
@@ -2742,91 +2912,23 @@ Changes I want:
 				}
 			});
 		}
-		return icons;
+		return icons.map((icon) => ({
+			...icon,
+			artwork: /* @__PURE__ */ jsx(ViewIconArtwork, {
+				id,
+				choice: icon.choice
+			})
+		}));
 	}
 	function ViewIconPicker({ installation, id, title }) {
-		const [choosing, setChoosing] = useState(false);
-		const upload = useRef(null);
-		const choice = useViewIconChoice(installation, id);
-		const pluginIcons = usePluginIcons(id);
-		const fail = (error) => toastManager.add({
-			type: "error",
-			title: `Could not change the icon for ${title}`,
-			description: error instanceof Error ? error.message : String(error)
+		return /* @__PURE__ */ jsx(IconPicker, {
+			installation,
+			id,
+			title,
+			kind: "icon",
+			pluginIcons: usePluginIcons(id),
+			children: /* @__PURE__ */ jsx(ViewIcon, { id })
 		});
-		const save = (next) => {
-			try {
-				saveViewIconChoice(installation, id, next);
-			} catch (error) {
-				fail(error);
-			}
-		};
-		const current = choice && (choice.kind === "lucide" || choice.kind === "emoji" || choice.kind === "monogram") ? choice : null;
-		return /* @__PURE__ */ jsxs(Fragment, { children: [
-			/* @__PURE__ */ jsxs(Menu, { children: [/* @__PURE__ */ jsx(MenuTrigger, {
-				render: /* @__PURE__ */ jsx(Button, {
-					type: "button",
-					variant: "outline",
-					size: "icon-sm",
-					"aria-label": `Change icon for ${title}`,
-					title: "Change icon"
-				}),
-				children: /* @__PURE__ */ jsx(ViewIcon, { id })
-			}), /* @__PURE__ */ jsxs(MenuPopup, {
-				align: "start",
-				children: [
-					/* @__PURE__ */ jsxs(MenuItem, {
-						onClick: () => setChoosing(true),
-						children: [/* @__PURE__ */ jsx(SmileIcon, { "aria-hidden": true }), "Choose icon…"]
-					}),
-					/* @__PURE__ */ jsxs(MenuItem, {
-						onClick: () => upload.current?.click(),
-						children: [/* @__PURE__ */ jsx(ImageUpIcon, { "aria-hidden": true }), "Upload image…"]
-					}),
-					pluginIcons.length > 0 && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(MenuSeparator, {}), /* @__PURE__ */ jsxs(MenuGroup, { children: [/* @__PURE__ */ jsx(MenuGroupLabel, { children: "From this plugin" }), pluginIcons.map((item) => /* @__PURE__ */ jsxs(MenuItem, {
-						onClick: () => save(item.choice),
-						children: [/* @__PURE__ */ jsx(ViewIconArtwork, {
-							id,
-							choice: item.choice
-						}), item.label]
-					}, item.label))] })] }),
-					choice && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(MenuSeparator, {}), /* @__PURE__ */ jsxs(MenuItem, {
-						onClick: () => save(null),
-						children: [/* @__PURE__ */ jsx(RotateCcwIcon, { "aria-hidden": true }), "Reset to default"]
-					})] })
-				]
-			})] }),
-			/* @__PURE__ */ jsx("input", {
-				ref: upload,
-				type: "file",
-				hidden: true,
-				accept: "image/png,image/jpeg,image/webp,image/svg+xml",
-				"aria-label": `Upload an icon for ${title}`,
-				onChange: (event) => {
-					const file = event.target.files?.[0];
-					event.target.value = "";
-					if (file) readIconImage(file).then((src) => save({
-						kind: "image",
-						src
-					}), fail);
-				}
-			}),
-			choosing && /* @__PURE__ */ jsx(Suspense, {
-				fallback: null,
-				children: /* @__PURE__ */ jsx(IconPickerDialog, {
-					current: current ?? {
-						kind: "lucide",
-						name: "blocks",
-						color: "gray"
-					},
-					projectName: title,
-					title: `Choose icon for ${title}`,
-					open: true,
-					onOpenChange: setChoosing,
-					onSelect: save
-				})
-			})
-		] });
 	}
 	// src/views/ViewControls.tsx
 	var destinations = [{
@@ -3197,8 +3299,16 @@ Changes I want:
 					/* @__PURE__ */ jsxs("div", {
 						className: "flex flex-wrap items-center gap-2",
 						children: [
+							/* @__PURE__ */ jsx(LogoPicker, {
+								id: "plugin-manager",
+								title: "Plugin Manager",
+								children: /* @__PURE__ */ jsx(SettingsIcon, {
+									"aria-hidden": true,
+									className: "size-10 text-muted-foreground"
+								})
+							}),
 							/* @__PURE__ */ jsx("h3", {
-								className: "text-lg font-semibold",
+								className: "ml-2 text-lg font-semibold",
 								children: "Plugin Manager"
 							}),
 							manager.builtIn && /* @__PURE__ */ jsx(Badge, {
@@ -3571,6 +3681,17 @@ Changes I want:
 		});
 	}
 	// src/PluginsPanel.tsx
+	var managerLogo = /* @__PURE__ */ jsx(InstalledLogo, {
+		id: "plugin-manager",
+		children: /* @__PURE__ */ jsx(SettingsIcon, {
+			"aria-hidden": true,
+			className: "size-5 shrink-0 text-muted-foreground"
+		})
+	});
+	var installedLogo = (row) => /* @__PURE__ */ jsx(InstalledLogo, {
+		id: row.id,
+		children: /* @__PURE__ */ jsx(PluginLogo, { row })
+	});
 	function canToggle(row) {
 		return row.enabled || !pluginCompatibilityError(row);
 	}
@@ -3825,6 +3946,7 @@ Changes I want:
 					/* @__PURE__ */ jsx(InstalledList, {
 						updates,
 						manager: {
+							logo: managerLogo,
 							version: manager.version,
 							description: manager.description,
 							source: managerSource(manager),
@@ -3835,7 +3957,7 @@ Changes I want:
 						disabled: disabled || !!manager.task,
 						open: openPlugin,
 						review: reviewOffer,
-						renderLogo: (row) => /* @__PURE__ */ jsx(PluginLogo, { row }),
+						renderLogo: installedLogo,
 						renderSource: (row) => pluginSource(row, pluginManagement.installedCopy(row.id)),
 						renderSwitch
 					})
@@ -3851,10 +3973,7 @@ Changes I want:
 				open: isManager || Boolean(panel && typeof panel === "object"),
 				name,
 				description: isManager ? manager.description : selected?.description ?? "Inspect and configure this frontend plugin.",
-				icon: isManager ? /* @__PURE__ */ jsx(SettingsIcon, {
-					"aria-hidden": true,
-					className: "size-5 shrink-0"
-				}) : selected ? /* @__PURE__ */ jsx(PluginLogo, { row: selected }) : /* @__PURE__ */ jsx(BlocksIcon, {
+				icon: isManager ? managerLogo : selected ? installedLogo(selected) : /* @__PURE__ */ jsx(BlocksIcon, {
 					"aria-hidden": true,
 					className: "size-4 shrink-0"
 				}),

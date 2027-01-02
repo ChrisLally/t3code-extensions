@@ -2,12 +2,15 @@ import { ChevronRightIcon } from "lucide-react";
 import { SettingsGroup } from "~/components/settings/SettingsGroup";
 import { Button } from "~/components/ui/button";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "~/components/ui/collapsible";
+import { pluginDisplayName } from "~/plugins/catalog";
 import { environmentDirectory, type Snapshot } from "~/plugins/installSource";
 import { pluginManagement } from "~/plugins/managerHost";
 import type { Row as PluginRow } from "~/plugins/registry";
+import { PluginLogo } from "../shared/PluginLogo";
 import { PluginOverview, PluginSourceText } from "../shared/PluginPackagePreview";
 import { PluginUses } from "../shared/PluginUses";
 import { status } from "./InstalledList";
+import { LogoPicker } from "./LogoPicker";
 import type { useInspectablePackage } from "./useInspectablePackage";
 
 function formatOrigin(snapshot: Snapshot | undefined) {
@@ -44,6 +47,11 @@ export function PluginDetails({
       )}
       <PluginOverview
         status={status(selected)}
+        logo={
+          <LogoPicker id={selected.id} title={pluginDisplayName(selected)}>
+            <PluginLogo item={selected} pkg={inspectable.pkg} />
+          </LogoPicker>
+        }
         item={selected}
         pkg={inspectable.pkg}
         origin={origin}

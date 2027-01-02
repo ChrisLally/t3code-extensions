@@ -61,6 +61,7 @@ function Preview() {
       {current?.error && <p role="alert">{current.error}</p>}
       <InstalledList
         manager={{
+          logo: <BlocksIcon className="size-5" />,
           version: manifest.version,
           description: manifest.description,
           source: { label: "Folder · workstation" },

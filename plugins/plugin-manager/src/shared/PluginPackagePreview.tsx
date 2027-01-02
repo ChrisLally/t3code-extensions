@@ -119,9 +119,11 @@ export function PluginOverview({
   pkg,
   origin,
   status,
+  logo = <PluginLogo item={item} pkg={pkg} />,
   children,
 }: {
   readonly status?: string;
+  readonly logo?: ReactNode;
   readonly children?: ReactNode;
   readonly item: Installed;
   readonly pkg: InspectablePackage | null;
@@ -130,7 +132,7 @@ export function PluginOverview({
   return (
     <div className="space-y-5">
       <div className="flex items-start gap-4">
-        <PluginLogo item={item} pkg={pkg} />
+        {logo}
         <div className="min-w-0 flex-1 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-lg font-semibold wrap-anywhere">{pluginDisplayName(item)}</h3>
