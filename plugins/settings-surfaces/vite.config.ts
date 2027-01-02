@@ -5,6 +5,7 @@ export default defineConfig({
   plugins: [
     t3Plugin({
       entry: "src/entry.tsx",
+      licenseFile: "../../LICENSE",
       extraHostModules: ["~/plugins/SettingsPageSurface"],
     }),
   ],
