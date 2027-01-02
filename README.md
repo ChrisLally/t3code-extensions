@@ -59,7 +59,7 @@ In **Settings → Plugins**, choose **Check for updates** above the list, or ope
 
 ## Versioning
 
-Before publishing, run `pnpm run bump fide` for Fide or pass several changed names, such as `pnpm run bump counter project-notes`. Each plugin uses `0.0.0-YYYYMMDD.N` with the UTC date and its own increasing release number. The counter starts at 1 and continues across dates. Include the updated manifests in the same commit as the changed files. T3 Code checks package contents for updates even if the version stays the same.
+Leave versions alone while you work, and keep them out of commit titles. Right before pushing, run `pnpm run bump` once and commit the result. It gives each plugin that changed since the last push one new version, and running it again changes nothing. Each plugin uses `0.0.0-YYYYMMDD.N` with the UTC date and its own increasing release number. The counter starts at 1 and continues across dates. T3 Code checks package contents for updates even if the version stays the same. Plugin Manager is the exception: it is only offered as an update when its version is higher.
 
 ## Development
 
@@ -99,7 +99,7 @@ pnpm build
 pnpm test
 ```
 
-[Plugin Manager](plugins/plugin-manager/) ships with the frontend. It checks this repository’s `main` branch directly for updates. Leave it out of `marketplace.json` and the public index. Run `pnpm run bump plugin-manager` and `pnpm --dir plugins/plugin-manager build` for a release. Keep the generated entry and manifest together with the source. For an in-memory preview, set `T3_FRONTEND` to the absolute path of the installed frontend source checkout and run `pnpm --dir plugins/plugin-manager dev`.
+[Plugin Manager](plugins/plugin-manager/) ships with the frontend. It checks this repository’s `main` branch directly for updates. Leave it out of `marketplace.json` and the public index. Run `pnpm --dir plugins/plugin-manager build` after changing it, and commit the generated entry with the source. For an in-memory preview, set `T3_FRONTEND` to the absolute path of the installed frontend source checkout and run `pnpm --dir plugins/plugin-manager dev`.
 
 To build only Fide, run `pnpm --dir plugins/fide run build`. It targets the public Fide service. Commit each rebuilt entry with its source changes so GitHub installs receive the reviewed code. You can also select the catalog root under **Local folder**. No frontend checkout is needed to build or install the package. Running it requires a compatible plugin host.
 
