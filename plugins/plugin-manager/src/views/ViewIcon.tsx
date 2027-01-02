@@ -1,3 +1,4 @@
+import { LucideGlyph, useIconChoice } from "./iconChoice";
 import { createElement } from "react";
 import { BlocksIcon } from "lucide-react";
 import { PluginLogo } from "../shared/PluginLogo";
@@ -14,7 +15,10 @@ export function ViewIcon({
 }) {
   const pluginId = surfacePluginId(id);
   const plugin = usePlugins().find((item) => item.id === pluginId);
-  const row = usePluginState().rows.find((item) => item.id === pluginId);
+  const { rows, catalog } = usePluginState();
+  const { name } = useIconChoice(catalog?.installation, id);
+  if (name) return <LucideGlyph name={name} className={className} />;
+  const row = rows.find((item) => item.id === pluginId);
   const Icon = plugin && pluginViews(plugin).find((view) => view.id === id.split("/")[1])?.icon;
   const logo = row ? (
     <PluginLogo row={row} className={className} />

@@ -1,13 +1,16 @@
+import type { ReactNode } from "react";
 import { Checkbox } from "~/components/ui/checkbox";
 import type { PluginView, ViewPlace } from "~/plugins/types";
 export function ViewControls({
   view,
+  iconPicker,
   panel,
   sidebar,
   sidebarOpens,
   threadDetails,
   update,
 }: {
+  iconPicker: ReactNode;
   view: Pick<PluginView, "places" | "title">;
   panel: boolean;
   sidebar: boolean;
@@ -17,7 +20,12 @@ export function ViewControls({
 }) {
   return (
     <fieldset className="flex flex-wrap items-center gap-4 text-sm">
-      <legend className="mb-2 font-medium">{view.title}</legend>
+      <legend className="mb-2 font-medium">
+        <span className="flex items-center gap-2">
+          {iconPicker}
+          {view.title}
+        </span>
+      </legend>
       {view.places.includes("panel") && (
         <label className="flex items-center gap-2">
           <Checkbox checked={panel} onCheckedChange={(checked) => update({ panel: checked })} />

@@ -1,3 +1,4 @@
+import { ViewIconPicker } from "./views/ViewIconPicker";
 import { useState } from "react";
 import { BlocksIcon } from "lucide-react";
 import { Switch } from "~/components/ui/switch";
@@ -85,6 +86,15 @@ function Preview() {
       {selected === manifest.name && <p>Plugin Manager is required and always enabled.</p>}
       {current?.enabled && (
         <ViewControls
+          iconPicker={
+            <ViewIconPicker
+              installation="preview"
+              id={`plugin:${selected}/main`}
+              title={current.title ?? selected}
+            >
+              <BlocksIcon className="size-4" />
+            </ViewIconPicker>
+          }
           view={{ title: current.title ?? selected, places: ["panel", "dialog"] }}
           {...controls}
           update={(patch) => setOptions({ ...options, [selected]: { ...controls, ...patch } })}
